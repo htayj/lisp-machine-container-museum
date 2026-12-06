@@ -382,6 +382,7 @@ machine-readable metadata layer while retaining ordinary Markdown as the source.
 - [D40 — Joshua rule and inference environment reimplementation specification](joshua-rule-and-inference-environment-reimplementation-specification.md)
 - [D41 — Statice persistent object system reimplementation specification](statice-persistent-object-system-reimplementation-specification.md)
 - [D43 — NS electronic-design family reimplementation specification](ns-electronic-design-family-reimplementation-specification.md)
+- [D44 — CLOE 3.1 development and runtime reimplementation specification](cloe-development-and-runtime-reimplementation-specification.md)
 - [D57 — CADR HACKS, display, sound, and novelty suite reimplementation specification](cadr-hacks-display-sound-and-novelty-suite-reimplementation-specification.md)
 - [D58 — Genera HACKS 440.0 demonstration suite](genera-hacks-demonstration-suite-reimplementation-specification.md)
 - [D59 — CLIM demonstrations and tutorial reimplementation specification](clim-demonstrations-and-tutorial-reimplementation-specification.md)
