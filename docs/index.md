@@ -392,6 +392,7 @@ machine-readable metadata layer while retaining ordinary Markdown as the source.
 - [D50 — CADR microcode, microassembler, and console debugger reimplementation specification](cadr-microcode-microassembler-and-console-debugger-reimplementation-specification.md)
 - [D51 — CADR diagnostics, checkout, and hardware tools reimplementation specification](cadr-diagnostics-checkout-and-hardware-tools-reimplementation-specification.md)
 - [D53 — MUNCH and Munching Squares](munch-and-munching-squares-reimplementation-specification.md)
+- [D56 — Doctor conversational program reimplementation specification](doctor-conversational-program-reimplementation-specification.md)
 - [D57 — CADR HACKS, display, sound, and novelty suite reimplementation specification](cadr-hacks-display-sound-and-novelty-suite-reimplementation-specification.md)
 - [D58 — Genera HACKS 440.0 demonstration suite](genera-hacks-demonstration-suite-reimplementation-specification.md)
 - [D59 — CLIM demonstrations and tutorial reimplementation specification](clim-demonstrations-and-tutorial-reimplementation-specification.md)

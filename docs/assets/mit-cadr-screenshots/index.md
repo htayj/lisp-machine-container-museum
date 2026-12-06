@@ -682,3 +682,5 @@ and [the D03 Screen Editor and Frame-Up specification](../../screen-editor-and-f
 - [D33 — Color systems and Color Editor reimplementation specification](../../color-systems-and-color-editor-reimplementation-specification.md) uses [System 303 Windows column with Create through Set Mouse Screen and no Color Window entry](system-menu.png) as a runtime witness.
 
 - [D45 — Network transports and protocol architecture on System 46, System 303 and Genera 8.5](../../network-transports-and-protocol-architecture-reimplementation-specification.md) uses [System 303 Listener showing the Chaos contact registry and the result of checking six function cells](network-service-registry.png) as a runtime witness.
+
+- [D56 — Doctor conversational program reimplementation specification](../../doctor-conversational-program-reimplementation-specification.md) uses [Lisp Listener 1 showing three Doctor exchanges about preserving computers and remembering their history](doctor-conversation.png) as a runtime witness.
