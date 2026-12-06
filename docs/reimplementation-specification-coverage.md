@@ -3,7 +3,7 @@ type: Coverage Index
 title: Reimplementation specification coverage
 description: The finite D01-D60 worklist for release-bounded, implementation-ready specifications of the CADR, LM-3, and Genera software areas documented by this museum.
 tags: [lisp-machine, mit-cadr, lm-3, genera, reimplementation, specification, coverage]
-timestamp: 2026-12-06T08:43:45-05:00
+timestamp: 2026-12-06T08:45:07-05:00
 ---
 
 # Reimplementation specification coverage
@@ -106,7 +106,7 @@ profiles without treating those implementation milestones as application dossier
 | D44 | CLOE development and runtime environment | Partial | [CLOE development and runtime environment](cloe-development-and-runtime-reimplementation-specification.md) |
 | D45 | Network transports and protocol architecture | Specified | [Network transports and protocol architecture](network-transports-and-protocol-architecture-reimplementation-specification.md) |
 | D46 | Network services and site utilities | Planned | — |
-| D47 | RPC, embedding, UX, and Macintosh integration | Planned | — |
+| D47 | RPC, embedding, UX, and Macintosh integration | Partial | [RPC, embedding, UX, and Macintosh integration](rpc-embedding-ux-and-macintosh-integration-reimplementation-specification.md) |
 | D48 | CLX, remote X screens, and X server facilities | Planned | — |
 | D49 | CL-HTTP and contributed Web systems | Partial | [CL-HTTP and contributed Web systems](cl-http-and-contributed-web-systems-reimplementation-specification.md) |
 | D50 | CADR microcode, microassembler, and console debugger | Planned | Partial processor contract: [CADR System 303 macroinstruction and microarchitecture](mit-cadr/cadr-macroinstruction-and-microarchitecture-reimplementation-specification.md) |

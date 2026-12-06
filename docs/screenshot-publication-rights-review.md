@@ -3,7 +3,7 @@ type: Rights Review
 title: Publishing runtime screenshots for museum documentation
 description: Capture-specific U.S. copyright review and publication policy for CADR and Genera runtime screenshots used as historical evidence.
 tags: [screenshots, copyright, fair-use, preservation, cadr, genera]
-timestamp: 2026-12-06T08:43:34-05:00
+timestamp: 2026-12-06T08:45:07-05:00
 ---
 
 # Publishing runtime screenshots for museum documentation
@@ -1027,3 +1027,5 @@ These specifications reuse individually reviewed runtime stills for comparison w
 - [D45 — Network transports and protocol architecture on System 46, System 303 and Genera 8.5](network-transports-and-protocol-architecture-reimplementation-specification.md) uses the [reviewed still](assets/mit-cadr-screenshots/network-service-registry.png). Its observable evidence is described by the specification: System 303 Listener showing the Chaos contact registry and the result of checking six function cells.
 
 - [D45 — Network transports and protocol architecture on System 46, System 303 and Genera 8.5](network-transports-and-protocol-architecture-reimplementation-specification.md) uses the [reviewed still](assets/genera-screenshots/network-service-registry-disabled.png). Its observable evidence is described by the specification: Genera Listener reporting 47 service registrations and the enablement state of selected services.
+
+- [D47 — RPC, embedding, UX, and Macintosh integration reimplementation specification](rpc-embedding-ux-and-macintosh-integration-reimplementation-specification.md) uses the [reviewed still](assets/genera-screenshots/keyboard-control-console-check.png). Its observable evidence is described by the specification: The Open Genera Listener rejects Keyboard Control because the console keyboard is unrecognized.

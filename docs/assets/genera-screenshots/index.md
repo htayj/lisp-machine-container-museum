@@ -1576,3 +1576,5 @@ The empty run history appears above the six command choices and first-run prompt
 - [D42 — Macsyma 421 on Open Genera 8.5](../../macsyma-421-reimplementation-specification.md) uses [Version 421.45 banner and notice that this machine needs a Macsyma password](macsyma-password-prompt.png) as a runtime witness.
 
 - [D45 — Network transports and protocol architecture on System 46, System 303 and Genera 8.5](../../network-transports-and-protocol-architecture-reimplementation-specification.md) uses [Genera Listener reporting 47 service registrations and the enablement state of selected services](network-service-registry-disabled.png) as a runtime witness.
+
+- [D47 — RPC, embedding, UX, and Macintosh integration reimplementation specification](../../rpc-embedding-ux-and-macintosh-integration-reimplementation-specification.md) uses [The Open Genera Listener rejects Keyboard Control because the console keyboard is unrecognized](keyboard-control-console-check.png) as a runtime witness.
