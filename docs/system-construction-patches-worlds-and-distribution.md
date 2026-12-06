@@ -3,7 +3,7 @@ type: Historical Article
 title: Constructing systems, patches, worlds, and distributions
 description: A source-grounded comparison of MIT CADR and Symbolics Genera facilities for building software systems, applying patches, saving runnable worlds, and preparing distributions.
 tags: [lisp-machine, mit-cadr, lm-3, genera, make-system, sct, patches, world, distribution]
-timestamp: 2026-07-18T07:38:23-04:00
+timestamp: 2026-12-06T07:45:15-05:00
 ---
 
 # Constructing systems, patches, worlds, and distributions
@@ -444,6 +444,14 @@ distribution into a VLOD. Restoration likewise initializes media, displays its
 systems/files, lets the user select a subset, and only then performs copying. Before
 performing, the source checks that the medium still identifies as the one initialized.
 
+### Distribute Systems on Open Genera 8.5
+
+Use `Select Activity Distribute Systems` to assemble systems for release. The Dynamic Windows application separates choosing system specifications from generating a plan and writing it. The initial Specify Systems mode has an empty specification, Confirm-Only questioning and Tape selected. The operator can switch to Disk. No distribution was written in this session.
+
+![The empty specification appears beside Add System Specs, Generate Plan and Write Distribution](assets/genera-screenshots/distribute-systems-specify.png)
+
+*Runtime observation. The empty specification appears beside Add System Specs, Generate Plan and Write Distribution. The selected medium is Tape.*
+
 ### Distribution frame: panes and commands
 
 The standard `distribution` frame and the `small-distribution` variant have the same
@@ -495,6 +503,14 @@ system line invokes Edit, middle-clicking a system line invokes Delete, and the
 right-button menu includes Recast. In plan mode, left-clicking a file toggles its
 selection, left-clicking a system header includes all its files, and middle-clicking
 the header excludes them.
+
+### Restore Distribution on Open Genera 8.5
+
+Use `Select Activity Restore Distribution` to inspect a distribution and choose what to restore. Its Dynamic Windows frame separates initialization from performing the restoration. The stock guest opened with empty system and file lists, tape input, and skipping existing files enabled. No medium was initialized or restored.
+
+![Restore Distribution offers separate Initialize Restoration and Perform Restoration commands above the empty system list](assets/genera-screenshots/restore-distribution-initial.png)
+
+*Runtime observation. Restore Distribution offers separate Initialize Restoration and Perform Restoration commands above the empty system list.*
 
 ### Restoration frame: panes and commands
 
@@ -573,15 +589,7 @@ Systems` is visibly registered in the release; see
 verify either distribution frame's panes, menus, mouse gestures, defaults, media
 initialization, or results. Those claims above are source/manual findings.
 
-No application-frame screenshot is published here. A useful new capture would
-require a fresh isolated world, opening only `Distribute Systems` and `Restore
-Distribution`, and stopping before Generate Plan, Initialize Restoration, Write, or
-Perform. That bounded frame-only observation was not made during this audit, so the
-visible layout remains an explicit screenshot `TODO` rather than a guessed runtime
-claim. Any candidate must first pass the image-specific
-[screenshot publication review](screenshot-publication-rights-review.md) and retain
-the Genera harness provenance required by
-[the computer-use procedure](genera/genera-computer-use-harness.md).
+The later stock 8.5 observations above verify both initial frames and their displayed defaults. Plan generation, media writing and restoration remain untested.
 
 For System 303, a future safe check could invoke `MAKE-SYSTEM` with `:PRINT-ONLY` on
 a disposable private session and capture only its proposed transformations. It must
@@ -617,8 +625,6 @@ its direct operations are loader or media writers.
   source for every target, or does a later method specialize it away at runtime?
 - Which incremental-save facilities are present and supported in the exact Open
   Genera VLM world, beyond the conditional command grammar?
-- A frame-only, nonmutating runtime capture of the Genera distribution and restore
-  interfaces remains to be made and reviewed.
 
 ## Reproducible source inventory
 

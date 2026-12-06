@@ -1239,3 +1239,38 @@ Each VLM capture used the private Xvfb main window. The per-capture action diges
 - x_compatibility_preload_sha256_at_exec (all selected VLM runs) `acd71dbcb948f05b7fd2730b2b4706c08f16f46d792bd9aa6aa64370e855e4b1`
 - time_server_sha256_at_exec (all selected VLM runs) `cc3a2274149c5593b52e6608d732d4048518c766134df5e0f018746ad5cf98bb`
 - config_sha256_at_exec (all selected VLM runs) `5ce6509f5adf2cf2d054d34eb4ba777ce462285b8cd9b01bc071bf819139e086`
+
+## Additional Genera applications
+
+Each still is a native-scale pixel crop of the stock 8.5 main window in session `roadmap-apps`. The [capture-specific rights review](../../screenshot-publication-rights-review.md#additional-genera-applications) applies together with the attribution and license exclusion above. Crops use width × height plus x and y offsets. The source and published pixel hashes use uncompressed 8-bit RGB. Each sidecar joins the ordered actions to the private runtime identities.
+
+**Generation 31 runtime.** Private VLM under Bubblewrap, private network with NFSv2, no external route, MIT-SHM disabled. Main window 1200 × 900 at (72, 55). Guix channel `230aa373f315f247852ee07dff34146e9b480aec`, Python 3.11.14. Final status `forced-stopped`, forced stop `True`, confirmed-stall flag `True`.
+
+- Base VLOD `a8ee5e86cc7e322f7385af3e0cd579d7650d4dcfc3ce328acbf8b25515dd0672`
+- Private VLOD `a8ee5e86cc7e322f7385af3e0cd579d7650d4dcfc3ce328acbf8b25515dd0672`
+- Debugger `2db918cfe8f35f52c7ff4b7695b0ecd3bb85e41a3327ea5a94874edf05edb54a`
+- vlm_sha256_at_exec `9f5e18d5770f973879716182b6856ef5a8ee9d3b2bb907476ea0cf35986aa4c7`
+- config_sha256_at_exec `5ce6509f5adf2cf2d054d34eb4ba777ce462285b8cd9b01bc071bf819139e086`
+- ifconfig_preload_sha256_at_exec `f45f45461622975996ab41138f64bb84a4b17c51fba0dbb649208914898c26b7`
+- x_compatibility_preload_sha256_at_exec `acd71dbcb948f05b7fd2730b2b4706c08f16f46d792bd9aa6aa64370e855e4b1`
+- time_server_sha256_at_exec `cc3a2274149c5593b52e6608d732d4048518c766134df5e0f018746ad5cf98bb`
+
+### Distribute Systems
+
+[Published crop](distribute-systems-specify.png) · [Application overview](../../system-construction-patches-worlds-and-distribution.md#distribute-systems-on-open-genera-85)
+
+The empty specification appears beside Add System Specs, Generate Plan and Write Distribution. The selected medium is Tape. Implementation evidence: `distribution/distribute-frame.lisp.~4040~`.
+
+- Generation 31, `0140-survey-Distribute-Systems`, 2026-12-06T12:42:56+00:00. Action log through record 8, SHA-256 `0cbefc334884e95e476793e05d2f2568e36c5e9a6c3e359e20b41845f31e1a80`.
+- Raw PNG `186ac7f12229889a2e038513733cbbdcefdb22473c58d31ba5d2464446aed57d`, RGB `077f484bc45cc747811f3452e10b66f1e7fc158db6330b3c3e0810f3366f7970`.
+- Crop `838x258+0+0`, PNG `abc04c367cc15aaf0eec3876071bda082933c1710fef41dfa51ab26061e2ef5b`, RGB `2b5510400e89fb717c838fa5be28a8aadbc4e23260c97adc9c76a619ff78c8a7`.
+
+### Restore Distribution
+
+[Published crop](restore-distribution-initial.png) · [Application overview](../../system-construction-patches-worlds-and-distribution.md#restore-distribution-on-open-genera-85)
+
+Restore Distribution offers separate Initialize Restoration and Perform Restoration commands above the empty system list. Implementation evidence: `distribution/restore-frame.lisp.~4029~`.
+
+- Generation 31, `0141-survey-Restore-Distribution`, 2026-12-06T12:43:02+00:00. Action log through record 12, SHA-256 `2434e065c1751c92264087406ce181fa1909ab8b0bbbe4105d899da9c1373e02`.
+- Raw PNG `21bdb1166b573ca60bfd28873dc1db3a64ade0b95bed6c9a35876ba626dd782b`, RGB `3a95b87af4597047239d32653e66cdebbca81775c10702be2e38bcad052acbb4`.
+- Crop `615x291+0+0`, PNG `e73c0c15db6510dc03de7c8d082bc1e989e155fd73dc6bb6f9bc6e7ce8af3b07`, RGB `305b492f01f5fb826e442afd979db3d1c4d4537bc43cdc5203cef8b4c1fc4015`.

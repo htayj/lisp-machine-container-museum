@@ -3,7 +3,7 @@ type: Rights Review
 title: Publishing runtime screenshots for museum documentation
 description: Capture-specific U.S. copyright review and publication policy for CADR and Genera runtime screenshots used as historical evidence.
 tags: [screenshots, copyright, fair-use, preservation, cadr, genera]
-timestamp: 2026-12-06T07:41:06-05:00
+timestamp: 2026-12-06T07:45:15-05:00
 ---
 
 # Publishing runtime screenshots for museum documentation
@@ -878,3 +878,12 @@ The December 6 review considered each crop below for the specific educational us
 | [Namespace Editor save confirmation](assets/genera-screenshots/namespace-curator-save.png) | The Namespace Editor confirms that the primary saved CURATOR in MUSEUM. The separate cold-boot lookup verifies persistence. |
 | [Zmail delivery to CURATOR](assets/genera-screenshots/zmail-delivered-message.png) | Zmail reads one message from CURATOR’s private Unix mailbox. The synthetic subject and body carry the tag sent over SMTP. |
 | [S-Record options file](assets/genera-screenshots/s-record-options-file-error.png) | The cropped file-error menu identifies the failed application lookup and available recovery choices. |
+
+## Additional Genera applications
+
+These crops support historical analysis of how individual applications operate on the preserved guest. Their functional forms, command labels and synthetic input carry limited expressive content. Each shows one state at the scale and extent needed for the observation in its dossier. The images cannot substitute for running the programs or consulting the manuals. The catalog’s attribution to Symbolics and the respective rights holders, no-endorsement notice, contract-evidence review and project-license exclusion apply to these specific uses.
+
+| Application | Material retained and purpose |
+| --- | --- |
+| [Distribute Systems](assets/genera-screenshots/distribute-systems-specify.png) | The empty specification appears beside Add System Specs, Generate Plan and Write Distribution. The selected medium is Tape. |
+| [Restore Distribution](assets/genera-screenshots/restore-distribution-initial.png) | Restore Distribution offers separate Initialize Restoration and Perform Restoration commands above the empty system list. |
