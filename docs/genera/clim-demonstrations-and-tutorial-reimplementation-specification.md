@@ -3,7 +3,7 @@ type: Reimplementation Specification
 title: CLIM demonstrations and tutorial reimplementation specification
 description: A behavioral contract for the optional Genera CLIM Demo 72 frames, separately loaded test suite, and release-2 tutorial stages, including dispatch, frame state, file effects, and runtime comparisons.
 tags: [genera, clim, demonstrations, tutorial, reimplementation, specification]
-timestamp: 2026-12-06T09:39:16-05:00
+timestamp: 2026-12-06T09:40:22-05:00
 ---
 
 # CLIM demonstrations and tutorial reimplementation specification
@@ -49,7 +49,7 @@ Incorporate the following two **normative inventories**. The first supplies the 
 
 | Dispatch root or stage | Required leaves and routing |
 | --- | --- |
-| Host activity selector | Select → Circle enters the separately loaded Tests frame. The manual gives Select → Lambda for the CLIM Listener. Browser has an encoded selector byte 03. Their effective key names and collisions require a loaded-world dump. |
+| Host activity selector | Select → Circle enters the separately loaded Tests frame. The Listener declares Select → Lambda and Browser declares Select → Beta. The [Unix source-byte and character-table comparison](../clim-demonstrations-and-tutorial.md#browser) identifies their key names. Effective assignments and collisions require a loaded-world dump. |
 | Chooser → registered display name | Each of the 17 names in the [chooser inventory](../clim-demonstrations-and-tutorial.md#loading-and-the-chooser) invokes its starter as above. Exit is the eighteenth leaf. Within a child, use that child's table and active panes. |
 | Direct command keystrokes | CAD: lowercase c Create, l Clear, r Refresh, s Setup, x Exit. Ico: t Throw, c Catch, q Quit. Graphics Editor: Meta-x Quit, Control-d Delete, Meta-r Redisplay, Meta-l Change Layout. Listener: Control-Meta-l Clear Output History. These spellings identify declarations. Shift/case folding is a port comparison obligation. |
 | CAD Create / Connect / Move / Show | Create → component menu (And, Or, Logic One, Logic Zero) → blank position. Connect → Select output → Select input. Move → Select component → drag → release. Show → Describe output. A menu label and a typed command name are distinct properties. |

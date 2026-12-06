@@ -3,7 +3,7 @@ type: Historical Article
 title: CLIM 2 demonstrations and tutorial programs on Genera
 description: A manual-, source-, media-, and runtime-bounded guide to every CLIM Demo, CLIM Tutorial frame, and CLIM test-suite program shipped with the inspected Genera 8.5 media.
 tags: [genera, clim, clim-2, demonstrations, tutorial, applications, preservation]
-timestamp: 2026-12-06T09:38:09-05:00
+timestamp: 2026-12-06T09:40:22-05:00
 ---
 
 # CLIM 2 demonstrations and tutorial programs on Genera
@@ -220,9 +220,7 @@ comment also describes editing the underlying object, but the inspected command
 table defines no corresponding browser translator; this remains an unimplemented
 or stale-comment feature, not a documented control.
 
-The Genera activity declaration contains raw byte `0x03` as its Select key. That
-byte is preserved as source evidence, but its intended Symbolics key name is not
-asserted without runtime or character-encoding confirmation.
+The Genera Browser activity declares **Select Beta**. In `browser.lisp.~31~` line 823 the character literal contains byte `0x03`. The Unix NFS character translation leaves this byte unchanged, and the released standard character table names code 3 Beta. The effective assignment after loading other activities still needs a live selector test.
 
 Dependencies are CLIM Demo plus Genera CLOS, packages, filesystem, compiler
 cross-reference data, and optional hardcopy services according to browser type.
@@ -510,11 +508,9 @@ gesture.
 
 Select on an output expression supplies the underlying value when it matches the
 current input context; Describe constructs a form to describe the object;
-Super-Middle constructs a description of the presentation record itself. The
-source defines a Genera Select key, but its encoded character cannot be decoded
-with high confidence from the extracted file; the public manual identifies the
-standalone activity as Select Lambda. This manual/source correspondence should be
-verified at runtime before treating the extraction as exact keyboard evidence.
+Super-Middle constructs a description of the presentation record itself. The standalone activity declares **Select Lambda**, as the manual reports. In `listener.lisp.~137~` line 713 the character literal contains Unix byte `0x88` (octal 210). The symmetric NFS character table interchanges Backspace (octal 210) and octal 10. The standard character table names octal 10 Lambda. This decodes the declaration. Effective dispatch, physical keys and selector collisions still require a loaded-world test.
+
+The decoding uses `nfs/nfs-common.lisp.~2003~` lines 312–334 (SHA-256 `0e559ad28d56ebf57cc67751bb25327c2c12b884ac38c6f54acb300e87f611fa`) and `sys2/character-sets.lisp.~66~` (SHA-256 `e29c95eda69496037b06274c89ee3d6882abb10df09a18c0ac17aba0b26c173a`). The module identities appear in the Demo source manifest below.
 
 The User's Guide notes the custom top level, patterned prompt, translators,
 scrollable history, and that `*debug-io*` is not normally rebound to this window.
