@@ -68,7 +68,7 @@ The native dump stream uses **16-bit stream elements**. A 32-bit field writes th
 
 ## Input bindings and dispatch ownership
 
-BITBLT, file decoders, image objects and FrameThrower expose calls, with no application keymap. The Genera service UI installs CP commands and Dynamic Windows presentations and TV window operations. No direct CLIM application frame or port dependency is established. The following client inventories are normative for inputs owned by the illustrated client applications, including their contextual overrides and known gaps. [PAINT, Bitmap and Stipple editors](bitmap-stipple-and-raster-paint-editors-reimplementation-specification.md) · [QIX and the HACKS dispatcher](cadr-hacks-display-sound-and-novelty-suite-reimplementation-specification.md#effective-binding-inventory) · [D34 dependency audit](clim-use-across-lisp-machine-software.md)
+BITBLT, file decoders, image objects and FrameThrower expose calls, with no application keymap. The Genera service UI installs CP commands and Dynamic Windows presentations and TV window operations. No direct CLIM application frame or port dependency is established. The following client inventories are normative for inputs owned by the illustrated client applications, including their contextual overrides and known gaps. [PAINT, Bitmap and Stipple editors](bitmap-stipple-and-raster-paint-editors-reimplementation-specification.md) · [QIX and the HACKS dispatcher](mit-cadr/cadr-hacks-display-sound-and-novelty-suite-reimplementation-specification.md#effective-binding-inventory) · [D34 dependency audit](clim-use-across-lisp-machine-software.md)
 
 | Active context or prefix | D34 leaf and effect |
 | --- | --- |

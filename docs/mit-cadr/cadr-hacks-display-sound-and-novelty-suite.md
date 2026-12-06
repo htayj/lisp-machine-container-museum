@@ -531,7 +531,7 @@ It implements:
 | `GO5` | Stereo viewer: red/cyan left/right images on a color display or separated views for crossed-eye use on monochrome. Its `idd` option selects airplane, color wheel, cube, two surface forms, or a square sequence. |
 | `BOUNCE` | Moving and rotating constructed objects in a perspective box. |
 
-`TREEDV` prints its own long programming guide through `TREEDV`/`3D-DOCUMENT`, and registers **Vector Graphic Hacks** when the optional file is loaded. Its twelve leaves include scene selection, buffer swapping and segment listing. The [D57 specification](../cadr-hacks-display-sound-and-novelty-suite-reimplementation-specification.md) lists the dispatch target for each leaf. The file says updates can take one to ten seconds and
+`TREEDV` prints its own long programming guide through `TREEDV`/`3D-DOCUMENT`, and registers **Vector Graphic Hacks** when the optional file is loaded. Its twelve leaves include scene selection, buffer swapping and segment listing. The [D57 specification](cadr-hacks-display-sound-and-novelty-suite-reimplementation-specification.md) lists the dispatch target for each leaf. The file says updates can take one to ten seconds and
 that its experimental fixed-point mode does not work well. Color paths require the
 separately omitted COLORHACK module; monochrome operation remains source-defined.
 

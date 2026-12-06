@@ -720,7 +720,7 @@ validated from a monochrome Listener.
 
 ### Registered major demos
 
-The tables below group related examples by function and source file. The [selector dispatch table](product-and-programming-examples-reimplementation-specification.md#color-registry-and-browser-example-contracts) gives the actual menu category and map policy for each selectable entry.
+The tables below group related examples by function and source file. The [selector dispatch table](genera/product-and-programming-examples-reimplementation-specification.md#color-registry-and-browser-example-contracts) gives the actual menu category and map policy for each selectable entry.
 
 | Source | Menu entries | Established behavior and controls |
 | --- | --- | --- |

@@ -1568,23 +1568,23 @@ The harness sent a response to the shutdown prompt and observed cleanup progress
 
 - [D20 — Site data and Namespace administration](../../site-data-and-namespace-administration-reimplementation-specification.md) uses [The Namespace Editor identifies CURATOR in MUSEUM and reports a primary save after the operator answered Yes.](namespace-curator-save.png) as a runtime witness.
 
-- [D59 — CLIM demonstrations and tutorial reimplementation specification](../../clim-demonstrations-and-tutorial-reimplementation-specification.md) uses [Tutorial Puzzle 5 after selecting tile 14, with the gap between 13 and 14](clim-tutorial-puzzle-move.png) as a runtime witness.
+- [D59 — CLIM demonstrations and tutorial reimplementation specification](../../genera/clim-demonstrations-and-tutorial-reimplementation-specification.md) uses [Tutorial Puzzle 5 after selecting tile 14, with the gap between 13 and 14](clim-tutorial-puzzle-move.png) as a runtime witness.
 
-- [D59 — CLIM demonstrations and tutorial reimplementation specification](../../clim-demonstrations-and-tutorial-reimplementation-specification.md) uses [Thinkadot frame with the left chute outlined and the left exit marked](clim-demo-thinkadot.png) as a runtime witness.
+- [D59 — CLIM demonstrations and tutorial reimplementation specification](../../genera/clim-demonstrations-and-tutorial-reimplementation-specification.md) uses [Thinkadot frame with the left chute outlined and the left exit marked](clim-demo-thinkadot.png) as a runtime witness.
 
-- [D60 — Product and programming examples reimplementation specification](../../product-and-programming-examples-reimplementation-specification.md) uses [A stock Genera Listener returns the package-qualified GRAMPS:ME in the wrapped grandparent query result](jericho-grandparent-answer.png) as a runtime witness.
+- [D60 — Product and programming examples reimplementation specification](../../genera/product-and-programming-examples-reimplementation-specification.md) uses [A stock Genera Listener returns the package-qualified GRAMPS:ME in the wrapped grandparent query result](jericho-grandparent-answer.png) as a runtime witness.
 
-- [D60 — Product and programming examples reimplementation specification](../../product-and-programming-examples-reimplementation-specification.md) uses [The XL1200 bank listing after a second boot includes the Museum account with balance 10](statice-xl1200-reopen.png) as a runtime witness.
+- [D60 — Product and programming examples reimplementation specification](../../genera/product-and-programming-examples-reimplementation-specification.md) uses [The XL1200 bank listing after a second boot includes the Museum account with balance 10](statice-xl1200-reopen.png) as a runtime witness.
 
-- [D58 — Genera HACKS 440.0 demonstration suite](../../genera-hacks-demonstration-suite-reimplementation-specification.md) uses [Cut corner at the upper left of a simulated card with holes beneath the first six input columns](hollerith-card-input.png) as a runtime witness.
+- [D58 — Genera HACKS 440.0 demonstration suite](../../genera/genera-hacks-demonstration-suite-reimplementation-specification.md) uses [Cut corner at the upper left of a simulated card with holes beneath the first six input columns](hollerith-card-input.png) as a runtime witness.
 
-- [D58 — Genera HACKS 440.0 demonstration suite](../../genera-hacks-demonstration-suite-reimplementation-specification.md) uses [Two rightmost Abacus columns encode four tens and two units with the lower beads](abacus-value-42.png) as a runtime witness.
+- [D58 — Genera HACKS 440.0 demonstration suite](../../genera/genera-hacks-demonstration-suite-reimplementation-specification.md) uses [Two rightmost Abacus columns encode four tens and two units with the lower beads](abacus-value-42.png) as a runtime witness.
 
 - [D24 — System construction, patches, worlds, bands, and distribution](../../system-construction-patches-worlds-bands-and-distribution-reimplementation-specification.md) uses [Distribute Systems in Specify Systems mode showing an empty specification, Tape and separate Generate Plan and Write Distribution controls](distribute-systems-specify.png) as a runtime witness.
 
 - [D24 — System construction, patches, worlds, bands, and distribution](../../system-construction-patches-worlds-bands-and-distribution-reimplementation-specification.md) uses [Restore Distribution with Initialize Restoration and Perform Restoration controls and an empty Files to Restore area](restore-distribution-initial.png) as a runtime witness.
 
-- [D29 — CLIM 2 on Genera reimplementation specification](../../clim-2-on-genera-reimplementation-specification.md) uses [A thin outlined rectangle encloses CLIM 72 in the application pane, above a separate interactor showing command prompts.](clim-native-frame.png) as a runtime witness.
+- [D29 — CLIM 2 on Genera reimplementation specification](../../genera/clim-2-on-genera-reimplementation-specification.md) uses [A thin outlined rectangle encloses CLIM 72 in the application pane, above a separate interactor showing command prompts.](clim-native-frame.png) as a runtime witness.
 
 - [D30 — FED and Font Editor generations reimplementation specification](../../fed-and-font-editor-generations-reimplementation-specification.md) uses [Font Editor's blank grid beside Draw points, Edit font, Rename Char and Save Char controls](genera-font-editor-controls.png) as a runtime witness.
 
@@ -1596,36 +1596,36 @@ The harness sent a response to the shutdown prompt and observed cleanup progress
 
 - [D25 — Source Comparison, Compare/Merge, and Version Control Reimplementation Specification](../../source-comparison-compare-merge-and-version-control-reimplementation-specification.md) uses [Two stacked Genera Zmacs editing windows with a separate buffer selected below](zmacs-two-window-layout.png) as a runtime witness.
 
-- [D32 — Genera Graphic Editor and structured drawing reimplementation specification](../../genera-graphic-editor-and-structured-drawing-reimplementation-specification.md) uses [Graphic Editor canvas beside Undo, Redo, Skip, drawing and selection commands, with Box if selected and four No settings highlighted](genera-graphic-editor-controls.png) as a runtime witness.
+- [D32 — Genera Graphic Editor and structured drawing reimplementation specification](../../genera/genera-graphic-editor-and-structured-drawing-reimplementation-specification.md) uses [Graphic Editor canvas beside Undo, Redo, Skip, drawing and selection commands, with Box if selected and four No settings highlighted](genera-graphic-editor-controls.png) as a runtime witness.
 
-- [D37 — Symbolics C, FORTRAN, and Pascal environments reimplementation specification](../../symbolics-c-fortran-and-pascal-environments-reimplementation-specification.md) uses [Listener evaluates the case-preserving C-USER call and displays the tagged result 42](symbolics-c-result.png) as a runtime witness.
+- [D37 — Symbolics C, FORTRAN, and Pascal environments reimplementation specification](../../genera/symbolics-c-fortran-and-pascal-environments-reimplementation-specification.md) uses [Listener evaluates the case-preserving C-USER call and displays the tagged result 42](symbolics-c-result.png) as a runtime witness.
 
-- [D37 — Symbolics C, FORTRAN, and Pascal environments reimplementation specification](../../symbolics-c-fortran-and-pascal-environments-reimplementation-specification.md) uses [Listener calls FTN-USER:MUSEUM42 and displays the tagged FORTRAN result 42](symbolics-fortran-result.png) as a runtime witness.
+- [D37 — Symbolics C, FORTRAN, and Pascal environments reimplementation specification](../../genera/symbolics-c-fortran-and-pascal-environments-reimplementation-specification.md) uses [Listener calls FTN-USER:MUSEUM42 and displays the tagged FORTRAN result 42](symbolics-fortran-result.png) as a runtime witness.
 
-- [D37 — Symbolics C, FORTRAN, and Pascal environments reimplementation specification](../../symbolics-c-fortran-and-pascal-environments-reimplementation-specification.md) uses [Pascal execution line shows 42 at the right and NIL on the following line](symbolics-pascal-result.png) as a runtime witness.
+- [D37 — Symbolics C, FORTRAN, and Pascal environments reimplementation specification](../../genera/symbolics-c-fortran-and-pascal-environments-reimplementation-specification.md) uses [Pascal execution line shows 42 at the right and NIL on the following line](symbolics-pascal-result.png) as a runtime witness.
 
-- [D36 — Concordia 444 structured documentation and book design](../../concordia-reimplementation-specification.md) uses [Concordia with an empty editing buffer, Editor commands and Collected Record Names](concordia-authoring-frame.png) as a runtime witness.
+- [D36 — Concordia 444 structured documentation and book design](../../genera/concordia-reimplementation-specification.md) uses [Concordia with an empty editing buffer, Editor commands and Collected Record Names](concordia-authoring-frame.png) as a runtime witness.
 
-- [D38 — Compiler Tools, grammars, lexers, and the Syntax Editor](../../compiler-tools-grammars-lexers-and-syntax-editor-reimplementation-specification.md) uses [Genera Listener calling the compiled C function museum_answer and returning the tagged list containing 42](symbolics-c-result.png) as a runtime witness.
+- [D38 — Compiler Tools, grammars, lexers, and the Syntax Editor](../../genera/compiler-tools-grammars-lexers-and-syntax-editor-reimplementation-specification.md) uses [Genera Listener calling the compiled C function museum_answer and returning the tagged list containing 42](symbolics-c-result.png) as a runtime witness.
 
 - [D35 — Hardcopy, Press, printing, and plot output reimplementation specification](../../hardcopy-press-printing-and-plot-output-reimplementation-specification.md) uses [Hardcopy File form with a blank printer field and six explicit format choices](hardcopy-file-options.png) as a runtime witness.
 
 - [D35 — Hardcopy, Press, printing, and plot output reimplementation specification](../../hardcopy-press-printing-and-plot-output-reimplementation-specification.md) uses [Screen hardcopy form with source, cursor inclusion, destination, announcement and shutter choices](screen-hardcopy-options.png) as a runtime witness.
 
-- [D40 — Joshua rule and inference environment reimplementation specification](../../joshua-rule-and-inference-environment-reimplementation-specification.md) uses [Listener evaluation of the Jericho grandparent function, its printed match and the returned list (:ANSWER GRAMPS:ME)](jericho-grandparent-answer.png) as a runtime witness.
+- [D40 — Joshua rule and inference environment reimplementation specification](../../genera/joshua-rule-and-inference-environment-reimplementation-specification.md) uses [Listener evaluation of the Jericho grandparent function, its printed match and the returned list (:ANSWER GRAMPS:ME)](jericho-grandparent-answer.png) as a runtime witness.
 
-- [D41 — Statice persistent object system reimplementation specification](../../statice-persistent-object-system-reimplementation-specification.md) uses [Statice Browser command pane below an empty viewer, Current Candidates and Queries on Open Genera 8.5](statice-browser-unopened.png) as a runtime witness.
+- [D41 — Statice persistent object system reimplementation specification](../../genera/statice-persistent-object-system-reimplementation-specification.md) uses [Statice Browser command pane below an empty viewer, Current Candidates and Queries on Open Genera 8.5](statice-browser-unopened.png) as a runtime witness.
 
-- [D41 — Statice persistent object system reimplementation specification](../../statice-persistent-object-system-reimplementation-specification.md) uses [XL1200 second-boot bank query lists Museum with balance 10 alongside the original accounts](statice-xl1200-reopen.png) as a runtime witness.
+- [D41 — Statice persistent object system reimplementation specification](../../genera/statice-persistent-object-system-reimplementation-specification.md) uses [XL1200 second-boot bank query lists Museum with balance 10 alongside the original accounts](statice-xl1200-reopen.png) as a runtime witness.
 
-- [D43 — NS electronic-design family reimplementation specification](../../ns-electronic-design-family-reimplementation-specification.md) uses [The NS command menu offers Edit Schematic above an interaction-pane debugger with a Chaos-address restart.](schematic-ns-interaction-error.png) as a runtime witness.
+- [D43 — NS electronic-design family reimplementation specification](../../genera/ns-electronic-design-family-reimplementation-specification.md) uses [The NS command menu offers Edit Schematic above an interaction-pane debugger with a Chaos-address restart.](schematic-ns-interaction-error.png) as a runtime witness.
 
-- [D42 — Macsyma 421 on Open Genera 8.5](../../macsyma-421-reimplementation-specification.md) uses [Version 421.45 banner and notice that this machine needs a Macsyma password](macsyma-password-prompt.png) as a runtime witness.
+- [D42 — Macsyma 421 on Open Genera 8.5](../../genera/macsyma-421-reimplementation-specification.md) uses [Version 421.45 banner and notice that this machine needs a Macsyma password](macsyma-password-prompt.png) as a runtime witness.
 
 - [D45 — Network transports and protocol architecture on System 46, System 303 and Genera 8.5](../../network-transports-and-protocol-architecture-reimplementation-specification.md) uses [Genera Listener reporting 47 service registrations and the enablement state of selected services](network-service-registry-disabled.png) as a runtime witness.
 
 - [D47 — RPC, embedding, UX, and Macintosh integration reimplementation specification](../../rpc-embedding-ux-and-macintosh-integration-reimplementation-specification.md) uses [The Open Genera Listener rejects Keyboard Control because the console keyboard is unrecognized](keyboard-control-console-check.png) as a runtime witness.
 
-- [D52 — Ivory, the FEP, and Open Genera VLM implementation layers](../../ivory-fep-and-open-genera-vlm-implementation-layers-reimplementation-specification.md) uses [Listener echoes Logout No, Shutdown No, Query No and Delay None, then directs the operator to the VLM Debugger Start command](vlm-halt-pause.png) as a runtime witness.
+- [D52 — Ivory, the FEP, and Open Genera VLM implementation layers](../../genera/ivory-fep-and-open-genera-vlm-implementation-layers-reimplementation-specification.md) uses [Listener echoes Logout No, Shutdown No, Query No and Delay None, then directs the operator to the VLM Debugger Start command](vlm-halt-pause.png) as a runtime witness.
 
 - [D54 — LEXIPHAGE word-eater reimplementation specification](../../lexiphage-reimplementation-specification.md) uses [Open triangular jaw crossing the E of MUSEUM, with the first three letters erased and UM still visible](lexiphage-eating-museum.png) as a runtime witness.

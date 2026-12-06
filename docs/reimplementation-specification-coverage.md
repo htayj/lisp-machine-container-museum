@@ -88,38 +88,38 @@ profiles without treating those implementation milestones as application dossier
 | D26 | Formatting, spelling, and text-production utilities | Specified | [Formatting, spelling, and text-production utilities](formatting-spelling-and-text-production-utilities-reimplementation-specification.md) |
 | D27 | Mathematical and numeric facilities | Specified | [Mathematical and numeric facilities](mathematical-and-numeric-facilities-reimplementation-specification.md) |
 | D28 | Dynamic Windows and presentation-based interaction | Specified | [Genera Dynamic Windows](genera/dynamic-windows-reimplementation-specification.md) |
-| D29 | CLIM 2 on Genera | Partial | [CLIM 2 on Genera](clim-2-on-genera-reimplementation-specification.md) |
+| D29 | CLIM 2 on Genera | Partial | [CLIM 2 on Genera](genera/clim-2-on-genera-reimplementation-specification.md) |
 | D30 | FED and Font Editor generations | Partial | [FED and Font Editor generations](fed-and-font-editor-generations-reimplementation-specification.md) |
 | D31 | Bitmap, stipple, and raster paint editors | Specified | [Bitmap, stipple, and raster paint editors](bitmap-stipple-and-raster-paint-editors-reimplementation-specification.md) |
-| D32 | Genera Graphic Editor and structured drawing | Specified | [Genera Graphic Editor and structured drawing](genera-graphic-editor-and-structured-drawing-reimplementation-specification.md) |
+| D32 | Genera Graphic Editor and structured drawing | Specified | [Genera Graphic Editor and structured drawing](genera/genera-graphic-editor-and-structured-drawing-reimplementation-specification.md) |
 | D33 | Color systems and Color Editor | Partial | [Color systems and Color Editor](color-systems-and-color-editor-reimplementation-specification.md) |
 | D34 | Images, drawing primitives, and visual-asset substrates | Partial | [Images, drawing primitives, and visual-asset substrates](images-drawing-primitives-and-visual-asset-substrates-reimplementation-specification.md) |
 | D35 | Hardcopy, Press, printing, and plot output | Specified | [Hardcopy, Press, printing, and plot output](hardcopy-press-printing-and-plot-output-reimplementation-specification.md) |
-| D36 | Concordia, structured documentation, and book design | Specified | [Concordia, structured documentation, and book design](concordia-reimplementation-specification.md) |
-| D37 | Symbolics C, FORTRAN, and Pascal environments | Partial | [Symbolics C, FORTRAN, and Pascal environments](symbolics-c-fortran-and-pascal-environments-reimplementation-specification.md) |
-| D38 | Compiler Tools, grammars, lexers, and Syntax Editor | Partial | [Compiler Tools, grammars, lexers, and Syntax Editor](compiler-tools-grammars-lexers-and-syntax-editor-reimplementation-specification.md) |
-| D39 | Conversion Tools | Partial | [Conversion Tools](conversion-tools-reimplementation-specification.md) |
-| D40 | Joshua rule and inference environment | Specified | [Joshua rule and inference environment](joshua-rule-and-inference-environment-reimplementation-specification.md) |
-| D41 | Statice persistent object system | Partial | [Statice persistent object system](statice-persistent-object-system-reimplementation-specification.md) |
-| D42 | Macsyma 421 | Partial | [Macsyma 421](macsyma-421-reimplementation-specification.md) |
-| D43 | NS electronic-design family | Partial | [NS electronic-design family](ns-electronic-design-family-reimplementation-specification.md) |
-| D44 | CLOE development and runtime environment | Partial | [CLOE development and runtime environment](cloe-development-and-runtime-reimplementation-specification.md) |
+| D36 | Concordia, structured documentation, and book design | Specified | [Concordia, structured documentation, and book design](genera/concordia-reimplementation-specification.md) |
+| D37 | Symbolics C, FORTRAN, and Pascal environments | Partial | [Symbolics C, FORTRAN, and Pascal environments](genera/symbolics-c-fortran-and-pascal-environments-reimplementation-specification.md) |
+| D38 | Compiler Tools, grammars, lexers, and Syntax Editor | Partial | [Compiler Tools, grammars, lexers, and Syntax Editor](genera/compiler-tools-grammars-lexers-and-syntax-editor-reimplementation-specification.md) |
+| D39 | Conversion Tools | Partial | [Conversion Tools](genera/conversion-tools-reimplementation-specification.md) |
+| D40 | Joshua rule and inference environment | Specified | [Joshua rule and inference environment](genera/joshua-rule-and-inference-environment-reimplementation-specification.md) |
+| D41 | Statice persistent object system | Partial | [Statice persistent object system](genera/statice-persistent-object-system-reimplementation-specification.md) |
+| D42 | Macsyma 421 | Partial | [Macsyma 421](genera/macsyma-421-reimplementation-specification.md) |
+| D43 | NS electronic-design family | Partial | [NS electronic-design family](genera/ns-electronic-design-family-reimplementation-specification.md) |
+| D44 | CLOE development and runtime environment | Partial | [CLOE development and runtime environment](genera/cloe-development-and-runtime-reimplementation-specification.md) |
 | D45 | Network transports and protocol architecture | Specified | [Network transports and protocol architecture](network-transports-and-protocol-architecture-reimplementation-specification.md) |
 | D46 | Network services and site utilities | Partial | [Network services and site utilities](network-services-and-site-utilities-reimplementation-specification.md) |
 | D47 | RPC, embedding, UX, and Macintosh integration | Partial | [RPC, embedding, UX, and Macintosh integration](rpc-embedding-ux-and-macintosh-integration-reimplementation-specification.md) |
-| D48 | CLX, remote X screens, and X server facilities | Partial | [CLX, remote X screens, and X server facilities](clx-remote-x-screens-and-x-server-facilities-reimplementation-specification.md) |
-| D49 | CL-HTTP and contributed Web systems | Partial | [CL-HTTP and contributed Web systems](cl-http-and-contributed-web-systems-reimplementation-specification.md) |
-| D50 | CADR microcode, microassembler, and console debugger | Specified | [CADR microcode, microassembler, and console debugger](cadr-microcode-microassembler-and-console-debugger-reimplementation-specification.md) · Partial processor contract: [CADR System 303 macroinstruction and microarchitecture](mit-cadr/cadr-macroinstruction-and-microarchitecture-reimplementation-specification.md) |
-| D51 | CADR diagnostics, checkout, and hardware tools | Partial | [CADR diagnostics, checkout, and hardware tools](cadr-diagnostics-checkout-and-hardware-tools-reimplementation-specification.md) |
-| D52 | Ivory, FEP, and Open Genera/VLM implementation layers | Partial | [Ivory, FEP, and Open Genera/VLM implementation layers](ivory-fep-and-open-genera-vlm-implementation-layers-reimplementation-specification.md) · Partial processor/VLM contract: [Ivory I-machine and Open Genera VLM](genera/ivory-i-machine-and-vlm-reimplementation-specification.md) |
+| D48 | CLX, remote X screens, and X server facilities | Partial | [CLX, remote X screens, and X server facilities](genera/clx-remote-x-screens-and-x-server-facilities-reimplementation-specification.md) |
+| D49 | CL-HTTP and contributed Web systems | Partial | [CL-HTTP and contributed Web systems](genera/cl-http-and-contributed-web-systems-reimplementation-specification.md) |
+| D50 | CADR microcode, microassembler, and console debugger | Specified | [CADR microcode, microassembler, and console debugger](mit-cadr/cadr-microcode-microassembler-and-console-debugger-reimplementation-specification.md) · Partial processor contract: [CADR System 303 macroinstruction and microarchitecture](mit-cadr/cadr-macroinstruction-and-microarchitecture-reimplementation-specification.md) |
+| D51 | CADR diagnostics, checkout, and hardware tools | Partial | [CADR diagnostics, checkout, and hardware tools](mit-cadr/cadr-diagnostics-checkout-and-hardware-tools-reimplementation-specification.md) |
+| D52 | Ivory, FEP, and Open Genera/VLM implementation layers | Partial | [Ivory, FEP, and Open Genera/VLM implementation layers](genera/ivory-fep-and-open-genera-vlm-implementation-layers-reimplementation-specification.md) · Partial processor/VLM contract: [Ivory I-machine and Open Genera VLM](genera/ivory-i-machine-and-vlm-reimplementation-specification.md) |
 | D53 | MUNCH and Munching Squares | Specified | [MUNCH and Munching Squares](munch-and-munching-squares-reimplementation-specification.md) |
 | D54 | LEXIPHAGE | Specified | [LEXIPHAGE](lexiphage-reimplementation-specification.md) |
-| D55 | Spacewar | Specified | [Spacewar](spacewar-reimplementation-specification.md) |
-| D56 | Doctor conversational program | Specified | [Doctor conversational program](doctor-conversational-program-reimplementation-specification.md) |
-| D57 | CADR HACKS, display, sound, and novelty suite | Specified | [CADR HACKS, display, sound, and novelty suite](cadr-hacks-display-sound-and-novelty-suite-reimplementation-specification.md) |
-| D58 | Genera HACKS demonstration suite | Specified | [Genera HACKS demonstration suite](genera-hacks-demonstration-suite-reimplementation-specification.md) |
-| D59 | CLIM demonstrations and tutorial | Specified | [CLIM demonstrations and tutorial](clim-demonstrations-and-tutorial-reimplementation-specification.md) |
-| D60 | Product and programming examples | Partial | [Product and programming examples](product-and-programming-examples-reimplementation-specification.md) |
+| D55 | Spacewar | Specified | [Spacewar](mit-cadr/spacewar-reimplementation-specification.md) |
+| D56 | Doctor conversational program | Specified | [Doctor conversational program](mit-cadr/doctor-conversational-program-reimplementation-specification.md) |
+| D57 | CADR HACKS, display, sound, and novelty suite | Specified | [CADR HACKS, display, sound, and novelty suite](mit-cadr/cadr-hacks-display-sound-and-novelty-suite-reimplementation-specification.md) |
+| D58 | Genera HACKS demonstration suite | Specified | [Genera HACKS demonstration suite](genera/genera-hacks-demonstration-suite-reimplementation-specification.md) |
+| D59 | CLIM demonstrations and tutorial | Specified | [CLIM demonstrations and tutorial](genera/clim-demonstrations-and-tutorial-reimplementation-specification.md) |
+| D60 | Product and programming examples | Partial | [Product and programming examples](genera/product-and-programming-examples-reimplementation-specification.md) |
 
 ## Completion rule
 
