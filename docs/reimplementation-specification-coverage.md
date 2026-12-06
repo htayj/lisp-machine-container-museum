@@ -3,7 +3,7 @@ type: Coverage Index
 title: Reimplementation specification coverage
 description: The finite D01-D60 worklist for release-bounded, implementation-ready specifications of the CADR, LM-3, and Genera software areas documented by this museum.
 tags: [lisp-machine, mit-cadr, lm-3, genera, reimplementation, specification, coverage]
-timestamp: 2026-12-06T08:18:26-05:00
+timestamp: 2026-12-06T08:18:59-05:00
 ---
 
 # Reimplementation specification coverage
@@ -20,6 +20,8 @@ compatibility levels. It does not mean every historical source API, optional pro
 hardware path, or runtime branch has been recovered. Each specification reserves
 those claims explicitly and gives unresolved work a concrete `TODO-RUNTIME` or
 `TODO-SCREENSHOT` obligation.
+
+`Partial` means a reviewed specification covers part of the family, but a named member, input surface, or behavior still lacks enough evidence for reconstruction. The linked specification identifies the missing evidence and the test that would resolve it. `Planned` identifies an item awaiting its family specification.
 
 ## Evidence and visual policy
 
