@@ -3,7 +3,7 @@ type: Historical Article
 title: Color systems, the Genera Color Editor, and CADR color experiments
 description: An evidence-bounded guide to indexed and direct color, the complete Genera Color Editor and Color Palette interaction surfaces, and the distinct MIT CADR color mechanisms and experiments.
 tags: [genera, mit-cadr, lm-3, color, color-editor, color-palette, graphics, preservation]
-timestamp: 2026-12-06T08:34:31-05:00
+timestamp: 2026-12-06T09:44:16-05:00
 ---
 
 # Color systems, the Genera Color Editor, and CADR color experiments
@@ -566,9 +566,13 @@ at copy and execution start.
 
 ## Open questions and runtime TODOs
 
-- Provide the isolated Genera guest with a read-only, provenance-pinned local source
-  service sufficient to load `COLOR-EDITOR` 421 and its exact dependencies, without
-  exposing the purchased tree or creating a general host file service.
+On the Color 427.1 increment, `FIND-COLOR-SCREEN` with creation and errors
+disabled and `:WHICH :ALL` yielded no registered screen.
+`(fboundp 'color:edit-color)` also returned NIL. The query preceded any
+optional editor load. [Color increment registry and run provenance](images-drawing-and-visual-asset-substrates.md#registry-on-the-color-increment)
+
+- Use the existing isolated application-media profile to load COLOR-EDITOR
+  421 and check its entry point before testing screen creation.
 - Determine whether `FIND-COLOR-SCREEN :CREATE-P T` can construct a usable Color
   screen on the Open Genera X client once the system is loaded. The current result
   with `:CREATE-P NIL` proves only that none was registered.
