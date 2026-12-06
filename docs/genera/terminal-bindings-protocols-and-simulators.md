@@ -3,7 +3,7 @@ type: Reimplementation Specification
 title: System 452.1 Genera Terminal bindings, protocols, and simulators
 description: A rights-safe normative specification of the outgoing Genera Terminal program, including its complete effective input tree, connection lifecycle, protocol filters, terminal simulators, failures, conformance tests, and bounded System 452.22 runtime witness.
 tags: [genera, terminal, telnet, supdup, itp, nvt, terminal-simulator, dynamic-windows, command-processor, keybindings, reimplementation]
-timestamp: 2026-07-19T21:25:12-04:00
+timestamp: 2026-12-06T13:06:00-05:00
 ---
 
 # System 452.1 Genera Terminal bindings, protocols, and simulators
@@ -20,10 +20,9 @@ The central conclusion is narrow but substantial: the selected program is a TV
 stream and Dynamic Windows typeout client with Command Processor command tables and
 presentation-aware input. It is not a CLIM application. Its network path is a
 composition of a login protocol, ordered input and output filters, mutable state
-blocks, and one selected terminal simulator. The preserved Genera 8.5 world has
-confirmed the disconnected visual state and entry path only. Connected negotiation,
-remote display, and peer-dependent failures remain explicit runtime oracles rather
-than inferred world behavior.
+blocks, and one selected terminal simulator. The stock Genera 8.5 world exercised all seven login interpretations against
+a private TCP fixture. The resulting wire exchanges, screen states and failures
+are normative only for the tested path and inputs.
 
 ## Status, scope, and reconstruction claim
 
@@ -38,10 +37,10 @@ reporting that divergence.
 | Profile | Exact target | Permitted claim |
 | --- | --- | --- |
 | `NT-G4521-U445-SRC` | The licensed readable Terminal sources selected by Utilities 445, whose component directory was written under System 452.1 | Normative source-profile structure, local bindings, state transitions, protocol/filter behavior, simulator behavior, ordering, and failures specified here |
-| `NT-G85-S45222-RUN` | Genera 8.5 System 452.22 under Open Genera 2.0, isolated session `d10-network-terminal-genera-20260719`, generation 1 | Only the entry, disconnected prompt, visible geometry, and other actions explicitly recorded below |
+| `NT-G85-S45222-RUN` | Genera 8.5 System 452.22 under Open Genera 2.0, isolated sessions `d10-network-terminal-genera-20260719` and `terminal-synthetic-20261206`, each generation 1 | Disconnected entry and geometry in July and the December connected observations below |
 | `NT-G-MAN-R7-I440` | Installed-440 keyboard and networking manuals; the networking manual self-identifies Release 7.0 | Secondary descriptions and terminology, never an override of source or runtime evidence |
 | `NT-G4520-HC446-SRC` | Companion-only Hardcopy 446 component directory written under System 452.0, selecting the inspected Hardcopy window source | Conditional marked-text hardcopy gesture only; not proof that the module was resident in the runtime world |
-| `NT-G-IMG-SRC` | Companion-only inspected Image Substrate file-format source | Conditional image pickup gesture only; exact release and runtime residency remain unresolved |
+| `NT-G-IMG-SRC` | Companion-only inspected Image Substrate file-format source | Conditional image pickup gesture only; source release remains unresolved. Stock lacked the action symbol and pickup function |
 
 The System 452.1 source and System 452.22 world have **not** been proven
 load-identical. Every conformance result MUST name one profile. A source fact MUST
@@ -153,7 +152,7 @@ specification paraphrases them and treats source/runtime disagreement explicitly
 | Topic | Manual or intuitive reading | Selected source / bounded runtime | Normative result |
 | --- | --- | --- | --- |
 | disconnected prompt | The networking manual gives a longer “connect to host” phrase | `G85-RUN` visibly shows `Connect: (the name of a host)` | Runtime wording is the visual oracle for `NT-G85-S45222-RUN`; source-profile parsers need only the semantic host argument unless claiming that runtime profile |
-| initial label | Source initializes a disconnected tag | Runtime initially displays `Terminal 1` without the tag | Initialization does not prove recomputation; preserve profile distinction and test label transition on explicit connect/disconnect |
+| initial label | Source initializes a disconnected tag | Runtime initially displays `Terminal 1` without the tag | Fresh-instance readback yielded the bare label and disconnected tag simultaneously. After disconnect the suffix was visible |
 | presentations | Manual says Terminal does not provide presentations | Source provides narrow terminal-input and simulator-type presentation paths plus recorded-text integration | Interpret the manual as “no semantic remote-application object model,” not literal absence of Dynamic Windows presentations |
 | backward scrolling | Manual omits or narrows a Meta-Scroll path | Selected source handles local backward Scroll variants | Source profile wins; runtime remains to be exercised |
 | marked text | Manual describes removing marked text | Shared source collects marked strings, unmarks them, and pushes them to the kill ring | Preserve collection order, unmarking, and kill-ring effect |
@@ -261,8 +260,9 @@ the System 452.22 runtime witness displayed `Terminal 1`. The screenshot establi
 only those rendered pixels; it cannot reveal the hidden label tag or prove when a
 recomputation did or did not occur. `L2-STRICT` MUST preserve the source-visible
 initial field value, `NT-G85-S45222-RUN` MUST preserve the observed rendered label,
-and the relationship between them remains `TODO-ORACLE-G-INITIAL-LABEL` rather than
-being inferred from either evidence layer.
+and both values can coexist on one instance. Before selection, stock Terminal 3
+returned its bare name from `:LABEL` and `-- Not connected` from its label-tag
+slot (capture 0076).
 
 ### Core invariants
 
@@ -346,11 +346,10 @@ therefore wait indefinitely if the window is never selected again.
 ### Kill boundary
 
 The Terminal-specific kill method stops or enables its two processes as required by
-the inherited lifecycle. Whether inherited destruction always runs the full
-connection-disconnect cleanup is not established by the selected local method and is
-`TODO-RUNTIME`. `L2-CORRECTED` MAY require disconnect-before-destroy, but MUST
-report the divergence; `L2-STRICT` MUST preserve the observed/source-confirmed
-path once the oracle is closed.
+the inherited lifecycle. In the stock run, killing the connected VT100 window
+from the Listener removed the window from its screen and reset the peer socket.
+The retained TCP stream lacked a `:CLOSED-P` operation. Internal teardown order
+and destruction during pending file or wallpaper I/O remain open.
 
 ## Complete effective input and gesture tree
 
@@ -530,9 +529,10 @@ Canned Help
 
 The visible Help command is `Canned Help`; it is not a promise to enumerate the
 effective table. The `C-Y` Help presentation constructs a Send String command form
-without the string argument that ordinary execution needs. Whether selecting that
-presentation enters an argument prompt, signals an arity error, or is patched in the
-preserved world is `TODO-RUNTIME`.
+without the string argument that ordinary execution needs. In stock System 452.22, a right click on the description identified
+`(COM-SEND-STRING)` and offered generic operations. Left-clicking it in the
+accelerated reader or after colon command entry left the reader in place and
+sent no bytes. Entering Send String with an explicit argument sent that string.
 
 ### Connected keyboard-to-protocol tree
 
@@ -579,11 +579,13 @@ Two optional loaded-system overlays are not part of the core Terminal source:
 
 - `NT-G4520-HC446-SRC` can add a menu-only Hardcopy handler on blank or broadly typed
   input-editor content and a marked-text tester. It obtains and unmarks the selected
-  string, then sends it to the default printer with a title. Runtime residency is
-  `TODO-RUNTIME`.
+  string, then sends it to the default printer with a title. Stock offered Hardcopy after marking synthetic output.
+  The probe stopped at the menu.
 - `NT-G-IMG-SRC` can add a menu-only “pick up image from screen” operation in the same
-  broad context; a chosen screen rectangle becomes the default image. Its exact
-  release and runtime residency are `TODO-RUNTIME`.
+  broad context; a chosen screen rectangle becomes the default image. The stock marking menu omitted it both with and without
+  a marked region. The IMAGES package existed, but the SCREEN-IMAGE action
+  symbol was absent and GET-SCREEN-IMAGE-WITH-MOUSE lacked a function binding.
+  Rectangle selection needs the separately loaded implementation.
 
 ZWEI buffer-pointer handlers decline on an ordinary Terminal screen. A
 source-visible mouse-position translator in the Terminal file is reader-commented
@@ -1028,7 +1030,7 @@ priority is part of the TELSUP profile.
 | 3600 | emit `3`, complete modifier-bit value, complete character code | logout force-emits zero; every other list event is consumed |
 | TTY serial | code below octal `200` passes; code at least `200` emits Escape then low seven bits | finish downstream first; interrupt sends serial break; every other event beeps and is consumed |
 | CHAT | ordinary translated characters pass | every list event beeps and is consumed, so interrupt/logout are unavailable |
-| LISPM-null | character objects remain characters and participate in echo | exact behavior for arbitrary list events is `TODO-RUNTIME`; no byte-protocol encoding may be invented |
+| LISPM-null | character objects remain characters and participate in echo | on the explicit TCP path lowercase A sent hex 61. Interrupt reached CHAR-LDB as a list, reported a character type error and disconnected. Other list events remain untested |
 
 CHAT output consumes data marks, responds to timing mark 5 with forced mark 6, and
 consumes other marks; ordinary values pass. TTY output strips the high parity bit
@@ -1515,7 +1517,7 @@ The screenshot corrects one manual inference and bounds one source question. The
 visible prompt is exactly `Connect: (the name of a host)`, not the manual's nearby
 longer phrasing, and the rendered label is exactly `Terminal 1`. Pixels cannot reveal
 the hidden source-profile label tag or establish whether or when it was recomputed;
-that cross-profile relationship remains `TODO-ORACLE-G-INITIAL-LABEL`.
+the December fresh-instance probe independently read both values.
 
 ### Capture provenance
 
@@ -1562,14 +1564,34 @@ World nor a host-process checkpoint. `save_world_performed` and
 `guest_checkpoint_created` remain unknown; no world-hash inference may turn them into
 false. This witness MUST be described as forced-stopped, never orderly.
 
-### What the runtime does not prove
+### Connected stock-world comparison
 
-No network peer or site service was configured. The run does not establish service
-resolution, a successful connection, local Network-prefix behavior while connected,
-Telnet/SUPDUP bytes, filters, simulators, More, wallpaper, output recording,
-presentations over remote data, file transfer, disconnect ordering, connection
-reuse, or source-to-world identity. Every such claim remains source-profile behavior
-or a test obligation below.
+![Terminal 1 displays TELNET, DIS-EMB-HOST on INTERNET, and Ambassador in the connected label](../assets/genera-screenshots/terminal-connected-label.png)
+
+Runtime observation on stock Genera 8.5, December 6, 2026. After the private peer accepted the connection, the label identified the login protocol, host, guest network and simulator. The disposable namespace had no external route.
+
+The December 6 generation is the normative runtime comparison for the following
+test cases. Enter `DIS-EMB-HOST :Login Protocol TELNET` in stock Terminal. The
+guest connects from 10.0.0.2 to the fixture at 10.0.0.1:23 inside the disposable
+network namespace. For another interpretation, select its Login Protocol and
+specify TELNET as Connection Protocol. In particular, the unqualified SUPDUP
+service lookup failed before opening port 95.
+
+| Test | Stock System 452.22 result |
+| --- | --- |
+| `GT-BIND-01` | Enumerating the local table and its superiors returned the 11 local, 37 Standard Arguments, three Colon Full Command and 12 Unshifted Arguments cells listed above. All 63 effective lookups returned the registered handler. The local command alist contained the 16 specified names. |
+| Help, file prompt and options | Network-Help displayed ten single-key rows and six extended names. Network-F opened the file prompt. Network-0-M disabled More, as confirmed in Network-X. The options sheet exposed all four registered simulators. |
+| Registries | The live LOGIN registry listed LISPM-NULL-TELNET, CHAT, TTY-LOGIN, 3600-LOGIN, TELSUP, SUPDUP and TELNET. Simulator names in order were VT100, Ambassador, Imlac and Glass TTY. |
+| Telnet | Return ended typed text with CR LF. Network-A emitted hex FF F4 FF F2. First WILL ECHO followed by DO SGA elicited DO ECHO, DO SGA, DO ECHO, WILL SGA. Network-L sent FF FD 12 before reset and the window returned to Connect. |
+| SUPDUP and 3600 | SUPDUP sent 42 setup bytes followed by the location record, displayed the fixture greeting and returned a cursor report. 3600 emitted geometry and location records, sent hex 03 00 61 for lowercase A and 00 for Logout. |
+| TELSUP, CHAT, TTY and LISPM-null | TELSUP displayed Imlac and sent the explicit Send String argument. CHAT sent lowercase A and no interrupt bytes. TTY attempted an unsupported serial Break on the TCP stream. LISPM-null rejected the interrupt list and returned to Connect. |
+| Scrollback | With recording on and More off, send lines 001–120. Use CR LF for Telnet and the wrap-newline operation for SUPDUP and 3600. The Ambassador scrollbar restored 001–059. VT100 restored 002 near the top even after CSI 2J and home. SUPDUP and 3600 wrapped and retained later overwritten viewport arrangements on the same top-jump test. |
+| Blink | VT100 SGR 5 set the live attribute to :BLINK. Identical ordinary and SGR-5 text produced equal 48 × 14 pixel samples at three checkpoints. Full-cycle timing remains unmeasured. |
+
+Captures, wire values, selected hashes, input ordering, runtime identities and
+shutdown status are incorporated from the [stock Genera connected-session
+record](../network-terminal-applications-reimplementation-specification.md#stock-genera-connected-session).
+The July disconnected image above retains its original evidentiary scope.
 
 ## Clean-room reference architecture
 
@@ -1678,7 +1700,7 @@ namespace. Reports MUST cite both the canonical owner and the exercised local ca
 | ID | Fixture and assertion |
 | --- | --- |
 | `GT-LIFE-01` | Prove Create always makes a fresh window; exercise generic Select reuse and Control force-create separately; then drive direct/Peek lookup over an ordered mixed window vector and prove first-eligible selection, process-flush-before-target order, stream-or-pending-target exclusion, and fresh construction only when no eligible entry exists. |
-| `GT-LIFE-02` | Verify every source-profile initial field, two process identities, margin component relationship, name counter protection, select/expose process reset, and bury retention; compare the runtime rendered label only as a separate profile and leave `TODO-ORACLE-G-INITIAL-LABEL` unresolved unless hidden state is directly observed. |
+| `GT-LIFE-02` | Verify every source-profile initial field, two process identities, margin component relationship, name counter protection, select/expose process reset, and bury retention; compare the runtime rendered label only as a separate profile and compare fresh :LABEL and label-tag with capture 0076. |
 | `GT-CONN-01` | For every built-in login protocol, record exact filter order, character adapters, setup direction, state-block creation, double setup, label timing, and final typeout enable against the 18-step transition. |
 | `GT-CONN-02` | Inject failure before and after every connect step. Strict results preserve stream leaks/partial chains; corrected results document cleanup differences. |
 | `GT-CONN-03` | Exercise all three resolution branches, explicit path-argument replacement, invalid simulator string/symbol, host-default simulator cases, and continuable stream-kind mismatch. |
@@ -1688,7 +1710,7 @@ namespace. Reports MUST cite both the canonical owner and the exercised local ca
 | `GT-PROC-02` | Schedule simulator replacement at every typeout yield/lock boundary and retain the actual strict partial graph or corrected exclusion result. |
 | `GT-MORE-01` | Exercise error/more/other lists, More release, escape during pending More, literal escape, output force, Help loop, and typeout removal under normal/aborted command. |
 | `GT-BELL-01` | Feed exposed/deexposed bell runs interleaved with another byte; verify exception handling, exposure gate, coalescing, and untyi of the first nonbell. |
-| `GT-KILL-01` | Kill connected/disconnected windows and establish inherited disconnect behavior; until this oracle closes, result is `TODO-RUNTIME`, not pass. |
+| `GT-KILL-01` | Compare connected TCP kill against socket reset and removal from the screen. Test disconnected, transfer-active and journal-active windows separately. |
 
 ### Protocol tests
 
@@ -1737,7 +1759,7 @@ namespace. Reports MUST cite both the canonical owner and the exercised local ca
 
 ### Required connected preserved-world oracles
 
-The following named tests gate `L4` and currently have no `PASS-RUNTIME` result:
+The following suites gate `L4`. Individual stock cases above have runtime results. A suite passes only after all its listed cases have results:
 
 - `GT-RUN-PEER-TELNET`: successful isolated Generic Network path, first-IAC matrix,
   echo/binary transitions, input/output, error, and orderly application disconnect;
@@ -1756,16 +1778,21 @@ The following named tests gate `L4` and currently have no `PASS-RUNTIME` result:
 ## Known unknowns and nonclaims
 
 1. Exact source-to-System-452.22 compiled residency remains unknown.
-2. No connected runtime peer test has been completed.
+2. The explicit TCP path did not exercise native SUPDUP service discovery, serial
+   Break, PUP marks or the complete Telnet option and SUPDUP graphics matrices.
 3. Exact pending-target cleanup after a pre-connect failure remains unknown.
-4. Inherited kill-time disconnect behavior remains unknown.
-5. The Help presentation for argumentless Send String remains a runtime oracle.
-6. Site-mutated login-protocol, command, simulator, gesture, and Select registries
-   have not been dumped exhaustively from the runtime world.
-7. Runtime residency of the Hardcopy and Image Substrate conditional translators is
-   unresolved.
-8. Exact arbitrary list-event behavior in the LISPM-null character path remains
-   unresolved.
+4. TCP reset on kill is verified. Cleanup ordering with pending transfer or
+   wallpaper output needs a disposable file endpoint and an active operation.
+5. The bare Control-Y Help presentation offered generic pointer operations in the
+   tested readers. Execution in an altered presentation context remains untested.
+6. The accelerator lookup inventory is exhaustive for the stock Telnet table.
+   Numeric and case variants have not all been invoked. Site extensions and the
+   full inherited pointer/Select dispatch space require separate inventories.
+7. Stock offered marked-text Hardcopy and lacked the source image-pickup action.
+   Printing and loading a separate Image Substrate profile remain untested.
+8. LISPM-null's interrupt-list failure is verified on TCP. Other list events and
+   transports remain open. File selection reached a pathname prompt. Raw file
+   transfer, XMODEM and wallpaper bytes require corresponding disposable endpoints.
 9. Timing of the 60-tick CR wait, More scheduling, output fast/slow races, bury wait,
    and serial-transfer workaround is not established for the preserved VLM.
 10. This document specifies the selected SUPDUP graphics implementations but does
@@ -1800,4 +1827,4 @@ The following named tests gate `L4` and currently have no `PASS-RUNTIME` result:
   854](https://www.rfc-editor.org/rfc/rfc854.html). These define standards
   vocabulary; the selected implementation determines this historical profile.
 
-Last verified: 2026-07-19.
+Stock connected-session comparison verified 2026-12-06. Source and July capture verification dates are recorded above.

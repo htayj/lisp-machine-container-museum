@@ -1705,3 +1705,44 @@ The published crop is 1095 × 60 pixels at (84,609) from the second-generation c
 - [D52 — Ivory, the FEP, and Open Genera VLM implementation layers](../../genera/ivory-fep-and-open-genera-vlm-implementation-layers-reimplementation-specification.md) uses [Listener echoes Logout No, Shutdown No, Query No and Delay None, then directs the operator to the VLM Debugger Start command](vlm-halt-pause.png) as a runtime witness.
 
 - [D54 — LEXIPHAGE word-eater reimplementation specification](../../lexiphage-reimplementation-specification.md) uses [Open triangular jaw crossing the E of MUSEUM, with the first three letters erased and UM still visible](lexiphage-eating-museum.png) as a runtime witness.
+
+## Connected Terminal label on stock Genera 8.5
+
+Stock session `terminal-synthetic-20261206`, generation 1, capture `0005-retry`
+at 2026-12-06T17:52:00Z. Main XID 4194310, “Genera on DIS-LOCAL-HOST”, 1200 × 900
+at (72,55). Local synthetic login with init disabled, F1 T, enter
+`DIS-EMB-HOST :Login Protocol TELNET`, then F5 to retry the timed-out TCP open
+after setting the TAP MAC and static neighbor. All four XTEST outcomes succeeded.
+The peer at 10.0.0.1:23 accepted 10.0.0.2:1026. No guest file service.
+Bubblewrap filesystem, user, process, network, IPC and hostname isolation.
+Stock VLOD, debugger, executable, preloads, responder, configuration and Guix
+toolchain hashes are in the root specification's Stock Genera connected session
+section and the joined generation record.
+
+Crop box uses zero-based origin (14,831), width 564, height 19. ImageMagick
+7.1.2-35, one lossless crop with page reset, metadata stripped, no resizing or
+retouching. Reproduce with `magick 0005-retry.png -crop 564x19+14+831 +repage
+-strip -define png:exclude-chunks=date,time terminal-connected-label.png`.
+Decoded pixels use RGB, 8 bits per channel, alpha off, row-major order. The crop
+was visually inspected and its decoded bytes compared with the corresponding
+pixels of the original.
+
+| Artifact | Bytes | SHA-256 |
+| --- | ---: | --- |
+| Raw PNG | 2,390 | `f63e9a4e5f6c80aa0cbe03f63af2c8563b721eec09c96c0c668da6829d0083d9` |
+| Raw sidecar | 13,842 | `4d351b8b4d104b75de5d5d949dd7380bedd783473b8c3c81d748d734f8367157` |
+| Crop PNG | 539 | `8c336aa5e793e5163fc24f4bfe0c27490c1095e4d3222801eb9728c59703cdce` |
+| Raw RGB | 3,240,000 | `90360e43c759dc06d7f875e26cc0f77f74eacddec67938e36857d3304c48d1f2` |
+| Crop RGB | 32,148 | `86e1b65f900c3c585bdd5bcfe1f67562823026849761eaa6a1470fed6bb3371b` |
+| Final generation record | 27,344 | `954b09a0d485d1981146ed2231266042829b4be4b2ac184cf03a6c807b702947` |
+| Final action log | 125,686 | `6bddd3b2d13b2b1c2132d8e038b92a79f5ad2163feafc3c7715862498cb7b538` |
+| Fixture accept and wire log | 568 | `19f97d8c7196323198c7b107e852261a65ba9824ff5ceaf9b964d7bb8f5d7b15` |
+
+Capture action prefix (8 records) SHA-256 `794d29f61b92fdb7f03cb5fd9d78210e06bc2813d9dd47266618d28451fb1db0`.
+Final log has 121 intents and 121 successful deliveries. The 15-second stop
+timed out. Prompt observed, confirmation sent, acceptance unconfirmed, cleanup
+observed, forced fallback, confirmed-stall flag false, orderly shutdown false,
+possibly incomplete. Private VLOD unchanged. Guest save/checkpoint unknown.
+
+
+The [image-specific rights review](../../screenshot-publication-rights-review.md#connected-terminal-label-on-stock-genera-85) records the fair-use basis. Symbolics and respective rights holders retain copyright. No endorsement is implied. The PNG is excluded from project licenses.

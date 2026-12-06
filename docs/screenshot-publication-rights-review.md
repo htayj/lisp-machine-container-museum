@@ -1088,3 +1088,27 @@ The [frame detail](assets/ti-explorer-screenshots/nlmenu-parts-frame.png) provid
 ## Explorer NLMenu translation
 
 The [translation detail](assets/ti-explorer-screenshots/nlmenu-find-parts.png) lets readers inspect the result of a controlled native parser test on restored media. The commercial UI uses distinctive type and a split between input and output. The single small crop keeps the researcher-selected input, parse count and its one-line SQL translation in their original spatial relationship. It omits other panes, any database records and the source grammar. It cannot substitute for the application, example files or manuals. The inspected TI rights notice reserves rights and we found no separate restriction on this evidentiary use. The museum relies on US fair use. Credit Texas Instruments and respective rights holders. No endorsement or license grant is implied. [Provenance](assets/ti-explorer-screenshots/index.md#find-parts-translation)
+
+## Connected Terminal label on stock Genera 8.5
+
+1. **Purpose and character.** In the [Terminal protocol specification](genera/terminal-bindings-protocols-and-simulators.md#connected-stock-world-comparison), the crop supports scholarly comparison of the fresh bare label,
+   connected label composition and selected simulator. The analytical placement
+   gives the one line a verifiable evidentiary purpose.
+2. **Nature.** The underlying distributed Symbolics interface is proprietary. This
+   line consists of a program name, instance number and short functional state
+   identifiers. The original type treatment remains visible.
+3. **Amount and substantiality.** One contiguous 564 × 19 rectangle from the
+   1200 × 900 client retains the complete label at native scale (under 1% of its
+   area). Each field is relevant to the claim. It omits the terminal buffer,
+   fixture banner, who-line, login identity, documentation and all other controls.
+4. **Market effect.** The strip cannot provide terminal emulation, manuals, a
+   usable font, a login service or a substitute for the licensed world. Its
+   proposed use is limited to explaining the connected-state evidence.
+
+**Decision.** These factors support fair use under 17 U.S.C. §107 for this exact
+crop beside the named museum analysis. The repository's review records a
+proprietary notice referring to a written agreement absent from the inspected
+release tree. No reviewed term specific to this crop was identified. Reassess if
+contrary agreement evidence appears. Symbolics and the respective rightsholders
+retain their rights. No affiliation or endorsement is implied. Exclude the PNG
+from the repository's software and content licenses. Raw captures remain private.
