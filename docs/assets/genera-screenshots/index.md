@@ -1526,6 +1526,36 @@ The [LEXIPHAGE still](lexiphage-eating-museum.png) shows the mouth crossing synt
 
 The harness sent a response to the shutdown prompt and observed cleanup progress. Confirmation acceptance was unverified. The host forced the stop and guest state may be incomplete. The private world hash matched the base at shutdown. Guest save and checkpoint outcomes remain unknown. Credit belongs to Symbolics and the respective rights holders. There is no vendor endorsement or repository license grant for the image. [Image-specific rights review](../../screenshot-publication-rights-review.md#lexiphage-erasure)
 
+## Munching Squares on stock Open Genera
+
+The [reviewed Listener diagnostic](munch-indirect-drawable.png) identifies the first failed raster operation in the [Hacks 440 MUNCH probe](../../genera/genera-hacks-demonstration-suite.md#munching-squares-on-the-stock-x-console). Session `open-audit-munch` used three fresh launches of stock Open Genera 8.5, Guix revision `230aa373f315f247852ee07dff34146e9b480aec`, Python 3.11.14, and the isolated Bubblewrap VLM with private NFSv2 release media. The 1200 × 900 main client was `Genera on DIS-LOCAL-HOST`, XID 4194310 at (72,55), for the published observation.
+
+All three runs logged in without an init file, disabled More processing, set the SYS translation, and loaded Hacks. Generations 1 and 2 called MUNCH and delivered a plus character. The former sent End. The latter selected the notification at (300,40) before returning focus to the Listener. Generation 3 instead evaluated the switch-row and digit fixtures, created the default frame and queried the NUMBER pane's current font. At each stop the harness saw the prompt, sent confirmation and observed cleanup progress. It did not observe confirmation acceptance or orderly exit. All three stops were forced with potentially incomplete guest state. The base and private world hashes matched at shutdown; guest saves and checkpoints remain unknown.
+
+| Input at execution | SHA-256 |
+| --- | --- |
+| config | `5ce6509f5adf2cf2d054d34eb4ba777ce462285b8cd9b01bc071bf819139e086` |
+| debugger | `2db918cfe8f35f52c7ff4b7695b0ecd3bb85e41a3327ea5a94874edf05edb54a` |
+| ifconfig_preload | `f45f45461622975996ab41138f64bb84a4b17c51fba0dbb649208914898c26b7` |
+| sandbox_hosts | `645a9c7cd536cf84abe87ee5a2643fa82ba35e7f2dceaae59b82b9de0f44b36f` |
+| sandbox_nsswitch | `bfc6be87fadc435bad993523e78249bc43ed4c84f1ca6cb05b832d43087dc25b` |
+| time_server | `cc3a2274149c5593b52e6608d732d4048518c766134df5e0f018746ad5cf98bb` |
+| vlm | `9f5e18d5770f973879716182b6856ef5a8ee9d3b2bb907476ea0cf35986aa4c7` |
+| world | `a8ee5e86cc7e322f7385af3e0cd579d7650d4dcfc3ce328acbf8b25515dd0672` |
+| x_compatibility_preload | `acd71dbcb948f05b7fd2730b2b4706c08f16f46d792bd9aa6aa64370e855e4b1` |
+
+| Generation and capture | Full PNG SHA-256 | Full RGB SHA-256 | Input ledger SHA-256 at capture |
+| --- | --- | --- | --- |
+| 1, `0001-default` | `0ec3ef08869d5653a16ee3d9c4ae130023137fdd58164b32cb4b957d4fffd474` | `2d16613a040d4619d34138fc0527faa682c67889f6e01df04cfae8ce8fa3e91e` | `d81b8a0036c701386f7d7b40d76cec44faf19a83a8fce37d4b912658c4e39985` |
+| 1, `0003-after-end` | `449c5bdd62faf47c3d62dffc0c9b18fd253929e8352631a0c9667424f08a629b` | `ca5bc11442382fa8d8ea13c6dc5f2c03240c1409be5b14588158ceea377c4944` | `9c63acf870830ad19aa7140ef69670321a35bacd376aed7aee451246a00c3bdf` |
+| 2, `0004-default` | `a4c25f365cffbe830b64d5948ab5ed3e53befae3c3b0317557586a917eaa1b45` | `bf778ad6e145cc9d0e96649910a8d0a0c46d064ad588c9a8eb502056c2f45591` | `421b8ddd814c390bd98582499a558884662a7c652b0812f449e7f9ab8419fd8c` |
+| 2, `0006-diagnostic` | `8e5191538ba67c3e03734a6dd8b1fa5a6041913c0a1270081090976edc815718` | `f9877f8227057d5af6c2adf7b109f1f0220d68f8aef3b6bd76cf8a37b5f448cc` | `d84aea7851af118970cfb0457a1f4ee87f7cb4d044f3c35e7c7e005fed5a199b` |
+| 3, `0008-key-masks` | `813cf58ee5c68d94eb7bc3c65643f62ef9372777d7af7e5a41845b477f391f45` | `45c2cefe8a9898d08e7162fb60437551c641ebf463d0f2d5bdbab34cd7100735` | `fcf7fabc686ab66bfec6e8cff4f1948258f60b4a2d051958b7edde5e0ee8d8ae` |
+| 3, `0009-digits-next` | `f33f7e0dafb6e9ab4cf369333da4cf3815250c4cd02798a153dac9ced1ca6fb6` | `ce5e1c8181494c7c4fcf32329c5eb4dec4c1568776b5f3a5cec85fca14a8d8cb` | `3df4e133633e44980262c73ca910728a82730cf749419ca4105ff6fa15794165` |
+| 3, `0010-number-font` | `54cc12a257d926ee98e64daa0895c24b570f9e21ba68c9880729a3d16243c09b` | `4416351d93d83e3d0e1c4e836b4822db861bd7cca7eb91c4c33a45c221997685` | `a083ae408a0495c4cd60b5efd2304a71e04dca5c8f38ad03d36358449f7ee5af` |
+
+The published crop is 1095 × 60 pixels at (84,609) from the second-generation capture at 2026-12-06T14:26:10Z. Its PNG SHA-256 is `946628baf8288bd75a39063c8da7667d6eb81c62ea7c2a63a37b9aa47da521da`, RGB SHA-256 `7dd43ead7ad4fb077d46bd110a9ec67f05c6f6c57302175c0cdd8ae4210cd70e`. Attribution belongs to Symbolics and the respective rights holders. No vendor endorsement or repository license grant applies. [Image-specific review](../../screenshot-publication-rights-review.md#munch-indirect-drawable-diagnostic)
+
 ## Reimplementation specification uses
 
 - [D11 — Object Inspector and Presentation Inspector reimplementation specification](../../object-inspector-and-presentation-inspector-reimplementation-specification.md) uses [Genera Inspector with the synthetic nested list and vector in history and in the bottom pane, and Return visible in the standalone frame menu.](inspector-list.png) as a runtime witness.

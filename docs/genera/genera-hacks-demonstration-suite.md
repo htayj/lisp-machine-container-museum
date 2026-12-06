@@ -3,7 +3,7 @@ type: Historical Article
 title: The Genera HACKS demonstration suite
 description: A source-, descriptor-, manual-, and runtime-bounded guide to all 18 Genera HACKS demonstrations, their visible behavior, controls, implementation, and historical boundaries.
 tags: [genera, open-genera, hacks, demonstrations, graphics, sound, preservation]
-timestamp: 2026-12-06T08:56:52-05:00
+timestamp: 2026-12-06T09:30:13-05:00
 ---
 
 # The Genera HACKS demonstration suite
@@ -483,6 +483,14 @@ switch-register design, and source links are documented in
 [MUNCH and Munching Squares](../mit-cadr/munch.md). The dedicated article should be
 used for that history; this section fixes the Genera key row and windowed defaults.
 
+### Munching Squares on the stock X console
+
+With private application media, two cold boots loaded Hacks 440 and opened the Munching Squares frame through `HACKS:MUNCH`. The number pane displayed 401 in octal above an empty plot and a 16-switch register. A Listener notification appeared. Selecting it on the second boot showed why the raster stayed blank.
+
+![Listener reports that MUNCH supplied an indirect X drawable to an operation requiring an array.](../assets/genera-screenshots/munch-indirect-drawable.png)
+
+**Runtime observation.** The failing call received a 510 × 365 indirect drawable for the BITS pane. The source expects a screen array that it can read and write at each computed point. On a third cold boot the loaded key decoder accepted all sixteen switch positions as function inputs. The number pane selected CPTFONT. Successful animated plotting and physical-key dispatch still need a compatible display path. [Source comparison](../munch-and-munching-squares-reimplementation-specification.md#runtime-evidence-and-screenshot-coverage) · [Capture and run identities](../assets/genera-screenshots/index.md#munching-squares-on-stock-open-genera)
+
 ## MUNCHING-TUNES
 
 `MUNCHING-TUNES` feeds the arithmetic skeleton of Munching Squares into the beep
@@ -704,14 +712,14 @@ prose is not a runtime animation. The later stills establish individual applicat
 | HOLLERITH-EDITOR | Animation unrecorded | Open, perform one reversible researcher-owned card edit, exit |
 | LEXIPHAGE | Animation unrecorded | Run over researcher-owned text, retain consumption, stop |
 | LIFE | Animation unrecorded | Run a source-defined or researcher-owned seed through generations, stop |
-| MUNCHING-SQUARES | Animation unrecorded | Launch, demonstrate controls and several phase changes, stop |
-| MUNCHING-TUNES | Blocked: media and audio fixture absent | Launch, retain visible controls and auditable sound, stop |
+| MUNCHING-SQUARES | Frame observed; plotting stopped on the indirect X drawable | Launch, demonstrate controls and several phase changes, stop |
+| MUNCHING-TUNES | Private media available; an auditable audio path is still needed | Launch, retain visible controls and auditable sound, stop |
 | QIX | Animation unrecorded | Invoke, retain evolving trail, use actual any-character stop, return |
 | ROTATE | Animation unrecorded | Rotate a rights-compatible input through a complete representative cycle, stop |
 | SPLINES | Animation unrecorded | Launch, retain evolving splines, stop |
 | TV-BUG | Animation unrecorded | Launch, retain motion, stop |
 | WORM | Animation unrecorded | Launch, retain motion and user control, stop |
-| ZOWIE | Blocked: media and audio fixture absent | Run a bounded complete note-string example with auditable audio, stop |
+| ZOWIE | Private media available; an auditable audio path is still needed | Run a bounded complete note-string example with auditable audio, stop |
 
 The tracked recorder/curator accepts only raw material from one coherent local
 harness session. It cannot manufacture these clips from the licensed descriptors,
@@ -750,8 +758,6 @@ The base and private worlds were unchanged. `save_world_performed` and
 
 ## Open questions and next runtime work
 
-- Load HACKS 440 into a fresh private world through a minimal read-only media path
-  without turning the harness into a configured Symbolics site.
 - Recheck the `local-screen-only` predicate on the actual X real screen once a
   descriptor is loaded; screen type alone is not the predicate result.
 - Exercise the digital clock's noon/midnight chime edge instead of resolving it from

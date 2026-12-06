@@ -3,7 +3,7 @@ type: Rights Review
 title: Publishing runtime screenshots for museum documentation
 description: Capture-specific U.S. copyright review and publication policy for CADR and Genera runtime screenshots used as historical evidence.
 tags: [screenshots, copyright, fair-use, preservation, cadr, genera]
-timestamp: 2026-12-06T08:57:41-05:00
+timestamp: 2026-12-06T09:30:13-05:00
 ---
 
 # Publishing runtime screenshots for museum documentation
@@ -911,6 +911,10 @@ The [stock Open Genera pause crop](assets/genera-screenshots/vlm-halt-pause.png)
 ## LEXIPHAGE erasure
 
 The [LEXIPHAGE crop](assets/genera-screenshots/lexiphage-eating-museum.png) documents how the Genera implementation erases a researcher-supplied word as its triangular jaws advance. The historical comparison requires the visible intersection between the mouth and the remaining suffix. The lettering and jaw shape have some expressive character. The crop retains only that intersection, the next two characters and the cleared space immediately to the left, at a single instant. It supplies neither a reusable font nor a substitute for the demonstration, manual or world. The archive notice reserves rights and cites a separate agreement absent from the inspected holdings. No contrary term was identified. The museum relies on case-specific fair use for this evidentiary purpose, with attribution, no vendor endorsement and exclusion from all repository licenses. [Capture provenance](assets/genera-screenshots/index.md#lexiphage-eating-museum)
+
+## MUNCH indirect drawable diagnostic
+
+The [four-line diagnostic crop](assets/genera-screenshots/munch-indirect-drawable.png) supports a historical comparison between the expected display memory and the object supplied by the preserved X console. The command and functional type diagnostic contain limited expression. Only the initiating call, the object's kind and dimensions, and the expected type are retained; the surrounding session and Help text are omitted. Readers cannot use these lines as a substitute for the software, its manual or a license. The archive notice reserves rights and refers to an agreement absent from the inspected holdings. The museum relies on fair use for this particular evidentiary use, with the catalog's attribution, no-endorsement statement and license exclusion. [Observation and provenance](assets/genera-screenshots/index.md#munching-squares-on-stock-open-genera)
 
 ## Reimplementation specification uses
 
