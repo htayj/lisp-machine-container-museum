@@ -3,7 +3,7 @@ type: Reimplementation Specification
 title: CADR HACKS, display, sound, and novelty suite reimplementation specification
 description: A contract for the System 303 demo registry, effective menu tree, drawing loops, instrument input, optional components, and System 46 lineage, with a preserved QIX comparison.
 tags: [mit-cadr, lm-3, system-303, hacks, graphics, sound, reimplementation]
-timestamp: 2026-12-06T14:28:23-05:00
+timestamp: 2026-12-06T14:45:30-05:00
 ---
 
 # CADR HACKS, display, sound, and novelty suite reimplementation specification
@@ -12,7 +12,7 @@ timestamp: 2026-12-06T14:28:23-05:00
 
 A System 303 implementation can reproduce which demonstrations appear, how a selection reaches a Lisp form, what input the running demonstration owns, and how a moving QIX trail is drawn and removed. The menu, the set of loaded functions, and the set of files in the demo directory have three different memberships. The observed QIX run entered from a Listener after two explicit source loads. A correct implementation must support that partial installation as well as the declared optional system.
 
-The compatibility target is source-defined application semantics, with runtime comparison for the named monochrome QIX, Munch, Life and clock paths. Reserve drop-in Lisp API, compiled QFASL or load-band compatibility, exact line rasterization, musical waveform, wall-clock speed, hardware matching, and pixel identity across random runs. Normative language uses **MUST** for required behavior within a selected profile. Test instruments, including a deterministic random source and a recording stream, are implementation-independent fixtures.
+The compatibility target is source-defined application semantics, with runtime comparison for the named monochrome paths in the runtime comparison below. Reserve drop-in Lisp API, compiled QFASL or load-band compatibility, exact line rasterization, musical waveform, wall-clock speed, hardware matching, and pixel identity across random runs. Normative language uses **MUST** for required behavior within a selected profile. Test instruments, including a deterministic random source and a recording stream, are implementation-independent fixtures.
 
 ## Release profiles and evidence
 
@@ -22,6 +22,7 @@ The compatibility target is source-defined application semantics, with runtime c
 | I303, preserved image | Experimental System 303.0, System 303-0 band, microcode 323, base disk SHA-256 `bb16e46ad81decfe1efe691d36b6aa4ce3fd4ffb82474365de3520989d397cb5`. | Distinguish definitions brought in by FILE from initial residency. The compiled support objects have separate identities below. |
 | R303, runtime | July 18 single framebuffer and July 26 continuous QIX recording in two different Xvfb sessions. | Level 3 adds the observed entry, moving trail, Space and Listener return on this band. [Session records](cadr-hacks-display-sound-and-novelty-suite.md#runtime-verification) |
 | R303-D23, runtime | System 303-0, session `hacks-motion`, generation 2. The guest loaded five locally compiled release modules and two released fonts through LOCAL-BRIDGE. | Level 3 on this fixture adds direct MUNCH, RUN-LIFE, CROCK-DEMO and DC-DEMO transitions. Generation 1 also exercised the Munch chooser route. [Capture identities and procedure](cadr-hacks-display-sound-and-novelty-suite.md#four-demos-on-system-303-0) |
+| R303-D23, graphical demos | System 303-0, `hacks-motion` generation 3 with HAKDEF 17 and five additional guest-compiled modules, generation 4 with HAKDEF and DLWHAK only. | Level 3 adds the direct-call sequences in the [graphical recording ledger](cadr-hacks-display-sound-and-novelty-suite.md#graphical-demos-on-system-303-0). Chooser dispatch remains a separate comparison. |
 | S46, historical comparison | MIT System 46 Git commit `8e978d7d1704096a63edd4386a3b8326a2e584af`, `src/lmio1/hacks.189`, SHA-256 `041b2d551f22a136adbc162c8b4d17c64825bef28356b02cdd4a417d2518a871`. | Independent comparison of packaging and the MUNCH input decoder. The selected suite and its level numbers apply to S303. [System 46 source](https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/lmio1/hacks.189) |
 
 Source governs the control flow below. I303 identifies the execution environment. R303 establishes the observed transitions. The embedded Organ guide, MUNCH help and mouse who-line describe discoverability. They can disagree with the character decoder. The August 1981 *Byte* attribution in ROTATE is a design-history reference. No independent manual or paper closes a dispatch, timing or binary-layout requirement here.
@@ -164,6 +165,18 @@ For R303-D23, reproduce these transitions in order. The private clips and their 
 | CROCK-DEMO | Show the numbered circular dial. Across ordinary seconds the thin hand advances clockwise. Space removes the clock from view and the direct call returns T. |
 | DC-DEMO | Show the slanted digital time. Observe seconds advancing while the hour and minute stay fixed. Space removes the display from view and the direct call returns T. |
 
+For the generation-3 and generation-4 graphical comparison, use the direct calls, inputs and frame identities in the [graphical recording ledger](cadr-hacks-display-sound-and-novelty-suite.md#graphical-demos-on-system-303-0). Compare these transitions on the monochrome display.
+
+| Entry | Required comparison on this fixture |
+| --- | --- |
+| ROTATING-CIRCLES | Supply radius 100 and step 10 in that order. Accumulate the circle groups on one sheet, retain the completed rosette at the flush prompt, and dismiss it with Space. |
+| LIVE-BOUNCE | Observe changes confined to the lamp register over the Listener during ordinary operation. After Space, the underlying Listener accepts another form. |
+| GODEL-AND-WAIT | For (0,1)/(1,0), let the triangular field reach its phase boundary before typing. It must remain visible until Space, which returns the character code 32. |
+| ESCHER-DEMO and BIRDS-DEMO | Allow each pattern to finish before pressing Space. Count five Escher waits and six Birds waits. Check labeled intermediate fields. In Escher the first field draws reflected lines and cancels to white before the first advance. Both wrappers return NIL after the final wait. |
+| TVBUG | Launch on the Listener and withhold input. Track upward displacement at fixed horizontal position, disappearance, and NIL before the next key. Pixel restoration over a patterned background remains a separate C6 test. |
+| ABACUS-DEMO | The rack appears above the command pane. Set 42, add 8, print with Equals and require 50. End makes the rack disappear and the waiting caller returns T. The timing between deselection and deexposure needs a separate probe. |
+| SPLINES-IN-WINDOW | Collect three distinct marked interior knots, finish with guest mask 2, and compare the open curve and erased markers before any further input. Abort at the next collection wait must deactivate the sheet and return to the Listener top level. Use the recorded host sequence for this SDL3 build. A cyclic finish and chord dispatch remain source-defined cases. |
+
 ## Conformance tests and known unknowns
 
 Use synthetic input in a private copy of the identified disk, preserving the boot disk and recording the loaded files. Record the ordered events as well as the final state. S303 Level 1 and 2 cases below specify expected results derived from code. R303 identifies existing runs where available.
@@ -182,7 +195,7 @@ Use synthetic input in a private copy of the identified disk, preserving the boo
 
 **TODO-RUNTIME-TREE.** The full installed chooser, all selected menu updates and mode-specific inherited TV input require the exhaustive C2/C3 run. Log both chooser return values and actual keyboard code before normalization. Specifically distinguish deselection from deexposure for Abacus, physical MUNCH legends from decoder codes, and hardware-key availability from consumption on QIX exit.
 
-**TODO-RUNTIME-DISPLAY.** Repeat C5 with instrumented guest line calls or a cleared sheet captured before Listener redisplay to close normal erasure independently of source. R303-D23 closes the four visible sequences above. The synthetic Life blinker, clock rollovers and chimes, post-burial process lifetime and remaining graphical leaves still need independent tests.
+**TODO-RUNTIME-DISPLAY.** Repeat C5 with instrumented guest line calls or a cleared sheet captured before Listener redisplay to close normal erasure independently of source. Generations 2–4 of R303-D23 cover the direct-call sequences identified above. The synthetic Life blinker, clock rollovers and chimes, post-burial process lifetime and remaining graphical leaves still need independent tests.
 
 **TODO-RUNTIME-EXTRAS.** Load optional files individually and enumerate registrations after success or failure. Record exact raster and buffer swaps for TREEDV, per-channel map writes for the four-bit programs, serial framing for Votrax, and allocator/stream failure boundaries for input-dependent files. ELP-ARRAY and RISING SUN remain missing. The supplied synthetic fixtures distinguish algorithms without recovering either historical picture. Test ordinary alarm polling against isolated local services. Compare audio recordings only with a verified beeper capture or suitable speech hardware and local ROM provenance.
 

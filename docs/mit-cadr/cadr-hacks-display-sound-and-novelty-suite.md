@@ -3,7 +3,7 @@ type: Historical Article
 title: CADR HACKS, display, sound, and novelty programs
 description: A source- and runtime-bounded dossier on every active System 303 HACKS component, every extra canonical demo source, the menu framework, controls, assets, missing inputs, hardware dependencies, and System 46 lineage.
 tags: [mit-cadr, lm-3, hacks, demos, graphics, sound, games, runtime]
-timestamp: 2026-12-06T14:28:23-05:00
+timestamp: 2026-12-06T14:45:30-05:00
 ---
 
 # CADR HACKS, display, sound, and novelty programs
@@ -78,9 +78,9 @@ labels when selected and are reused by several programs rather than recreated.
 
 ## ABACUS
 
-The Abacus is a two-pane process frame. Its lower graphical pane renders ten decimal
+The Abacus is a two-pane process frame. Its graphical pane renders ten decimal
 columns from the public `ABACUS` raster font: glyph A is the empty rod and glyph B a
-bead. The upper interaction pane accepts commands. The two upper beads encode five
+bead. The interaction pane accepts commands. In the System 303-0 run the rack appeared above the interaction pane. The two upper beads encode five
 units and the five lower beads encode zero through four, so each column represents
 one decimal digit.
 
@@ -359,7 +359,7 @@ loop.
 Rotating Circles opens a small prompt window in decimal input mode and asks for two
 values: radius and angle step from 1 through 90. It then selects a reusable labeled
 graphics window, draws a central circle plus four equal circles whose centers move
-around the four cardinal positions, and advances from angle zero through 90 degrees.
+around the four cardinal positions, and adds the angle step until the next angle reaches or exceeds 90 degrees.
 The source does not validate the documented radius range or reject a zero/negative
 step, so malformed input can fail or loop; that is an implementation limit.
 
@@ -670,25 +670,25 @@ action-boundary frames from one interaction.
 | Program or menu leaf | Recording status | Required complete interval or present blocker |
 | --- | --- | --- |
 | Quit | Not a program | Covered only as the menu's exit path, not a standalone GIF |
-| Abacus | TODO | Open, exercise bead/number interaction, exit |
+| Abacus | Recorded privately | Set 42, add 8, print 50, End. [Run evidence](#graphical-demos-on-system-303-0) |
 | Beep Hacks | Blocked | Needs a reviewed audio-capture fixture as well as visible controls |
 | Crock | Recorded privately | CROCK-DEMO, numbered face and moving second hand, Space, Listener. [Run evidence](#four-demos-on-system-303-0) |
 | Digital Crock | Recorded privately | DC-DEMO, changing seconds on the six-digit display, Space, Listener. [Run evidence](#four-demos-on-system-303-0) |
-| Splines | TODO | Launch `DLWHAK` spline display, retain evolution, stop |
-| TV bug | TODO | Launch moving bug, retain motion, stop |
-| Godel (Insides of Escher) | TODO | Select one documented velocity pair, retain the evolving XOR line, stop |
-| Escher (xor'ing lines) | TODO | Retain one complete built-in fourfold-symmetry pattern interval, stop |
-| Birds (xor'ing triangles) | TODO | Retain one complete paired-velocity triangle interval, stop |
+| Splines | Recorded privately | Three marked knots, one open curve, Abort. [Run evidence](#graphical-demos-on-system-303-0) |
+| TV bug | Recorded privately | Upward traversal and automatic exit. [Run evidence](#graphical-demos-on-system-303-0) |
+| Godel (Insides of Escher) | Recorded privately | One velocity pair, completed triangular fill, Space. [Run evidence](#graphical-demos-on-system-303-0) |
+| Escher (xor'ing lines) | Recorded privately | Five reflected line patterns and five advances. [Run evidence](#graphical-demos-on-system-303-0) |
+| Birds (xor'ing triangles) | Recorded privately | Six paired-triangle patterns and six advances. [Run evidence](#graphical-demos-on-system-303-0) |
 | Hollerith editor 1 | TODO | Open the first editor, perform one reversible researcher-owned edit, exit |
 | Hollerith editor 2 | TODO | Open the second editor, perform one reversible researcher-owned edit, exit |
 | Munching Squares | Recorded privately | MUNCH, Space, digit 1, End, Listener. A separate chooser run also reached Quit. [Run evidence](#four-demos-on-system-303-0) |
 | Munching Tunes | Blocked | Requires the sound fixture; visual controls alone are not the complete behavior |
-| Live Bounce | TODO | Launch the `OHACKS` bouncing display, retain motion, stop |
+| Live Bounce | Recorded privately | Changing lamp groups, Space. [Run evidence](#graphical-demos-on-system-303-0) |
 | Lexiphage | TODO | Launch, retain text consumption over researcher-owned text, stop |
 | Qix | **Recorded** | [`qix-full.gif`](../assets/mit-cadr-screenshots/qix-full.gif): action-recorded invocation, evolving XOR trail, Space, Listener return |
 | Rotate | TODO | Launch bitmap rotation with a public/source-owned input, retain a full visible cycle, stop |
 | Life | Recorded privately | RUN-LIFE, released horizontal-line seed, changing pattern and generation count, Space, Listener. [Run evidence](#four-demos-on-system-303-0) |
-| Rotating Circles | TODO | Launch, retain a representative cycle, stop |
+| Rotating Circles | Recorded privately | Two decimal prompts, completed rosette, Space. [Run evidence](#graphical-demos-on-system-303-0) |
 | Worm | TODO | Launch, retain motion and user control, stop |
 | Worm-Trails | TODO | Launch, retain trail evolution and user control, stop |
 | Doctor | Recorded privately | Six action-boundary frames cover entry through exit and Listener arithmetic. One reviewed still isolates the scripted response and condition. [System 303-0 run](doctor.md#the-lisp-response-memory-and-abort-on-system-303-0) |
@@ -820,6 +820,36 @@ FFmpeg recorded the usim client by X11 window ID at its native 768 × 963 pixels
 The D23 public base and generation-1 private start disk both hashed to `4e2ddb91e0f71b70fcc80aff1a8484594251f4765d7f94a5b429b64cca136a00`. The generation-2 private start disk hashed to `bb16e46ad81decfe1efe691d36b6aa4ce3fd4ffb82474365de3520989d397cb5`. The private source trees at copy and start, private machine artifacts and host tools match the D23 fixture. Public-at-start and private-at-copy Fossil revision fields are null for the archive exports. Both generation records give `c1fbc3d7fe0122a9cd76988897f01703030354701db67be360aebd23ad9b946f` for usim at start and at exec. Both runs ended with usim and Xvfb status 0, `forced_stop=false` and `state_may_be_incomplete=false`. Rehashing the public base after shutdown reproduced its initial digest. [Archive pins, tree hashes, machine files and tool versions](../compiled-objects-qfasl-relocation-and-unfasl.md#a-complete-ship-inspection-through-the-local-file-bridge)
 
 The final generation-2 run record hashes to `102288e7eb49979ed337dd9d3e8cdebce2e617f649ea2a642a22772d6fe11f75`. The private verification manifest records the PNG and decoded RGB hashes for all 17 stills and the matching region frame indices for each clip (manifest SHA-256 `d2e7aa5fe9c60ea69030bd175e8acfe5b57a7bcbb686e6c87d3c195c654edb44`). The complete intervals remain private pending image- and use-specific publication review. Munch also shows its embedded help pane throughout operation.
+
+### Graphical demos on System 303-0
+
+Generation 3 of `hacks-motion` used direct Listener calls to the forms registered by the demos. It cold-booted the generation-2 private disk, loaded HAKDEF 17 from its private QFASL and loaded the released TOG, 43VXMS and ABACUS fonts. Through LOCAL-BRIDGE the guest compiled and loaded ROTCIR 7, OHACKS 39, GEB 30, DLWHAK 41 and ABACUS 22 in that order, then loaded the released TVBGAR support object. Each unsuffixed source matched the numbered file byte for byte.
+
+For each invocation, clear the Listener window, then wrap the form in the same `PROCESS-SLEEP` and `:CLEAR-INPUT` sequence as the clock runs above. The private recordings start before typing the form. Each ends with the decimal Listener evaluating `(+ 20 17)` to 37. The forms below omit the common `HACKS::` package prefix.
+
+| Direct call | Input, visible interval and exit | Private recording | Frames | Harness stills | Recording SHA-256 |
+| --- | --- | --- | ---: | --- | --- |
+| `(rotating-circles)` | Enter decimal radius 100, then angle step 10. A centered rosette accumulates and the flush prompt appears. Space removes the window and returns NIL. | `g3-circles.mkv` | 152 | 0115–0119 | `554c90f23c4e094e131c4d04a6582b0e036654802a433ec0fbe088ae8311f6d1` |
+| `(live-bounce)` | A horizontal row of twenty lamps overlays the Listener. The dark group changes position. Space removes the strip and returns NIL. | `g3-bounce.mkv` | 132 | 0120–0123 | `ff12723623c988e812a1eeff611d95d17f71e4a51887ee30844929994c58094a` |
+| `(godel-and-wait 0 1 1 0)` | The dark triangle grows from the lower right to fill half the square. After drawing finishes, Space dismisses the labeled window and returns 32. The second Space in the action log reached the Listener. | `g3-godel.mkv` | 242 | 0124–0128 | `846a88e44189d7ae91ae8cbc26554fa4a6128d8b6a38b98fc443bb23f0e7d6ea` |
+| `(escher-demo)` | The first reflected line pattern draws and cancels back to a blank interior with its label still present. Space advances at each of five waits. The fifth Space returns NIL. | `g3-escher.mkv` | 247 | 0129–0136 | `a28dc58233bbead459464f54e5a467c63a49277a6ff491ef4d0a7ee651bd2684` |
+| `(birds-demo)` | Six labeled patterns show paired triangles. The first develops diagonal bands, and later patterns change both the bands and the velocity label. One Space at each wait advances through the six and returns NIL. | `g3-birds.mkv` | 317 | 0137–0145 | `33e5c4a1e3434aecd060ef25dbb884f2d60216bb36362b3e7ffd46df29f4dd45` |
+| `(tvbug)` | The bug rises along the center of the Listener. Its top moves from row 885 in frame 42 to row 124 in frame 59 (zero-based). It disappears and returns NIL before the recorded Space. | `g3-bug.mkv` | 167 | 0158–0162 | `4a5389b0ecada34bd516a422eeb40354be5871d06d4b66c30c538921aeb87a44` |
+| `(abacus-demo)` | Enter 42 and Return, then +8 and Return. The two rightmost columns change. Equals prints 50 in the pane below the rack. End removes the frame and the wrapper returns T. | `g3-abacus.mkv` | 167 | 0163–0167 | `14a1a2ed08a18d9e65a4c48bb1550129530dfcbde1578ee3d823feb29fcfc88d` |
+| `(splines-in-window)` | Three knot markers disappear and an open U-shaped curve takes their place. Page Up (CADR Abort) removes the sheet and restores the Listener top level. | `g4-open.mkv` | 432 | 0200–0205 | `aedd95b4982e774a0bdfdddb3e74312b38bdc3252ab589a4fdc6e058a25be270` |
+
+**Replaying Splines.** Generation 4 cold-booted and loaded only the private HAKDEF and DLWHAK objects. After entry, move to each of (150,360), (300,160), (440,415) and (595,260), pressing and releasing host button 1 at each position. Still 0201 shows three 3 × 3 markers centered at the last three positions. Then hold button 1, press and release button 2, and press button 2 again. The middle release finished the open curve. It remained visible while the program waited for another set of points. Press Page Up, verify Listener arithmetic, then release buttons 1 and 2. Decoded frame 133 matches the marked sheet and frame 262 matches the open curve above the who line.
+
+The host button sequence matters on this SDL3 fixture. In a separate generation-3 Listener probe, holding host buttons 1 and 2 together gave zero in both `TV:MOUSE-LAST-BUTTONS` and the three button bits of `TV:MOUSE-REG1`. Releasing only 1 gave one. Pressing it again and releasing only 2 gave two. The keyboard button mask stayed zero (still 0186). The pinned SDL3 handler writes zero on button down and one on button up. The application waits for zero between knots and dispatches on the next nonzero mask. In a failed trial, the sheet entered Notification Wait. Selecting Listener 1 exposed a divide-by-zero in `TV:SPLINE` under `:DRAW-CUBIC-SPLINE` with relaxed endpoints (still 0194). The failing knot values are unknown. [SDL3 button handler](https://tumbleweed.nu/r/usim/file?ci=330d8248ec2e12af071e287920e681600f75df9ffd854aada5f8a64c9adad64d&name=sdl3-mouse.c&ln=99-118)
+
+**Recording checks.** All eight clips decode as 768 × 963 FFV1 at 10 fps. The private verification manifests record the PNG and decoded RGB SHA-256 for each still in the recording table and the first video frame with identical pixels in the upper 895 rows, where one exists. A separately timed still can miss a rapidly changing frame. For Live Bounce, the lamp strip at (82,32), width 460 and height 32, had 15 distinct RGB hashes across frames 60–75. For TV bug, the moving dark pixels in the center strip and the return to NIL precede any stop input. The clips and stills remain private pending capture-specific publication review.
+
+Both generations match generation 2 for public and private starting disk hashes, source revisions and tree hashes, machine files, harness toolchain, and usim hashes at start and at exec. Both stopped with usim and Xvfb exit status 0, `forced_stop=false` and `state_may_be_incomplete=false`. Rehashing the public disk after the final stop reproduced `4e2ddb91e0f71b70fcc80aff1a8484594251f4765d7f94a5b429b64cca136a00`. [D23 fixture identities](../compiled-objects-qfasl-relocation-and-unfasl.md#a-complete-ship-inspection-through-the-local-file-bridge)
+
+| Generation | Final run record SHA-256 | Private verification manifest SHA-256 |
+| --- | --- | --- |
+| 3 | `7aa81394c4f4e57c948f7bebcdcba73c22d17ad622854bd100ba0d96007b4a62` | `7e741f41215583094f7986ba60344fc509ca0f514567abcc5d21d3c5efae7136` |
+| 4 | `087abf42d3d6fecfadf2eeec10e227f597c7a4a288e45cbca45efb0aa923ea8e` | `973d247ba6ed1677cc752bbcd97128008ac858caba60ba3c18bd0c327b1f64e8` |
 
 ## Artifact provenance
 
