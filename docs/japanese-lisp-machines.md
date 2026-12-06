@@ -3,7 +3,7 @@ type: Historical Article
 title: Japanese Lisp machines, TAO and the surviving ELIS environment
 description: A guide to the Japanese hardware lineages, the ZEN and KANZEN editing environment, evidence for the Celis emulator, and offline runs of UtiLisp and Prolog/KR on an emulated mainframe.
 tags: [lisp-machine, japan, elis, tao, preservation]
-timestamp: 2026-12-06T14:51:41-05:00
+timestamp: 2026-12-06T15:04:35-05:00
 ---
 
 # Japanese Lisp machines, TAO and the surviving ELIS environment
@@ -20,6 +20,12 @@ timestamp: 2026-12-06T14:51:41-05:00
 | RIKEN FLATS, 1984 | RIKEN pursued symbolic formula manipulation, including the possibility of running REDUCE with hashing-based HLisp. The machine paired a computational back end with a service processor for I/O and maintenance. | A distinct symbolic-mathematics lead. Recovering its software would support comparison with the museum's Macsyma work. [FLATS record](https://museum.ipsj.or.jp/en/computer/other/0005.html) |
 | Fujitsu FACOM α, announced 1984 | Fujitsu developed its research machine in 1982 and commercialized it in 1985. A steelworks blast-furnace diagnostic expert system is a documented application. | The Japanese account gives July 1984 for the announcement. The English page prints 1974 in that parenthesis. [Japanese account](https://museum.ipsj.or.jp/computer/other/0006.html) · [English account](https://museum.ipsj.or.jp/en/computer/other/0006.html) |
 | NEC LIME | JAL and NEC announced operational monthly flight-crew scheduling in February 1990, for a workforce of 2,200. LIME used 40-bit words with eight bits for type. | A named production application and customer. The account establishes deployment, while implementation media still need identification. [LIME record](https://museum.ipsj.or.jp/en/computer/other/0008.html) |
+
+## Aoyama ALPS/I used an 8080 and a separate Lisp memory
+
+Masayuki Ida and Koutaro Mano describe **ALPS/I** (*Aoyama List Processing System/I*) as an Intel 8080 coupled to a 64K-word memory with 36-bit words. The Lisp interpreter occupied 11 KB of PROM with 8 KB of processor-side working RAM. A dedicated address-conversion and transfer interface, invoked through one-byte pseudo-I/O instructions, gave the processor access to the larger Lisp store. The authors report roughly 100 built-in functions and a 56K-word free area. Matching that interface and recovering the interpreter PROM are separate requirements for an emulator. An ordinary 8080 emulator supplies only the processor portion. [Ida and Mano, March 1979, pp. 113–121](https://ipsj.ixsq.nii.ac.jp/records/16387)
+
+Kurokawa’s survey lists ALPS/I as working from 1977 and reports discussion of a revision. Aoyama’s own catalog identifies a separate 1981 design paper on **ALPS/II** by M. Sato, M. Ida and K. Mano, published in *Aoyama Computer Science* 9(2), pp. 17–49. The catalog establishes a successor design. We have yet to identify a runnable ALPS/II image. [1979 status table](https://ijcai.org/proceedings/1979/0112.pdf) · [ALPS/II catalog entry](https://opac.agulin.aoyama.ac.jp/iwjs0011opc/TF01313046)
 
 ## Kobe FAST-LISP and the Takeuchi benchmark
 
