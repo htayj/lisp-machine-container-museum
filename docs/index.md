@@ -374,6 +374,7 @@ machine-readable metadata layer while retaining ordinary Markdown as the source.
 - [D32 — Genera Graphic Editor and structured drawing reimplementation specification](genera-graphic-editor-and-structured-drawing-reimplementation-specification.md)
 - [D33 — Color systems and Color Editor reimplementation specification](color-systems-and-color-editor-reimplementation-specification.md)
 - [D34 — Images, drawing primitives, and visual-asset substrates](images-drawing-primitives-and-visual-asset-substrates-reimplementation-specification.md)
+- [D35 — Hardcopy, Press, printing, and plot output reimplementation specification](hardcopy-press-printing-and-plot-output-reimplementation-specification.md)
 - [D36 — Concordia 444 structured documentation and book design](concordia-reimplementation-specification.md)
 - [D37 — Symbolics C, FORTRAN, and Pascal environments reimplementation specification](symbolics-c-fortran-and-pascal-environments-reimplementation-specification.md)
 - [D38 — Compiler Tools, grammars, lexers, and the Syntax Editor](compiler-tools-grammars-lexers-and-syntax-editor-reimplementation-specification.md)

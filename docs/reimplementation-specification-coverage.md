@@ -3,7 +3,7 @@ type: Coverage Index
 title: Reimplementation specification coverage
 description: The finite D01-D60 worklist for release-bounded, implementation-ready specifications of the CADR, LM-3, and Genera software areas documented by this museum.
 tags: [lisp-machine, mit-cadr, lm-3, genera, reimplementation, specification, coverage]
-timestamp: 2026-12-06T08:35:42-05:00
+timestamp: 2026-12-06T08:35:46-05:00
 ---
 
 # Reimplementation specification coverage
@@ -94,7 +94,7 @@ profiles without treating those implementation milestones as application dossier
 | D32 | Genera Graphic Editor and structured drawing | Specified | [Genera Graphic Editor and structured drawing](genera-graphic-editor-and-structured-drawing-reimplementation-specification.md) |
 | D33 | Color systems and Color Editor | Partial | [Color systems and Color Editor](color-systems-and-color-editor-reimplementation-specification.md) |
 | D34 | Images, drawing primitives, and visual-asset substrates | Partial | [Images, drawing primitives, and visual-asset substrates](images-drawing-primitives-and-visual-asset-substrates-reimplementation-specification.md) |
-| D35 | Hardcopy, Press, printing, and plot output | Planned | — |
+| D35 | Hardcopy, Press, printing, and plot output | Specified | [Hardcopy, Press, printing, and plot output](hardcopy-press-printing-and-plot-output-reimplementation-specification.md) |
 | D36 | Concordia, structured documentation, and book design | Specified | [Concordia, structured documentation, and book design](concordia-reimplementation-specification.md) |
 | D37 | Symbolics C, FORTRAN, and Pascal environments | Partial | [Symbolics C, FORTRAN, and Pascal environments](symbolics-c-fortran-and-pascal-environments-reimplementation-specification.md) |
 | D38 | Compiler Tools, grammars, lexers, and Syntax Editor | Partial | [Compiler Tools, grammars, lexers, and Syntax Editor](compiler-tools-grammars-lexers-and-syntax-editor-reimplementation-specification.md) |

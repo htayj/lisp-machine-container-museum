@@ -1560,3 +1560,7 @@ The empty run history appears above the six command choices and first-run prompt
 - [D36 — Concordia 444 structured documentation and book design](../../concordia-reimplementation-specification.md) uses [Concordia with an empty editing buffer, Editor commands and Collected Record Names](concordia-authoring-frame.png) as a runtime witness.
 
 - [D38 — Compiler Tools, grammars, lexers, and the Syntax Editor](../../compiler-tools-grammars-lexers-and-syntax-editor-reimplementation-specification.md) uses [Genera Listener calling the compiled C function museum_answer and returning the tagged list containing 42](symbolics-c-result.png) as a runtime witness.
+
+- [D35 — Hardcopy, Press, printing, and plot output reimplementation specification](../../hardcopy-press-printing-and-plot-output-reimplementation-specification.md) uses [Hardcopy File form with a blank printer field and six explicit format choices](hardcopy-file-options.png) as a runtime witness.
+
+- [D35 — Hardcopy, Press, printing, and plot output reimplementation specification](../../hardcopy-press-printing-and-plot-output-reimplementation-specification.md) uses [Screen hardcopy form with source, cursor inclusion, destination, announcement and shutter choices](screen-hardcopy-options.png) as a runtime witness.
