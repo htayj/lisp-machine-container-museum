@@ -3,7 +3,7 @@ type: Museum Guide
 title: Lisp runtime, compiler, and development environment
 description: A source-, manual-, and runtime-grounded comparison of the MIT CADR and Symbolics Genera Lisp substrates, compiler pipelines, language contexts, storage systems, processes, and development commands.
 tags: [lisp-machine, mit-cadr, lm-3, genera, compiler, runtime, common-lisp, zetalisp]
-timestamp: 2026-12-06T15:19:20-05:00
+timestamp: 2026-12-06T15:37:32-05:00
 ---
 
 # Lisp runtime, compiler, and development environment
@@ -45,7 +45,7 @@ operator. Separate dossiers cover the [listeners](mit-cadr/lisp-listener.md),
 | --- | --- | --- | --- |
 | MIT System 46 | Public source at Git revision `8e978d7d1704096a63edd4386a3b8326a2e584af` and the third-edition Lisp Machine Manual | No compatible System 46 load band is configured in this museum | Public release; source links are pinned |
 | LM-3 System 303 | Maintained public source at Fossil check-in `4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91`, tag `system-303` | Fresh `System 303-0` run with a synthetic definition, compilation, macroexpansion, execution, disassembly, and cleanup | Publicly inspectable source; this page does not infer the System 46 license applies to later LMI material |
-| Symbolics Genera 8.5 / Open Genera 2.0 | Licensed local release source, public manuals, installed command behavior, and a fresh isolated VLM run | Synthetic definition, compilation, execution, macroexpansion, disassembly, Lisp-context display, and GC-status display | Licensed media and source remain untracked; only original analysis, evidence metadata, and separately reviewed screenshots are published |
+| Symbolics Genera 8.5 / Open Genera 2.0 | Licensed local release source, public manuals, installed command behavior, and a fresh isolated VLM run | Synthetic definition, compilation, execution, macroexpansion, disassembly, Lisp-context and GC-status display, stock file compilation and load, retained warnings and debugger abort | Licensed media and source remain untracked; only original analysis, evidence metadata, and separately reviewed screenshots are published |
 
 The Genera source observations below describe interfaces and architecture in
 original words. They do not reproduce proprietary source or installed Help. Raw
@@ -407,7 +407,7 @@ Fortran. Before invoking one, it looks up the named package and compiler functio
 If either is absent, it reports that it does not know how to compile that type yet.
 Therefore a compiler label in command completion establishes a dispatch hook, not
 that the optional language product is loaded or licensed in the current world.
-This source-only guard is easy to miss in a menu or handbook inventory.
+The stock file run below exercised the guard with a synthetic C pathname.
 
 ### Editor integration
 
@@ -529,6 +529,213 @@ encountered the known bounded VLM mutex stall. It records
 Xvfb process remained, the private world was unchanged, no Save World was invoked,
 and unsaved Lisp state was discarded.
 
+### Stock G85 file compilation, warnings, and loading
+
+On 2026-12-06, the stock Genera 8.5 Listener compiled synthetic Common Lisp to
+Ivory VBIN on the private writable export. With `:Load Yes`, it loaded the first
+binary before starting the second compile. Both warning commands accepted
+`No File` and reported the same retained file warnings as `All`.
+
+The harness session was `d22-stock-files-20261206`, generation 1. It started a
+fresh stock world with `--application-media`, a private copy of the prepared
+media, and a fresh `/work` export. The NFSv2 peer exposed the release
+read-only and the session's own `/work` read/write. The guest had no external
+or default route. Bubblewrap isolates users, mounts, PID, IPC, hostname and
+network. It exposes a read-only Guix store, exact read-only helpers and X
+socket, and a writable private runtime. MIT-SHM was disabled and verified absent,
+both X relay substitutions were observed, and the RFC 868 responder exited 0
+with validated request/reply evidence. The main client was
+`Genera on DIS-LOCAL-HOST` (4194310), 1200 × 900 at (72,55). Guix revision
+`230aa373f315f247852ee07dff34146e9b480aec` supplied Python 3.11.14, Xvfb
+21.1.21, Bubblewrap 0.11.0, GCC 15.2.0, ImageMagick 6.9.13-5 and xdotool
+3.20211022.1. [Genera harness and application media](genera/genera-computer-use-harness.md)
+
+Log in from the Dynamic Lisp Listener with
+`(zl:login "LISP-MACHINE" :host "DIS-EMB-HOST" :load-init-file nil)`, disable
+More processing with `(setq tv:more-processing-global-enable nil)`, and define
+`(defvar *d22-events* nil)` in CL-USER. Use these LF-terminated sources as
+`d22-a.lisp` and `d22-b.lisp` under `DIS-EMB-HOST:/work/`.
+
+```lisp
+(in-package :cl-user)
+(eval-when (:compile-toplevel) (push :a-compile *d22-events*))
+(eval-when (:load-toplevel) (push :a-load *d22-events*))
+(defun d22-a (x) (+ x 22))
+(defun d22-warning-a (x) (d22-missing-a x))
+```
+
+```lisp
+(in-package :cl-user)
+(eval-when (:compile-toplevel) (push (list :b-compile (fboundp 'd22-a)) *d22-events*))
+(eval-when (:load-toplevel) (push :b-load *d22-events*))
+(defun d22-b (x) (+ x 23))
+(defun d22-warning-b (x) (d22-missing-b x))
+```
+
+1. Submit `Compile File DIS-EMB-HOST:/work/d22-a.lisp` at the typed command prompt.
+   This created `d22-a.vbin`, recorded `(:A-COMPILE)`, left `D22-A` unbound
+   in the function namespace, and reported the undefined reference. The compiler
+   reported Common Lisp and decimal defaults for the source without attributes.
+2. Run `Show Compiler Warnings` once each with `All` and `No File`. Both
+   displayed A's warning. Run
+   `Save Compiler Warnings DIS-EMB-HOST:/work/d22-all.cwarns All` and
+   `Save Compiler Warnings DIS-EMB-HOST:/work/d22-nofile.cwarns No File`.
+   The saved reports matched byte for byte.
+3. Clear `*D22-EVENTS*` and submit
+   `Compile File DIS-EMB-HOST:/work/d22-*.lisp :Load Yes :Silently No`.
+   With the first VBIN already present, Genera stopped at a write-protected
+   file prompt for the attempted new version. Resume on its offered proceed
+   choice preserved the original as `d22-a.vbin.~1~` and let the batch finish.
+   The chronological trace was `(:A-COMPILE :A-LOAD (:B-COMPILE T) :B-LOAD)`.
+   The calls `(d22-a 1)` and `(d22-b 1)` returned 23 and 24, and
+   `COMPILED-FUNCTION-P` returned T for A.
+4. Save both warning selections again to `d22-both.cwarns` and
+   `d22-both-nofile.cwarns`. Both files had 302 bytes and listed B before
+   A, with each function's distinct undefined callee. A typed B pathname
+   ending in `.lisp` displayed no warning with Show and wrote a zero-byte
+   file with Save. Passing the actual B pathname object from
+   `COMPILER::COMPILER-WARNINGS-HISTORY` as a singleton list to
+   `CP:EXECUTE-COMMAND` for Save wrote just B's 151-byte report. The inspected
+   warning printer uses translated pathname identity for single-file lookup, and
+   substitutes the entire warning history when given NIL. The release source
+   contains a comment flagging a Command Processor problem with `No File`.
+   The live typed path here accepted it and matched `All`.
+5. Run `Show Compiled Code d22-a`. It displayed octal PCs 0, 2, 3 and 4
+   with `ENTRY`, `FIXUP-TOS`, `ADD 22` and `RETURN-SINGLE-STACK`.
+   `SI::FUNCTION-SOURCE-LOCATORS` on the loaded function returned NIL.
+   Later, `Edit Definition d22-a` opened the 213-character Lisp source in
+   Zmacs. Space dismissed the read/typeout overlay and the view began at
+   `(defun d22-a ...)`. Definition-to-file navigation worked in this case
+   with no per-PC locator entries on the compiled object.
+
+For the failure batch, use the following three files in order as
+`failure/01-good.lisp`, `failure/02-bad.lisp` and `failure/03-tail.lisp`.
+
+```lisp
+(in-package :cl-user)
+(eval-when (:compile-toplevel) (push :good-compile *d22-events*))
+(eval-when (:load-toplevel) (push :good-load *d22-events*))
+(defun d22-good () :loaded)
+```
+
+```lisp
+(in-package :cl-user)
+(eval-when (:compile-toplevel)
+  (push (list :bad-compile (d22-good)) *d22-events*)
+  (error "D22 intentional second-file compile error"))
+(defun d22-bad () :unexpected)
+```
+
+```lisp
+(in-package :cl-user)
+(eval-when (:compile-toplevel) (push :tail-compile *d22-events*))
+(defun d22-tail () :tail)
+```
+
+1. Clear the event list and submit
+   `Compile File DIS-EMB-HOST:/work/failure/*.lisp :Load Yes`. The first
+   binary loaded and the second file entered the Debugger. The host export
+   contained a zero-byte `02-bad.vbin` while the Debugger was active. Submit
+   the Debugger command `:Abort` to return to Lisp top level. The event trace
+   was `(:GOOD-COMPILE :GOOD-LOAD (:BAD-COMPILE :LOADED))`.
+   `D22-GOOD` still returned `:LOADED`; neither `D22-BAD` nor `D22-TAIL`
+   had a function binding. The first VBIN remained, the empty second output
+   disappeared, and there was no third output. The second file's compile-time
+   mutation survived the abort.
+2. Compile `d22-fail.c`, containing `int d22_unavailable(void) { return 22; }`
+   followed by LF, with `:Load Yes` on the same stock world. `C-SYS` was
+   absent and the command returned to the Listener
+   with an unavailable-compiler diagnostic naming `USE-CANONICAL-TYPE`.
+   The private export gained no C binary.
+3. Compile `failure/03-tail.lisp` with `:Query Yes :Load Yes` and answer N
+   at the compile prompt. The event log did not advance and no VBIN appeared.
+   Then compile it with `:Binary File DIS-EMB-HOST:/work/d22-ask.vbin :Load Ask`.
+   The load prompt named that explicit output. Answer N. The compile tag and
+   VBIN were present, and the function binding was absent. A separate
+   `(load "DIS-EMB-HOST:/work/d22-ask.vbin")` installed it and
+   `(d22-tail)` returned `:TAIL`.
+
+The batch replay uses the typed wildcard path. Literal comma-separated pathname
+entry in the Listener fell into input correction during this run. The separate
+warning-key control used a programmatically supplied list with the resident
+path object. These probes leave the literal multi-path parser and positive
+per-PC map cases open.
+
+#### File compiler session artifacts
+
+The private media receipt `.media-identity.json` has SHA-256
+`f4b0c9ed757af359128430869ad8cdf82402e242a4f44ea25c535d2ad0b3fa59`.
+The RFC 868 request/reply evidence has SHA-256
+`44c2f032c8e9b5d55d401e63589099d0574a85be984d582e48e4d394abfc27c5`.
+The private runtime identities below were checked at execution.
+
+| Runtime input | SHA-256 |
+| --- | --- |
+| Purchased archive (206,213,430 bytes) | `89fb3e76b91d612834f565834dea950b603acf8f9dbacacdd0b1c3c284a2d36e` |
+| Base and private VLOD | `a8ee5e86cc7e322f7385af3e0cd579d7650d4dcfc3ce328acbf8b25515dd0672` |
+| Debugger | `2db918cfe8f35f52c7ff4b7695b0ecd3bb85e41a3327ea5a94874edf05edb54a` |
+| Stock VLM | `9f5e18d5770f973879716182b6856ef5a8ee9d3b2bb907476ea0cf35986aa4c7` |
+| ifconfig preload | `f45f45461622975996ab41138f64bb84a4b17c51fba0dbb649208914898c26b7` |
+| X compatibility preload | `acd71dbcb948f05b7fd2730b2b4706c08f16f46d792bd9aa6aa64370e855e4b1` |
+| RFC 868 responder | `cc3a2274149c5593b52e6608d732d4048518c766134df5e0f018746ad5cf98bb` |
+| VLM configuration | `5ce6509f5adf2cf2d054d34eb4ba777ce462285b8cd9b01bc071bf819139e086` |
+
+| Private fixture or output under `/work` | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `d22-a.lisp` | 213 | `f417205979edd5dd202f6de88715f8d7c9c73d5c14f3205b3c7455e6f9f6716c` |
+| `d22-a.vbin` | 662 | `62142ec90c4d2fdd97da15845ec42c7d1bea5303cc238c80812bdf511d6d0d82` |
+| `d22-a.vbin.~1~` | 662 | `0f79bfc9560a2a0d7bd128da73bdb08cffb29f13d068f387b16ebfec7d3d6884` |
+| `d22-all.cwarns` and `d22-nofile.cwarns` (each) | 151 | `e95a15304641f1c60ec9480f4a9df589079d4a356812bb6d7719d84635cac0c9` |
+| `d22-ask.vbin` | 596 | `5fe4eebebc90f9625fa0ea1a3f7fb44654b002a1cb9f84e3cc8213f51728293f` |
+| `d22-b.lisp` | 237 | `f2800a22d55dd5902ba9e9bfcbfba9f44160c7f2e350de4f9faa3f1cc2b8b057` |
+| `d22-b.vbin` | 662 | `b1f977b55222add590e1c02a2e41a21aebafb7d1d4db01dbee82766d71f2a467` |
+| `d22-both.cwarns` and `d22-both-nofile.cwarns` (each) | 302 | `d39ded104151ad6406151a433b13ec20d724bc87388e0b3dc617752e5de6a017` |
+| `d22-fail.c` | 41 | `22e84de1656f09b607ad659acd6cae91db4aa905b32f9968c81a0499e703cb1a` |
+| `d22-key-b.cwarns` | 151 | `6feed3e18f4a0ecfa93fc2f5b308bf296f186ba4f3a0a9cbabf60306c938f0e4` |
+| `d22-only-b.cwarns` | 0 | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+| `failure/01-good.lisp` | 176 | `459f76d1c7f3f45a6bc08fa4bcdafa4ae626cf3e58ea9f4ad3f9fe76dea8dbc3` |
+| `failure/01-good.vbin` | 554 | `fea9f84920ce2dc0a57bb723628e56484bf18eaa882787eb0512595686c608f4` |
+| `failure/02-bad.lisp` | 192 | `576bfa5e2069dc1d85d53205999aed6026c59d9bde69ba39492fb332e4a67a78` |
+| `failure/03-tail.lisp` | 114 | `6a26e1d354099c313f3c116d657174748e855cad166e621186b5abbf2fcb910e` |
+
+These representative 1200 × 900 captures and their sidecars stay in the
+private session pending image-specific publication review.
+
+| Capture | PNG SHA-256 | Pixel SHA-256 |
+| --- | --- | --- |
+| `0003-default-no-load.png` | `77667c463e1bfbcc663f62b33720b77853a26461b28a221123a1690ad6ee9b08` | `d9b5d51a146444049a3860b193297f048a7b908f9969cd7cbc5e2c4779f09df7` |
+| `0009-save-no-file.png` | `14d4414a30ae4c47b625c90048c5b8ee00ff19cf49c173de14c9d091508c0399` | `70956504a91d5707b5a45fb7cce5804f2addebbfc8f5177aff651d638150438f` |
+| `0010-wildcard-load.png` | `404aaaf6d6c048d9b2759b217578c3c24ea868a6ca07a116a172ca364a613db6` | `d9d60c6fa5d4b2b69b06250cd4f5c85513dac8e832f2c13d6e5fd8a9c84ea069` |
+| `0011-wildcard-result.png` | `192fec5ba753a101f602c4898800118675abffdd07e701f54125234120bfd90a` | `4ddf3139b89409f55726f34f06d65211a9f755da9e4555ad48bd6329cfb523c4` |
+| `0012-save-selectors.png` | `b8f574096f5991bed7d0b07f8f4d3eb25e3cf3f72cc3640030fe2cf2a6e1d462` | `58a32e4299576f57f541d0e37cd33a1b2317651ff9d66f940105dd61caa782ac` |
+| `0013-warning-keys.png` | `ce3031d6419fd7b82f7beb61161306e02b380ce2a03b2408fdb4df2cd5a9cb65` | `3b3d45815fee215c3f0c32f8067e2ec47a0a230f5df130680cf6bc50e8d53513` |
+| `0014-pc-locators.png` | `e82b816846568ce4292cbf3539f30ad0744f14e82615045136ae2206be819e2c` | `a948902f042b505a7e2c1de3d69ddda77c626f514c2f0c8cd38e3474018db5fe` |
+| `0015-second-file-error.png` | `bf8f2a676da737160798f4b8fd451f2dbfa9b4df1b39b0e48fad0e01dc8de57a` | `aa5a61a92e48daec88fb3802daa543890afead382392b95174766e3f24ae9ea8` |
+| `0021-failure-state.png` | `f376639492f36bcd983ebbb450a8918c971af67c92cd36b2092f6f3d83aed981` | `441eeda25830dedc7a3d6a6f4592c46dd61098e209d594cb6c55c374bdfe26e6` |
+| `0022-stock-missing-c.png` | `53a138eb43a8d13e0646e6b0ba615e51b3927836351930402767690404130583` | `549c3c15797b7404d135b4485b5087476363dc554eafc79bedc4208d13ad6d22` |
+| `0024-query-declined.png` | `ab1964578efbe41ac4f2dffd513b94f5a5baa96e4d05fdf38b35e13e7dc8b4af` | `912fe16f3f6ba2c7f9c337745b65855ab54264c40c340cdb4870a1f8f1838781` |
+| `0025-ask-before-load.png` | `3f426505dd5e0997fac629b4af7566b8432bb913032457734484003ce83315d0` | `4aacdae595d2a1c700952315b0c03db58052229bfe212f3d4b9771cf8fe904cf` |
+| `0026-ask-declined.png` | `c47edc2e28023debfeaf1164b4bd95282f71e84ce87bb936a45c857b78c2ecab` | `ca4eb1c760e219e2e98bee636ab9f4cc918bc54d49a7fecd0768485c9fbab714` |
+| `0027-explicit-load.png` | `7b50d467b4980652a3d649ba8051f7687f6d352cbfc6bcbf04a9749fcd08744a` | `2064e1475de83494ada905b958a639a8cfbb149eee77dda652271c9831dbfe93` |
+| `0028-exact-warning-key.png` | `c37234ff5e9b3d167d642b23ae1e5106f08e5ef8170d0636e5bb91587d93e9ba` | `9e1c6c66cf25dc5989a8b543c6d2384ac385a31c217a2c2463dc9e4813a997a2` |
+| `0031-editor-source.png` | `6a265c259a04b31dd98f2ea8511986b8df38708ee3ed56ecd2c31cfda729b80d` | `9f338f7c051d0d168380962573d315c2671fa286e2d805c83e718588578dd572` |
+
+The generation action log has 104 intent and outcome records (54,739 bytes,
+SHA-256 `2ca0e9d54c0f03646c080cfa9ce3cb5123f2bea72f70d73b3360f445ba34d05d`).
+The final generation run record has 25,543 bytes and SHA-256
+`acb983fb842223fd90673fef473f65229e36126387cb00659d719da8baa6435b`.
+The session ran 15:28:40–15:33:34 EST. After signalling the VLM, the harness
+observed the shutdown prompt, sent `yes`, observed confirmation acceptance,
+and recorded cleanup progress. It then forced termination after the confirmed
+stall. The launcher exited 137 and Xvfb exited 0. The record has
+`forced_stop=true`, `forced_after_confirmed_shutdown_stall=true`,
+`orderly_vlm_host_shutdown=false`, and `state_may_be_incomplete=true`.
+The launcher, supervisor, VLM and Xvfb were all gone at the final status check,
+and the VLM slot was released. Base and private VLOD hashes matched the start
+hash after shutdown. The harness invoked neither Save World nor a host process
+checkpoint. Its guest Save World and guest checkpoint fields remain unknown.
+The separately exported binaries and warning files survived shutdown.
+
 ### Raw capture provenance and selection
 
 | System | Raw capture | Captured (EDT) | Bytes | PNG SHA-256 | Pixel SHA-256 | Action prefix |
@@ -537,7 +744,7 @@ and unsaved Lisp state was discarded.
 | Genera | `0003-compiler-runtime.png` | 2026-07-18 07:50:15 | 11,335 | `9513c57e3828fcbe9e0eb462a3a23028ee21839cc2b5647edf3fe0163a8e9c54` | `f7efa4b4db72adda7163413544242adb718e6e50c68fff3d4565cc85b06ea9d4` | 10 records; `3ba56222116e9f22d9f09ac1e171c45c423e27022aa44e2bb5c265ad02ad4a1e` |
 | Genera | `0004-lisp-context-gc.png` | 2026-07-18 07:51:12 | 10,115 | `71082f97ab314ad7787fda0eefc561b4fe614d4c5e6a8f3675a92b4bd2df2cd8` | `13018bbd28f52df8a46c4ab16b069c7bbf53f2105139f6164576668d0fbaaa98` | 14 records; `06350866c7bc152656bba6561de4bc422983924c87d621dfb39c26449681f667` |
 
-The three selected PNGs passed image- and use-specific review under the museum's
+The three July PNGs selected above passed image- and use-specific review under the museum's
 [screenshot publication policy](screenshot-publication-rights-review.md). They are
 the minimum cross-system compiler comparison plus one read-only runtime-status
 screen. None contains source, manual prose, private user data, credentials, mail,
@@ -565,9 +772,6 @@ other screenshot.
 
 ### Source-only findings not evident from a command list
 
-- `Compile File` advertises five compiler labels through dispatch registrations,
-  but invocation still checks for the relevant package and function; label presence
-  does not prove product availability.
 - `Show Compiled Code` can preserve the exact old compiled object presented by a
   stack frame even after its function name has been redefined.
 - `Show Expanded Lisp Code` distinguishes root/all-level traversal, repeated
@@ -581,7 +785,7 @@ other screenshot.
 - A compatible System 46 load band is needed for direct release-specific reader,
   compiler, and disassembler observations.
 - On System 303-0, a 107-byte Lisp source compiled to an ordinary 538-byte QFASL. The paired REL attempt failed before producing a matching file. A separate TFrame run compiled 21 QFASLs and loaded all 21 on a fresh boot. Pathname defaults, phase-specific side effects, warning retention and abort/close behavior still need a recording fixture. [Scratch compiler input and output](compiled-objects-qfasl-relocation-and-unfasl.md#a-complete-ship-inspection-through-the-local-file-bridge) · [Native compile and cold reload](tape-systems-and-tape-utility-frame.md#compiling-tframe-on-system-303-0)
-- Genera's private file host has supported native C, FORTRAN and Pascal compilation, loading and execution on synthetic source. Those runs invoked the language compiler entry points. The Lisp Command Processor path still needs a test covering saved warnings, source locators and editor navigation. [Three file compiler runs](symbolics-c-fortran-and-pascal-environments.md)
+- In stock G85 the Lisp file workflow, warning selectors, second-file abort and definition navigation are measured. Positive per-PC locator mapping with an enabled producer and reliable literal multi-path entry still need independent probes. [Stock G85 file run](#stock-g85-file-compilation-warnings-and-loading)
 - `Show Expanded Lisp Code` should be repeated using verified Command Processor
   keyword selection gestures to compare each option against direct `MACROEXPAND-1`.
 - Which Command Processor dispatch labels reach those three compilers in each loaded product profile?
