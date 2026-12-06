@@ -3,7 +3,7 @@ type: Rights Review
 title: Publishing runtime screenshots for museum documentation
 description: Capture-specific U.S. copyright review and publication policy for CADR and Genera runtime screenshots used as historical evidence.
 tags: [screenshots, copyright, fair-use, preservation, cadr, genera]
-timestamp: 2026-12-06T08:56:52-05:00
+timestamp: 2026-12-06T08:57:41-05:00
 ---
 
 # Publishing runtime screenshots for museum documentation
@@ -1043,3 +1043,5 @@ These specifications reuse individually reviewed runtime stills for comparison w
 - [D55 — Spacewar reimplementation specification](spacewar-reimplementation-specification.md) uses the [reviewed still](assets/mit-cadr-screenshots/spacewar-game.png). Its observable evidence is described by the specification: Two distinct ship silhouettes occupy opposite parts of the System 303 Spacewar window with the SHIP sun between them after the start gate.
 
 - [D52 — Ivory, the FEP, and Open Genera VLM implementation layers](ivory-fep-and-open-genera-vlm-implementation-layers-reimplementation-specification.md) uses the [reviewed still](assets/genera-screenshots/vlm-halt-pause.png). Its observable evidence is described by the specification: Listener echoes Logout No, Shutdown No, Query No and Delay None, then directs the operator to the VLM Debugger Start command.
+
+- [D54 — LEXIPHAGE word-eater reimplementation specification](lexiphage-reimplementation-specification.md) uses the [reviewed still](assets/genera-screenshots/lexiphage-eating-museum.png). Its observable evidence is described by the specification: Open triangular jaw crossing the E of MUSEUM, with the first three letters erased and UM still visible.

@@ -1627,3 +1627,5 @@ The harness sent a response to the shutdown prompt and observed cleanup progress
 - [D47 — RPC, embedding, UX, and Macintosh integration reimplementation specification](../../rpc-embedding-ux-and-macintosh-integration-reimplementation-specification.md) uses [The Open Genera Listener rejects Keyboard Control because the console keyboard is unrecognized](keyboard-control-console-check.png) as a runtime witness.
 
 - [D52 — Ivory, the FEP, and Open Genera VLM implementation layers](../../ivory-fep-and-open-genera-vlm-implementation-layers-reimplementation-specification.md) uses [Listener echoes Logout No, Shutdown No, Query No and Delay None, then directs the operator to the VLM Debugger Start command](vlm-halt-pause.png) as a runtime witness.
+
+- [D54 — LEXIPHAGE word-eater reimplementation specification](../../lexiphage-reimplementation-specification.md) uses [Open triangular jaw crossing the E of MUSEUM, with the first three letters erased and UM still visible](lexiphage-eating-museum.png) as a runtime witness.

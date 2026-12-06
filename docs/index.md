@@ -393,6 +393,7 @@ machine-readable metadata layer while retaining ordinary Markdown as the source.
 - [D51 — CADR diagnostics, checkout, and hardware tools reimplementation specification](cadr-diagnostics-checkout-and-hardware-tools-reimplementation-specification.md)
 - [D52 — Ivory, the FEP, and Open Genera VLM implementation layers](ivory-fep-and-open-genera-vlm-implementation-layers-reimplementation-specification.md)
 - [D53 — MUNCH and Munching Squares](munch-and-munching-squares-reimplementation-specification.md)
+- [D54 — LEXIPHAGE word-eater reimplementation specification](lexiphage-reimplementation-specification.md)
 - [D55 — Spacewar reimplementation specification](spacewar-reimplementation-specification.md)
 - [D56 — Doctor conversational program reimplementation specification](doctor-conversational-program-reimplementation-specification.md)
 - [D57 — CADR HACKS, display, sound, and novelty suite reimplementation specification](cadr-hacks-display-sound-and-novelty-suite-reimplementation-specification.md)
