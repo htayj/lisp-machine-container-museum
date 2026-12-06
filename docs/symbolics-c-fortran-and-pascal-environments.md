@@ -3,7 +3,7 @@ type: Historical Article
 title: Symbolics C, FORTRAN, and Pascal environments
 description: An evidence-bounded guide to the three Genera language products, including their compiler architecture, Zmacs interfaces, commands, interoperation with Lisp, limits, and preservation status.
 tags: [genera, symbolics-c, fortran, pascal, compiler, zmacs, debugger, preservation]
-timestamp: 2026-12-06T07:12:19-05:00
+timestamp: 2026-12-06T07:41:06-05:00
 ---
 
 # Symbolics C, FORTRAN, and Pascal environments
@@ -51,7 +51,11 @@ Evaluate these Listener forms individually, waiting for the command prompt after
 ```
 
 The loaded C function returned 42 to Lisp. Private session `roadmap-apps`, generation 18, capture `0066-step`
-records the result (PNG SHA-256 `0232d9a30d12d9428f292a15a7a07b1cae8682e258309ac969eee80769fff056`). Raw images await publication review.
+records the result (PNG SHA-256 `0232d9a30d12d9428f292a15a7a07b1cae8682e258309ac969eee80769fff056`).
+
+![The Listener calls the compiled C function in C-USER and receives 42](assets/genera-screenshots/symbolics-c-result.png)
+
+*Runtime observation. The Listener calls the compiled C function in C-USER and receives 42.*
 
 ## Running FORTRAN 434 on stock 8.5
 
@@ -77,7 +81,11 @@ Evaluate these Listener forms individually, waiting for the command prompt after
 ```
 
 The loaded FORTRAN integer function returned 42 to Lisp. Private session `roadmap-apps`, generation 18, capture `0070-step`
-records the result (PNG SHA-256 `ad3d287ad1984b23d0000acc088c3060f9e7fc5f0b8c24a3d76899efd41032c0`). Raw images await publication review.
+records the result (PNG SHA-256 `ad3d287ad1984b23d0000acc088c3060f9e7fc5f0b8c24a3d76899efd41032c0`).
+
+![The compiled FORTRAN function MUSEUM42 returns 42 through the FTN-USER package](assets/genera-screenshots/symbolics-fortran-result.png)
+
+*Runtime observation. The compiled FORTRAN function MUSEUM42 returns 42 through the FTN-USER package.*
 
 ## Running Pascal 433 on stock 8.5
 
@@ -104,7 +112,11 @@ Evaluate these Listener forms individually, waiting for the command prompt after
 ```
 
 The Pascal program printed 42 and PASCAL:EXECUTE returned NIL. Private session `roadmap-apps`, generation 18, capture `0074-step`
-records the result (PNG SHA-256 `005295f7f6001004dda03bcd9ed641b18d95261c2a0bdb5f979fb34ce1f05287`). Raw images await publication review.
+records the result (PNG SHA-256 `005295f7f6001004dda03bcd9ed641b18d95261c2a0bdb5f979fb34ce1f05287`).
+
+![PASCAL:EXECUTE runs MUSEUM42](assets/genera-screenshots/symbolics-pascal-result.png)
+
+*Runtime observation. PASCAL:EXECUTE runs MUSEUM42. The program prints 42 and the executor returns NIL.*
 
 ## Evidence and release boundary
 
@@ -794,12 +806,7 @@ used ASSQ in CL-USER, where it was undefined, and entered the debugger. It
 produced no valid evidence about mode registration. The session then returned
 to the listener and shut down.
 
-No screenshot is published with this article. The original base-world probe showed package absence. The private media runs below cover compilation and execution. Publishing that generic screen would add no evidence
-beyond the reproducible expression and would not satisfy the purpose of a
-product screenshot. Raw captures and sidecars remain in the ignored session
-tree. A representative editor/listener/debugger capture remains to be verified; any selected image
-must then pass the image-specific
-[screenshot publication rights review](screenshot-publication-rights-review.md).
+The package-absence probe remains private. The three execution results above come from the later media-enabled run.
 
 ### Runtime provenance
 

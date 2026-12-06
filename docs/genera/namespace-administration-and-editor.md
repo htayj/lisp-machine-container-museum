@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: Namespace administration and the Namespace Editor in Genera
 description: A source-, Help-, and runtime-grounded dossier on Genera 8.5 login identity, Namespace database files, object classes, editor commands, keybindings, CP administration commands, and safety boundaries.
 tags: [genera, namespace, site-administration, namespace-editor, login, source-code, preservation]
-timestamp: 2026-12-06T07:35:25-05:00
+timestamp: 2026-12-06T07:41:06-05:00
 ---
 
 # Namespace administration and the Namespace Editor in Genera
@@ -177,9 +177,13 @@ The distributed fixture was independently exercised on the CLIM increment in
 `roadmap-clim-apps` generation 6. Capture `0042-fixture-users` shows CURATOR's
 initial personal name `"Original"`, host EXHIBIT and `:PRIMARY` at the Listener.
 Stock captures `0112-step` and `0114-step` record the edit and restart lookup.
-These captures remain private pending image review. All three runs ended with
+All three runs ended with
 forced host cleanup. Persistence here comes from the private NFS database.
 Secondary replication and peer chat remain open. [Zmail](zmail.md#private-smtp-delivery-and-reply) records the separate private SMTP test.
+
+![The Namespace Editor confirms that the primary saved CURATOR in MUSEUM](../assets/genera-screenshots/namespace-curator-save.png)
+
+*Runtime observation. The Namespace Editor confirms that the primary saved CURATOR in MUSEUM. The separate cold-boot lookup verifies persistence.*
 
 ## Namespace Editor frame and entry points
 

@@ -3,7 +3,7 @@ type: Historical Article
 title: Macsyma 421 on Lisp machines
 description: An evidence-bounded guide to the Symbolics Macsyma 421 symbolic mathematics environment, its architecture, user interface, mathematical facilities, editors, help system, and earlier MIT Lisp-machine lineage.
 tags: [genera, mit-cadr, lm-3, macsyma, symbolic-mathematics, display-editor, plotting, preservation]
-timestamp: 2026-12-06T07:03:22-05:00
+timestamp: 2026-12-06T07:41:06-05:00
 ---
 
 # Macsyma 421 on Lisp machines
@@ -550,6 +550,10 @@ Capture `0048-step` has PNG SHA-256
 `5cc8d603cc27b67f5d4affbc8b02534a202f2181355afe6988671af439089309`.
 It remains private because it includes machine registration information.
 The run required forced cleanup after the confirmed shutdown stall.
+
+![Macsyma 421.45 reaches its machine-password check](assets/genera-screenshots/macsyma-password-prompt.png)
+
+*Runtime observation. Macsyma 421.45 reaches its machine-password check. Algebra could not be exercised in this run.*
 
 **TODO:** exercise the listener, command/topic panes,
 Display Editor, Help frame, and representative plot, then review the smallest

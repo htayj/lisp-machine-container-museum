@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: "Genera preservation media: Open Genera worlds, XL1200 disk, and VLM lineage"
 description: Artifact identities, incremental-world ancestry, application media comparison, and the evidence each release adds to the museum.
 tags: [genera, open-genera, vlod, ivory, xl1200, preservation]
-timestamp: 2026-12-06T06:57:00-05:00
+timestamp: 2026-12-06T07:41:06-05:00
 ---
 
 # Genera preservation media
@@ -281,7 +281,10 @@ untested. The private captures `boot-19.png` and `boot-33.png` retain the
 herald and file error (PNG SHA-256 `d5ab14ebffbbcd795eb2b1f5a197f93a1a33279614543759adde4f53c80abb9e`
 and `03d0d538772dd1563b5ea73adc935a473bb669134ed58ddfd7f8ba3f22994470`).
 The emulator process ended after capture. No guest shutdown or save was observed.
-The raw captures await publication review.
+
+![S-Record file error identifying DIS-BLACK-HOST and the missing options file](../assets/genera-screenshots/s-record-options-file-error.png)
+
+*Runtime observation. S-Record reached its options-file lookup on the XL1200. The error menu identifies the failed pathname and offers to restart the application.*
 
 ### Reading the disk with a second implementation
 

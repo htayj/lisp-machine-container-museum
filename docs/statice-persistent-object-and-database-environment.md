@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: Statice persistent object and database environment
 description: Source-, manual-, Help-, and artifact-grounded study of Symbolics Statice, its persistent object model, DBFS storage and server, Browser, commands, maintenance, transactions, and recovery.
 tags: [genera, statice, database, persistent-objects, dbfs, application, source-code, preservation]
-timestamp: 2026-12-06T06:59:33-05:00
+timestamp: 2026-12-06T07:41:06-05:00
 ---
 
 # Statice persistent object and database environment
@@ -898,6 +898,10 @@ commands, and empty Current Candidates and Queries panes. Its PNG SHA-256 is
 The stopped run records forced cleanup. Opening and querying a populated
 database on this 8.5 profile still requires a working page service.
 
+![The stock 8.5 Statice Browser offers Open Database and Query while Current Candidates and Queries are empty](assets/genera-screenshots/statice-browser-unopened.png)
+
+*Runtime observation. The stock 8.5 Statice Browser offers Open Database and Query while Current Candidates and Queries are empty.*
+
 ## A persistent Statice account on the XL1200 disk
 
 The [private XL1200 boot](genera/preservation-media-cross-check.md#booting-the-default-world-and-exercising-its-listener)
@@ -925,7 +929,11 @@ The private `xl-bank` captures `bank-23` and `reopen-24` have PNG SHA-256
 `b7b0f40e4c0b26c9c57cf931872fa56a039e3da1248f4f4d9bd4aa5b2691353d` and
 `748b65961a4e7e3834cc6afd051fc1ba9649c8d8f6f8009394ed09c71cd7525d`. The delta file
 before the second boot had SHA-256 `12f7496e401ecd7d02b4638f11f3e6113fb6820148f7ceaca579a38f32a33ef4`.
-Both captures remain private pending image review.
+The crop below shows the result after restart.
+
+![On the separate XL1200, the reopened bank example returns Museum with balance 10 alongside the three original sample accounts](assets/genera-screenshots/statice-xl1200-reopen.png)
+
+*Runtime observation. On the separate XL1200, the reopened bank example returns Museum with balance 10 alongside the three original sample accounts.*
 
 ## Open questions
 

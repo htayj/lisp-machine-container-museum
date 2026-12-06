@@ -3,7 +3,7 @@ type: Preservation Roadmap
 title: Roadmap for running Genera applications and site services
 description: Sequenced work and acceptance tests for private release media access, optional products, CLIM examples, site services, and XL1200 application recovery.
 tags: [genera, open-genera, preservation, applications, networking, xl1200]
-timestamp: 2026-12-06T07:35:25-05:00
+timestamp: 2026-12-06T07:41:06-05:00
 ---
 
 # Roadmap for running Genera applications and site services
@@ -48,6 +48,10 @@ sent this request to the unreachable `DIS-SYS-HOST`.
 ## 2. Make the shipped increments and graphical examples usable
 
 The CLIM, Color, Color CLIM, and Who Calls increments passed private research boots. The launcher now selects these worlds with `start --world-profile`, checks increment and parent hashes, and validates the profile-specific time request. The CLI boot of Color CLIM in session `roadmap-color-clim`, generation 1, passed both X gates and confirmed time-service completion. Shutdown required forced cleanup after the known stall. Color CLIM requires both the Color parent and stock 8.5. The Who Calls increment also passed a functional lookup. Session `roadmap-who-calls`, generation 1, used `SI::MAP-OVER-CALLERS` on `SI::CHECK-WHO-CALLS-MODE-FOR-LOOKUP-MAYBE-WARN` and found the expected caller `SI::WHO-CALLS`. Capture `0001-verified-caller.png` records the Listener result `(:FOUND-WHO-CALLS T)` (PNG SHA-256 `8526e34a521162c31e161580c44c20ec0d606eddd2ee9768a055bdd3f3b9637b`, pixel SHA-256 `4db4a4e50b214d868b613e9bce2777ae46b0b7abc013c9f5f0161b71893048e0`). The private sidecar joins the two action records to the world, toolchain, and display identities. Shutdown again required forced cleanup after confirmation. [Increment identities and boot results](preservation-media-cross-check.md#what-booted-in-the-museum)
+
+![The Who Calls increment finds SI::WHO-CALLS among callers of the tested lookup function](../assets/genera-screenshots/who-calls-verified-caller.png)
+
+*Runtime observation. The Who Calls increment finds SI::WHO-CALLS among callers of the tested lookup function.*
 
 | Target | Dependency and acceptance test |
 | --- | --- |

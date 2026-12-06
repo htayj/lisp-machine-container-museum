@@ -3,7 +3,7 @@ type: Historical Article
 title: Joshua rule and inference environment
 description: A source-, manual-, help-, and runtime-grounded guide to the optional Symbolics Joshua expert-system environment, its rule engine, truth maintenance, object model, tools, and Jericho demonstrations.
 tags: [lisp-machine, genera, joshua, jericho, expert-system, rete, truth-maintenance, zmacs]
-timestamp: 2026-12-06T06:39:00-05:00
+timestamp: 2026-12-06T07:41:06-05:00
 ---
 
 # Joshua rule and inference environment
@@ -58,8 +58,11 @@ A second cold boot in generation 5 returned the same answer in capture
 `0019-product` (PNG SHA-256 `cb70655809755c7b3cc87f708471b3e5ac3b681349bd791871a9cc4e4d9a3d9a`).
 The sidecar records the world and runtime hashes, authenticated display, peer
 configuration, and action log digest. Shutdown required forced cleanup after
-confirmation and the observed VLM stall. The raw Listener image remains private
-pending image-specific review.
+confirmation and the observed VLM stall.
+
+![The Jericho grandparent example returns GRAMPS:ME through the stock Listener after Joshua and the example rules load](assets/genera-screenshots/jericho-grandparent-answer.png)
+
+*Runtime observation. The Jericho grandparent example returns GRAMPS:ME through the stock Listener after Joshua and the example rules load.*
 
 There is no exact Joshua counterpart in the bounded MIT CADR System 46 or maintained
 LM-3 System 303 trees. A narrower historical connection is established below: the
@@ -685,7 +688,7 @@ progress, then reproduced the known VLM cleanup stall and required bounded force
 host process checkpoint. `save_world_performed` and `guest_checkpoint_created` remain
 unknown; the private world was unchanged.
 
-### Why there is no published screenshot yet
+### Earlier base-world probe
 
 The session retained raw listener captures, including the NIL package result and the
 site login prompt, in the ignored session tree. Neither image shows the Joshua
@@ -777,8 +780,7 @@ original analysis are evidence-only. The public manuals are linked rather than c
   timing caveats are visible in the released interface.
 - **TODO:** exercise Joshua mode, its special characters, `Super-Meta-D`, and the
   trace-prompt host-key mappings.
-- **TODO:** capture and review one representative Joshua or Jericho runtime image. A
-  listener-only absence result is intentionally not substituted.
+- **TODO:** capture a graphical Joshua or Jericho tool in addition to the verified inference result.
 - **TODO (D60):** document each example's own commands, panes, inputs, expected
   reasoning result, and example-specific rights/provenance.
 - **Open question:** determine the exact historical relationship among the LM-3

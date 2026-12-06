@@ -3,7 +3,7 @@ type: Preservation Note
 title: Genera application availability in the museum
 description: What runs in the museum's Open Genera 8.5 world, which products have loadable media, what the separate XL1200 disk adds, and which implementations remain unidentified.
 tags: [genera, open-genera, applications, preservation, xl1200]
-timestamp: 2026-12-06T07:35:25-05:00
+timestamp: 2026-12-06T07:41:06-05:00
 ---
 
 # Genera application availability in the museum
@@ -18,6 +18,8 @@ the installation media become useful to that session only when the guest can
 locate and load them. [Media comparison and boot results](preservation-media-cross-check.md)
 
 The [application enablement roadmap](application-enablement-roadmap.md) gives the loading sequence, site prerequisites, and acceptance tests for the remaining work.
+
+[Reviewed application screenshots and provenance](../assets/genera-screenshots/index.md#newly-enabled-applications) link each observed result to its dossier.
 
 ## What can I use in Open Genera 8.5?
 

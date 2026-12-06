@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: Concordia, structured documentation, and book design
 description: An evidence-graded study of Symbolics Concordia authoring, NSage records and formatting, the Page Previewer, Book Design Browser, complete application-specific command surfaces, file formats, and the CADR and LM-3 boundary.
 tags: [genera, concordia, nsage, writer-tools, book-design, page-previewer, documentation, preservation]
-timestamp: 2026-12-06T06:53:00-05:00
+timestamp: 2026-12-06T07:41:06-05:00
 ---
 
 # Concordia, structured documentation, and book design
@@ -41,8 +41,12 @@ Authoring, preview, locking and persistence still need separate workflow tests.
 
 Session `roadmap-apps`, generation 10, capture `0033-product` records the frame
 (PNG SHA-256 `9a11de55d6075ecab5dd4271ada336557d42037c2951902d26802c462b244215`).
-The raw image awaits publication review. The session ended with the confirmed
+The session ended with the confirmed
 VLM cleanup stall and bounded force-stop.
+
+![Concordia opens an empty Zmacs authoring buffer beside Editor commands and Collected Record Names](assets/genera-screenshots/concordia-authoring-frame.png)
+
+*Runtime observation. Concordia opens an empty Zmacs authoring buffer beside Editor commands and Collected Record Names. Authoring and saving a document remain untested.*
 
 At the inspected media boundary, Concordia 444 combines four configurations inside
 one Dynamic Windows program frame:
@@ -1039,7 +1043,7 @@ not the inspected Concordia application definitions. It does not prove that all 
 NSage 440 is loaded, and absence from this world is not absence from the licensed
 media.
 
-### Why there is no published screenshot
+### Earlier base-world probe
 
 Four raw screenshots and their sidecars remain in the ignored session tree. The
 three evidentiary captures were:
@@ -1053,9 +1057,7 @@ three evidentiary captures were:
 They show only a Dynamic Lisp Listener, not the application documented here. Under
 the repository's [screenshot publication review](screenshot-publication-rights-review.md),
 publishing one would add little application evidence and risk becoming decorative.
-No image was curated into `docs/assets/`. A future page revision should publish a
-specific, rights-reviewed Concordia frame only after the optional activity can be
-loaded safely and its visible state is actually exercised.
+The published authoring frame comes from the later media-enabled run.
 
 ### Harness and shutdown provenance
 

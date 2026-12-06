@@ -1,6 +1,8 @@
 # Curated Genera runtime screenshots
 
-This directory contains thirty-six narrowly selected screen captures used to document
+The [newly enabled applications](#newly-enabled-applications) section records sixteen crops from December 6, including two from the separate XL1200 emulator.
+
+The original collection contains thirty-six narrowly selected screen captures used to document
 visible application behavior in the museum's Genera 8.5 world, plus ten short
 runtime animations assembled from ordered captures within one coherent session. Thirty-three stills are exact
 byte-for-byte copies of captures produced by the Xvfb computer-use harness. The two
@@ -725,7 +727,7 @@ while preserving that logical canvas.
 
 The PNG digest covers the exact tracked file bytes. The pixel digest covers the
 SHA-256 of the decoded image normalized by ImageMagick to alpha-off, 8-bit RGB
-bytes. The two Hardcopy crops and the CLIM frame crop are the only transformed
+bytes. The two Hardcopy crops and the CLIM frame crop are the only transformed legacy
 stills. The
 Hardcopy crops were made with ImageMagick 7.1.2-27: raw
 `0006-hardcopy-file-form.png` used `625x264+0+0`, and raw
@@ -1026,3 +1028,214 @@ The Accepting Values capture supports
 
 The Hardcopy crops support
 [Hardcopy, Press, printing, and plot output](../../hardcopy-press-printing-and-plot-output.md).
+
+## Newly enabled applications
+
+Each entry links to the analysis where the crop is used. Coordinates are measured from the upper left of the raw capture and given as width × height plus x and y offsets. PNG and RGB hashes use SHA-256. Crops retain the original pixels at native scale. The [December application review](../../screenshot-publication-rights-review.md#newly-enabled-applications) covers these uses.
+
+### Concordia authoring frame
+
+[concordia-authoring-frame.png](concordia-authoring-frame.png) · [Application analysis](../../concordia-document-and-book-design.md)
+
+Concordia opens an empty Zmacs authoring buffer beside Editor commands and Collected Record Names. Authoring and saving a document remain untested.
+
+Source `roadmap-apps/0033-product`, generation 10, 2026-12-06T11:52:04+00:00, 1200 × 900. Action log through record 10, SHA-256 `d19b24fd55535d4e58630714da096636bb44ce8e56757daa26ad93e63cfcb344`. Recorded shutdown status `forced-stopped`, forced stop `True`.
+
+| Crop | Raw PNG / RGB | Published PNG / RGB |
+| --- | --- | --- |
+| `1200x850+0+0` | `9a11de55d6075ecab5dd4271ada336557d42037c2951902d26802c462b244215` / `5b5feed8a904cec2a46c31291fc095708a0d0fb5b388f15c5a3dc27d27c9bf07` | `cdff929917c2355898a179361bb10430adefeff6b279af4bc4a5e35410d2a02c` / `189f992578aa06b972f333f71b23c4eed86966960a3f5432f6c1ec06319b04ee` |
+
+### Statice Browser before opening a database
+
+[statice-browser-unopened.png](statice-browser-unopened.png) · [Application analysis](../../statice-persistent-object-and-database-environment.md)
+
+The stock 8.5 Statice Browser offers Open Database and Query while Current Candidates and Queries are empty.
+
+Source `roadmap-apps/0044-product`, generation 13, 2026-12-06T11:57:09+00:00, 1200 × 900. Action log through record 14, SHA-256 `187f15b8f23ab20b478215258dddd478778f387d53552f59e8d5736be686854d`. Recorded shutdown status `forced-stopped`, forced stop `True`.
+
+| Crop | Raw PNG / RGB | Published PNG / RGB |
+| --- | --- | --- |
+| `1200x850+0+0` | `4dbeaa38076bf256753992db0f291905daa7d4bdb71e53ad89affa4040e8ce0f` / `249f4375c181aeb6196513f8692a9303eff309917180ba8a98e8d9949ae8bef4` | `69b1c10d3055bc57549e7fea68594977008723581000bb53608cf9ef07cce551` / `54cd08ee307140c84f05a3e2271bfdbc1264a8716f82b1e63c839b7c18b8c666` |
+
+### Statice database reopened on XL1200
+
+[statice-xl1200-reopen.png](statice-xl1200-reopen.png) · [Application analysis](../../statice-persistent-object-and-database-environment.md)
+
+On the separate XL1200, the reopened bank example returns Museum with balance 10 alongside the three original sample accounts.
+
+Source `xl-bank/reopen-24`, 1280 × 1024. Independent XL1200 emulator session using the retained overlay, second boot. The Statice dossier records the disk and overlay evidence. This run has no VLM harness sidecar.
+
+| Crop | Raw PNG / RGB | Published PNG / RGB |
+| --- | --- | --- |
+| `537x59+204+699` | `748b65961a4e7e3834cc6afd051fc1ba9649c8d8f6f8009394ed09c71cd7525d` / `ec75b6096c340dfeb1dd14c8ec6da891ce54c49579969fba1c5dcf5fc80f4608` | `fdb3309c0929788e304d4af4aa7df0445bf185e8219f866a6a14445f153157e1` / `83cb0585a4ef78b008061fb6919331e46f51cefe0a5d5d8fce11678a5e6cdc1e` |
+
+### Joshua and Jericho inference result
+
+[jericho-grandparent-answer.png](jericho-grandparent-answer.png) · [Application analysis](../../joshua-rule-and-inference-environment.md)
+
+The Jericho grandparent example returns GRAMPS:ME through the stock Listener after Joshua and the example rules load.
+
+Source `roadmap-apps/0015-product`, generation 4, 2026-12-06T11:38:39+00:00, 1200 × 900. Action log through record 12, SHA-256 `b7ce5626981a1ea70b25a5f4535d60970e2ad81ace059791ba7e04acadcebfaa`. Recorded shutdown status `forced-stopped`, forced stop `True`.
+
+| Crop | Raw PNG / RGB | Published PNG / RGB |
+| --- | --- | --- |
+| `552x52+78+713` | `ede0208da46a551ed49147abb405147dd14a48b1faa4cc47b2589e4f9c44a7e1` / `5cfcf7ef707e7e8fba3c5ad139d39bcf3fb46d80840eece2a8e31d318b5b01f3` | `a3aa13cf8155696d9bd83215e9563ffc403288834e98a9735b55ffb029e31c90` / `958ff9f3ba17f43de76c51d3a5dde5551ed1b5a85992352b55730e264dfc2614` |
+
+### Macsyma activation prompt
+
+[macsyma-password-prompt.png](macsyma-password-prompt.png) · [Application analysis](../../macsyma-421-symbolic-mathematics-environment.md)
+
+Macsyma 421.45 reaches its machine-password check. Algebra could not be exercised in this run.
+
+Source `roadmap-apps/0048-step`, generation 14, 2026-12-06T12:02:38+00:00, 1200 × 900. Action log through record 12, SHA-256 `002b0db77cec9e225829ae49120a5e9c4933781061785f4294545222ea1291b9`. Recorded shutdown status `forced-stopped`, forced stop `True`.
+
+| Crop | Raw PNG / RGB | Published PNG / RGB |
+| --- | --- | --- |
+| `705x126+30+80` | `5cc8d603cc27b67f5d4affbc8b02534a202f2181355afe6988671af439089309` / `d19ab37e5339481f9349a69143ff152f2858b37743c60640213baf9e0974b607` | `0a2f6a9cbf130b308882f2c772824d283be644a3de9c87ed634ccf81552fe52c` / `d79e62e35ed44450458a16bc5f4c2b823299b85f8910e75671c7c19659c6550e` |
+
+### Schematic-NS interaction pane
+
+[schematic-ns-interaction-error.png](schematic-ns-interaction-error.png) · [Application analysis](../../ns-electronic-design-family.md)
+
+On the 8-bit display, Schematic-NS exposes Edit Schematic, but the interaction pane stops at the Chaos-address calculation before a design opens.
+
+Source `roadmap-apps/0056-product`, generation 16, 2026-12-06T12:08:13+00:00, 1200 × 900. Action log through record 12, SHA-256 `c64ebaf11845a4477cb808167bdabffa7cccc86f84eab019c20b2fcb3b6ea2cb`. Recorded shutdown status `forced-stopped`, forced stop `True`.
+
+| Crop | Raw PNG / RGB | Published PNG / RGB |
+| --- | --- | --- |
+| `1200x189+0+634` | `519bf0ac68d65d63642f0ec9ad8e156e74f5eb5db22fcf51fc9f7ffb1b7d70a1` / `0b39efb5d5d788a555108434edba50a791a1c2177c0505a190b74a7b5f23a73d` | `630129b20a3804ec616b8cdef1da67101b2ce6d1583288e9f3e49dcd6f013a3b` / `a5adf18bc70c5dfa6cbe6fe954f6d7b4a37d1fdca91893f8e518f0b795e4852c` |
+
+### CLIM Demo tile move
+
+[clim-demo-tile-move.png](clim-demo-tile-move.png) · [Application analysis](../../clim-demonstrations-and-tutorial.md)
+
+In CLIM Demo, tile 15 has moved into the lower-right corner. The gap is now between 14 and 15.
+
+Source `roadmap-clim-apps/0012-step`, generation 1, 2026-12-06T11:41:54+00:00, 1200 × 900. Action log through record 30, SHA-256 `9237e0e7b12e71864c87f425b2c47ce588ecc52e3f585c60e0e8d84bf793b241`. Recorded shutdown status `forced-stopped`, forced stop `True`.
+
+| Crop | Raw PNG / RGB | Published PNG / RGB |
+| --- | --- | --- |
+| `167x147+198+98` | `918ddeaa3b948b5a1c810f35b2dc506013c46464479413467540008626232ed4` / `3986200de3262243a8397b7483e0cbf0e6a75ccb83ff662dbb9fe2f7dd2d2ee8` | `3a331c0d29bf1beff301f4f93e21e9d54a58767464bbb25ef5d0f9a9be59b9b6` / `5846255e6b10d38b697162cb475651f6d8d375f9a33c90fd30a670735ebf7cd3` |
+
+### CLIM Tutorial puzzle move
+
+[clim-tutorial-puzzle-move.png](clim-tutorial-puzzle-move.png) · [Application analysis](../../clim-demonstrations-and-tutorial.md)
+
+In the fifth compiled tutorial stage, a click on 14 moved two tiles. The gap now follows 13.
+
+Source `roadmap-clim-apps/0024-step`, generation 2, 2026-12-06T11:44:47+00:00, 1200 × 900. Action log through record 28, SHA-256 `c9f1bb28a03478e61f49f577963e4f33b6055f7fedfac84524f4ff2bd0147603`. Recorded shutdown status `forced-stopped`, forced stop `True`.
+
+| Crop | Raw PNG / RGB | Published PNG / RGB |
+| --- | --- | --- |
+| `324x244+148+98` | `7621270dbcd4e02b4a37e3efaf3c5cef0a6d7637fa3569c62b4230bbb199a5a6` / `a550b444c6d354935f62cf34479fb3b087c384f41777282fab716dcf1bcc7310` | `f9076ab84b60621ef8dde726def0765362bb108740b2ad838c4dafd001eee5f1` / `7a017b6f0f1528a4ab07795fc050fde5868aa7f7f07d06e6436d2b9dd6c15aae` |
+
+### CLIM Tutorial least-squares plot
+
+[clim-tutorial-three-points.png](clim-tutorial-three-points.png) · [Application analysis](../../clim-demonstrations-and-tutorial.md)
+
+The second least-squares tutorial displays three researcher-entered points. Fit Curve is available in the menu. The run verified point entry only.
+
+Source `roadmap-clim-apps/0038-lsq-edit-2`, generation 4, 2026-12-06T12:06:34+00:00, 1200 × 900. Action log through record 14, SHA-256 `7ba19183445fb56ced52e0c975d216871da8efb36f0c0c1404fb613a274b82d8`. Recorded shutdown status `forced-stopped`, forced stop `True`.
+
+| Crop | Raw PNG / RGB | Published PNG / RGB |
+| --- | --- | --- |
+| `754x564+78+68` | `1095e481af82497fd6bb42b1602a935f6b21ec1ac5d6d8cd0f771047960cc2ff` / `4a08f801ff5aff97c8b5b1c9cf424d3d4ed09a55f6ec4828071c652589cc79bd` | `b31174e35a7640b4bcde5c6973fcf152efad287f021fcb766d2ce68f8e216f1a` / `404ce30645ca63fec96425c1ef199b67c730aa25dc318d83bb8dfa72c2bf7f10` |
+
+### Symbolics C function result
+
+[symbolics-c-result.png](symbolics-c-result.png) · [Application analysis](../../symbolics-c-fortran-and-pascal-environments.md)
+
+The Listener calls the compiled C function in C-USER and receives 42.
+
+Source `roadmap-apps/0066-step`, generation 18, 2026-12-06T12:10:48+00:00, 1200 × 900. Action log through record 14, SHA-256 `0ad8c480cc5a0e7a3dbb45eabe09e7b00bec7b2d6c9d254042c92497a776d371`. Recorded shutdown status `forced-stopped`, forced stop `True`.
+
+| Crop | Raw PNG / RGB | Published PNG / RGB |
+| --- | --- | --- |
+| `433x29+82+735` | `0232d9a30d12d9428f292a15a7a07b1cae8682e258309ac969eee80769fff056` / `231e1bfa4dec4d322cf05dbcf522402ae443132d2f4686ff95646085bfc51637` | `7a0199a80d070f7ad6929f54adb8fac98a536be131c38a8e990f1f56f5659e3e` / `140cfebeadcdf6fc7ffa74d99c802d0ae8ce35145275b6557a8e5948def90dd4` |
+
+### Symbolics FORTRAN function result
+
+[symbolics-fortran-result.png](symbolics-fortran-result.png) · [Application analysis](../../symbolics-c-fortran-and-pascal-environments.md)
+
+The compiled FORTRAN function MUSEUM42 returns 42 through the FTN-USER package.
+
+Source `roadmap-apps/0070-step`, generation 18, 2026-12-06T12:11:34+00:00, 1200 × 900. Action log through record 22, SHA-256 `266e2adc1ef8d3ccce6dcdc2ebad56ccbfcf0bd0f65330420b91b473a32aa1c3`. Recorded shutdown status `forced-stopped`, forced stop `True`.
+
+| Crop | Raw PNG / RGB | Published PNG / RGB |
+| --- | --- | --- |
+| `468x29+82+735` | `ad3d287ad1984b23d0000acc088c3060f9e7fc5f0b8c24a3d76899efd41032c0` / `2cc0f9f23a6eba416640202f3d005a23be038f32c2f98a8d167dabac563ce49b` | `70eb52ef70994305a5cd03fc45ab777bf8a4169c48bd5c05a400e373970321df` / `9cfadc3c3b7f82372bab2c67332937c5bcc24d2d2c54d4a186403a00b7227fb7` |
+
+### Symbolics Pascal program output
+
+[symbolics-pascal-result.png](symbolics-pascal-result.png) · [Application analysis](../../symbolics-c-fortran-and-pascal-environments.md)
+
+PASCAL:EXECUTE runs MUSEUM42. The program prints 42 and the executor returns NIL.
+
+Source `roadmap-apps/0074-step`, generation 18, 2026-12-06T12:12:06+00:00, 1200 × 900. Action log through record 30, SHA-256 `930f4049ad9d76c4f25b7d5f8fca401c39d5ec442c9b4f36b4758dc26e01ae07`. Recorded shutdown status `forced-stopped`, forced stop `True`.
+
+| Crop | Raw PNG / RGB | Published PNG / RGB |
+| --- | --- | --- |
+| `495x29+82+735` | `005295f7f6001004dda03bcd9ed641b18d95261c2a0bdb5f979fb34ce1f05287` / `d1a63d2083a51551522865fb836f1287148e513000394d3863f0efc04fce618d` | `7d2e8bce8cc2973b2fe390b3e672a24e29bcad9c85b5c861abffe71205151c3e` / `a68cbae2553171c95129c295e845e8775af5ae69ca0a54aaa2299ccc01563ee5` |
+
+### Who Calls lookup
+
+[who-calls-verified-caller.png](who-calls-verified-caller.png) · [Application analysis](../../genera/application-enablement-roadmap.md)
+
+The Who Calls increment finds SI::WHO-CALLS among callers of the tested lookup function.
+
+Source `roadmap-who-calls/0001-verified-caller`, generation 1, 2026-12-06T11:16:46+00:00, 1200 × 900. Action log through record 2, SHA-256 `429269b7fd03bf7b11d229a06fd3bcce8c2498a4870a04f848f065c0cf72ac61`. Recorded shutdown status `forced-stopped`, forced stop `True`.
+
+| Crop | Raw PNG / RGB | Published PNG / RGB |
+| --- | --- | --- |
+| `1085x44+82+681` | `8526e34a521162c31e161580c44c20ec0d606eddd2ee9768a055bdd3f3b9637b` / `4db4a4e50b214d868b613e9bce2777ae46b0b7abc013c9f5f0161b71893048e0` | `dec9d8511993375efb90efab00265c434cbad30d9714eb2177033b3b24dc6eb4` / `2df635f75062005330b3b808b94812cf2325eba0a6255cb3e4f8fa0c19669a2b` |
+
+### Namespace Editor save confirmation
+
+[namespace-curator-save.png](namespace-curator-save.png) · [Application analysis](../../genera/namespace-administration-and-editor.md)
+
+The Namespace Editor confirms that the primary saved CURATOR in MUSEUM. The separate cold-boot lookup verifies persistence.
+
+Source `roadmap-apps/0112-step`, generation 24, 2026-12-06T12:24:09+00:00, 1200 × 900. Action log through record 16, SHA-256 `bc971bc7c3a1d15cefc8958c17706bbf66507691888a7147f2e804720c5680fa`. Recorded shutdown status `forced-stopped`, forced stop `True`.
+
+| Crop | Raw PNG / RGB | Published PNG / RGB |
+| --- | --- | --- |
+| `760x137+272+708` | `358c99fce2cd4adbb8c16058e088c75883fee78cbf66ce6ca66e7dc331a8a394` / `5c02b5c27bbf70cd27a782306723ab72981ff932d31b52702691e21ef9377472` | `3856ba4b32965d90a5495ccae2f5b69d1742d89f6db2c980ffbd27e45ad33fc6` / `3a213856043eafd3c4a7d80a4d794ad304c9e5965a859494dd86fa8581231786` |
+
+### Zmail delivery to CURATOR
+
+[zmail-delivered-message.png](zmail-delivered-message.png) · [Application analysis](../../genera/zmail.md)
+
+Zmail reads one message from CURATOR’s private Unix mailbox. The synthetic subject and body carry the tag sent over SMTP.
+
+Source `roadmap-apps/0129-step`, generation 29, 2026-12-06T12:34:01+00:00, 1200 × 900. Action log through record 12, SHA-256 `da3ea1f2baf262012b60159029067033c638b49a533fa0a1c29abfb16c7e6c3c`. Recorded shutdown status `forced-stopped`, forced stop `True`.
+
+| Crop | Raw PNG / RGB | Published PNG / RGB |
+| --- | --- | --- |
+| `1200x422+0+393` | `80508a43acaaa86c92668ca56ec676abcce4c5913775f507b5bb0258faf9748c` / `19a0c87756229d8adf12c40354bbb426763293fe5b98637ea6ecec64f2ed05d6` | `af7e734b0decfea7ca224703eb0969185090fd7b32d2e86a99ccd42df920a768` / `8625d8cb8112b976ec5b3d6dacd86deeb830673ad4ee62ccc4a84f8fc7e7402f` |
+
+### S-Record options file
+
+[s-record-options-file-error.png](s-record-options-file-error.png) · [Animation world analysis](../../genera/preservation-media-cross-check.md#booting-the-animation-chain-and-starting-s-record)
+
+Source `xl-animation3/boot-33`, 1280 × 1024. The independent XL1200 emulator ended after capture without an observed guest shutdown. The linked dossier identifies the disk, increment chain, emulator and startup sequence.
+
+| Crop | Raw PNG / RGB | Published PNG / RGB |
+| --- | --- | --- |
+| `778x205+365+545` | `03d0d538772dd1563b5ea73adc935a473bb669134ed58ddfd7f8ba3f22994470` / `a9bac60eaab4066234aea902260a01aa04306e14a298adfcd35652a09914f12a` | `eb1a0911540d3f59dbc270b145ad0f6d09837d7ecf780e4c8064a15154a55740` / `a1d04ddebbeb19ca23cf09a79af9f007e818a48dd132b3dabb1ebc6c5ee84877` |
+
+### Runtime identities for these crops
+
+Each VLM capture used the private Xvfb main window. The per-capture action digests above identify the input history. The run and sidecar retain window selection, toolchain versions, private mount and network configuration, and observed X and time-service checks. Base and private world hashes below are their start-of-run identities.
+
+- Base world (roadmap-apps g10, roadmap-apps g13, roadmap-apps g14, roadmap-apps g16, roadmap-apps g18, roadmap-apps g24, roadmap-apps g29, roadmap-apps g4) `a8ee5e86cc7e322f7385af3e0cd579d7650d4dcfc3ce328acbf8b25515dd0672`
+- Base world (roadmap-clim-apps g1, roadmap-clim-apps g2, roadmap-clim-apps g4) `1aa7f16c3a3573b8dc4c49b16cf70e99f8884740dcc63def1b7d74175fc9f829`
+- Base world (roadmap-who-calls g1) `40e86b3029c4d098c7e97e3c16af16c0da5223d0356357312b7c4ca75043262c`
+- Private world (roadmap-apps g10, roadmap-apps g13, roadmap-apps g14, roadmap-apps g16, roadmap-apps g18, roadmap-apps g24, roadmap-apps g29, roadmap-apps g4) `a8ee5e86cc7e322f7385af3e0cd579d7650d4dcfc3ce328acbf8b25515dd0672`
+- Private world (roadmap-clim-apps g1, roadmap-clim-apps g2, roadmap-clim-apps g4) `1aa7f16c3a3573b8dc4c49b16cf70e99f8884740dcc63def1b7d74175fc9f829`
+- Private world (roadmap-who-calls g1) `40e86b3029c4d098c7e97e3c16af16c0da5223d0356357312b7c4ca75043262c`
+- Debugger (all selected VLM runs) `2db918cfe8f35f52c7ff4b7695b0ecd3bb85e41a3327ea5a94874edf05edb54a`
+- vlm_sha256_at_exec (all selected VLM runs) `9f5e18d5770f973879716182b6856ef5a8ee9d3b2bb907476ea0cf35986aa4c7`
+- ifconfig_preload_sha256_at_exec (all selected VLM runs) `f45f45461622975996ab41138f64bb84a4b17c51fba0dbb649208914898c26b7`
+- x_compatibility_preload_sha256_at_exec (all selected VLM runs) `acd71dbcb948f05b7fd2730b2b4706c08f16f46d792bd9aa6aa64370e855e4b1`
+- time_server_sha256_at_exec (all selected VLM runs) `cc3a2274149c5593b52e6608d732d4048518c766134df5e0f018746ad5cf98bb`
+- config_sha256_at_exec (all selected VLM runs) `5ce6509f5adf2cf2d054d34eb4ba777ce462285b8cd9b01bc071bf819139e086`

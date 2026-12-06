@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: Zmail and mail composition in Symbolics Genera
 description: Source-, manual-, help-, and runtime-grounded study of Genera 8.5 Zmail, its reader, composition editors, storage formats, transport boundary, and background work.
 tags: [genera, zmail, mail, zwei, application, source-code, runtime]
-timestamp: 2026-12-06T07:35:25-05:00
+timestamp: 2026-12-06T07:41:06-05:00
 ---
 
 # Zmail and mail composition in Symbolics Genera
@@ -399,9 +399,12 @@ selected Send Message. The sender's mailbox contained the reply body and
 an In-Reply-To header matching the original Message-ID. Zmail included the
 original recipient on the reply, and both mailboxes received it.
 A third cold boot (generation 30) delivered a separate tagged message to the LISPM mailbox with the final peer implementation.
-The private captures and action records remain under the session pending
-image review. Automatic Get Inbox collection and queued Mailer delivery are
+Automatic Get Inbox collection and queued Mailer delivery are
 separate operations that still need testing.
+
+![Zmail reads one message from CURATOR’s private Unix mailbox](../assets/genera-screenshots/zmail-delivered-message.png)
+
+*Runtime observation. Zmail reads one message from CURATOR’s private Unix mailbox. The synthetic subject and body carry the tag sent over SMTP.*
 
 ## Sending, transport discovery, and the Mailer boundary
 

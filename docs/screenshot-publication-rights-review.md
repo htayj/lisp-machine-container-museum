@@ -3,7 +3,7 @@ type: Rights Review
 title: Publishing runtime screenshots for museum documentation
 description: Capture-specific U.S. copyright review and publication policy for CADR and Genera runtime screenshots used as historical evidence.
 tags: [screenshots, copyright, fair-use, preservation, cadr, genera]
-timestamp: 2026-12-06T05:38:00-05:00
+timestamp: 2026-12-06T07:41:06-05:00
 ---
 
 # Publishing runtime screenshots for museum documentation
@@ -855,3 +855,26 @@ admission that the reviewed use infringes.
 This is the museum's documented U.S. publication policy, not legal advice or a
 claim of worldwide clearance. Reassess it if the publication context, selected
 images, governing law, or known contractual evidence changes.
+
+## Newly enabled applications
+
+The December 6 review considered each crop below for the specific educational use in its application dossier. The first factor favors using observed behavior to test historical claims about what the preserved releases can do. Under the second factor these crops principally show functional interfaces, short diagnostic messages, and test results. Under the third factor each includes one state or result, limited to the portion needed to identify it. In particular the Macsyma crop ends before the registration instructions and machine identifier, the NS crop excludes the welcome artwork, and the XL1200 crop excludes the host emulator interface. The mail and namespace records use museum-created identities. Under the fourth factor these small observations cannot replace a working application, licensed world, source distribution, or manual. The existing notice and contract-evidence review, attribution, no-endorsement statement, and project-license exclusion apply. Macsyma identifies Macsyma Inc. and MIT in its runtime notice.
+
+| Reviewed crop | Specific use supporting publication |
+| --- | --- |
+| [Concordia authoring frame](assets/genera-screenshots/concordia-authoring-frame.png) | Concordia opens an empty Zmacs authoring buffer beside Editor commands and Collected Record Names. Authoring and saving a document remain untested. |
+| [Statice Browser before opening a database](assets/genera-screenshots/statice-browser-unopened.png) | The stock 8.5 Statice Browser offers Open Database and Query while Current Candidates and Queries are empty. |
+| [Statice database reopened on XL1200](assets/genera-screenshots/statice-xl1200-reopen.png) | On the separate XL1200, the reopened bank example returns Museum with balance 10 alongside the three original sample accounts. |
+| [Joshua and Jericho inference result](assets/genera-screenshots/jericho-grandparent-answer.png) | The Jericho grandparent example returns GRAMPS:ME through the stock Listener after Joshua and the example rules load. |
+| [Macsyma activation prompt](assets/genera-screenshots/macsyma-password-prompt.png) | Macsyma 421.45 reaches its machine-password check. Algebra could not be exercised in this run. |
+| [Schematic-NS interaction pane](assets/genera-screenshots/schematic-ns-interaction-error.png) | On the 8-bit display, Schematic-NS exposes Edit Schematic, but the interaction pane stops at the Chaos-address calculation before a design opens. |
+| [CLIM Demo tile move](assets/genera-screenshots/clim-demo-tile-move.png) | In CLIM Demo, tile 15 has moved into the lower-right corner. The gap is now between 14 and 15. |
+| [CLIM Tutorial puzzle move](assets/genera-screenshots/clim-tutorial-puzzle-move.png) | In the fifth compiled tutorial stage, a click on 14 moved two tiles. The gap now follows 13. |
+| [CLIM Tutorial least-squares plot](assets/genera-screenshots/clim-tutorial-three-points.png) | The second least-squares tutorial displays three researcher-entered points. Fit Curve is available in the menu. The run verified point entry only. |
+| [Symbolics C function result](assets/genera-screenshots/symbolics-c-result.png) | The Listener calls the compiled C function in C-USER and receives 42. |
+| [Symbolics FORTRAN function result](assets/genera-screenshots/symbolics-fortran-result.png) | The compiled FORTRAN function MUSEUM42 returns 42 through the FTN-USER package. |
+| [Symbolics Pascal program output](assets/genera-screenshots/symbolics-pascal-result.png) | PASCAL:EXECUTE runs MUSEUM42. The program prints 42 and the executor returns NIL. |
+| [Who Calls lookup](assets/genera-screenshots/who-calls-verified-caller.png) | The Who Calls increment finds SI::WHO-CALLS among callers of the tested lookup function. |
+| [Namespace Editor save confirmation](assets/genera-screenshots/namespace-curator-save.png) | The Namespace Editor confirms that the primary saved CURATOR in MUSEUM. The separate cold-boot lookup verifies persistence. |
+| [Zmail delivery to CURATOR](assets/genera-screenshots/zmail-delivered-message.png) | Zmail reads one message from CURATOR’s private Unix mailbox. The synthetic subject and body carry the tag sent over SMTP. |
+| [S-Record options file](assets/genera-screenshots/s-record-options-file-error.png) | The cropped file-error menu identifies the failed application lookup and available recovery choices. |

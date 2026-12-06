@@ -3,7 +3,7 @@ type: Historical Article
 title: CLIM 2 demonstrations and tutorial programs on Genera
 description: A manual-, source-, media-, and runtime-bounded guide to every CLIM Demo, CLIM Tutorial frame, and CLIM test-suite program shipped with the inspected Genera 8.5 media.
 tags: [genera, clim, clim-2, demonstrations, tutorial, applications, preservation]
-timestamp: 2026-12-06T07:07:16-05:00
+timestamp: 2026-12-06T07:41:06-05:00
 ---
 
 # CLIM 2 demonstrations and tutorial programs on Genera
@@ -622,11 +622,14 @@ presentations, formatted tables, and incremental redisplay.
 click selected the frame. Clicking tile 15 at (295, 213) moved it one place
 right into the gap. The bottom row changed from `13 14 15 _` to `13 14 _ 15`.
 Private captures `0010-step` and `0012-step` preserve the two boards. The latter
-has PNG SHA-256 `918ddeaa3b948b5a1c810f35b2dc506013c46464479413467540008626232ed4`. The images await individual publication
-review. The general `Demonstrate CLIM` chooser trapped in
+has PNG SHA-256 `918ddeaa3b948b5a1c810f35b2dc506013c46464479413467540008626232ed4`. The general `Demonstrate CLIM` chooser trapped in
 `CLIM:POSITION-SHEET-CAREFULLY` with NIL coordinates on this run. The direct
 entry above opened the frame from the debugger. The session required forced
 shutdown after the confirmed VLM cleanup stall.
+
+![In CLIM Demo, tile 15 has moved into the lower-right corner](assets/genera-screenshots/clim-demo-tile-move.png)
+
+*Runtime observation. In CLIM Demo, tile 15 has moved into the lower-right corner. The gap is now between 14 and 15.*
 
 ## scigraph
 
@@ -796,8 +799,12 @@ clicking tile 14 shifted both 14 and 15 right, changing the bottom row from
 `roadmap-clim-apps`, generation 2, records the initial board, move, and return in
 private captures `0022-step`, `0024-step`, and `0026-step`. The move PNG has
 SHA-256 `7621270dbcd4e02b4a37e3efaf3c5cef0a6d7637fa3569c62b4230bbb199a5a6`.
-Raw images await publication review. Shutdown required force after the usual
+Shutdown required force after the usual
 confirmed stall. This run exercised individually compiled tutorial modules.
+
+![In the fifth compiled tutorial stage, a click on 14 moved two tiles](assets/genera-screenshots/clim-tutorial-puzzle-move.png)
+
+*Runtime observation. In the fifth compiled tutorial stage, a click on 14 moved two tiles. The gap now follows 13.*
 
 The two least-squares sources compiled to separate workspace files. Loading
 stage two over stage one stopped because the existing `DELETE-DATA-POINT`
@@ -861,11 +868,12 @@ Session `roadmap-clim-apps` exercised stage one in generation 3 and stage
 two in generation 4. Each started with empty axes. In each, primary clicks
 at window coordinates (300, 480), (450, 360), and (600, 240) added three
 visible points. Stage one exposed Set Axis Ranges. Stage two offered Zoom In,
-Zoom Out, and Options. The graph captures are `0031-lsq-edit-1` (PNG SHA-256
-`b6f225b92959041317b712f2e2bba7cd1f32a000c4248b177de3b5ecd69cd6e9`) and
-`0037-lsq-edit-2` (`4c245c7c4e217df1b1e5c898ef8469b01e08476567a840d3c47f37ac8c7c9030`).
-The private images await publication review. Neither run established a fitted
+Zoom Out, and Options. The three-point captures are `0032-lsq-edit-1` (PNG SHA-256 `804c44e38c93bed5364cd0366d646b28b6fb7ccaa2e1d8aecfcfa6ced892fc6c`) and `0038-lsq-edit-2` (PNG SHA-256 `1095e481af82497fd6bb42b1602a935f6b21ec1ac5d6d8cd0f771047960cc2ff`). Neither run established a fitted
 equation. Both runs required forced cleanup after the confirmed shutdown stall.
+
+![The second least-squares tutorial displays three researcher-entered points](assets/genera-screenshots/clim-tutorial-three-points.png)
+
+*Runtime observation. The second least-squares tutorial displays three researcher-entered points. Fit Curve is available in the menu. The run verified point entry only.*
 
 ### First source stage
 
@@ -1139,7 +1147,7 @@ pixel SHA-256 `82dca042cd4c94cc0560999ff96836a0aa6c571898387a68c73e6d6f6ef0d6e1`
 `cc64888a59e7850ae526ca08cc17ba050d4d8832eb1b9df8d2a9a724e5abbccc`, normalized
 pixel SHA-256 `8de9dc9ccbb2da887f29f57cdeb265aac1a2517f29942d9efa6a3b85af4056bc`.
 Neither depicts a D59 program, so neither meets the museum's evidentiary usefulness
-threshold. There is no publishable application screenshot to review under the
+threshold. Those base-world probes remain private under the
 [screenshot publication policy](screenshot-publication-rights-review.md).
 
 ## Artifact identities

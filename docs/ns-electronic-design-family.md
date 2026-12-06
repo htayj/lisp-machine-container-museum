@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: The NS electronic-design family
 description: An evidence-graded study of Basic-NS, Schematic-NS, Gate-Array-NS, PCB-NS, and VLSI-NS, including their shared editor, commands, gestures, workflows, simulators, formats, and preservation limits.
 tags: [genera, ns, electronic-design, schematic, simulation, pcb, vlsi, gate-array, preservation]
-timestamp: 2026-12-06T07:09:00-05:00
+timestamp: 2026-12-06T07:41:06-05:00
 ---
 
 # The NS electronic-design family
@@ -1052,8 +1052,12 @@ was open. This establishes the display workaround. It leaves the site's address
 configuration and subsequent product authorization to be tested. Capture
 `0056-product` has PNG SHA-256
 `519bf0ac68d65d63642f0ec9ad8e156e74f5eb5db22fcf51fc9f7ffb1b7d70a1`.
-It remains private pending publication review. Both runs required forced cleanup
+Both runs required forced cleanup
 after the confirmed shutdown stall.
+
+![On the 8-bit display, Schematic-NS exposes Edit Schematic, but the interaction pane stops at the Chaos-address calculation before a design opens](assets/genera-screenshots/schematic-ns-interaction-error.png)
+
+*Runtime observation. On the 8-bit display, Schematic-NS exposes Edit Schematic, but the interaction pane stops at the Chaos-address calculation before a design opens.*
 
 The failed pre-runtime record is session `d43-ns-registration-20260718`, generation
 1. Bubblewrap could not execute its `/usr/bin/bash` sandbox helper. The action count
