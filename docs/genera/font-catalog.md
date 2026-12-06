@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: Genera 8.5 resident font catalog
 description: Evidence-graded inventory of all 89 distinct fonts resident in the inspected Genera 8.5 base world, with unknown application uses left as TODO.
 tags: [genera, open-genera, fonts, catalog, preservation]
-timestamp: 2026-12-06T14:06:00-05:00
+timestamp: 2026-12-06T14:23:00-05:00
 ---
 
 # Genera 8.5 resident font catalog
@@ -67,7 +67,7 @@ use of EINY8 by name remains open.
 | `BIGFNT` | FIX/ROMAN/VERY-LARGE | `A` | Graphics Toolkit labels the submenu of non-text fonts with BIGFNT. | `B` |
 | `BIGFNTB` | FIX/BOLD/VERY-LARGE | `A` | TODO | `TODO` |
 | `BIGFNTBI` | FIX/BOLD-ITALIC/VERY-LARGE | `A` | TODO | `TODO` |
-| `BIGFNTI` | FIX/ITALIC/VERY-LARGE | `A` | TODO | `TODO` |
+| `BIGFNTI` | FIX/ITALIC/VERY-LARGE | `A` | The time parser’s test corpus assigns BIGFNTI to a whole relative-date input. This is a styled parser fixture. | `B` |
 | `BOXFONT` | Stand-in font for undefined styles on the standard and symbol character sets. | `A+B` | TODO | `TODO` |
 | `CPTFONT` | World default font and FIX/ROMAN/NORMAL screen-style font; also bound as `TV:*DEFAULT-FONT*`. | `A` | Graphics Toolkit uses CPTFONT for the echoed response to a text menu item. The [Munching Squares number pane](../munch-and-munching-squares-reimplementation-specification.md) returned CPTFONT in a stock 8.5 runtime query. | `B` |
 | `CPTFONTB` | FIX/BOLD-EXTENDED/NORMAL | `A` | Graphics Toolkit defaults the font of a monochrome command menu item to CPTFONTB. | `B` |
@@ -144,7 +144,7 @@ use of EINY8 by name remains open.
 | `TR8` | DUTCH/ROMAN/VERY-SMALL | `A` | Concordia measures environment header line height in this style. | `A+B` |
 | `TR8B` | DUTCH/BOLD/VERY-SMALL | `A` | TODO | `TODO` |
 | `TR8BI` | DUTCH/BOLD-ITALIC/VERY-SMALL | `A` | TODO | `TODO` |
-| `TR8I` | DUTCH/ITALIC/VERY-SMALL | `A` | TODO | `TODO` |
+| `TR8I` | DUTCH/ITALIC/VERY-SMALL | `A` | Show Flavor Handler uses a control string that names TR8I for the abbreviated method-call label in a combined-method listing. | `B` |
 | `TVFONT` | FIX/ROMAN, CONDENSED, and EXTRA-CONDENSED at SMALL. | `A` | The Hollerith Editor draws the typed character above its punched column with TVFONT. | `B` |
 | `TVFONTB` | FIX/BOLD-EXTENDED/SMALL | `A` | Graphics Toolkit labels its scrolling group’s up and down controls with TVFONTB. | `B` |
 | `TVFONTBI` | FIX/BOLD-ITALIC/SMALL | `A` | TODO | `TODO` |
@@ -171,13 +171,17 @@ visual/font reproduction.
 
 ## Limits and next research steps
 
-Dedicated uses are identified for 61 of the 89 fonts. For the other 28, the
+Dedicated uses are identified for 63 of the 89 fonts. For the other 26, the
 Toolkit chooser provides a general use but a dedicated application use remains open. Raising
 confidence requires a broader cross-reference of compiled functions and source call
 sites, or tracing style selection in a running world. Appearance, naming conventions,
 and analogous CADR uses are not sufficient evidence for a Genera application claim.
 
 In the NSage monochrome screen definitions, lines 705 and 719–720 of `defs-io.lisp.~51~` select the three Dutch styles by body size and face. Lines 573–575 and 774–776 select the Swiss style by title level and face. The resident mappings identify the corresponding four font objects. Actual document display on a particular device requires a separate observation.
+
+Two further identifications come from character-style escapes embedded in executable string literals. In `flavor/examine.lisp.~4032~`, lines 1842–1860, Show Flavor Handler passes the styled label to GFORMAT when displaying an ordinary method call in abbreviated code. In `io1/timpar.lisp.~123~`, line 1956, the styled text is a time-parser test input among several cases that vary the typography of date words. The test driver iterates the corpus at line 2015. This use establishes which font the fixture names. Whether a particular test session rendered those glyphs is unknown.
+
+Other style escapes occur in editable source headings and comments. For example, BIGFNTB marks a heading in the Variable Monitor source, and CPTFONTBI marks a compiler comment. Those locations establish the authors’ use of the fonts in source text. An application-display attribution for these two fonts remains open.
 
 The system declaration and the resident property scan agree on three exceptions:
 
@@ -234,6 +238,8 @@ uses above. Paths are relative to `sys.sct/`.
 | Application entries | Source | Bytes | SHA-256 |
 | --- | --- | ---: | --- |
 | DUTCH20, DUTCH20B, TR12, TR12B, TR12I | `zmail/fat-strings.lisp.~1524~` | 42622 | `f108a30547a5a74705ad6e1465920de40bad369ced4a1e6b12155d892d17edc7` |
+| BIGFNTI | `io1/timpar.lisp.~123~` | 80342 | `8544c63ed636745318dcde9d6d4ef77bc5fa9ec888158276fc7db09cfc7a34f1` |
+| TR8I | `flavor/examine.lisp.~4032~` | 116658 | `a77cce235d5e58daba7fae09921ce6ade746948741dfb7317f46e5435c0bd649` |
 | DUTCH14I, EDSYMBOL12, HIPPO10, MATH10, MATH12, SWISS20BI, SYMBOL10, TR10B, TR10BI | `nsage/defs-io.lisp.~51~` | 41282 | `8f46dddbf78127dcf240b08db9acea8a913659281dc95afe5253c5c5f03326ec` |
 | CPTFONTCC | `color/graphics-toolkit/menu-items.lisp.~225~` | 143924 | `077dca8895731f6ea2e04a27df97d9efc69e7c014b17b19b5e7c02cdc7327265` |
 | JESS13, JESS14B, MEDFNTB | `window/sysmen.lisp.~250~` | 52798 | `2f54fdb15335fc7f9f9f5c47a03f1ad2a5803d86787267949825f23853363f4c` |
