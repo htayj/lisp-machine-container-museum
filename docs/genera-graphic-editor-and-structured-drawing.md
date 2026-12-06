@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: Genera Graphic Editor and structured drawing
 description: An evidence-graded study of the Symbolics object drawing editor, its complete command and gesture surface, data model, file formats, integrations, and preservation boundary.
 tags: [genera, graphic-editor, concordia, dynamic-windows, structured-graphics, preservation]
-timestamp: 2026-12-06T09:27:36-05:00
+timestamp: 2026-12-06T13:00:34-05:00
 ---
 
 # Genera Graphic Editor and structured drawing
@@ -746,8 +746,7 @@ DPLT is a consumer and printer path for already exported plot streams, not evide
 of the editor that created `.DRW`. The SUDS artifacts are valuable structured-drawing
 evidence, but this audit found no source-level names, file format, or implementation
 chain tying Genera Graphic Editor 440 to SUDS. A historical relationship is therefore
-**unknown**, not “obviously the same editor.” Decoding SUDS `.DRW` remains a separate
-preservation task and should not borrow the Genera native-file decoder by analogy.
+**unknown**, not “obviously the same editor.” The [System 46 SUDS decoder and plot comparison](mit-cadr/visual-assets-inventory.md#reading-the-editor-drawings) distinguish a word-oriented type, body, point and set format from Graphic Editor’s dumped entity reconstruction forms.
 
 ## Licensed artifact identities
 
@@ -800,8 +799,7 @@ The public Concordia PDF inspected for the manual comparison is 3,121,750 bytes,
 - Compare older system directories and release media to establish when the
   `graphic-editing` substrate, Sage picture type, and current entity registry first
   appeared. Copyright-year ranges alone are not sufficient lineage evidence.
-- Decode CADR SUDS `.DRW` independently, then compare its actual object and transform
-  model with Genera only after both formats are established.
+- Compare SUDS body orientation and Graphic Editor entity transforms on matched synthetic geometry. Both on-disk representations now have independent evidence.
 
 ### Graphic Editor on Open Genera 8.5
 

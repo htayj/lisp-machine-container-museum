@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: Visual assets in the MIT CADR and LM-3 software
 description: An evidence-graded inventory of stored pictures, graphical fonts, paint patterns, hardware drawings, and procedural imagery in public CADR and LM-3 sources.
 tags: [mit-cadr, lm-3, graphics, visual-assets, preservation]
-timestamp: 2026-12-06T11:20:00-05:00
+timestamp: 2026-12-06T13:00:34-05:00
 ---
 
 # Visual assets in the MIT CADR and LM-3 software
@@ -276,6 +276,21 @@ for all of those names except `FIG5`; System 303 has the eight `.DRW` revisions 
 no companion `.PLT` files. These are structured technical drawings, not runtime
 screen assets.
 
+### Reading the editor drawings
+
+The [inert SUDS reader](../../scripts/inspect-cadr-suds.py) parsed 323 of the 324 System 46 drawings through their trailing zero words. The remaining file, `cadr/amem0.drw`, ends at word 1,024 inside the points section. This establishes where that copy stops. A complete copy or another revision is needed for the remaining records. Run the reader on an individual file, or use `--details` to inspect its records locally.
+
+```sh
+python3 scripts/inspect-cadr-suds.py "$MIT_CADR_SYSTEM46_SRC/lmdoc/fig1.drw"
+python3 -m unittest discover -s tests -p test_suds_drawings.py
+```
+
+All but one begin with drawing format 27 octal. The older `cadr1/busses.drw` uses 25 octal and decodes to a socket-side ground-plane detail map. Version 25 uses a combined board/nomenclature setting and lacks the later type package field. The record order is header, required library types, library references, local type definitions, saved keyboard macros, bodies, points, sets and title information. Type definitions hold pin triples, drawing words and properties. Body instances carry an orientation, an optional location, a type name and properties. Points have ordered down/up/left/right neighbor references and may carry a text label or connector. Pin references use the pin and body IDs in the two halves of the word. Saved sets have a center and separate lists of body and point IDs. The reader preserves the packed words of keyboard macros without executing them. The original reader tests the low eight bits for string termination, which matters when the same reader consumes nine-bit macro keys. [File writer](https://github.com/PDP-10/its/blob/f036013539366d98db22723a50315aff58d1a166/src/draw/out.318#L189-L552) · [Original string reader](https://github.com/PDP-10/its/blob/f036013539366d98db22723a50315aff58d1a166/src/draw/in.501#L3358-L3377) · [Macro input](https://github.com/PDP-10/its/blob/f036013539366d98db22723a50315aff58d1a166/src/draw/mac.502#L1708-L1715)
+
+**Comparison with the plot files.** FIG1 contains 17 bodies, 56 points, four saved sets and the title *Processor Data Paths*. To compare text, collect the point-label strings, then read text-mode continuation words from each companion PLT stream using the seven-bit character positions in DPLT. Intersect the two multisets of strings, retaining exact spelling and multiplicity. The numbers of matching labels out of the DRW point labels are FIG1 2/3, FIG2 0/0, FIG3 1/3, CHOD1 63/69, CHODAM 26/30, CHODI 37/43 and CHODTM 23/34. Plot text can also come from bodies and other sources. These findings compare the archived pairs without assuming exact revision or pixel parity. [DPLT text and vector modes](https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/lmio1/dplt.63#L162-L279)
+
+The maintained System 303 files need a separate input profile. For example, projecting each System 46 FIG5 word to its five seven-bit characters discards 205 set low bits. The resulting 6,750 bytes match the maintained FIG5 file except for twelve octal 15 characters represented there as uppercase M. FIG3 has the same pattern at seventeen positions. Recovering the original 36-bit drawings from the maintained bytes alone is ambiguous. [Maintained FIG5 artifact](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9&name=doc%2Ffig5.drw)
+
 ### Reading the fabrication decks
 
 The original board instructions give the card layout in one-based columns. Raytheon uses 15–22 and 23–30 for the endpoints, 31–67 for the signal comment, 68 for the wrap level and 72–80 for sequence. Augat uses 20–28 and 40–48 for endpoints, 2–13 for the comment, 55 for the level and the same sequence field. Right-pad short archived lines with spaces to column 80. A row describes one physical wire. Preserve the given order and level. The shop instructions say signal names may repeat and must not be used to regroup wires. The SUDS router selects a distinct formatter for each deck after computing the endpoints. [Board instructions](https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/cadrm/mem.wwinfo#L78-L125) · [Historical from–to writer](https://github.com/PDP-10/its/blob/f036013539366d98db22723a50315aff58d1a166/src/wl/wlrout.523#L1574-L1741)
@@ -337,7 +352,7 @@ substitute for the program.
 - Establish the photographer and publication rights of `10LEAF`.
 - Find a consumer or documentation for `figs.texsq1` and determine what its two
   coordinate fields represent.
-- Compare a full structural decode of the SUDS editor drawings with the matching PLT exports. The separate manufacturing decks are decoded above.
+- Find a complete counterpart for the truncated AMEM0 drawing and compare geometry and transforms against the matching editor or rendered plots. The structural reader and text comparison above supply the baseline.
 - Find an executable consumer for the LM-3 `PANES` font and establish whether the
   full `ICONS` atlas had a standard system role.
 - Locate authoritative license or provenance metadata for the maintained LM-3
