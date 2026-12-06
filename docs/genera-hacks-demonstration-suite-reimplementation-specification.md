@@ -3,7 +3,7 @@ type: Reimplementation Specification
 title: Genera HACKS 440.0 demonstration suite
 description: Behavioral contracts for the eighteen Open Genera demonstration descriptors, their two launch paths, interactive loops, and preserved display observations.
 tags: [genera, demonstrations, graphics, sound, reimplementation]
-timestamp: 2026-12-06T08:22:25-05:00
+timestamp: 2026-12-06T08:57:08-05:00
 ---
 
 # Genera HACKS 440.0 demonstration suite
@@ -113,4 +113,4 @@ For each test, record the profile, module identities, input context and ordered 
 4. **TODO-RUNTIME-DRAW.** Apply the table's synthetic fixtures to one child at a time. For clocks inject boundary times and collect note requests. For Worm stop target-run with End, then try End at the prompt. For Abacus trace a carry and a left click during a keyboard update. Compare event ordering without assuming serialization of the two processes. Record raw screenshots locally. Release-specific primitive rasterization, physical modifier translation, and forced-unwind cleanup remain open wherever only the source or normal exit is known.
 5. **TODO-RUNTIME-AUDIO.** In an audio-capable private session compare Munching Tunes accumulator returns and beep arguments for each legacy preset and a custom modern option. Capture Zowie completion and tempo changes with an auditable sound sink. Keep primitive requests and audible results as distinct observations. None of the eighteen descriptors has a verified complete launch-through-exit animation in this evidence set.
 
-**TODO-SCREENSHOT.** Generation 35 supplies a reviewed state for Abacus and Multiple Hollerith Editor. For each of the other sixteen descriptors, use its named invocation and distinguishing state in the [per-descriptor recording inventory](genera/genera-hacks-demonstration-suite.md#complete-animation-coverage). Capture the legacy HACKS chooser separately from a child. The current evidence lacks a reviewed frame for these entries. For the sound demonstrations a visual capture can establish control state while an audio trace is needed to test playback.
+**TODO-SCREENSHOT.** Generation 35 supplies a reviewed state for Abacus and Multiple Hollerith Editor. The [direct LEXIPHAGE run](genera/genera-hacks-demonstration-suite.md#lexiphage) supplies a third reviewed state, with the mouth crossing the E of MUSEUM. Its chooser dispatch and complete animation still need observation. For each of the other fifteen descriptors, use its named invocation and distinguishing state in the [per-descriptor recording inventory](genera/genera-hacks-demonstration-suite.md#complete-animation-coverage). Capture the legacy HACKS chooser separately from a child. The current evidence lacks a reviewed frame for these entries. For the sound demonstrations a visual capture can establish control state while an audio trace is needed to test playback.
