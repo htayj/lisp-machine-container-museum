@@ -3,7 +3,7 @@ type: Historical Article
 title: FED and the Font Editor generations
 description: A source-, help-, and runtime-grounded guide to the bitmap font editors preserved across MIT CADR, LM-3 System 303, and Symbolics Genera materials.
 tags: [lisp-machine, mit-cadr, lm-3, genera, fed, font-editor, bitmap-editor]
-timestamp: 2026-12-06T07:57:24-05:00
+timestamp: 2026-12-06T07:58:13-05:00
 ---
 
 # FED and the Font Editor generations
@@ -36,7 +36,7 @@ loaded extensions, or a different release.
 | XFED | System 46 `src/lmio1/xfed.4` | Full source and an exact comparison with `fed.165`. The meaning of the `X` prefix is not established. | No compatible System 46 load band is currently wired to the harness. |
 | New-window FED, historically listed as NFED | System 46 `src/lmwin/fed.73` | Full flavor-based source, generated source Help, menu and key tables, and KST/QFASL/AL paths. This is the FED named by the System 46 package declaration. | No compatible System 46 load band is currently wired to the harness. |
 | System 303 FED | LM-3 check-in `4df393c`, `l/sys/window/fed.lisp` | Full maintained source: frame, menus, gray plane, registers, file formats, unsaved-change tracking, and optional frame grabber. | The preserved System 303-0 band does not contain the optional FED system; loading it attempted to reach an unavailable configured file server. No editor UI was reached. |
-| Genera Font Editor | Licensed Genera 8.5 `sys.sct/bitmap-editor/` source and compiled files | Full distributed implementation of the Font Editor and inherited Bitmap Editor commands, plus a five-part installed Font Editor manual from an earlier documentation release. | The cold base world did not have the application loaded: the Select gesture had no visible effect and `Edit Font` was not a command name. No editor UI was reached. |
+| Genera Font Editor | Licensed Genera 8.5 `sys.sct/bitmap-editor/` source and compiled files | Full distributed implementation of the Font Editor and inherited Bitmap Editor commands, plus a five-part installed Font Editor manual from an earlier documentation release. | The cold base world did not have the application loaded: the Select gesture had no visible effect and `Edit Font` was not a command name. The later Color CLIM session opened the frame from private media. |
 | Genera legacy `FED` | Installed Help/software-selector naming only | A separately named legacy program is present in the product's Help inventory. No matching legacy implementation was found in the distributed source tree inspected here. | Not reached. Its features and relationship to the five-part Font Editor book remain `TODO`. |
 
 `FED` is consistently described by the sources as a font editor, but this audit
@@ -661,7 +661,7 @@ launch establishes the relationship, the responsible catalog state is:
 | Font display/sample | Yes/yes | Yes/yes | Yes/yes | Yes/yes, including other FEDs' unsaved edits | Yes/yes, using current BFD and edited glyph |
 | File formats exposed by editor | KST | KST | KST, QFASL, AL read | KST, QFASL, AC, AL, KS, AST | BFD, binary, PXL, BDF, AST, KST, AC, AL |
 | Optional image capture | No | No | No | Medium-resolution frame grabber when color exists | No frame grabber in Font Editor; richer Bitmap Editor element types are separate |
-| Runtime UI verified in this museum | No | No | No | Blocked before optional system load | Blocked because system was not loaded in the cold world |
+| Runtime UI verified in this museum | No | No | No | Blocked before optional system load | Initial frame and controls verified on Color CLIM |
 
 The progression is not simply “more formats and more buttons.” System 303 FED's
 registers retain character-box geometry, whereas Genera Bitmap Editor registers
@@ -732,10 +732,7 @@ Raw captures show only the unchanged listener and command error. They do not
 show the Font Editor, add no useful visual evidence to this article, and were
 not selected for rights review or publication.
 
-**Screenshot TODO:** in a fresh isolated session, load the licensed Bitmap
-Editor system through an appropriately configured local Genera site, then
-capture only the minimum scholarly evidence needed: the initial Font Editor
-frame, one character with black/gray planes and metrics, one register or
+Follow-up tests on Color CLIM include one synthetic character with black/gray planes and metrics, one register or
 transform interaction, and the format chooser. Each image must separately pass
 the [runtime screenshot publication review](screenshot-publication-rights-review.md).
 

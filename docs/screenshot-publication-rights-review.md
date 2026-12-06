@@ -3,7 +3,7 @@ type: Rights Review
 title: Publishing runtime screenshots for museum documentation
 description: Capture-specific U.S. copyright review and publication policy for CADR and Genera runtime screenshots used as historical evidence.
 tags: [screenshots, copyright, fair-use, preservation, cadr, genera]
-timestamp: 2026-12-06T07:57:27-05:00
+timestamp: 2026-12-06T07:58:21-05:00
 ---
 
 # Publishing runtime screenshots for museum documentation
@@ -902,3 +902,4 @@ These crops support historical analysis of how individual applications operate o
 | [Stipple Editor](assets/genera-screenshots/genera-stipple-sample-diagnostic.png) | The Stipple editor debugger offers to skip redisplay of pane SAMPLE. |
 | [Font Editor](assets/genera-screenshots/genera-font-editor-controls.png) | Font Editor displays its raster controls and character operations beside the empty grid. |
 | [Graphic Editor](assets/genera-screenshots/genera-graphic-editor-controls.png) | Graphic Editor opens with drawing, selection, transform and view controls beside the canvas. |
+| [Metering Interface](assets/genera-screenshots/genera-metering-empty-history.png) | The empty run history appears above the six command choices and first-run prompt. |

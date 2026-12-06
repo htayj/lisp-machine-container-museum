@@ -1457,3 +1457,24 @@ Graphic Editor opens with drawing, selection, transform and view controls beside
 - roadmap-color-clim, generation 2, `0008-survey-Graphic-Editor`, 2026-12-06T12:56:14+00:00. Action log through record 30, SHA-256 `59cb38ac80be2d35b4174ddbe3638a7a646a9052a514ee4257b454b848bffd6c`.
 - Raw PNG `54f26e09c30f2d18f605a2574806a5d868249189cb82ad0d97d4d221a394c142`, RGB `489cf5094a38abb311b731183423e3b7a8d600b4474a8a58a39f13b36f4752a6`.
 - Crop `906x366+294+0`, PNG `e7a109b32ba76ec4dc809a49e5aee08d502e573032c09a4c961233102a856e5e`, RGB `69bbeaef1fa7a9b67e26ae97af20326d3920c797df55f725d2b9329278e6dcb8`.
+
+**roadmap-color-clim, generation 3 runtime.** Private VLM under Bubblewrap, private network with NFSv2, no external route, MIT-SHM disabled. Main window 1200 × 900 at (72, 55). Guix channel `230aa373f315f247852ee07dff34146e9b480aec`, Python 3.11.14. Final status `forced-stopped`, forced stop `True`, confirmed-stall flag `True`.
+
+- Base VLOD `c3c1f6a697be88f6c754957de3fcb6eebc915a1447befa692d4aae0baec016c4`
+- Private VLOD `c3c1f6a697be88f6c754957de3fcb6eebc915a1447befa692d4aae0baec016c4`
+- Debugger `2db918cfe8f35f52c7ff4b7695b0ecd3bb85e41a3327ea5a94874edf05edb54a`
+- vlm_sha256_at_exec `9f5e18d5770f973879716182b6856ef5a8ee9d3b2bb907476ea0cf35986aa4c7`
+- config_sha256_at_exec `5ce6509f5adf2cf2d054d34eb4ba777ce462285b8cd9b01bc071bf819139e086`
+- ifconfig_preload_sha256_at_exec `f45f45461622975996ab41138f64bb84a4b17c51fba0dbb649208914898c26b7`
+- x_compatibility_preload_sha256_at_exec `acd71dbcb948f05b7fd2730b2b4706c08f16f46d792bd9aa6aa64370e855e4b1`
+- time_server_sha256_at_exec `cc3a2274149c5593b52e6608d732d4048518c766134df5e0f018746ad5cf98bb`
+
+### Metering Interface
+
+[Published crop](genera-metering-empty-history.png) · [Application overview](../../metering-and-performance-analysis.md#metering-interface-on-open-genera-85)
+
+The empty run history appears above the six command choices and first-run prompt. Implementation evidence: `metering/interface/mi.lisp.~229~`.
+
+- roadmap-color-clim, generation 3, `0011-survey-metering`, 2026-12-06T12:57:36+00:00. Action log through record 10, SHA-256 `0609ccde9a901e5dec219ebb70a1dbf07dfc2bd341acc2c42d256a08f8a3abb4`.
+- Raw PNG `63176618067102eb1ca58aeb7dc9a22e8497e5508723087d78047e695983e9f7`, RGB `e2a5cbd98ace5a3d09a6374ced5960dc0150b6739c37ae580f858aa40d759612`.
+- Crop `1200x293+0+0`, PNG `afeba5ba2a0a95e774e7f49dbaf66a2edb517e0a5ea3e20ee92afcfc91c8d8ee`, RGB `f964296db9f60eda1e5aecc5c658c3593f597b4b088559405301b6a3d20e3600`.

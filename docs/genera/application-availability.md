@@ -3,7 +3,7 @@ type: Preservation Note
 title: Genera application availability in the museum
 description: What runs in the museum's Open Genera 8.5 world, which products have loadable media, what the separate XL1200 disk adds, and which implementations remain unidentified.
 tags: [genera, open-genera, applications, preservation, xl1200]
-timestamp: 2026-12-06T07:57:27-05:00
+timestamp: 2026-12-06T07:58:21-05:00
 ---
 
 # Genera application availability in the museum
@@ -80,6 +80,8 @@ profile. [Stock harness operation](../../README.md#genera-headless-computer-use-
 - [Font Editor](../fed-and-font-editor-generations.md#font-editor-on-open-genera-85) — Font Editor displays its raster controls and character operations beside the empty grid.
 
 - [Graphic Editor](../genera-graphic-editor-and-structured-drawing.md#graphic-editor-on-open-genera-85) — Graphic Editor opens with drawing, selection, transform and view controls beside the canvas.
+
+- [Metering Interface](../metering-and-performance-analysis.md#metering-interface-on-open-genera-85) — The empty run history appears above the six command choices and first-run prompt.
 
 ## Which products do we have files for?
 

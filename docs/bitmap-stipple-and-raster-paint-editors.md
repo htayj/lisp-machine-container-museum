@@ -3,7 +3,7 @@ type: Historical Article
 title: Bitmap, stipple, and raster paint editors on CADR and Genera
 description: A source-, help-, and runtime-grounded guide to MIT PAINT and NPAINT and the Symbolics Genera Bitmap and Stipple editors, including their complete local controls, data models, workflows, formats, limitations, and preservation status.
 tags: [lisp-machine, mit-cadr, lm-3, genera, paint, bitmap-editor, stipple-editor, raster-graphics]
-timestamp: 2026-12-06T07:57:21-05:00
+timestamp: 2026-12-06T07:58:13-05:00
 ---
 
 # Bitmap, stipple, and raster paint editors on CADR and Genera
@@ -43,8 +43,8 @@ command or format.
 | System 46 `PAINT` | Public `LMIO1; PAINT 7`, `DRAW 21`, loader, and PAINT QFASL at commit `8e978d7` | Complete source-visible UI and framebuffer implementation; the loader targets the compiled PAINT artifact. | No System 46 load band is currently connected to the harness. |
 | System 46 `NPAINT` | Public `LMIO1; NPAINT 10` | An older, object/message-based implementation of the same `PAINT` entry point. | No System 46 runtime observation. |
 | Maintained LM-3 `NPAINT` | Public `demo/npaint.lisp` and `io1/draw.lisp` at check-in `4df393c` | A lightly modernized copy of the System 46 NPAINT source, retained outside the active `HACKS` system. | System 303-0 did not have `PAINT` loaded. Loading the source was blocked before evaluation by the preserved machine's file-service/pathname setup. |
-| Genera Bitmap Editor | Licensed Genera 8.5 source and installed Help | Complete implementation-level architecture, commands, gestures, image-object workflow, and source/help discrepancies. | Not run in this audit; the licensed Genera harness was reserved by a parallel application audit. |
-| Genera Stipple Editor | Licensed Genera 8.5 source and the installed Graphic Editor book | Complete implementation-level specialization and installed command dictionary. | Not run in this audit. |
+| Genera Bitmap Editor | Licensed Genera 8.5 source and installed Help | Complete implementation-level architecture, commands, gestures, image-object workflow, and source/help discrepancies. | The Color CLIM session opened the raster frame and drawing controls. |
+| Genera Stipple Editor | Licensed Genera 8.5 source and the installed Graphic Editor book | Complete implementation-level specialization and installed command dictionary. | Color CLIM opened the frame and broke during SAMPLE redisplay. |
 
 The public
 [archive inventory](https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/moon/wall.3#L525-L554)

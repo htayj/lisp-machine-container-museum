@@ -3,7 +3,7 @@ type: Historical Article
 title: Metering and Performance Analysis on Lisp Machines
 description: A release-bounded, source- and manual-grounded comparison of MIT CADR counters and page tracing, LM-3 event metering, and the layered Symbolics Genera performance tools.
 tags: [lisp-machine, mit-cadr, lm-3, genera, metering, performance, page-trace, pc-metering]
-timestamp: 2026-07-18T06:08:00-04:00
+timestamp: 2026-12-06T07:58:21-05:00
 ---
 
 # Metering and Performance Analysis on Lisp Machines
@@ -742,13 +742,7 @@ evidence SHA-256
 and completion-record SHA-256
 `4cb87fe34076cc7d91b468e722fabb44ca82f3892220a29cff85b3b82e84b792`.
 
-TODO: after a separately authorized, isolated, and reproducible way to expose
-the licensed Metering system to the private world exists, load it, select `%`,
-wait for fudge-factor work to settle, verify the six-item command menu and the
-actual Super-Left/Super-Control-Left call-tree bindings, and capture one sparse
-initial interface state. Review that exact image and use under the repository's
-screenshot policy before embedding it. Do not capture a full Help chapter or a
-bulk command sequence.
+The Color CLIM run below verifies the initial interface and its six commands. Recording a known function and checking the Super-Left and Super-Control-Left call-tree bindings remain open.
 
 TODO: when the CADR harness is available, inspect the System 303 disk label for
 `METR`. If present, run a harmless small form through `METER:TEST`, display both
@@ -794,6 +788,14 @@ open. These remain runtime TODOs, not facts inferred from source.
   observation.
 - [Publishing runtime screenshots for museum documentation](screenshot-publication-rights-review.md)
   governs any eventual curated image.
+
+### Metering Interface on Open Genera 8.5
+
+On Color CLIM with private application media, enter `Load System Metering` and then `Select Activity Metering Interface`. Metering 444 opened with an empty run history. Meter Form and Meter In Process are the two offered entry points for recording a first measurement. Measurement validity and call-tree interaction remain unverified.
+
+![The empty run history appears above the six command choices and first-run prompt](assets/genera-screenshots/genera-metering-empty-history.png)
+
+*Runtime observation. The empty run history appears above the six command choices and first-run prompt.*
 
 ## Sources
 
