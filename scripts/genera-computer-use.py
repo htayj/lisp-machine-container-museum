@@ -733,6 +733,7 @@ def base_paths() -> dict[str, Path]:
 def harness_source_paths() -> dict[str, Path]:
     return {
         "python_harness": ROOT / "scripts" / "genera-computer-use.py",
+        "rpc_readiness_probe": ROOT / "scripts" / "genera-rpc-ready.py",
         "guix_entrypoint": ROOT / "scripts" / "genera-computer-use.sh",
         "namespace_helper": ROOT / "scripts" / "inside-genera-computer-use-netns.sh",
         "vlm_helper": ROOT / "scripts" / "inside-genera-computer-use-vlm.sh",
@@ -2038,7 +2039,53 @@ def read_x_compatibility_observations(
     }
 
 
+def start_media_peer(session_dir, state, vlm, processes):
+    root = session_dir / "application-media"
+    mac = "40:00:00:00:00:00"
+    # Keep both namespace handles pinned across process checks and launches.
+    with contextlib.ExitStack() as stack:
+        enter = ["nsenter", "--preserve-credentials", "--no-fork"]
+        descriptors = []
+        for name in ("user", "net"):
+            fd = os.open(f"/proc/{vlm['pid']}/ns/{name}", os.O_RDONLY)
+            stack.callback(os.close, fd)
+            if os.path.samestat(os.fstat(fd), os.stat(f"/proc/self/ns/{name}")):
+                raise HarnessError(f"VLM shares the supervisor's {name} namespace")
+            descriptors.append(fd)
+            enter.append(f"--{name}=/proc/self/fd/{fd}")
+        if not process_matches(vlm, state["boot_id"]):
+            raise HarnessError("VLM exited before media peer startup")
+        enter.append("--")
+        for command in (["link", "set", "dev", "tun0", "address", mac],
+                        ["neigh", "replace", "10.0.0.2", "lladdr", mac,
+                         "dev", "tun0", "nud", "permanent"]):
+            subprocess.run([*enter, "ip", *command], check=True, pass_fds=descriptors, timeout=5)
+        sandbox = [*enter, "bwrap", "--die-with-parent", "--unshare-pid", "--unshare-ipc",
+                   "--unshare-uts", "--cap-drop", "ALL", "--cap-add", "CAP_NET_BIND_SERVICE",
+                   "--ro-bind", str(root), "/", "--tmpfs", "/var/run", "--tmpfs", "/var/lib/nfs",
+                   "--dev", "/dev", "--bind", str(root / "work"), "/work", "--clearenv", "--"]
+        ports = {}
+        for name, command, program, version in (
+            ("rpcbind", ["/sbin/rpcbind", "-d"], 100000, 2),
+            ("mountd", ["/usr/sbin/rpc.mountd", "-F", "-r"], 100005, 1),
+            ("nfsd", ["/usr/sbin/rpc.nfsd", "-F", "-r"], 100003, 2),
+        ):
+            with open_private_append_log(session_dir / f"{name}-{state['generation']}.log") as log:
+                processes.append(subprocess.Popen([*sandbox, *command], pass_fds=descriptors,
+                                                  stdin=subprocess.DEVNULL, stdout=log,
+                                                  stderr=subprocess.STDOUT))
+            probe = Path(__file__).with_name("genera-rpc-ready.py")
+            ports[name] = int(subprocess.check_output(
+                [*enter, sys.executable, str(probe), str(program), str(version)],
+                pass_fds=descriptors, timeout=8))
+    return {**state["network_isolation"], "host_file_service": True,
+            "media_peer": {"udp_ports": ports, "tap_mac": mac, "work_export": "/work",
+                          "release_export": "/var/lib/symbolics", "identity":
+                          json.loads((root / ".media-identity.json").read_text())}}
+
+
 def supervise(session_dir: Path) -> int:
+    media_processes = []
     stop_requested = False
 
     def request_stop(_signum: int, _frame: Any) -> None:
@@ -2126,6 +2173,8 @@ def supervise(session_dir: Path) -> int:
         )
 
         while not stop_requested:
+            if any(peer.poll() is not None for peer in media_processes):
+                raise HarnessError("application media service exited unexpectedly")
             if launcher_process.poll() is not None:
                 launcher_returncode = launcher_process.returncode
                 raise HarnessError(
@@ -2193,6 +2242,9 @@ def supervise(session_dir: Path) -> int:
                         and state.get("time_service_completion")
                         and state.get("x_protocol_compatibility_observed")
                     ):
+                        if state.get("application_media_requested") and not media_processes:
+                            changes["network_isolation"] = start_media_peer(
+                                session_dir, state, vlm_record, media_processes)
                         changes["status"] = "running"
                         changes["time_service_ready"] = True
                         main_without_time_completion_since = None
@@ -2211,6 +2263,11 @@ def supervise(session_dir: Path) -> int:
     except Exception as exc:
         error = str(exc)
     finally:
+        for peer in reversed(media_processes):
+            try:
+                terminate_process(peer, timeout=2)
+            except Exception as exc:
+                cleanup_errors.append(f"media peer cleanup failed: {exc}")
         try:
             latest_state = read_state(session_dir, required=False)
             if latest_state:
@@ -2883,6 +2940,9 @@ def command_start(args: argparse.Namespace, state_root: Path) -> int:
                     fresh=args.fresh,
                     profile=args.world_profile,
                 )
+            if args.application_media and not (session_dir / "application-media/.media-identity.json").is_file():
+                raise HarnessError("run prepare-media for this session first")
+            metadata["application_media_requested"] = args.application_media
             metadata["state_root"] = str(state_root)
             metadata["status"] = "starting"
             metadata["startup_timeout"] = args.timeout
@@ -3510,6 +3570,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     start = subparsers.add_parser("start", help="cold boot a detached private Genera session")
     add_session_argument(start)
+    start.add_argument("--application-media", action="store_true",
+                       help="serve this session's prepared release and writable /work over private NFSv2")
     start.add_argument("--world-profile", choices=["stock", *WORLD_PROFILES], default="stock",
                        help="select a shipped Genera 8.5 world (default: stock)")
     start.add_argument("--archive", help="path to a legitimately acquired Open Genera archive")

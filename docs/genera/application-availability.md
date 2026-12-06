@@ -3,7 +3,7 @@ type: Preservation Note
 title: Genera application availability in the museum
 description: What runs in the museum's Open Genera 8.5 world, which products have loadable media, what the separate XL1200 disk adds, and which implementations remain unidentified.
 tags: [genera, open-genera, applications, preservation, xl1200]
-timestamp: 2026-12-06T06:17:38-05:00
+timestamp: 2026-12-06T06:35:00-05:00
 ---
 
 # Genera application availability in the museum
@@ -41,9 +41,9 @@ profile. [Stock harness operation](../../README.md#genera-headless-computer-use-
 
 ## Which products do we have files for?
 
-The isolated 8.5 guest currently has no file service that exposes the release
-tree. The shared prerequisite is a guest-readable private copy of that tree and
-working logical pathnames for its system definitions and modules. A successful
+The opt-in application-media profile serves the release over private NFSv2. Stock
+8.5 read the versioned Joshua definition, reopened guest-created workspace data,
+and resolved Joshua through SCT using the SYS translation in the roadmap. A successful
 system load followed by a representative operation would establish usability.
 The cluster Chaosnet gateway supplies transport and has no FILE server.
 [Guest file access](../file-systems-and-file-service.md#genera-85-file-access-paths)

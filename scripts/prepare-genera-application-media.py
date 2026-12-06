@@ -125,7 +125,8 @@ def prepare(archive, session):
         (etc / "services").write_text("sunrpc 111/tcp rpcbind portmap\nsunrpc 111/udp rpcbind portmap\n")
         (etc / "protocols").write_text("tcp 6 TCP\nudp 17 UDP\n")
         (etc / "hosts").write_text("127.0.0.1 localhost\n10.0.0.1 host\n10.0.0.2 guest\n")
-        (etc / "passwd").write_text("lispm:x:0:0:Lisp Machine:/work:/bin/false\n")
+        (etc / "passwd").write_text("lispm:x:0:0:Lisp Machine:/work:/bin/false\n"
+                                    "root:x:0:0:Private RPC service:/:/bin/false\n")
         (etc / "group").write_text("lispm:x:0:\n")
         (etc / "nsswitch.conf").write_text("passwd: files\ngroup: files\nhosts: files\n")
         exports = [("/var/lib/symbolics", "ro"), ("/work", "rw")]

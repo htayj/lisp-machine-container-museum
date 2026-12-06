@@ -374,7 +374,10 @@ For application research, stage the private 8.5 release and the x86-64 userspace
 NFSv2 server with `./scripts/genera-computer-use.sh prepare-media --session apps --archive ~/opengenera2.tar.bz2`.
 This creates a session-local release tree and workspace and retrieves six digest-pinned
 Debian packages from the Debian archive. Preparation does not start a service.
-Use a new session name to prepare a separate copy.
+Start it with `./scripts/genera-computer-use.sh start --session apps --application-media`.
+The guest can read the release at `DIS-EMB-HOST:/var/lib/symbolics/sys.sct/` and
+save files under `DIS-EMB-HOST:/work/`. Use a new session name for a separate copy.
+[Guest login and SYS translation](docs/genera/application-enablement-roadmap.md#1-give-one-private-85-guest-access-to-the-release)
 
 Select a shipped increment with `./scripts/genera-computer-use.sh start --session my-clim --world-profile clim`. Choices are `stock` (default), `clim`, `color`, `color-clim`, and `who-calls`. Use a new session name to keep a separate private world for each profile.
 
@@ -384,7 +387,7 @@ launcher above, it runs the native VLM in a Bubblewrap sandbox with separate use
 network, PID, IPC, mount, and hostname namespaces. The sandbox sees a read-only Guix
 store, the exact private X socket and two read-only launch helpers, and its writable
 session runtime; it does not see the host home, repository, ordinary runtime sockets,
-or a default network route. Its private `tun0` exposes no NFS, Nimble, FTP, or other
+or a default network route. By default its private `tun0` exposes no NFS, Nimble, FTP, or other
 guest file service. The private Xvfb disables MIT-SHM and verifies its absence before
 launch, preventing the out-of-namespace X server from attaching host shared-memory
 segments for the VLM.

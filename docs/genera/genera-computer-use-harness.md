@@ -3,7 +3,7 @@ type: Preservation Note
 title: Operating Genera through the Xvfb computer-use harness
 description: Isolation, compatibility, provenance, input, screenshot, and persistence boundaries for private headless Open Genera sessions.
 tags: [genera, open-genera, vlm, computer-use, xvfb, preservation]
-timestamp: 2026-12-06T05:35:00-05:00
+timestamp: 2026-12-06T06:35:00-05:00
 ---
 
 # Operating Genera through the Xvfb computer-use harness
@@ -92,7 +92,13 @@ Every named session is restricted to
    or container-engine sockets. Its environment and `PATH` are rebuilt explicitly.
 6. The network namespace contains TAP `tun0` at `10.0.0.1/24` and a dummy `eth0` at
    `192.0.2.1/24` with MAC `02:00:00:00:00:01`. It has no default route, external
-   route, NFS, FTP, Nimble, or other guest-visible file service.
+   route, or guest-visible file service by default. With `--application-media`, the
+   supervisor starts three private RPC services after the time and X checks. Each
+   service sees the read-only prepared filesystem and a writable bind of its own
+   `/work` directory. The VLM sends traffic for the embedded host with both
+   Ethernet addresses set to `40:00:00:00:00:00`. The peer assigns that address
+   to the TAP and pins the guest neighbor entry to it. Startup probes each
+   service over UDP and records its port in the run and screenshot provenance.
 7. A supervised process binds UDP port 37 as a guard and listens on `tun0` with an
    `AF_PACKET` socket. It answers exactly one observed RFC 868 request with one raw
    Ethernet frame, records the request and reply fields and frame hashes, and exits.

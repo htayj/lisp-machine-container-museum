@@ -3,7 +3,7 @@ type: Preservation Roadmap
 title: Roadmap for running Genera applications and site services
 description: Sequenced work and acceptance tests for private release media access, optional products, CLIM examples, site services, and XL1200 application recovery.
 tags: [genera, open-genera, preservation, applications, networking, xl1200]
-timestamp: 2026-12-06T06:29:44-05:00
+timestamp: 2026-12-06T06:35:00-05:00
 ---
 
 # Roadmap for running Genera applications and site services
@@ -14,10 +14,29 @@ The milestones below are proposed work. The [availability guide](application-ava
 
 ## 1. Give one private 8.5 guest access to the release
 
-**Implemented preparation.** The harness's `prepare-media` command stages the
+**Verified guest media access.** The harness's `prepare-media` command stages the
 verified archive, private workspace and NFSv2 userspace tools under the session.
 The `roadmap-apps` preparation was checked against the separate archive by
-relative path and digest for all 5,075 release files.
+relative path and digest for all 5,075 release files. Start with
+`--application-media` on the prepared session. In the Listener evaluate these
+forms one at a time.
+
+```lisp
+(zl:login "LISP-MACHINE" :host "DIS-EMB-HOST" :load-init-file nil)
+(fs:set-logical-pathname-host
+ "SYS" :physical-host "DIS-EMB-HOST" :rules nil :site-rules nil
+ :translations (list (list "**;*.*.*" "DIS-EMB-HOST:/var/lib/symbolics/sys.sct/**/*.*")))
+(list :resolved (not (null (sct:find-system-named "Joshua" nil))))
+```
+
+Stock 8.5 in `roadmap-apps`, generation 2, read character code 59 from the
+versioned `site/joshua.system.~12~` and wrote and reopened `guest-test.txt` in
+`/work`. The Listener returned `(:WORKSPACE "museum-media")`; the host-side
+private file contained the same line. Capture `0003-step` has PNG SHA-256
+`e9a72a813dca13cd5302d52cf261fff3bce019669d9d3b292fff32fc510308a7`.
+Capture `0006-step` records SCT reading the Joshua translations and returning
+`(:RESOLVED T)`. Retaining the distribution site's pathname rules had previously
+sent this request to the unreachable `DIS-SYS-HOST`.
 
 1. Create a separate opt-in research profile for application loading. Keep the documented stock harness as the isolated control, including its exact X and time-service checks. Stage the licensed release privately, preserve the versioned filenames and directory layout, and give the guest a separate writable workspace for generated files. Keep the release input read-only.
 2. Prototype a guest-visible file service within the research network. Start with NFSv2 and mount protocol v1, which the guest implements and the historical Linux setup used. Establish the guest's system host and logical pathname translations. A host bind mount alone provides no Genera file-access path. The cluster Chaosnet gateway offers no FILE service and is unnecessary for this milestone.
