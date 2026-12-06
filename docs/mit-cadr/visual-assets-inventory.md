@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: Visual assets in the MIT CADR and LM-3 software
 description: An evidence-graded inventory of stored pictures, graphical fonts, paint patterns, hardware drawings, and procedural imagery in public CADR and LM-3 sources.
 tags: [mit-cadr, lm-3, graphics, visual-assets, preservation]
-timestamp: 2026-12-06T13:24:28-05:00
+timestamp: 2026-12-06T14:01:07-05:00
 ---
 
 # Visual assets in the MIT CADR and LM-3 software
@@ -307,6 +307,8 @@ To reproduce the comparison, unpack each point's position as two signed 18-bit c
 The maintained System 303 files need a separate input profile. For example, projecting each System 46 FIG5 word to its five seven-bit characters discards 205 set low bits. The resulting 6,750 bytes match the maintained FIG5 file except for twelve octal 15 characters represented there as uppercase M. FIG3 has the same pattern at seventeen positions. Recovering the original 36-bit drawings from the maintained bytes alone is ambiguous. [Maintained FIG5 artifact](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9&name=doc%2Ffig5.drw)
 
 ### The missing tail of AMEM0 and the printed sheet
+
+The native `mit1.tpc` settles whether the AMEM0 truncation arose during conversion to a host file. Its CADR AMEM0 DRW group contains two nonempty records of 5,120 and 30 bytes. Subtract the six-word file header and exactly 1,024 data words remain. A tape mark separates it from CADR AMEM1 DRW. Re-extracting this image therefore cannot supply the missing points. [Native tape identity and record format](font-sources-and-recovery.md#the-dates-in-the-original-dump-volumes)
 
 Page 6 of the 97-page CADR4 schematic is the complete printed **A Memory Left** sheet. Its title block identifies AI:CADR;AMEM0 and gives January 31, 1978 at 23:41. The System 46 directory lists CADR AMEM0 DRW at 23:41:38 on that date. The sheet has nine 93425A one-bit memory chips across its upper row and eight across its lower row. The upper row connects parity and bits 31 down to 24. The lower row connects bits 23 down to 16. For example, 3B06 connects LPARITY to AMEMPARITY, and 3A10 connects L16 to AMEM16. [Schematic, page 6](https://www.unlambda.com/download/cadr/CADR4_schematic.pdf#page=6) · [Contemporary file list](https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/moon/wall.1#L9)
 

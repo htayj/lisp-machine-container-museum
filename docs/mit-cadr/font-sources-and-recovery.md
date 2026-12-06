@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: MIT CADR font sources and recovery
 description: Source-first recovery of the public MIT CADR bitmap fonts into inspectable BDF files and font-sheet images.
 tags: [mit-cadr, fonts, source-recovery, preservation]
-timestamp: 2026-12-06T10:51:41-05:00
+timestamp: 2026-12-06T14:01:07-05:00
 ---
 
 # MIT CADR font sources and recovery
@@ -48,10 +48,18 @@ README's informal description of it as an "MIT license". The exact
 [`src/LICENSE`](https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/LICENSE)
 is copied beside the generated assets as `LICENSE.source`.
 
-There is an unresolved date discrepancy in the public provenance record. The tape
-labels transcribed in `src/README` say `10/17/81`, while the extracted archive filename
-contains `101780`. This page does not choose between them; establishing the exact tape
-date remains a TODO.
+### The dates in the original DUMP volumes
+
+The surviving native headers date the System 46 backup to **October 16–17, 1980**. Parker's transcription of the physical labels says October 17, 1981. Both records survive, but they describe different evidence. The date recorded by the software can be read directly. The reason for the later date on the label transcription is unknown. [Parker’s recovery account and original four-reel distribution](https://unlambda.com/mit/index.html)
+
+| Native TPC image | First file or volume record | SHA-256 |
+| --- | --- | --- |
+| `mit1.tpc` | DUMP creation date `801016` | `74f5b467c1f52fff6ef4043c60a2e636fdcdd522fb4440966f426bd3afe42443` |
+| `mit2.tpc` | Starts with the CHAOS CABLE MAP file record. The original volume header is missing. | `5df6965452bad1b24e069f18e8434f3dcce6b9c57142329f44b719b1929b2f37` |
+| `mit3.tpc` | DUMP creation date `801017` | `bb4ad2b070f2fb9af055f2be98715874f44032da8a8e30039d425753cb32504e` |
+| `mit4.tpc` | DUMP creation date `801017` | `5db715c68d6474d2a6a2d94e6cd72cc18af6c827532ac7ce2ab9358b501745cc` |
+
+To reproduce this check, use the 74,720,071-byte `mit-20041117.tar.gz` (SHA-256 `0ecffe98f7820eb9f8872364d99313ed96f9ce28750330690e5a97095ff752f7`). In each native TPC file skip the 12-byte ASCII record-length field. A 36-bit word uses four high bytes in big-endian order followed by the low nibble of the fifth byte. On volumes 1, 3 and 4 the first left half is −4, identifying the four-word volume header. Read the third word as six consecutive six-bit values, most significant first, and add 32 to each for ASCII. ITSTAR interprets these six characters as YYMMDD. The fourth word is zero, denoting a random dump. The three SIMH copies give the same dates. The distributed converter has a 20-byte repair for the damaged beginning of reel 2, so its reconstructed SIMH header cannot establish an independent creation date. [Original archive](https://www.unlambda.com/download/mit/mit-20041117.tar.gz) · [ITSTAR format source](https://github.com/PDP-10/itstar/blob/56ac56918ca5a134d9bd9882b519003108ab4581/itstar.c)
 
 ## Why the files need decoding
 
@@ -234,8 +242,7 @@ a particular AST, KST, or Alto variant.
 
 ## Open questions
 
-- Resolve the `10/17/81` versus `101780` source-tape date discrepancy from primary
-  media documentation.
+- The dump creation dates are established. A surviving label photograph or contemporary tape log could explain the 1981 transcription.
 - Identify a consumer for the remaining 51 source-backed and six compiled-only names. The two older physical files N43XMS and NTOG also lack version-specific selections. [Outstanding names and evidence](font-usage-audit.md#no-application-purpose-established)
 - Compare both the source-derived and compiled-artifact outputs with fonts loaded by
   a running System 46 image. That would test the complete historical compilation and
