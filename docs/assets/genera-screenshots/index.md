@@ -1524,3 +1524,7 @@ The empty run history appears above the six command choices and first-run prompt
 - [D59 — CLIM demonstrations and tutorial reimplementation specification](../../clim-demonstrations-and-tutorial-reimplementation-specification.md) uses [Tutorial Puzzle 5 after selecting tile 14, with the gap between 13 and 14](clim-tutorial-puzzle-move.png) as a runtime witness.
 
 - [D59 — CLIM demonstrations and tutorial reimplementation specification](../../clim-demonstrations-and-tutorial-reimplementation-specification.md) uses [Thinkadot frame with the left chute outlined and the left exit marked](clim-demo-thinkadot.png) as a runtime witness.
+
+- [D60 — Product and programming examples reimplementation specification](../../product-and-programming-examples-reimplementation-specification.md) uses [A stock Genera Listener returns the package-qualified GRAMPS:ME in the wrapped grandparent query result](jericho-grandparent-answer.png) as a runtime witness.
+
+- [D60 — Product and programming examples reimplementation specification](../../product-and-programming-examples-reimplementation-specification.md) uses [The XL1200 bank listing after a second boot includes the Museum account with balance 10](statice-xl1200-reopen.png) as a runtime witness.
