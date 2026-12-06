@@ -3,7 +3,7 @@ type: Historical Article
 title: Bitmap, stipple, and raster paint editors on CADR and Genera
 description: A source-, help-, and runtime-grounded guide to MIT PAINT and NPAINT and the Symbolics Genera Bitmap and Stipple editors, including their complete local controls, data models, workflows, formats, limitations, and preservation status.
 tags: [lisp-machine, mit-cadr, lm-3, genera, paint, bitmap-editor, stipple-editor, raster-graphics]
-timestamp: 2026-12-06T07:58:13-05:00
+timestamp: 2026-12-06T08:29:04-05:00
 ---
 
 # Bitmap, stipple, and raster paint editors on CADR and Genera
@@ -188,7 +188,7 @@ small and modal:
 | `Break` | Exit PAINT. |
 | `Escape` | Invoke the ordinary keyboard escape handler. |
 | `Rubout` | Remove the final character from the pending argument string, if any. |
-| Any character code below octal 200 | Attempt to append it to the fixed 50-character pending argument array; the source has no explicit overflow handling. |
+| Any character code below octal 200 | Attempt to append it to the 40-character pending argument array (octal 50); the source has no explicit overflow handling. |
 | Modifier bits | Discarded before dispatch. |
 
 Ordinary typed characters matter visibly only in Text mode. The source interns
@@ -206,16 +206,9 @@ that can later be selected and changed.
 The source contains nine paint seeds, each four rows high, and eight brush
 seeds, each sixteen rows high. Initialization expands them into live UI rasters:
 
-- each paint swatch occupies 40 by 40 pixels; the four-row seed repeats
-  vertically and its short bit sequence repeats horizontally with phase
-  alignment;
-- each brush swatch occupies 20 by 20 pixels; its sixteen source rows are
-  shifted into the displayed mask and the remaining area is padding; and
-- paint swatches begin 42 pixels apart, while brushes begin 24 pixels apart.
-
-This corrects two tempting but wrong readings of the source constants: the
-paint swatches are not 32 by 32, and the brush swatches are not merely the
-16-by-16 seed arrays. The user selects the expanded screen regions.
+- Each paint swatch occupies 32 × 32 logical pixels. The four-row seed repeats vertically and its four bits repeat horizontally. Neighboring paint origins are 34 pixels apart.
+- Each brush mask occupies 16 × 16 logical pixels, with origins 20 pixels apart. Initialization also writes one extra column just outside each logical swatch.
+- The files use base eight. In decimal coordinates P7 excludes both low and high boundaries when picking a swatch. N10 and N303 include the top and left edges and exclude the high edges.
 
 The initial alternate paint is the first, all-zero pattern. The initial primary
 paint is the fifth pattern in source order, and the initial brush is the fourth
@@ -223,21 +216,16 @@ mask. Visual names such as “spray”, “brick”, or “circle” are not ass
 the source provides bit rows but no authoritative semantic names, and a runtime
 palette has not yet been reached.
 
-The older NPAINT buffers a selected pattern or brush, insulating its active
-semantics from later damage to the visible swatch. The optimized PAINT source
-instead reads from the live screen location during its halfword composition.
-That architectural difference makes `Restore Pallet` especially consequential,
+NPAINT buffers the paint pattern when it is selected and refreshes the brush buffer from the screen at each stamp. PAINT-7 reads both the paint and mask from their live screen locations. That architectural difference makes `Restore Pallet` especially consequential,
 but a complete behavioral comparison after overwriting a selected PAINT-7
 swatch remains a runtime `TODO`.
 
 ### Save and restore are volatile screen snapshots
 
-`Save Screen` allocates an `ART-16B` array if necessary and copies the complete
-framebuffer halfword array into it. `Restore Screen` copies that array back; if
-no saved array is bound, it does nothing.
+`Save Screen` allocates an `ART-16B` array if necessary and copies the framebuffer halfwords in descending order from the final index through index one. Restore copies the same range back and leaves halfword zero alone. Before the first save, restore has no effect.
 
 There is no pathname, image header, archive member, or file-format selector in
-this workflow. The saved object is a Lisp-memory copy of the whole screen,
+this workflow. The saved object is a Lisp-memory copy of the recorded screen words,
 including the editor UI, not a durable painting document. It is closer to a
 single volatile framebuffer checkpoint than to either an image archive or a VM
 snapshot: it contains screen words only, not the Lisp process, menus, globals,

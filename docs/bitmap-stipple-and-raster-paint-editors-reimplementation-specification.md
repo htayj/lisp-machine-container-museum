@@ -3,7 +3,7 @@ type: Reimplementation Specification
 title: Bitmap, stipple, and raster paint editors — reimplementation specification
 description: Release-specific contracts for CADR screen painting and Genera raster and stipple editing, with dispatch inventories, reversible edit operations, and preserved-world comparison fixtures.
 tags: [reimplementation, mit-cadr, lm-3, genera, raster-graphics]
-timestamp: 2026-12-06T08:25:00-05:00
+timestamp: 2026-12-06T08:29:04-05:00
 ---
 
 # Bitmap, stipple, and raster paint editors — reimplementation specification
@@ -30,7 +30,7 @@ Conformance is cumulative within one source profile. Level 1 implements state, t
 
 P7, N10 and N303 own a selected screen, brush, primary and alternate paint, current and pending mode, current menu, pointer and switch latches, preview state, text argument, font, and one volatile saved-screen slot. Menu navigation and stamping share the framebuffer. PAINT defaults to mouse input and initialization enabled. It switches to the CPT screen for a nonzero default-screen plane mask, installs its console region, and, if initialization is requested, clears the screen and rebuilds the palette. It enters Normal, displays Paint Menu, and starts polling. Skipping initialization presupposes usable palette state. A normal exit restores the previous console and returns true.
 
-**All dimensions below are decimal.** System 46 initializes the reader radix to eight. The PAINT source itself annotates a cursor array of side `40` as 32 bits. LM-3 explicitly declares base eight. The decimal interpretation in the dossier’s palette and keyboard summaries would give a different editor. [Reader initialization](https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/lispm/ltop.231) · [Cursor and clamp](https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/lmio1/paint.7#L337-L365)
+**All dimensions below are decimal.** System 46 initializes the reader radix to eight. The PAINT source itself annotates a cursor array of side `40` as 32 bits. LM-3 explicitly declares base eight. Reading the literals in base ten changes both the palette geometry and the keyboard buffer length. [Reader initialization](https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/lispm/ltop.231) · [Cursor and clamp](https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/lmio1/paint.7#L337-L365)
 
 | Palette property | Required source result |
 | --- | --- |
