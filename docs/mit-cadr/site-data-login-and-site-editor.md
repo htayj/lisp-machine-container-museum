@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: Login, site data, host tables, and the later Site Data Editor
 description: A release-bounded study of MIT Lisp Machine login and site configuration from hand-maintained System 46 tables through the maintained LM-3 SITE system and later LMI Site Data Editor.
 tags: [mit-cadr, lm-3, login, site-data, host-table, site-editor, preservation]
-timestamp: 2026-12-06T14:11:43-05:00
+timestamp: 2026-12-06T14:28:17-05:00
 ---
 
 # Login, site data, host tables, and the later Site Data Editor
@@ -96,6 +96,10 @@ alist is not yet the later site database.
 The March 3, 1981 System 65.0 release announcement explicitly replaces CHSTBL with an automatically generated HSTTBL and a separate LMLOCS. On June 22 the System 70.4 release announcement explains that LOGIN gets its default host from the machine association kept alongside each physical location in LMLOCS. [System 65 release](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9&name=doc%2Finfo.lispm1&ln=1473-1482) · [Host-table change](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9&name=doc%2Finfo.lispm1&ln=1539-1545) · [System 70.4 login](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9&name=doc%2Finfo.lispm1&ln=576-601)
 
 System 72 announced a further site-configuration reorganization on July 31, 1981. The announcement describes its scope without naming the declaration. On December 21 Mike McMahon answered a question specifically about 78.20. He said that DEFSITE had become active, each file could declare one site, and the files had moved to SYS:SITE. This dates the transition from an already existing passive declaration. System 88 later documented a single MAKE-SYSTEM operation to recompile site files including the host table. The earliest release containing the earlier passive DEFSITE alongside both host files remains unverified. [System 72 announcement](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9&name=doc%2Finfo.lispm1&ln=477-483) · [78.20 correspondence](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9&name=doc%2Fbug.lispm9&ln=6464-6479) · [System 88 build instructions](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9&name=doc%2Fsys88.msg&ln=491-495)
+
+The Unix source archive distributed as 78.48 retains both implementations. In `tree/lispm/qmisc.lisp`, SET-SITE selects the active site. DEFSITE-1 evaluates a declaration’s options only when its name matches that selection. The patch in `tree/lmpat/system-78-20.lisp` instead makes the declaration select its site, replaces the old feature name, evaluates its options and removes SET-SITE. Its header dates the change to December 17, 1981, written on 78.19 with microcode 836. This agrees with the December 21 correspondence and narrows the upper bound for the passive implementation to the pre-patch System 78 code.
+
+The same archive includes `tree/lmsite/site.lisp`, `lmlocs.lisp` and `hsttbl.lisp`. The last identifies its generated input as the SERVER hosts text file. The generic machine names and Unix-style paths in these particular files reflect the preserved distribution. They do not identify an original MIT site configuration. The compressed TAR has SHA-256 `36aa5846b2c1660f730a97301a6ddaaa311ef7e3bca94059f568dd5f0d93444a`. The QMISC and patch members hash to `cfb653f87c90b8f55542deb4756faf53b7792f05c55c00e87150c0549467931f` and `4c4104318f3b8d43a5c36ddd52ddfc7c444b07e74690814b6ee16140fea463c8`. [78.48 source archive](https://www.unlambda.com/download/cadr/src-tree-78.48.tar.gz)
 
 ## Maintained System 303: the `SITE` build pipeline
 
