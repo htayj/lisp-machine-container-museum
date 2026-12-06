@@ -1550,3 +1550,9 @@ The empty run history appears above the six command choices and first-run prompt
 - [D25 — Source Comparison, Compare/Merge, and Version Control Reimplementation Specification](../../source-comparison-compare-merge-and-version-control-reimplementation-specification.md) uses [Two stacked Genera Zmacs editing windows with a separate buffer selected below](zmacs-two-window-layout.png) as a runtime witness.
 
 - [D32 — Genera Graphic Editor and structured drawing reimplementation specification](../../genera-graphic-editor-and-structured-drawing-reimplementation-specification.md) uses [Graphic Editor canvas beside Undo, Redo, Skip, drawing and selection commands, with Box if selected and four No settings highlighted](genera-graphic-editor-controls.png) as a runtime witness.
+
+- [D37 — Symbolics C, FORTRAN, and Pascal environments reimplementation specification](../../symbolics-c-fortran-and-pascal-environments-reimplementation-specification.md) uses [Listener evaluates the case-preserving C-USER call and displays the tagged result 42](symbolics-c-result.png) as a runtime witness.
+
+- [D37 — Symbolics C, FORTRAN, and Pascal environments reimplementation specification](../../symbolics-c-fortran-and-pascal-environments-reimplementation-specification.md) uses [Listener calls FTN-USER:MUSEUM42 and displays the tagged FORTRAN result 42](symbolics-fortran-result.png) as a runtime witness.
+
+- [D37 — Symbolics C, FORTRAN, and Pascal environments reimplementation specification](../../symbolics-c-fortran-and-pascal-environments-reimplementation-specification.md) uses [Pascal execution line shows 42 at the right and NIL on the following line](symbolics-pascal-result.png) as a runtime witness.

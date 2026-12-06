@@ -3,7 +3,7 @@ type: Rights Review
 title: Publishing runtime screenshots for museum documentation
 description: Capture-specific U.S. copyright review and publication policy for CADR and Genera runtime screenshots used as historical evidence.
 tags: [screenshots, copyright, fair-use, preservation, cadr, genera]
-timestamp: 2026-12-06T08:31:46-05:00
+timestamp: 2026-12-06T08:33:34-05:00
 ---
 
 # Publishing runtime screenshots for museum documentation
@@ -997,3 +997,9 @@ These specifications reuse individually reviewed runtime stills for comparison w
 - [D25 — Source Comparison, Compare/Merge, and Version Control Reimplementation Specification](source-comparison-compare-merge-and-version-control-reimplementation-specification.md) uses the [reviewed still](assets/genera-screenshots/zmacs-two-window-layout.png). Its observable evidence is described by the specification: Two stacked Genera Zmacs editing windows with a separate buffer selected below.
 
 - [D32 — Genera Graphic Editor and structured drawing reimplementation specification](genera-graphic-editor-and-structured-drawing-reimplementation-specification.md) uses the [reviewed still](assets/genera-screenshots/genera-graphic-editor-controls.png). Its observable evidence is described by the specification: Graphic Editor canvas beside Undo, Redo, Skip, drawing and selection commands, with Box if selected and four No settings highlighted.
+
+- [D37 — Symbolics C, FORTRAN, and Pascal environments reimplementation specification](symbolics-c-fortran-and-pascal-environments-reimplementation-specification.md) uses the [reviewed still](assets/genera-screenshots/symbolics-c-result.png). Its observable evidence is described by the specification: Listener evaluates the case-preserving C-USER call and displays the tagged result 42.
+
+- [D37 — Symbolics C, FORTRAN, and Pascal environments reimplementation specification](symbolics-c-fortran-and-pascal-environments-reimplementation-specification.md) uses the [reviewed still](assets/genera-screenshots/symbolics-fortran-result.png). Its observable evidence is described by the specification: Listener calls FTN-USER:MUSEUM42 and displays the tagged FORTRAN result 42.
+
+- [D37 — Symbolics C, FORTRAN, and Pascal environments reimplementation specification](symbolics-c-fortran-and-pascal-environments-reimplementation-specification.md) uses the [reviewed still](assets/genera-screenshots/symbolics-pascal-result.png). Its observable evidence is described by the specification: Pascal execution line shows 42 at the right and NIL on the following line.
