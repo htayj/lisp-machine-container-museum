@@ -3,7 +3,7 @@ type: Rights Review
 title: Publishing runtime screenshots for museum documentation
 description: Capture-specific U.S. copyright review and publication policy for CADR and Genera runtime screenshots used as historical evidence.
 tags: [screenshots, copyright, fair-use, preservation, cadr, genera]
-timestamp: 2026-12-06T16:07:06-05:00
+timestamp: 2026-12-06T16:26:51-05:00
 ---
 
 # Publishing runtime screenshots for museum documentation
@@ -1175,3 +1175,7 @@ The [single output-pane excerpt](assets/ti-explorer-screenshots/nlmenu-rtms-call
 ## System 303 Lexiphage
 
 The museum publishes one 305 × 81 crop of frame 78 beside its analysis of the System 303 erasure algorithm. Its scholarly purpose is to connect the measured triangle calls to their visible effect where the moving jaw meets the E. The historic lettering and jaw design contain expressive elements. The input word comes from the researcher. The crop retains the erased footprint, part of the E, and the surviving U and M at one instant. It excludes the rest of the screen and animation. It supplies neither a usable font nor a substitute for the application or its display sequence. On these facts the museum relies on U.S. fair use for this placement. No contrary capture-specific term was identified in the materials examined. Credit the historical Lisp Machine and LM-3 contributors and respective rights holders. No endorsement or license grant is implied. [Capture provenance](assets/mit-cadr-screenshots/index.md#system-303-lexiphage)
+
+## Nevermore Listener
+
+The museum uses a single 496 × 54 crop to compare the functioning Explorer Lisp evaluator with the memory limit reported by the same guest. It retains a brief diagnostic, a researcher-authored arithmetic form and its result. The typeface and running interface are drawn from the historic TI system. The crop omits the herald, logo, menu, desktop and wider session. These four lines cannot replace the workstation software, manual or font. The museum relies on U.S. fair use for this scholarly comparison. The running system displays a restricted-rights notice. The reviewed material disclosed no contrary term specific to this limited quotation of the display. Credit Texas Instruments and the respective rights holders. No endorsement or license grant is implied. [Image and guest provenance](assets/ti-explorer-screenshots/index.md#nevermore-listener)

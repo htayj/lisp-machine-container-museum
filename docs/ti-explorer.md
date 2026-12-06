@@ -3,7 +3,7 @@ type: Historical Article
 title: Texas Instruments Explorer machines, software and a working Explorer I boot
 description: An isolated Meroko boot of Explorer release 4.1+, a disk and application tape inventory, and separate evidence for the Explorer II and MicroExplorer.
 tags: [lisp-machine, ti-explorer, meroko, preservation, nlmenu]
-timestamp: 2026-12-06T16:19:38-05:00
+timestamp: 2026-12-06T16:26:51-05:00
 ---
 
 # Texas Instruments Explorer machines, software and a working Explorer I boot
@@ -51,6 +51,12 @@ Nevermore 9f1128 also executes the Explorer I startup PROM. The original downloa
 In the host Lisp implementation of the byte mask, depositing a single one into an otherwise zero word at bit *n* is equivalent to shifting one left by *n*. The original compiled function gave a right mask of `FFFFFFFF` for index 12. Writing the expression as `(ash 1 right-mask-index)` gave `FFFFF000`. An independent oracle used each of the 32 shifts and 32 widths with an all-ones M source and zero A source. It compared the simulator result with the intersection of the low-bit mask through the wrapped left endpoint and the high-bit mask from the right endpoint. The original function disagreed in 992 of the 1,024 cases under this host build. The equivalent expression agreed in all 1,024.
 
 With that single expression changed, the guest reported slots 2, 4, 5 and 6 passed. The simulator’s keyboard polling break occurred at micro-PC 1917, where its framebuffer character recognizer read the monitor choices for default load, menu load, retest and extended tests. This is a positive startup observation independent of the numeric checkpoints. It establishes the monitor’s slot results on the emulated boards. The sixteen EXPT entries in the historical release report are a separate diagnostic suite.
+
+**The corrected emulator booted Explorer System Release 4.1+ into Lisp Listener 1.** On fresh copies of the three disks used in the Zeta-C package probe, D and Return selected the default load. The guest timed out trying to read the historical nameserver configuration, continued standalone, and accepted `6 dec 2026` followed by Y. Its herald identified LOD1, EXP1-UCODE 534 and 8 MB of physical memory. It reported zero virtual memory and issued a no-swap warning. At the prompt, `(list (* 6 7) (+ 19 23))` returned `(42 42)`. The test delivered make/break scan codes through the emulated keyboard and read the original 1024 × 808 guest framebuffer. A repeat with the 2,048-byte Meroko NVRAM input preloaded also returned both values and issued the same warning. A separate run opened Nevermore’s native CLX window and showed the standalone network choice. [Capture and run identities](assets/ti-explorer-screenshots/index.md#nevermore-listener)
+
+![Explorer reports no swap space and prints (42 42) under the two arithmetic expressions](assets/ti-explorer-screenshots/nevermore-listener.png)
+
+*Runtime observation.* The warning and the evaluated result are adjacent on the Nevermore console. Basic Listener evaluation was available under the observed memory configuration. The equivalent Meroko installation reported 104 MB of virtual memory. [Image-specific review](screenshot-publication-rights-review.md#nevermore-listener)
 
 ## Matching the Explorer I microcode on tape and disk
 
