@@ -3,7 +3,7 @@ type: Museum Guide
 title: CLX, remote X screens, and X server facilities on Genera
 description: An evidence-bounded guide to Genera's CLX implementation, X Remote Screen client, historical X11 Server, X documentation, CLX-CLIM port, controls, defaults, release boundaries, and relationship to the museum harness.
 tags: [genera, open-genera, clx, x11, remote-screen, x-server, clim, preservation]
-timestamp: 2026-12-06T08:45:53-05:00
+timestamp: 2026-12-06T09:33:55-05:00
 ---
 
 # CLX, remote X screens, and X server facilities on Genera
@@ -54,7 +54,7 @@ stated where they matter.
 | **Manual** | Symbolics X Window System User's Guide, Genera 8.3 installation guides, Genera 8.1 release notes, Open Genera Beta II release notes, CLX Programmer's Reference, and the CLIM 2 manual | Intended operation, public API, supported platforms, installation, terminology, and historically documented controls |
 | **Licensed-source observation** | Inert inspection of the local Open Genera 2.0 / Genera 8.5 source and patch trees | Declarations, module composition, implementation-visible defaults, command definitions, connection paths, keyboard families, fonts, resources, and XDMCP behavior for the inspected files |
 | **Licensed-world observation** | Inert string and metadata inspection of the preserved Genera 8.5 VLOD | Presence of system/patch and command-name evidence, but not successful command execution |
-| **Runtime observation** | The latest isolated harness launch record at verification time | Only that the harness failed before starting the VLM; it provides no guest behavioral evidence for this dossier |
+| **Runtime observation** | Stock 8.5, `root-open-readonly` generation 2 | Effective User command-table lookup for all five X commands |
 | **Interpretation** | Comparison across those layers | Architectural relationships and carefully bounded discrepancies, never invented behavior |
 
 The licensed source tree, world, decoded on-line documentation, and raw harness
@@ -199,7 +199,7 @@ Accordingly:
 - PCXAL-AA is labeled **newer local source only**;
 - the three commands also described in the manual have independent manual
   support; and
-- the two source-only command additions remain unverified in a live 448.3 world.
+- the stock 8.5 User table resolves both additional command names. [Stock lookup](#stock-command-table-probe)
 
 ## CLX on Genera
 
@@ -669,9 +669,9 @@ X Remote Screen frame merely because both can ultimately use CLX.
 
 | Question | Manual evidence | Source/media evidence | Runtime evidence | Conclusion |
 | --- | --- | --- | --- | --- |
-| Is X Remote Screen an X client? | Explicitly yes | CLX opens an X display and creates the root window | Main harness path has historically displayed Genera through a host X server, but no fresh D48 guest probe completed | Established architecture; current command behavior not freshly observed |
+| Is X Remote Screen an X client? | Explicitly yes | CLX opens an X display and creates the root window | The stock Listener ran on the harness display and resolved the five command names | The independent remote-screen lifecycle remains untested |
 | Can Genera also be an X server? | Yes, through separate X11 Server on non-embedded hardware | No X Server implementation or distribution payload in inspected Open Genera media | VLM cannot satisfy the documented platform condition | Historical Genera capability, not an established Open Genera/VLM capability |
-| What are the direct X Remote Screen commands? | Start, Halt, and Show Keyboard Mapping are documented | Newest source and VLOD strings name five, adding Show Font Mapping and Set Keyboard Mapping | Not executed in this audit | Five source-visible names; three independently manual-confirmed; two await live confirmation |
+| What are the direct X Remote Screen commands? | Start, Halt, and Show Keyboard Mapping are documented | Newest source and VLOD strings name five, adding Show Font Mapping and Set Keyboard Mapping | All five names resolved in the effective User table | The stock world registers both additional commands. Argument parsing and effects require separate tests |
 | Can users choose `Protocol` in `Start X Screen`? | Manual says yes | Newest CP command omits it; lower layers and VLM startup retain protocol selection | Not tested | User-level keyword differs from internal capability |
 | What does the default geometry mean? | Most of the X display | Source computes 5-percent offsets and 90-percent width/height, then clamps | Not freshly measured | Exact source default established, runtime result resource-dependent |
 | Which keyboard families are recognized? | Manual focuses on Sun, NCD, and general layout diagrams | Released source registers Symbolics, Sun 3/4, SGI, NCD, NDS, Apple Extended, and DEC LK401-AA; newer source adds PCXAL-AA | Not queried live | Keep released and newer source generations separate |
@@ -712,26 +712,60 @@ CLIM frame running through CLX-CLIM, or the historical X11 Server application.
 A generic Listener already displayed by Open Genera would not distinguish any of
 those claims and would be decorative.
 
-The most recent fresh isolated launch available during this audit was session
-`d43-ns-registration-20260718`, generation 1. It used the 54,804,480-byte Genera
-8.5 VLOD with SHA-256
-`a8ee5e86cc7e322f7385af3e0cd579d7650d4dcfc3ce328acbf8b25515dd0672`.
-The Bubblewrap launcher failed before the VLM started with:
+### Stock command-table probe
 
-```text
-bwrap: execvp /usr/bin/bash: No such file or directory
-```
+The stock 8.5 User table resolved Start X Screen, Halt X Screen, Show X
+Keyboard Mapping, Show X Font Mapping and Set X Keyboard Mapping. The last
+two resolved to `X-SCREEN::COM-SHOW-X-FONT-MAPPING` and
+`X-SCREEN::COM-SET-X-KEYBOARD-MAPPING`. This dates their availability to
+the preserved world. Which earlier release introduced either is still open.
 
-The action log contains zero actions; status is `failed`; no forced stop occurred;
-the private and base world hashes remained unchanged. Because the guest never
-started, `save_world_performed` and `guest_checkpoint_created` remain unknown,
-and the session establishes no Genera behavior. No second launch was made after
-this same-day failure because no harness input had changed.
+The first input defined a lookup helper using `CP:FIND-COMMAND-TABLE`
+with `:IF-DOES-NOT-EXIST NIL`, followed by
+`CP::COMMAND-TABLE-LOOKUP-COMMAND`. Successive queries checked User,
+doc-ex and file-server-program in that order, then listed registered table
+names containing PRINT or SPOOL. That last query returned Printer Maintenance
+and Printer. The probe ran at the Listener without invoking any of the
+returned commands. [Document Examiner results](help-self-documentation-and-document-examiner.md#open-questions) · [File Server results](background-services-and-operations-dashboards.md#manualsource-discrepancy)
+
+Session `root-open-readonly`, generation 2, booted the private stock
+Genera 8.5 world on December 6, 2026. The main window was
+`Genera on DIS-LOCAL-HOST`, XID 4194310, 1200 × 900 at (72,55).
+Bubblewrap isolated the writable private runtime from the host filesystem and
+used private process and network namespaces, a read-only Guix store, and a
+private TAP with no external route or guest file service. Xvfb disabled
+MIT-SHM. The time responder returned zero. Guix channel
+`230aa373f315f247852ee07dff34146e9b480aec`
+supplied Python 3.11.14.
+
+| Runtime input | SHA-256 |
+| --- | --- |
+| Base and private VLOD | `a8ee5e86cc7e322f7385af3e0cd579d7650d4dcfc3ce328acbf8b25515dd0672` |
+| Debugger | `2db918cfe8f35f52c7ff4b7695b0ecd3bb85e41a3327ea5a94874edf05edb54a` |
+| VLM | `9f5e18d5770f973879716182b6856ef5a8ee9d3b2bb907476ea0cf35986aa4c7` |
+| ifconfig preload | `f45f45461622975996ab41138f64bb84a4b17c51fba0dbb649208914898c26b7` |
+| X compatibility preload | `acd71dbcb948f05b7fd2730b2b4706c08f16f46d792bd9aa6aa64370e855e4b1` |
+| RFC 868 responder | `cc3a2274149c5593b52e6608d732d4048518c766134df5e0f018746ad5cf98bb` |
+| Configuration | `5ce6509f5adf2cf2d054d34eb4ba777ce462285b8cd9b01bc071bf819139e086` |
+
+| Private capture | PNG SHA-256 | RGB SHA-256 |
+| --- | --- | --- |
+| `0005-x-commands` | `d78317a89fbad7f8b5fc5f069d8fdba4a6c5e86459a43f22d6e53e86bbdddc22` | `dc09701a3fdd2355c3425bc193cce8345b2c76ae253370937e3d667d0d296b9d` |
+| `0006-dex` | `a0747d83b1f78a976c8999d660c5fe1076664c176e47434de44721f3ed845474` | `c2c7b0f076ecc79597352617e8cb90cd1933d25de0d6229dbcb57f22d9c2f752` |
+| `0007-server` | `0e834308886e5b07182ee6f15e77f0a124226715a42e31c6cd99f110eb6635cd` | `cfc0fbc426b9989559571754410d89cc3fcff70562ede47f5076b57b2783a840` |
+| `0008-spool-tables` | `1cc0d9948b5dad921aa23cdbea6ef347ce37fc1e895f90e77fe279d89ad0751b` | `1a10518749f270aac6ad8245b32262cab15b78631ad82ab3e06738b9d4f1d416` |
+
+The ordered input ledger has 10 intent/outcome records, SHA-256
+`040341f0c81c8c8c5708ab7cc3a8ea041e2e9df69aa3df4cef9f561385df7cce`.
+The shutdown prompt appeared, the harness sent confirmation and observed cleanup
+progress. Confirmation acceptance was unverified. The harness forced the stop
+and marked state potentially incomplete. The private world hash remained
+unchanged. Guest Save World and checkpoint status are unknown. Raw captures
+remain private. [Harness provenance model](genera/genera-computer-use-harness.md)
 
 ### Capture-specific TODOs
 
-- **TODO — X Remote Screen:** after repairing the sandbox executable binding,
-  start a fresh isolated session and use the current X screen to run `Show X
+- **TODO — X Remote Screen:** use the current X screen in a fresh isolated session to run `Show X
   Keyboard Mapping` and `Show X Font Mapping`. Capture a narrowly cropped,
   non-prose-heavy state that proves command availability and effective mapping.
   Starting a second remote screen requires a deliberately contained reachable X
@@ -830,9 +864,8 @@ evaluated.
 
 ## Open questions
 
-- Which of the two newer `x-program` source-only commands were introduced before
-  or by X-Remote-Screen 448.3, and what exact argument surface does the compiled
-  world expose? A successful live command-table query is needed.
+- Which earlier release first registered each additional command? What exact
+  argument grammar does the loaded parser accept?
 - Does the Genera 8.5 runtime treat `RPC` as a transitive dependency of X Remote
   Screen, or was the explicit 8.3 requirement removed?
 - Was `X-Server` ever distributed for a VLM despite the 8.3 non-embedded rule?
