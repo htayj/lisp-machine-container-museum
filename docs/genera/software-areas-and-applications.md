@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: Software areas, applications, and programs in the inspected Genera 8.5 environment
 description: Evidence-bounded catalog of interactive programs, command areas, release systems, optional products, services, and demonstrations present in the inspected Open Genera media and world.
 tags: [genera, open-genera, applications, software-catalog, preservation]
-timestamp: 2026-12-06T09:45:19-05:00
+timestamp: 2026-12-06T10:51:17-05:00
 ---
 
 # Software areas, applications, and programs in the inspected Genera 8.5 environment
@@ -453,7 +453,7 @@ their union has 25:
 | Distribute Systems | Distribution-building UI. | yes | yes | yes | Full and small program frames present. |
 | [Document Examiner](../help-self-documentation-and-document-examiner.md) | On-line documentation browser. | yes | yes | yes | Standard and Small frames; size chosen at selection time; live Standard frame and search verified. |
 | Editor | Zmacs under the ordinary user-facing name. | yes | yes | yes | Same Zmacs frame is registered with both names. |
-| [FED](../fed-and-font-editor-generations.md#what-happened-to-legacy-fed-in-genera) | Separately named legacy font editor. | no | yes | no | Installed Help and selector naming establish the program name, but no matching legacy implementation was found in the inspected distributed source; behavior and relationship to Font Editor remain `TODO`. |
+| [FED](../fed-and-font-editor-generations.md#what-happened-to-legacy-fed-in-genera) | Separately named legacy font editor. | no | yes | no | Installed Help and selector naming establish the program name, but no matching legacy implementation was found in the inspected distributed source; the modern Edit Font entry and the older editor are distinguished below. |
 | [FEP-Tape](../tape-systems-and-tape-utility-frame.md#fep-tape-activity) | Tape operations mediated by the front-end processor. | no | yes | yes | Nine documented commands are inventoried; a fresh VLM selection attempt established that the activity is not loaded in this exact world, without touching media. |
 | [File Server](../file-systems-and-file-service.md#the-genera-file-server-program) | File-server status/operations program. | yes | no | yes | Six-pane `file-server-program` and its three private commands are audited; direct Select-key registration is commented out in the inspected source. |
 | [File System Maintenance](fsedit-and-file-system-maintenance.md) | Hierarchical file-system operations, also documented as FSEdit. | no | yes | yes | Complete installed-Help control and four-level maintenance audit; distributed source subset does not expose the main program framework. |
@@ -509,7 +509,7 @@ independent Select activities.
 | [Metering Interface](../metering-and-performance-analysis.md) | Interactive performance-measurement control and results. | Layered source/manual audit complete; absent from the stock activity table. With private media, Metering 444 opened its empty run history on Color CLIM. |
 | [Bitmap Editor](../bitmap-stipple-and-raster-paint-editors.md#genera-bitmap-editor) | Shared raster-plane editor substrate plus a standalone form, with drawing, selection, transforms, registers, image I/O, and inherited presentation gestures. | Complete source/control/format audit plus 143-record Help database; Color CLIM opened the frame with Draw points selected. |
 | [Font Editor](../fed-and-font-editor-generations.md#genera-85-font-editor) | Bitmap-derived character and font editor with inherited raster operations, character/font metrics, live update, and file conversion. | Full distributed source, installed manual, complete command/gesture audit, and a verified initial frame on Color CLIM. |
-| [FED](../fed-and-font-editor-generations.md#what-happened-to-legacy-fed-in-genera) | Separately named older font editor retained alongside Font Editor. | Installed Help/selector evidence only in the inspected distribution; implementation and behavior remain unknown. |
+| [FED](../fed-and-font-editor-generations.md#what-happened-to-legacy-fed-in-genera) | Older font editor named separately in the selector documentation. | A source comment recalls two old gray-character keys. A separate 8.5 implementation and launch remain unverified. |
 | [Stipple Editor](../bitmap-stipple-and-raster-paint-editors.md#genera-stipple-editor) | Bitmap-derived editor for tiled stipple patterns, live-object creation, and source-form export. | Color CLIM recognized the activity and entered the debugger during SAMPLE redisplay. Tile editing and saving remain open. [Run and diagnostic](../bitmap-stipple-and-raster-paint-editors.md#stipple-editor-on-open-genera-85) |
 | [Graphic Editor](../genera-graphic-editor-and-structured-drawing.md) | Structured object drawing editor with 16 entity types, 13 transforms, presentation-bearing graphics, files, generated code, images, hardcopy, and undo. | Complete 63-command source surface, 61-topic help reconciliation, public manual, and fresh optional-system load-state probe; Color CLIM opened Drawing-1 after loading the optional systems. |
 | [Color Editor and Color Palette](../color-systems-and-color-editor.md) | Edit live colors through multiple three-slider models; select, interpolate, organize, and serialize palette libraries. | Complete menus, gestures, models, configuration, indexed/direct behavior, and IBIN palette semantics audited; the disconnected base world had no Color screen or resident entry point. |
@@ -529,6 +529,16 @@ independent Select activities.
 | [Namespace Editor](namespace-administration-and-editor.md) | Edit namespace database objects and administer site context. | Source program, handbook activity, runtime System Menu, complete command/field audit, and reviewed empty frame. |
 | Keyboard Control | Host/embedding keyboard configuration UI. | Source program-choice activity; hardware applicability untested. |
 | [Notifications](../converse-direct-messages-and-notifications.md#the-genera-notifications-activity) | Dedicated notification history/activity. | Source/help/controls plus live retained synthetic record. |
+
+**Which editor does Edit Font select?** The distributed `bitmap-editor/font-editor.lisp.~124~`
+(33,589 bytes, SHA-256 `ebe1564d4523c899eeb6229f085e0945c07f30a0010230e8c82914204864a8a6`) defines the newer
+`font-editor` program in the FED package. Both the Fonts command table’s Edit Font
+command and the edit-definition gesture on a font name lead to that program. The
+command can reuse a window that has neither a current nor a pending font. The same
+file’s comment above Gray Char recalls M and G for the corresponding operation
+in the older FED. This is a developer’s recollection of the older bindings. The
+executable selection code establishes the newer command target. A separate old
+FED entry point in the 8.5 distribution remains unidentified.
 
 [Dynamic Windows](../dynamic-windows-and-presentation-based-interaction.md) also
 defines internal or reusable programs such as Accept Values, Help, Menu Program,
