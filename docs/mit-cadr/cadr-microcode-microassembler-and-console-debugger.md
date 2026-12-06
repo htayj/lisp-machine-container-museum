@@ -3,7 +3,7 @@ type: Architecture Note
 title: CADR microcode, microassembler, and console debugger
 description: A source-grounded guide to the CADR microcode build pipeline, incremental microassembly, microload artifacts, and the complete release-bounded console-debugger interface.
 tags: [mit-cadr, lm-3, microcode, microassembler, console-debugger, preservation]
-timestamp: 2026-12-06T13:21:16-05:00
+timestamp: 2026-12-06T14:34:31-05:00
 ---
 
 # CADR microcode, microassembler, and console debugger
@@ -304,6 +304,8 @@ accepts a syllable or default, and apostrophe-mode Space can retain the old fiel
 The missing System 303 `_I` entry and inactive Control-T binding below are findings
 from comparing the parser's live tables with its inherited introductory comments.
 They should not be silently restored on the authority of the comments alone.
+
+The System 78.48 source installs all three letter modes together. In `tree/lmcons/cc.lisp`, the table at line 477 pairs `I` with the instruction descriptor, `T` with the ASCII byte descriptor and `N` with the signed word descriptor. Line 1855 still installs the remote console on literal Control-T (byte 20 decimal). A source-compatible 78.48 debugger therefore needs all four choices. The 105,878-byte member has SHA-256 `383dac2a331099cf471e3c70600067a74029e3663801268348d0852dd56f6890`. All four numbered LM-3 copies, `cc.lisp.48` through `.51`, omit the instruction descriptor from this table and comment out the relay binding. Those copies bound the observed change but give no reason for it. [System 78.48 source archive](https://www.unlambda.com/download/cadr/src-tree-78.48.tar.gz) · [LM-3 generation 48](https://tumbleweed.nu/r/lm-3/file/l/sys/cc/cc.lisp.48?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91)
 
 ### Direct command keys
 
