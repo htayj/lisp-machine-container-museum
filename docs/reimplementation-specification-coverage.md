@@ -3,7 +3,7 @@ type: Coverage Index
 title: Reimplementation specification coverage
 description: The finite D01-D60 worklist for release-bounded, implementation-ready specifications of the CADR, LM-3, and Genera software areas documented by this museum.
 tags: [lisp-machine, mit-cadr, lm-3, genera, reimplementation, specification, coverage]
-timestamp: 2026-12-06T08:09:03-05:00
+timestamp: 2026-12-06T08:09:08-05:00
 ---
 
 # Reimplementation specification coverage
@@ -72,7 +72,7 @@ profiles without treating those implementation milestones as application dossier
 | D12 | Error Handler and graphical debuggers | Specified | [Error Handler and graphical debuggers](error-handler-and-graphical-debuggers-reimplementation-specification.md) |
 | D13 | Trace, Stepper, breakpoints, and call analysis | Specified | [Trace, Stepper, breakpoints, and call analysis](trace-stepper-breakpoints-and-call-analysis-reimplementation-specification.md) |
 | D14 | Peek and live system observation | Planned | — |
-| D15 | Metering and performance analysis | Planned | — |
+| D15 | Metering and performance analysis | Specified | [Metering and performance analysis](metering-and-performance-analysis-reimplementation-specification.md) |
 | D16 | Flavors, CLOS, and Flavor Examiner | Planned | — |
 | D17 | File systems, Dired-facing operations, and file service | Planned | — |
 | D18 | Disk labels, packs, salvage, and file-system maintenance | Planned | — |

@@ -1494,3 +1494,5 @@ The empty run history appears above the six command choices and first-run prompt
 - [D12 — Error Handler and graphical debugger reimplementation specification](../../error-handler-and-graphical-debuggers-reimplementation-specification.md) uses [Genera ordinary Debugger reports the command-loop evaluation frame and two choices, followed by a Previous Frame display of EVAL.](debugger-dynamic-choices.png) as a runtime witness.
 
 - [D12 — Error Handler and graphical debugger reimplementation specification](../../error-handler-and-graphical-debuggers-reimplementation-specification.md) uses [Genera Display Debugger after skipping history redisplay, with command buttons and backtrace on the left, proceed choices, code and frame variables on the right.](display-debugger-layout.png) as a runtime witness.
+
+- [D15 — Metering and performance analysis reimplementation specification](../../metering-and-performance-analysis-reimplementation-specification.md) uses [Metering Interface with no history entries, six menu commands, and a prompt offering Meter Form or Meter In Process](genera-metering-empty-history.png) as a runtime witness.
