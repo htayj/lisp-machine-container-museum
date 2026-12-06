@@ -3,7 +3,7 @@ type: Reimplementation Specification
 title: File systems, Dired-facing operations, and file service
 description: Release-specific contracts for directory records, store mutations, file stream lifetimes, service selection, and operator controls in System 46, maintained LM-3 and Open Genera 8.5.
 tags: [reimplementation, mit-cadr, lm-3, genera, dired, qfile, lmfile, nfile, nfs]
-timestamp: 2026-12-06T08:14:49-05:00
+timestamp: 2026-12-06T14:19:17-05:00
 ---
 
 # File systems, Dired-facing operations, and file service
@@ -156,6 +156,8 @@ Use synthetic files, private peers or an in-process backend with a recorded oper
 
 **TODO-RUNTIME-L303.** Exercise direct and hierarchical storage separately with disposable packs, a private Chaos peer and the same rows before marking, after confirmation, after close and after reopening. Check protection, hard-link survival and batch partial effects. Record the runtime patch manifest before equating restoration source and band.
 
-**TODO-RUNTIME-G85.** The December Dired fixture closes listing entry only. Capture the effective binding tree and before/after traces for batch properties, NFS cache invalidation and Dired confirmation/abort using synthetic data. Compare NFILE/QFILE close and recovery using ordinary private peers. Observe the dashboard schedule/cancel cycle and correlate log entries with a disposable service. Native LMFS allocation and the native configured command table require a corresponding non-VLM release witness.
+**G85 Dired observation.** The stock Dired run on a private NFS directory resolved 12,672 base and prefix cells, preserved a declined deletion and removed only the confirmed disposable copy. Copy required a listing rebuild to appear. Rename updated the row immediately. The failed rebuild restored the prior three rows. [Operator traces](directory-difference-and-buffer-editors.md#stock-genera-dired-on-a-disposable-file-set) · [Effective table](directory-difference-and-buffer-editors-reimplementation-specification.md#stock-dired-effective-binding-matrix)
+
+**TODO-RUNTIME-G85.** Complete the remaining runtime tests for File Server pane and prompt bindings, batch-property identities and NFS cache invalidation. Compare NFILE/QFILE close and recovery using ordinary private peers. Observe the dashboard schedule/cancel cycle and correlate log entries with a disposable service. Native LMFS allocation and the native configured command table require a corresponding non-VLM release witness.
 
 For any future comparison retain the generation, backend, input trace and outcomes, screenshot sidecar and run record with artifact hashes and shutdown stages. Report the first divergent operation and its prior state. Verification of local source and reviewed crop identities for this specification took place on 2026-12-06.
