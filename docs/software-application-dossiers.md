@@ -3,7 +3,7 @@ type: Museum Catalog
 title: Application dossier coverage for the MIT CADR and Symbolics Genera
 description: A finite coverage matrix mapping every meaningful program and software area in the release catalogs to an editor-depth museum dossier or an explicit grouped or blocked topic.
 tags: [lisp-machine, mit-cadr, lm-3, genera, applications, documentation, research-plan]
-timestamp: 2026-12-06T10:50:27-05:00
+timestamp: 2026-12-06T10:53:39-05:00
 ---
 
 # Application dossier coverage for the MIT CADR and Symbolics Genera

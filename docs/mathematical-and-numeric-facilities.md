@@ -3,7 +3,7 @@ type: Historical Article
 title: Mathematical and numeric facilities on CADR and Genera
 description: A source, manual, Help, and runtime dossier on the MATH matrix package, rational and complex arithmetic, numeric interfaces, and infix readers from MIT System 46 through LM-3 System 303 and Symbolics Genera 8.5.
 tags: [mit-cadr, lm-3, genera, math, matrices, numerics, rational, complex, infix]
-timestamp: 2026-12-06T09:44:16-05:00
+timestamp: 2026-12-06T10:53:39-05:00
 ---
 
 # Mathematical and numeric facilities on CADR and Genera
@@ -535,8 +535,7 @@ division, and uses that operation in decomposition and inversion; the manuals de
 ratios as exact. `CL:RATIONAL` and `CL:RATIONALIZE` also behaved correctly in the
 same run. The evidence therefore establishes a reproducible defect or incompatibility
 in this exact world/VLM execution path, not that Genera normally truncates Common
-Lisp division. It remains open whether the cause lies in the world build, public VLM
-arithmetic-op implementation, invocation context, or another compatibility boundary.
+Lisp division. The [isolated opcode replay](#why-one-quarter-became-zero) identifies a fixnum arithmetic defect in the executable used for this run.
 
 The action log preserves all 18 input intents and their linked dispatch outcomes in
 order. The research sequence was: the combined product/determinant/conversion form;
@@ -700,11 +699,16 @@ function of the symbol "/" in COMMON-LISP with 1 and 4 returned 0. The
 ratio constructor thus succeeds on the same inputs, and the discrepancy
 persists when the division function is looked up at runtime. [Stock Listener inputs and capture hashes](clx-remote-x-screens-and-x-server-facilities.md#stock-handler-and-arithmetic-probes)
 
+## Why one quarter became zero
+
+The historical Linux VLM's fixnum implementation of **Rational-Quotient** discards the fractional part before storing the result. An exact integer division such as 8/4 still succeeds. For 1/4 the processor should take an arithmetic exception so guest Lisp can construct a ratio. The host instead writes a fixnum zero. The emulator maintainer independently described the same failure for the unary reciprocal of 3 and added a remainder check. [Maintainer’s account](https://github.com/LdBeth/osx-vlm/blob/55b2a3b1cf884f827d85829713587657c435cb29/README#L35-L40) · [Later handler](https://github.com/LdBeth/osx-vlm/blob/55b2a3b1cf884f827d85829713587657c435cb29/stub/ifunmath.c#L782-L812)
+
+**Executable evidence.** The 1,533,760-byte Linux x86-64 VLM from the recorded runs has SHA-256 `9f5e18d5770f973879716182b6856ef5a8ee9d3b2bb907476ea0cf35986aa4c7`. GNU binutils 2.46 `readelf --debug-dump=info` locates the interpreter's DWARF label `begindorationalquotient` at 0x41e7bf. The entry sends control through the common division prelude with a continuation at 0x423e74. Disassembly of that continuation shows the fixnum branch at 0x437298. It divides the prepared operands as doubles at 0x437321 and converts the result toward zero at 0x437333 for these inputs. Its subsequent integer range check does not test for a discarded fraction. It stores tag 8 and the truncated integer before returning to dispatch.
+
+**Independent replay.** Unicorn 2.1.4 executed the unmodified host instructions from 0x423e74 to 0x423fc6 with the prelude's output supplied directly. To reproduce on this exact ELF, map the text and constants at their link addresses, use writable scratch storage for the stack and result, set RBP to 8 and put the result address at RSP + 0x2970. Place the two input doubles at 0x567d88 and 0x567d90 and set their two 32-bit register-state words at 0x5e7e24 and 0x5e7e28 to 2. The six integer pairs from the stock Listener probe produced exactly its six answers. Every output tag was 8. This replay isolates the defect from the guest's reader, Lisp packages, ratio constructor, and matrix code. The pinned public descendant's handler checks the signed integer remainder and takes the arithmetic exception when it is nonzero. Booting that descendant with the same world and repeating the matrix test remains an independent comparison.
+
 ## Open questions
 
-- Why does this exact Genera 8.5 world/public-VLM combination truncate
-  `SYS:RATIONAL-QUOTIENT 1 4` and `CL:/ 1 4`, contrary to source, manual, and other
-  rational behavior? Which guest implementation or VLM instruction produces the truncated result?
 - Was Genera's return to uniform `N×1` vector semantics an intentional compatibility
   decision, a performance-oriented rewrite consequence, or an accidental regression
   from System 303? The inspected source establishes behavior but not rationale.

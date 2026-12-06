@@ -3,7 +3,7 @@ type: Reimplementation Specification
 title: Mathematical and numeric facilities reimplementation specification
 description: Release-specific contracts and comparison fixtures for matrix arrays, scalar arithmetic and infix reading on MIT System 46, maintained LM-3 System 303 and Open Genera 8.5.
 tags: [reimplementation, mit-cadr, lm-3, genera, matrices, numerics, infix]
-timestamp: 2026-12-06T09:44:16-05:00
+timestamp: 2026-12-06T10:53:39-05:00
 ---
 
 # Mathematical and numeric facilities reimplementation specification
@@ -149,7 +149,7 @@ Select source, world, input package, file syntax and numeric base before compari
 function of the symbol "/" in COMMON-LISP with 1 and 4 returned 0. The
 ratio constructor thus succeeds on the same inputs, and the discrepancy
 persists when the division function is looked up at runtime. [Stock Listener inputs and capture hashes](clx-remote-x-screens-and-x-server-facilities.md#stock-handler-and-arithmetic-probes)
-* **TODO-RUNTIME-G85.** Compare unary and binary rational quotient on exact integers via separately interpreted and compiled calls with recorded packages, function identities and world/VLM hashes. Run the same forms on an independently identified implementation before attributing the observed truncation to a layer. Repeat basic division before matrix testing. Use a guest-constructed raw terminator and a recorded readtable to compare the built-in reader fixture by symbol identity. The original self-test showed package-sensitive mismatches.
+* **TODO-RUNTIME-G85.** Compare unary and binary rational quotient on exact integers via separately interpreted and compiled calls with recorded packages, function identities and world/VLM hashes. The [host opcode replay](mathematical-and-numeric-facilities.md#why-one-quarter-became-zero) reproduces all six fixnum results at the historical VLM handler. For the exact-division profile, test that a nonzero signed remainder takes the arithmetic exception. Compare the same world on a separately identified corrected emulator. Repeat basic division before matrix testing. Use a guest-constructed raw terminator and a recorded readtable to compare the built-in reader fixture by symbol identity. The original self-test showed package-sensitive mismatches.
 * **TODO-RUNTIME-INPUT.** Run the exhaustive ownership and reader test above with both sides of the module-load boundary, including the effective sharp-dispatch table. Record unavailable cold states separately from observed registration deltas. Exact restart choices, overlapping displacement, float trap boundaries and historical last-bit results require further measurements.
 
 Last source verification: 2026-12-06. The linked Listener calibrations and D27 harness observations date to July 18, 2026.
