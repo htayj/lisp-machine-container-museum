@@ -108,3 +108,84 @@ Stop and restart the emulator on that state. Enter these forms separately. The r
 (load-database 'museum 'directory "fawlty-towers:museum;")
 (retrieve 'rocks 'project '(tag) 'where '(> qty 20))
 ```
+
+## Restore Grasper 3.0 and try a graph
+
+Obtain TI's [Grasper 3.0 distribution ZIP](https://bitsavers.trailing-edge.com/bits/TI/Explorer/cartridge_tapes/2537115-0001B_grasper_3.0_1987.zip). Use Python 3.11 or later on Linux and a disposable 4.1+ Explorer state prepared by the launcher above. Log in as `museum`. If the guest reports a missing MUSEUM directory on the first stamp, use its **Super-B** restart to create the directory and retry.
+
+At the Lisp Listener, define and compile the stamp function. It writes a closed file of unsigned 16-bit words and returns the word count.
+
+```lisp
+(defun museum-stamp (p n k)
+  (with-open-file (s p :direction :output :element-type '(unsigned-byte 16))
+    (dotimes (i n)
+      (setq k (mod (* k 17) 32749))
+      (write-byte k s)))
+  n)
+(compile 'museum-stamp)
+```
+
+Enter each form separately, in this order, and wait for its count before entering the next. The last two arguments are the word count and seed. The comments show the measured on-disk mask and can be omitted when typing. Each mask position covers 20 KiB or the remaining bytes of the file. A dot means the original seeded words. An `R` means the observed four-byte prefix `00 38 00 00` followed by copies of the chunk's first two seeded words. The cause of that alternate representation is unknown.
+
+```lisp
+(museum-stamp "fawlty-towers:museum;access-macros.xld" 3072 7)   ; .
+(museum-stamp "fawlty-towers:museum;binding.xld" 8192 8)         ; R
+(museum-stamp "fawlty-towers:museum;creation.xld" 8704 9)        ; R
+(museum-stamp "fawlty-towers:museum;destruct.xld" 29952 11)       ; RRR
+(museum-stamp "fawlty-towers:museum;edge.xld" 7936 12)           ; R
+(museum-stamp "fawlty-towers:museum;exist.xld" 43008 13)         ; RRRR.
+(museum-stamp "fawlty-towers:museum;fasd-mixin.xld" 3072 14)     ; .
+(museum-stamp "fawlty-towers:museum;global.xld" 768 15)          ; .
+(museum-stamp "fawlty-towers:museum;grasper-macros.xld" 4096 16) ; .
+(museum-stamp "fawlty-towers:museum;node.xld" 7936 17)           ; R
+(museum-stamp "fawlty-towers:museum;print.xld" 3328 18)          ; .
+(museum-stamp "fawlty-towers:museum;sets.xld" 20736 19)          ; RR.
+(museum-stamp "fawlty-towers:museum;space.xld" 4608 20)          ; .
+(museum-stamp "fawlty-towers:museum;top-level.xld" 11520 21)     ; R.
+(museum-stamp "fawlty-towers:museum;universe.xld" 7936 22)       ; R
+(museum-stamp "fawlty-towers:museum;utilities.xld" 1792 23)      ; .
+(museum-stamp "fawlty-towers:museum;values.xld" 8448 24)         ; R
+```
+
+Stop the emulator after the last count. With `state` set to the stopped, stamped state, choose an unused destination under an existing directory. The helper takes the launcher's state lock, verifies the ZIP and all 17 LMFL members, and works on a private copy of the machine. For each file it accepts the complete seeded word stream or the exact whole-file pattern described by its measured mask. Each marker must have one matching 1 KiB-aligned location on `c0-d1.dsk` across both representations. A partial marker, an unmeasured chunk combination, a duplicate, or an overlap stops restoration before the destination is published. The prepared state can be mounted read-only for this step.
+
+```sh
+grasper="$HOME/.local/share/museum-explorer-grasper"
+python3 containers/ti-explorer/restore-grasper.py \
+  "$HOME/Downloads/2537115-0001B_grasper_3.0_1987.zip" "$state" "$grasper"
+podman run --rm --name museum-explorer --network none \
+  -v "$grasper:/state" localhost/museum/ti-explorer
+```
+
+Connect the viewer to `"$grasper/display.sock"` and log in as `museum`. In a fresh Listener, create the packages and load the compiled files in this order.
+
+```lisp
+(defpackage "GSP" (:use "LISP" "TICL") (:size 1000) (:shadow "SIN"))
+(defpackage "FASD" (:size 200))
+(load "fawlty-towers:museum;grasper-macros.xld")
+(load "fawlty-towers:museum;access-macros.xld")
+(load "fawlty-towers:museum;fasd-mixin.xld")
+(load "fawlty-towers:museum;utilities.xld")
+(load "fawlty-towers:museum;universe.xld")
+(load "fawlty-towers:museum;space.xld")
+(load "fawlty-towers:museum;edge.xld")
+(load "fawlty-towers:museum;node.xld")
+(load "fawlty-towers:museum;binding.xld")
+(load "fawlty-towers:museum;creation.xld")
+(load "fawlty-towers:museum;destruct.xld")
+(load "fawlty-towers:museum;sets.xld")
+(load "fawlty-towers:museum;values.xld")
+(load "fawlty-towers:museum;exist.xld")
+(load "fawlty-towers:museum;print.xld")
+(load "fawlty-towers:museum;top-level.xld")
+(load "fawlty-towers:museum;global.xld")
+```
+
+Create a universe, add a space named `Collection`, and create the `Explorer` node in that space. The last form returns a one-element list containing the same printed node returned by `:cun`.
+
+```lisp
+(setq museum-graph (make-instance 'gsp::universe :name "Museum"))
+(send museum-graph :cus "Collection")
+(send museum-graph :cun "Explorer" "Collection")
+(send museum-graph :sun "Collection")
+```

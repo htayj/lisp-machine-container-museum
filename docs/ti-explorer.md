@@ -3,7 +3,7 @@ type: Historical Article
 title: Texas Instruments Explorer machines, software and a working Explorer I boot
 description: An isolated Meroko boot of Explorer release 4.1+, a disk and application tape inventory, and separate evidence for the Explorer II and MicroExplorer.
 tags: [lisp-machine, ti-explorer, meroko, preservation, nlmenu]
-timestamp: 2026-12-06T14:56:05-05:00
+timestamp: 2026-12-06T15:01:22-05:00
 ---
 
 # Texas Instruments Explorer machines, software and a working Explorer I boot
@@ -118,6 +118,8 @@ In a fresh 4.1+ boot we created the GSP and FASD packages defined by the 3.0 sys
 (send museum-graph :cun "Explorer" "Collection")
 (send museum-graph :sun "Collection")
 ```
+
+The [offline restoration walkthrough](../containers/ti-explorer/README.md#restore-grasper-30-and-try-a-graph) gives the 17 file sizes, how to create the placeholders, the load order and the example forms.
 
 The 1987 LMFL headers count XLD lengths in **16-bit elements**. For example GRASPER-MACROS declares 4,096 elements, occupying 8,192 octets after removing tape framing. Our first trial copied only 4,096 octets and trapped in the loader. Restoring the complete binary resolved that failure. The verified run `grasper-execution` used local Meroko with SDL/Xvfb and private copies of the guest disks. The host ended the emulator after the query capture. Its 1024 × 864 PNG has SHA-256 `d3a212e7dd322b0ecd4221ea00b5eaa4e572a77bc56775fdad145cdec99815e3`. The ZIP identity is in the cartridge table above. [Original Grasper cartridge](https://bitsavers.trailing-edge.com/bits/TI/Explorer/cartridge_tapes/2537115-0001B_grasper_3.0_1987.zip)
 
