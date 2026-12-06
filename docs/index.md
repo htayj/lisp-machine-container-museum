@@ -28,6 +28,7 @@ machine-readable metadata layer while retaining ordinary Markdown as the source.
 
 ## Start here
 
+- [Open research questions](open-research-questions.md) indexes outstanding questions and links individual research passages to their source.
 - [CADR and Genera interface style guide](cadr-and-genera-interface-style-guide.md)
   turns source, preserved-font, and reviewed runtime evidence into separate,
   release-profiled visual, typographic, layout, and interaction guidance for
