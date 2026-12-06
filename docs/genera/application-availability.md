@@ -3,7 +3,7 @@ type: Preservation Note
 title: Genera application availability in the museum
 description: What runs in the museum's Open Genera 8.5 world, which products have loadable media, what the separate XL1200 disk adds, and which implementations remain unidentified.
 tags: [genera, open-genera, applications, preservation, xl1200]
-timestamp: 2026-12-06T11:12:00-05:00
+timestamp: 2026-12-06T11:12:15-05:00
 ---
 
 # Genera application availability in the museum
@@ -144,7 +144,7 @@ The University of Hamburg's Symbolics Lisp Machine Museum lists twelve entries i
 | [Plexi](https://www.chai.uni-hamburg.de/~moeller/symbolics-info/plexi/plexi.GIF) | Neural-network simulation system. The 1989 brochure shows its Network Editor and lists 3600-series, MacIvory and XL400 systems. | Product literature and a historical screen are identified. Implementation media remain open. [Brochure and inspection record](../lisp-machine-preservation-web.md#leads-for-the-genera-collection) |
 | [SiteController](https://www.chai.uni-hamburg.de/~moeller/symbolics-info/AITR-1408.pdf) | Philip Greenspun's *Site Controller*, documented in MIT AI Technical Report 1408. The author describes building a Common Lisp system on a Symbolics machine to model terrain and plan earthworks. | Primary technical report only. Look for the author's system files or a preserved installation. Genera Namespace site administration is a separate facility. |
 
-**Scope of the media check.** For the five new leads, a case-insensitive search of the 5,575 paths in `var_lib_symbolics.manifest` (SHA-256 `f33aa90042a4c0adedc3690dafcc0ea3533f1769e6df207d68754698883c53b3`) and the contents of the 1,989 `*.lisp*` and `*.system*` files in the extracted 8.5 `sys.sct` tree found no matching names. The search allowed a separator in ImagCalc and Site Controller and used whole words for Leonardo, NAOS and WIP. Differently named modules and the contents of unexamined XL1200 guest files remain open. No new guest run was needed for this catalog comparison.
+**Scope of the media check.** For the five new leads, a case-insensitive search of the 5,575 paths in `var_lib_symbolics.manifest` (SHA-256 `f33aa90042a4c0adedc3690dafcc0ea3533f1769e6df207d68754698883c53b3`) and the contents of the 1,989 `*.lisp*` and `*.system*` files in the extracted 8.5 `sys.sct` tree found no matching names. The search allowed a separator in ImagCalc and Site Controller and used whole words for Leonardo, NAOS and WIP. A separate recursive search of 11,577 mounted XL1200 pathnames also found none of the five names. Differently named modules and file contents remain open. [XL1200 census](preservation-media-cross-check.md#census-of-the-mounted-xl1200-filesystem)
 
 ## Third-party software located through other collections
 
@@ -154,9 +154,9 @@ CMU preserves both the original and Goodwill distributions of **Express Windows*
 
 | Product | What the museum can substantiate |
 | --- | --- |
-| CLOE | The 8.5 archive has the compiled documentation database. The audit found no CLOE product implementation. |
+| CLOE | The 8.5 archive has the compiled documentation database. The XL1200 returned a CLOE documentation directory and one SAB file. Neither search identified the PC product implementation. |
 | Plexi and Scope | No implementation identified. Both files in the promising 8.5 Help directory named `scope/` concern Lisp variable scoping. Symbolics Scope used a Pixar Image Computer. |
-| Gatekeeper, Automated Reasoning Tool (ART), ICAD, KEE, Knowledge Craft, Siemens Metal | No verified implementation in the audited holdings. KEE appears in a trademark notice. The XL1200 guest filesystem has yet to be inventoried exhaustively. |
+| Gatekeeper, Automated Reasoning Tool (ART), ICAD, KEE, Knowledge Craft, Siemens Metal | No verified implementation in the audited holdings. KEE appears in a trademark notice. The XL1200 pathname census found only unrelated document/style filenames for ART and no matches for the other names under the recorded patterns. |
 | Symbolics Prolog, SmartStore, Semanticue | Trademark references on the 8.5 media. No matching product source or system declaration identified. |
 | Standalone Symbolics X11 Server | Its implementation is absent from the inspected 8.5 media. The release does include CLX and remote X screen support. |
 

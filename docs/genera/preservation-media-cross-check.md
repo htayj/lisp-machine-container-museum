@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: "Genera preservation media: Open Genera worlds, XL1200 disk, and VLM lineage"
 description: Artifact identities, incremental-world ancestry, application media comparison, and the evidence each release adds to the museum.
 tags: [genera, open-genera, vlod, ivory, xl1200, preservation]
-timestamp: 2026-12-06T07:41:06-05:00
+timestamp: 2026-12-06T11:12:15-05:00
 ---
 
 # Genera preservation media
@@ -179,7 +179,7 @@ absent from that activity table and its usual Select-F binding is unassigned.
 | S-Graphics and S-Utilities | XL1200 maintainer reports S-Paint, S-Geometry, S-Dynamics, S-Render, and S-Record in the 8.1.1 animation world. In the layered 8.3 world the maintainer reports opening S-Colorize and lists S-Compositor and S-Convert as untried. |
 | Plexi and Scope | No identified product media. The two 8.5 help files under `doc/installed-440/scope/` concern lexical and dynamic variable scoping. Their embedded titles establish why the directory name does not identify the Pixar image-processing product. |
 | Illustrate | XL1200 maintainer reports Illustrate 425 loads but its editor frame stalls. |
-| Ascent Technology Gatekeeper, Inference Corporation ART, ICAD, IntelliCorp KEE, Carnegie Group Knowledge Craft, Siemens Metal | No verified implementation in the audited holdings. The 8.5 trademark reference to KEE establishes the name only. The XL1200 guest filesystem has not been exhaustively inventoried. |
+| Ascent Technology Gatekeeper, Inference Corporation ART, ICAD, IntelliCorp KEE, Carnegie Group Knowledge Craft, Siemens Metal | No verified implementation in the audited holdings. The 8.5 trademark reference to KEE establishes the name only. The [XL1200 pathname census](#census-of-the-mounted-xl1200-filesystem) found no product distribution under those names. |
 
 The archive comparison above covers the complete 8.5 application file tree.
 The XL1200 results below identify the disk, the worlds, and the source of the
@@ -263,6 +263,23 @@ SHA-256 values were respectively
 `c90e80fac1f9dd271daade2a8040d8e81a31f04d48722e5a435baf7347a24a3a`, and
 `36321788fe8f6c6fbb72807c92ebd4c0c11cd1630725008a9fa690c0556ce197`.
 [Emulator source](https://github.com/unya/xl1200-emu/tree/e3c4a6209e1345d53ab776460cf6e58cf95ce8f4)
+
+### Census of the mounted XL1200 filesystem
+
+On December 6, 2026, the 8 MW profile above returned **11,577 distinct versioned pathnames** from the mounted LMFS hierarchy. The recursive query covered the local host, including directories and old file versions. It did not read file bodies, Lisp objects in boot worlds, the contents of other partition files or external volumes. This distinction matters for recovering products sold under one name and installed under another.
+
+1. Start the same fat-init world with a new private writable overlay on read-only disk SHA-256 `75b2f2daf0a483092b18cfe73c275899c13338006ebea989cd3b0beb81117758`. Log in through the Listener. The top-level listing returned seven pathnames and a header with NIL as its first element.
+2. Save the list returned by `(fs:directory-list "XL1200:>**>*.*.*")`. Its length was 11,578 including the header. Write each non-NIL pathname's `:string-for-printing` value followed by a newline to a new text file on FEP7. FEP0 signalled that disk unit zero was unmounted.
+3. The resulting FEPF header was at disk page 1,424,139. Word 48 gives 575,622 bytes. Its single extent covers 450 consecutive 1,280-byte pages starting at 1,424,140. Read the final version of each page from the private overlay. The text SHA-256 was `ec010abc1a75823a449ff0191efd372a8bd90ce213075b7b2cc3407dfa7cef90`. Replacing each Lisp-machine Return byte (hex 8D) with LF gave `9fbdf9f5fd8df8490178ae49b097e26be2b42c7df7f7c9974b2ef2dfe874654d`. Every line began with the local host prefix. All remained distinct after case folding.
+4. Compare each search term against the entire case-folded pathname. A count includes descendants when the match is in a parent directory. The guest independently counted 394 Statice and 16 Joshua matches and displayed the two CLOE entries. Private Xvfb capture `xl-fs-inventory/boot-152.png` has SHA-256 `4913aff8ea5f35cc453d69e448ca9dedd1099a8485c9886c3976d4a738c8e07f`. The guest accepted Halt Machine and displayed its Continue instruction before the emulator stopped. The final overlay SHA-256 was `753ca8b538c27a9cb9e9b2b894077f03712b099eb78ba89541e428e8e0188441`.
+
+| Case-insensitive name search | Result on this mounted filesystem |
+| --- | --- |
+| Statice, Macsyma, Concordia, Joshua | 394, 238, 108 and 16 paths respectively. These counts establish recognizable installations or supporting files. The separate application probes establish which operations ran. |
+| CLOE | Two paths, the directory `sys>doc>cloe` and `cloe-sig.sab.89` inside it. Both are documentation evidence. |
+| Hamburg exhibition leads | Zero matches for ImagCalc, Leonardo, NAOS, WIP or SiteController. The ImagCalc and SiteController patterns allowed an intervening character. |
+| Other missing software | Zero for Plexi, ICAD, Metal, Gatekeeper, SmartStore and Knowledge Craft, allowing an optional separator in the latter three compound names. KEE bounded by nonletters also returned zero. Six nonletter-bounded ART hits were document/style filenames beginning ART10, ART11 or ART12. |
+| S-Graphics | Zero for the strings S-Geometry and S-Render, five for S-Record, including release notes and unrelated names. The independently booted animation chain below still contains runnable application code. |
 
 ### Booting the animation chain and starting S-Record
 
