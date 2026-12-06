@@ -1570,3 +1570,5 @@ The empty run history appears above the six command choices and first-run prompt
 - [D41 — Statice persistent object system reimplementation specification](../../statice-persistent-object-system-reimplementation-specification.md) uses [Statice Browser command pane below an empty viewer, Current Candidates and Queries on Open Genera 8.5](statice-browser-unopened.png) as a runtime witness.
 
 - [D41 — Statice persistent object system reimplementation specification](../../statice-persistent-object-system-reimplementation-specification.md) uses [XL1200 second-boot bank query lists Museum with balance 10 alongside the original accounts](statice-xl1200-reopen.png) as a runtime witness.
+
+- [D43 — NS electronic-design family reimplementation specification](../../ns-electronic-design-family-reimplementation-specification.md) uses [The NS command menu offers Edit Schematic above an interaction-pane debugger with a Chaos-address restart.](schematic-ns-interaction-error.png) as a runtime witness.
