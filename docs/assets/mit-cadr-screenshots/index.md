@@ -700,3 +700,14 @@ and [the D03 Screen Editor and Frame-Up specification](../../screen-editor-and-f
 `system-303-tframe-control.png` records System-B after compilation of the 21 tape components. Session `tframe-compiled`, generation 1, capture `0085-initial-frame` preceded the first pointer input. The [native TFrame record](../../tape-systems-and-tape-utility-frame.md#compiling-tframe-on-system-303-0) identifies the source and binary manifests, emulator, input, disks and orderly host exits. The private 768 × 963 PNG had SHA-256 `58ea0531a782342a01eb8403a853cfba1ef45aab2f0ab56a578142f95c873ec7` and decoded RGB SHA-256 `7680b572c3ab515012d23ca17789c60bd4c0652f4ec85eb3dbdd46b67e683b71`. The 768 × 416 crop at (0,0) has PNG SHA-256 `d8e84e3b5223a470d3ffc45f99715c1823ddf30e8d7a7b697290931b19161ce4` and RGB SHA-256 `5b5f5110c2c44fbbcc680d0a2a142abcbc0081c4b44f77dc25c339bd74a2e191`.
 
 Credit LMI, CADR and LM-3 contributors and respective rights holders. No endorsement is implied. The PNG is excluded from repository licenses. [Image-specific review](../../screenshot-publication-rights-review.md#system-303-tape-utility-frame)
+
+## System 303 Munch at octal 4021
+
+`system-303-munch-4021.png` accompanies the [Munch comparison](../../munch-and-munching-squares-reimplementation-specification.md#runtime-evidence-and-screenshot-coverage). In `hacks-motion` generation 2, capture `0093-final-munch-digit` at 14:26:33 EST on December 6, 2026 followed direct entry, Space and 1. End subsequently returned to the Listener. The guest and Xvfb exited zero and both incomplete-state and force flags were false. [Emulator identities, ordered actions, source and recording hashes](../../mit-cadr/cadr-hacks-display-sound-and-novelty-suite.md#four-demos-on-system-303-0)
+
+| Capture | PNG SHA-256 | RGB SHA-256 |
+| --- | --- | --- |
+| Private 768 × 963 screen | `a9d4eb9a246828e4efdafb4d407f7a853bd13f1e21d75313fed6a82853595f3d` | `e7a6c46d4671d9c520c6379220cc9ed1f70af43bb87eab73ed4d4fd3305f2e76` |
+| 512 × 514 at (96,88) | `ba977c257bdbe227d2b6a1fab92c7448de5ee869a04efc2e44c51f49b1294556` | `1be8a9dea930b350318e721be0eaf15acc30865bc16e21ff7c5630f808c1a5be` |
+
+Credit the original CADR and LM-3 contributors and respective rights holders. No endorsement is implied. This PNG is excluded from repository licenses. [Image-specific review](../../screenshot-publication-rights-review.md#system-303-munch-at-octal-4021)

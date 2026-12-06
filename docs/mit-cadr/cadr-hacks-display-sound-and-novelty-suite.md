@@ -3,7 +3,7 @@ type: Historical Article
 title: CADR HACKS, display, sound, and novelty programs
 description: A source- and runtime-bounded dossier on every active System 303 HACKS component, every extra canonical demo source, the menu framework, controls, assets, missing inputs, hardware dependencies, and System 46 lineage.
 tags: [mit-cadr, lm-3, hacks, demos, graphics, sound, games, runtime]
-timestamp: 2026-12-06T13:43:18-05:00
+timestamp: 2026-12-06T14:28:23-05:00
 ---
 
 # CADR HACKS, display, sound, and novelty programs
@@ -165,8 +165,7 @@ one second, between checks.
 
 On the hour, and once at each half-hour, it calls the shared Organ note-string
 interpreter for a prelude and then sounds one chime or the current twelve-hour count.
-The HACKS wrapper selects Crock, waits for any character in the previously selected
-window, and buries the clock. The `CROCK` entry itself creates or reuses a nearly
+The HACKS wrapper selects Crock, reads one character from the window selected after that call, and buries the clock. The `CROCK` entry itself creates or reuses a nearly
 full-screen window and selects it.
 
 ## DC: Digital Crock
@@ -673,8 +672,8 @@ action-boundary frames from one interaction.
 | Quit | Not a program | Covered only as the menu's exit path, not a standalone GIF |
 | Abacus | TODO | Open, exercise bead/number interaction, exit |
 | Beep Hacks | Blocked | Needs a reviewed audio-capture fixture as well as visible controls |
-| Crock | TODO | Open analog clock, retain visible update, exit |
-| Digital Crock | TODO | Open digital clock, retain visible update, exit |
+| Crock | Recorded privately | CROCK-DEMO, numbered face and moving second hand, Space, Listener. [Run evidence](#four-demos-on-system-303-0) |
+| Digital Crock | Recorded privately | DC-DEMO, changing seconds on the six-digit display, Space, Listener. [Run evidence](#four-demos-on-system-303-0) |
 | Splines | TODO | Launch `DLWHAK` spline display, retain evolution, stop |
 | TV bug | TODO | Launch moving bug, retain motion, stop |
 | Godel (Insides of Escher) | TODO | Select one documented velocity pair, retain the evolving XOR line, stop |
@@ -682,13 +681,13 @@ action-boundary frames from one interaction.
 | Birds (xor'ing triangles) | TODO | Retain one complete paired-velocity triangle interval, stop |
 | Hollerith editor 1 | TODO | Open the first editor, perform one reversible researcher-owned edit, exit |
 | Hollerith editor 2 | TODO | Open the second editor, perform one reversible researcher-owned edit, exit |
-| Munching Squares | TODO | Launch, retain several phase changes, stop |
+| Munching Squares | Recorded privately | MUNCH, Space, digit 1, End, Listener. A separate chooser run also reached Quit. [Run evidence](#four-demos-on-system-303-0) |
 | Munching Tunes | Blocked | Requires the sound fixture; visual controls alone are not the complete behavior |
 | Live Bounce | TODO | Launch the `OHACKS` bouncing display, retain motion, stop |
 | Lexiphage | TODO | Launch, retain text consumption over researcher-owned text, stop |
 | Qix | **Recorded** | [`qix-full.gif`](../assets/mit-cadr-screenshots/qix-full.gif): action-recorded invocation, evolving XOR trail, Space, Listener return |
 | Rotate | TODO | Launch bitmap rotation with a public/source-owned input, retain a full visible cycle, stop |
-| Life | TODO | Launch a source-defined or researcher-owned seed, retain generations, stop |
+| Life | Recorded privately | RUN-LIFE, released horizontal-line seed, changing pattern and generation count, Space, Listener. [Run evidence](#four-demos-on-system-303-0) |
 | Rotating Circles | TODO | Launch, retain a representative cycle, stop |
 | Worm | TODO | Launch, retain motion and user control, stop |
 | Worm-Trails | TODO | Launch, retain trail evolution and user control, stop |
@@ -790,6 +789,37 @@ Programs requiring color hardware, a Votrax, missing `ELP-ARRAY` or `RISING SUN`
 data, configured Chaos/file services, printer hardware, or an audio capture fixture
 still require separate tests. The monochrome QIX observation must not be generalized
 to those members.
+
+### Four demos on System 303-0
+
+The continuous recordings from session `hacks-motion` cover direct calls to the four entry points registered by the released demos. Munch changed both its plotted pattern and its switch display after each key. Life changed the cell pattern as the generation counter advanced. Both clocks visibly advanced and disappeared on Space.
+
+Generation 1 loaded the released TOG and 43VXMS font objects over LOCAL-BRIDGE, then used the guest compiler to build and load HAKDEF 17, MUNCH 17, ROTATE 9, DC 5 and CROCK 7 in that order. Each canonical source matched its numbered file byte for byte in the pinned System 303 tree. The compiler read lowercase raw components under `tree/demo` and wrote private QFASLs under `motion`. Generation 2 cold-booted the same private disk and loaded those two fonts and five objects in the same order. The six choices in this partial menu were Crock, Digital Crock, Life, Munching Squares, Quit and Rotate.
+
+For the retained Munch interval, evaluate `(hacks:munch)`, press Space and then `1`. The number pane reads octal `401`, `402`, then `4021`. End removes the frame and returns NIL in Listener 1. Generation 1 separately exercised the menu route. Left-clicking **Munching Squares** in `(hacks:demo)` opened the frame, End restored the chooser, and Quit returned NIL. Private harness stills 0061–0066 document that route. An offset clipped the first generation’s video recordings. The four full-window recordings below are from generation 2.
+
+For Life and the clocks, the Listener evaluated the form below with the indicated entry point. Early trials of Life and Digital Crock returned before the intended Space. Sleeping and clearing pending Listener input before entry gave a reproducible observation interval. The early trials did not identify which event ended them.
+
+```lisp
+(progn (process-sleep 30)
+       (send terminal-io :clear-input)
+       (hacks::run-life))
+```
+
+Use `HACKS::CROCK-DEMO` or `HACKS::DC-DEMO` in place of `HACKS::RUN-LIFE` for the clocks. For each call, press Space while the display is active, wait for the Listener result, then evaluate `(+ 20 17)` in the decimal Listener. All three calls returned T. The result 37 establishes that input reached the Listener again. The clock recordings cover ordinary seconds. Hourly chimes, half-hour transitions and the state of either clock process after burial still need separate probes.
+
+FFmpeg recorded the usim client by X11 window ID at its native 768 × 963 pixels, continuously at 10 fps in lossless FFV1. Each clip begins before the invocation and ends after the Listener check. The numbered harness PNGs have independent provenance sidecars. Comparing decoded regions of the videos against those PNGs found the three Munch number displays, both labeled Life patterns, both analog hand positions and both digital times.
+
+| Private recording | Frames | Harness stills | Visible comparison | Recording SHA-256 |
+| --- | ---: | --- | --- | --- |
+| `final-munch.mkv` | 162 | 0091–0095 | 401 → 402 → 4021 (octal) | `ebb5d783440bc3acc042337f157af9b06152b8fd588c881d013853ec3f6e2495` |
+| `final-life.mkv` | 137 | 0096–0099 | Generation 10 has two horizontal bars. Generation 40 has a vertically elongated, symmetric pattern. | `19a0168592945f3907910d6c83ce89351b9cdd131f5c5562d3cfbc5c8caada78` |
+| `final-analog.mkv` | 147 | 0100–0103 | The thin hand passes the 6 and advances toward the 7. | `64064436a5a638f95f5f2a9e79eea7d04cb2342358b68049697476244b4161fe` |
+| `final-digital.mkv` | 172 | 0104–0107 | 14:22:46 → 14:22:49 | `e2d4bb2b0615739152fe39e96a8cc219137f2a331f9b922b53d9a9e979f8e894` |
+
+The D23 public base and generation-1 private start disk both hashed to `4e2ddb91e0f71b70fcc80aff1a8484594251f4765d7f94a5b429b64cca136a00`. The generation-2 private start disk hashed to `bb16e46ad81decfe1efe691d36b6aa4ce3fd4ffb82474365de3520989d397cb5`. The private source trees at copy and start, private machine artifacts and host tools match the D23 fixture. Public-at-start and private-at-copy Fossil revision fields are null for the archive exports. Both generation records give `c1fbc3d7fe0122a9cd76988897f01703030354701db67be360aebd23ad9b946f` for usim at start and at exec. Both runs ended with usim and Xvfb status 0, `forced_stop=false` and `state_may_be_incomplete=false`. Rehashing the public base after shutdown reproduced its initial digest. [Archive pins, tree hashes, machine files and tool versions](../compiled-objects-qfasl-relocation-and-unfasl.md#a-complete-ship-inspection-through-the-local-file-bridge)
+
+The final generation-2 run record hashes to `102288e7eb49979ed337dd9d3e8cdebce2e617f649ea2a642a22772d6fe11f75`. The private verification manifest records the PNG and decoded RGB hashes for all 17 stills and the matching region frame indices for each clip (manifest SHA-256 `d2e7aa5fe9c60ea69030bd175e8acfe5b57a7bcbb686e6c87d3c195c654edb44`). The complete intervals remain private pending image- and use-specific publication review. Munch also shows its embedded help pane throughout operation.
 
 ## Artifact provenance
 

@@ -3,7 +3,7 @@ type: Reimplementation Specification
 title: MUNCH and Munching Squares
 description: Release-specific plotting, switch-register, keyboard and lifecycle contracts for the System 46, LM-3 System 303 and Open Genera versions of MUNCH.
 tags: [mit-cadr, lm-3, genera, demonstrations, graphics, reimplementation]
-timestamp: 2026-12-06T09:33:58-05:00
+timestamp: 2026-12-06T14:31:45-05:00
 ---
 
 # MUNCH and Munching Squares
@@ -103,7 +103,11 @@ The table is the dispatch tree for one delivered guest character. Operands use t
 
 ## Runtime evidence and screenshot coverage
 
-The public System 303-0 harness established that HAKDEF and an individual demo could be loaded through the isolated file bridge. In session `hacks-doctor-d56-d57-20260718`, generation 1, the display program loaded was QIX. The reviewed frame and subsequent Space exit apply to that program. MUNCH 17's pane ownership, keyboard loop and teardown above derive from its own source. The catalog records the private disk and source copy, emulator at start and execution, toolchain, actions and both false shutdown flags for the QIX run. [Reviewed QIX observation and provenance](assets/mit-cadr-screenshots/index.md#doctor-and-qix-session)
+On System 303-0 the compiled MUNCH 17 frame started at octal 401. Space advanced it to 402 and typing 1 shifted the value and appended the digit to produce 4021. The plot and switch strip changed. End returned NIL to the Listener. A separate chooser trial returned to the menu and exited with Quit. The private continuous capture spans 162 frames. [Input, run, capture and disk provenance](mit-cadr/cadr-hacks-display-sound-and-novelty-suite.md#four-demos-on-system-303-0)
+
+![Munching Squares showing octal 4021, a square raster of plotted points, and sixteen switches below it.](assets/mit-cadr-screenshots/system-303-munch-4021.png)
+
+*System 303-0 runtime observation.* The octal display and switch strip show the result of the same digit input while the plot is active. [Capture and rights record](assets/mit-cadr-screenshots/index.md#system-303-munch-at-octal-4021)
 
 The isolated G85 base-world probe found no MUNCH function and no loaded Hacks system. Descriptor discovery reached a site-login prompt. Its 54,804,480-byte base VLOD has SHA-256 `a8ee5e86cc7e322f7385af3e0cd579d7650d4dcfc3ce328acbf8b25515dd0672`. Shutdown in that session accepted confirmation, began cleanup and required bounded force. Later media-enabled sessions loaded Hacks 440 and reached the MUNCH frame on the stock X console. [Isolated and media-enabled observations](genera/genera-hacks-demonstration-suite.md#runtime-observation-and-screenshot-status)
 
@@ -129,4 +133,4 @@ Record profile, release and artifact identities, initial sheet geometry, ordered
 
 **TODO-RUNTIME-BINDINGS.** Pair a matching S46 band and keyboard route, log both values from the keyboard poll and test the advertised keys against the delivered octal codes. In S303 and G85 run the complete enumeration above twice, once by injecting guest events and once via the actual keyboard for every mapped leaf. Compare intercepted keys, case, modifiers, click-worker ordering and Help visibility. A guest character oracle alone cannot establish physical key legends.
 
-**TODO-SCREENSHOT.** The recorded S303 run loaded QIX, and the isolated G85 world lacked MUNCH. In a new private S303 generation load HAKDEF and MUNCH 17 with its required fonts through the public-file bridge. On the stock G85 X console the revision-9 descriptor [refused the remote screen](genera/genera-hacks-demonstration-suite.md#cold-descriptor-discovery-on-the-x-console). Use a local, array-backed screen for the positive G85 interaction. Enter at 257, pause, clear, click bit 15, verify octal 100401 while paused, then resume and exit. Capture the application while paused, a bounded point trace after restart and the previous window after exit. For S46 use a matching band and the direct call, record Form and Break and the surviving terminal contents. Review each candidate frame before publication. Retain the harness generation, ordered actions, screen and artifact hashes and actual shutdown flags. A timed trace still requires a screen with an array-backed drawing surface. Exact plot pixels, timing and behavior after a size change remain open.
+**TODO-SCREENSHOT.** The S303 native plot and two keyboard changes are recorded above. Its paused pointer path and complete timed plot trace remain open. On the stock G85 X console the revision-9 descriptor [refused the remote screen](genera/genera-hacks-demonstration-suite.md#cold-descriptor-discovery-on-the-x-console). Use a local, array-backed screen for the positive G85 interaction. Enter at 257, pause, clear, click bit 15, verify octal 100401 while paused, then resume and exit. Capture the application while paused, a bounded point trace after restart and the previous window after exit. For S46 use a matching band and the direct call, record Form and Break and the surviving terminal contents. Review each candidate frame before publication. Retain the harness generation, ordered actions, screen and artifact hashes and actual shutdown flags. A timed trace still requires a screen with an array-backed drawing surface. Exact plot pixels, timing and behavior after a size change remain open.
