@@ -3,7 +3,7 @@ type: Historical Article
 title: Metering and Performance Analysis on Lisp Machines
 description: A release-bounded, source- and manual-grounded comparison of MIT CADR counters and page tracing, LM-3 event metering, and the layered Symbolics Genera performance tools.
 tags: [lisp-machine, mit-cadr, lm-3, genera, metering, performance, page-trace, pc-metering]
-timestamp: 2026-12-06T08:12:13-05:00
+timestamp: 2026-12-06T09:44:16-05:00
 ---
 
 # Metering and Performance Analysis on Lisp Machines
@@ -744,11 +744,27 @@ and completion-record SHA-256
 
 The Color CLIM run below verifies the initial interface and its six commands. Recording a known function and checking the Super-Left and Super-Control-Left call-tree bindings remain open.
 
-TODO: when the CADR harness is available, inspect the System 303 disk label for
-`METR`. If present, run a harmless small form through `METER:TEST`, display both
-summary and `:LIST-EVENTS` output, resume GC, and capture only the minimal report
-needed to establish actual behavior. If absent, record that exact runtime
-blocker rather than mutating the preservation disk layout.
+### System 303 disk label
+
+The selected museum disk has no `METR` partition. Its recorded controller
+read of LBA 0 has the same SHA-256 as the first 1,024 bytes of the public
+System 303 release disk,
+`2002734fa44f32c7f74fc00bdee9f8ef1021a84a073bad86d814e30d7e03dc79`.
+The little-endian `LABL` block has 16 descriptors, seven words each, at the
+count and stride words 0200 and 0201 (octal). Reading four ASCII bytes at
+byte offset `4 * (0o202 + 7*i)` for each zero-based descriptor gives MCR1
+through MCR8, PAGE, LOD1 through LOD6, and LOD9. The recorder needs a
+separate disk fixture with a METR extent before its event or tree report can
+be exercised. This conclusion comes from the partition label.
+
+The compressed public image is 79,152,770 bytes, SHA-256
+`089e5fef95f1b99f0b058381bd4f48adf1aef6a59021b3f44958de94e4793372`.
+Its expanded 269,562,880 bytes hash to
+`4e2ddb91e0f71b70fcc80aff1a8484594251f4765d7f94a5b429b64cca136a00`.
+The museum disk hashes to
+`bb16e46ad81decfe1efe691d36b6aa4ce3fd4ffb82474365de3520989d397cb5`.
+Only the label comparison transfers between those disk identities.
+[Public compressed disk](https://tumbleweed.nu/system-303-0-release/disk-sys-303-0.img.gz) · [M4 LBA-0 controller read](mit-cadr/cadr-boot-media-controller-reimplementation-specification.md#conformance-matrix)
 
 ## What is established, inferred, and still open
 
@@ -769,11 +785,10 @@ combines lower-level event recording with higher-level function reports, but
 its fixed disk format and analyzer tables remain much narrower than Genera's
 trigger/generator/collector composition model.
 
-**Open:** the specific Open Genera world's installed call-tree mouse bindings
-and initial visible state remain blocked because its fresh VLOD neither knows
-nor can reach the optional system in the isolated, unconfigured site context.
-The availability of a safe `METR` partition in the System 303 harness is also
-open. These remain runtime TODOs, not facts inferred from source.
+**Open:** Metering 444 opened with empty history on the Color CLIM profile.
+A recorded function and two-path call tree are needed to test its gestures
+and reports. The System 303 recorder requires a separate METR disk fixture.
+[Metering 444 runtime evidence](metering-and-performance-analysis-reimplementation-specification.md#runtime-evidence-and-screenshot-reuse)
 
 ## Related documentation
 

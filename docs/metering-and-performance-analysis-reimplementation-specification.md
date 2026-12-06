@@ -2,7 +2,7 @@
 type: Reimplementation Specification
 title: Metering and performance analysis reimplementation specification
 description: Release-specific contracts for System 46 counter deltas and page traces, maintained System 303 event recording, and Open Genera 8.5 sampling, collection and report interaction.
-timestamp: 2026-12-06T08:07:27-05:00
+timestamp: 2026-12-06T09:44:16-05:00
 ---
 
 # Metering and performance analysis reimplementation specification
@@ -168,7 +168,8 @@ For a preserved-system comparison, record exact band/VLOD and auxiliary artifact
 ## Unknowns and runtime closure probes
 
 - **TODO-RUNTIME-46.** Obtain a compatible System 46 band and matching microcode symbols. Exercise READY, both TV escapes, ring wrap, the equal-time case and OFF. Compare the array, hook, GC reason and buffer after each step. The current System 303 disk cannot establish historical System 46 behavior. No System 46 screen qualifies for this article.
-- **TODO-RUNTIME-303.** Read the private disk label before writing event frames. If METR exists, run TEST on a bounded synthetic caller/callee sequence, collect LIST-EVENTS and a returned tree, compare counters and caller identity, then disable and release GC. If absent, record the lookup result. No partition mutation or verified report screenshot is part of the current evidence.
+- **TODO-RUNTIME-303.** The [selected disk label](metering-and-performance-analysis.md#system-303-disk-label) contains no METR. On a separate synthetic disk with that partition, run TEST on a bounded caller/callee sequence, collect LIST-EVENTS and a returned tree, compare counters and caller identity, then disable and release GC.
+
 - **TODO-RUNTIME-GRUN.** On the working Color profile, record a known function and a call tree with two call paths. Inspect count, scope gates, partial final invocation, hoist/restore, hidden-node totals, calibration behavior and finalizer cleanup. Compare the physical End and Super gestures, including all effective bindings in G-B. The reviewed capture precedes any sample.
 - **TODO-RUNTIME-GPC.** Probe availability and rate control on the selected VLM, preallocate a bounded array, run a repeatable synthetic workload and stop on unwind. Check zero-sample reporting, refinement repeat count, attribution of misses and restore behavior on an interrupted refinement. Supported hardware branches and actual VLM performance need separate evidence.
 - **TODO-RUNTIME-FAILURE.** Compare historical handling of interrupted print/rearm, 303 displaced buffer alignment and abort before TEST's final DISABLE, and Genera errors during cleanup or asynchronous key teardown. Record what was already mutated, which GC reasons and switches survive and whether a second run is possible. Strong claims about recovery, binary layout compatibility and extension-module loading await these and independent module-level probes.
