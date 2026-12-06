@@ -18,6 +18,8 @@ SECTION = re.compile(
     r"\b(?:open questions?|unknowns?|unresolved|outstanding|blockers?|gaps?|"
     r"follow[- ]up|next (?:evidence|research|probes?)|closure probes?|"
     r"(?:runtime|screenshot|implementation) obligations?|"
+    r"still (?:open|missing|requires?)|remains? to verify|future verification|"
+    r"todo(?:s|[-_][\w-]+)?|screenshot boundaries for the remaining applications|"
     r"open (?:probes?|evidence|oracles?|issues?)|remaining (?:runtime work|visual oracles?))\b",
     re.I,
 )
