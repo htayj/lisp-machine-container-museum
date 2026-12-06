@@ -3,7 +3,7 @@ type: Reimplementation Specification
 title: CADR-WEB-303 C-M8 keyboard input reimplementation specification
 description: Release-bounded browser-to-core keyboard ingress for a 100-key DOM-code Space Cadet map, canonical Cadet transitions, and a distinct IOB delivery record under the selected System 303 X11 profile.
 tags: [mit-cadr, lm-3, cadr-web, keyboard, x11, reimplementation]
-timestamp: 2026-07-30T22:45:00-04:00
+timestamp: 2026-12-06T13:30:17-05:00
 ---
 
 # CADR-WEB-303 C-M8 keyboard input reimplementation specification
@@ -50,6 +50,7 @@ profile. They do not silently modify either historical source profile.
 | `INF-M8` | Explicit reconstruction inference | Canonical `CDRM8KB1` state and `CDRINP1` ingress records, plus rejection/atomicity rules not exposed by a historical source | Original storage or locking implementation |
 | `IMP-M8-M9` | Tracked core/IOB implementation and direct C conformance test | Exact ABI 1.8 record validation, completed-boundary delivery, keyboard IOB call, ordinal commit, and post-delivery witness layout | Native `usim` equivalence or a guest session result |
 | `TEST-M8` | Synthetic Node, worker, and direct-core conformance tests | Exhaustively exercised map, masks, rollover, failure, bytes, protocol boundary, worker dispatch, core IOB delivery, and browser request ordering | A preserved-system runtime result |
+| `NATIVE-X11` | System 303-0, session `t68-native-input`, generation 1 | Live X map, keyboard transitions before IOB mutation, and a Listener/editor input check | Worker delivery and browser focus behavior |
 | `OPEN-M8` | Open oracle class | Identifies the exact runtime obligations below | Any result before a named experiment runs |
 
 When sources differ, the profile does not average them: `S46-KBD` supplies the
@@ -407,21 +408,56 @@ uses only synthetic DOM-code records and no CADR media.
 
 ## Preserved-system comparison procedure
 
-No native runtime comparison has run for C-M8. A disposable, source-pinned
-pre-IOB witness patch and input driver now prepare and compile without launching
-a machine; that is build evidence only. When the native campaign starts, run only through a
-fresh private System 303-0 Xvfb computer-use session, preserve the required
-load-band, disk, `usim`, toolchain, input-action, screenshot, and shutdown
-provenance, and keep raw payloads ignored. Compare a small, safe input trace to
-the selected X11 executable before treating any outcome as a System 303 claim.
+The native X11 witness recorded 71 exact down/all-up pairs across the 100 C-M8
+descriptors. The remaining 29 split into two divergent unmodified keys, three
+shifted chords, and 24 descriptors without a candidate in the selected mapping.
+Session `t68-native-input`, generation 1, booted System 303-0 with the tracked
+pre-IOB hooks. Its build, disk, screenshots and shutdown are identified in the
+[shared native run record](cadr-pointer-and-interactive-lifecycle-reimplementation-specification.md#native-system-303-input-witness).
+
+For each descriptor in the published physical-key order, derive candidates
+with the campaign's `sourceReachability`, inspect the live X keyboard and
+modifier maps, prefer column zero, and select the first matching X keycode in
+candidate order. Clear XKB modifier locks and verify an empty `XQueryKeymap`
+before each injected case. Send raw XTEST keycode down and up with a 75 ms host delay after each edge.
+For a column-one case, bracket the pair with physical left Shift (keycode 50).
+Retain 200 ms after the final edge and compare ordered keyboard records in
+the witness range. Pointer records can interleave. The live map and 100-row
+transcript have SHA-256 `44f230ecc653267b0830b8b627388eeaf3af5696ef28172544a220ae9f7ef068`
+and `f02072bdaeafd6ba100b5c35238e06367cf2d30ccdbfc46af01a65935a89320c`.
+
+| Native disposition | Descriptors | What to compare |
+| --- | --- | --- |
+| Direct pair (71) | Every descriptor outside the three rows below | Selected scan down, then all-up `0x8000`. For example, editor `a` produced octal `0123` and all-up at ordinals 300–301 and appeared in the buffer. |
+| Direct divergence (2) | `Numpad7` and `Numpad9`, X keycodes 187 and 188 | Unmodified `parenleft` and `parenright` produced all-up, Shift down, digit 9 or 0 down (octal `0071` or `0171`), Shift up, all-up. Preserve all five records. |
+| Shifted chord (3) | `F16` (colon), `NumpadDivide` (left brace), `NumpadMultiply` (right brace) | Shift down, all-up, target scan down (octal `0021`, `0166`, `0146` respectively), Shift down, all-up with Shift (`0x8001`), all-up. |
+| No candidate (24) | F1, F3, F4, F8, F12–F14, F18, F19, Delete, ScrollLock, NumpadEnter, F22, F24, Numpad0, NumLock, F23, NumpadDecimal, ShiftRight, Numpad4, ControlRight, AltRight, MetaRight, Numpad6 | No fallback injection. These are browser descriptor names. A right-side X modifier can still emit the same native scan as its left-side partner. |
+
+The parenthesis divergence follows the initialization order in `cadet.defs`.
+The later shifted-digit definitions overwrite the earlier unshifted definitions
+for the same Lisp Machine characters. A reachability scan limited to unshifted
+definitions finds candidates that the running translator does not deliver as
+dedicated parenthesis scans. Browser conformance retains the explicit physical
+scans `0132` and `0137`.
+
+A separate four-edge test held one modifier, pressed and released `a`, then
+released the modifier. The last ordinary release carried `0x8001` for either
+Shift, `0x8010` for either Control, `0x8020` for either Alt (Meta), `0x8040`
+for either Super, `0x8008` for held Caps Lock, and `0x8000` for Num Lock.
+Modifier release returned the empty mask. The right-side trials could emit two empty all-up records on release. Source inspection
+bounds wider equivalence. The native all-up emitter masks with octal `01777`
+(ten bits), and `cadet_press_bucky` sets no bit for Repeat. The eleventh
+browser bit remains a reconstruction choice. Call and Repeat have no direct
+candidate under this configuration. The physical host F12 in the live map
+selects Break, while the browser descriptor named F12 selects Call.
 
 | Obligation | Setup and action | Discriminating result | Claim closed |
 | --- | --- | --- | --- |
-| `TODO-RUNTIME-M8-1` | Send one mapped ordinary down/up through the implemented worker-to-core bridge in a fresh System 303 X11 session and compare its `CDRIOB91` state with the patched native pre-IOB witness | Guest IOB receives the selected lower-16-bit sequence versus a rejected/misframed word | M8-to-worker-to-IOB framing only |
-| `TODO-RUNTIME-M8-2` | Hold each class of modifier, release the last ordinary key, inspect guest input trace | Guest sees the 11-bit selected all-up mask versus another encoding | selected mask survives integration |
+| `TODO-RUNTIME-M8-1` | Run the worker/core on comparable media, send `KeyA`, and compare its post-delivery `CDRIOB91` with native ordinals 300–301 | Guest IOB receives the selected lower-16-bit sequence versus a rejected/misframed word | M8-to-worker-to-IOB framing only |
+| `TODO-RUNTIME-M8-2` | Compare the five witnessed X modifier classes with worker delivery. Exercise remaining browser-only classes separately | Guest sees the 11-bit selected all-up mask versus another encoding | selected mask survives integration |
 | `TODO-RUNTIME-M8-3` | Trigger browser focus loss while keys are held, then resume input | One all-up reaches guest and no stuck modifier remains | host focus wiring, not source provenance |
 | `TODO-RUNTIME-M8-4` | Exercise Call and Repeat in the selected System 303 environment | Their guest effects distinguish `0107`/`0115` from the SDL3 defect values | runtime applicability of selected numbers |
-| `TODO-RUNTIME-M8-5` | Verify the pinned native X11 `usim` executable/source/artifact identities; establish and record a zero-held live X map; inject only source-mapped unmodified descriptors and retain exact down/all-up or divergence. Record shifted live keysyms as open modifier-chord cases and source-unmapped browser descriptors as not applicable to this native subcampaign. Separately run all 100 descriptors through C-M8 and the running browser core, interleaving each pair with a bounded scheduler run until READY and the keyboard FIFO quiesce, and preserve those consumption boundaries. | Exact native-subset traces plus explicit non-closing chord/unmapped exceptions; exact all-100 browser CDRINP1/CDRIOB91 receipts without FIFO saturation | selected native X11 subset and all-100 browser-worker/core applicability; modifier-chord exceptions and CW2 remain open |
+| `TODO-RUNTIME-M8-5` | Repeat the native subset in the joined O0/O2 campaign and run all 100 browser descriptors. Advance the scheduler after each pair until READY and the keyboard FIFO quiesce. | Retain the native divergences, separate chord dispositions, and all-100 browser `CDRINP1` / `CDRIOB91` receipts with consumption boundaries. | Cross-machine comparison remains open. |
 
 ## Known unknowns and nonclaims
 
@@ -438,8 +474,7 @@ the selected X11 executable before treating any outcome as a System 303 claim.
 
 ## Artifact identities and sources
 
-All inspection used public source or tracked reconstruction code; no licensed
-Genera or local System 303 media is included.
+The native observations used a private copy of the public System 303 distribution. This specification publishes the measured values and artifact identities.
 
 - System 46 [`kbd.123`](https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/lmio/kbd.123), Git `8e978d7d1704096a63edd4386a3b8326a2e584af`.
 - maintained [`x11.c`](https://tumbleweed.nu/r/usim/file?ci=330d8248ec2e12af071e287920e681600f75df9f&name=x11.c), [`cadet.c`](https://tumbleweed.nu/r/usim/file?ci=330d8248ec2e12af071e287920e681600f75df9f&name=cadet.c), [`kbd.c`](https://tumbleweed.nu/r/usim/file?ci=330d8248ec2e12af071e287920e681600f75df9f&name=kbd.c), and [SDL3 key map](https://tumbleweed.nu/r/usim/file?ci=330d8248ec2e12af071e287920e681600f75df9f&name=sdl3-keyboard-cadet-scancodes.defs), Fossil `330d8248ec2e12af071e287920e681600f75df9ffd854aada5f8a64c9adad64d`.

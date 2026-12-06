@@ -3,7 +3,7 @@ type: Reimplementation Specification
 title: CADR browser pointer and interactive lifecycle reimplementation specification
 description: A release-bounded browser-to-core contract for EDGE32 pointer ingress, focus and capture deactivation, accessible controls, and an ABI 1.8 IOB subset without a claim of CW2 interactive closure.
 tags: [mit-cadr, cadr-web, input, pointer, lifecycle, reimplementation]
-timestamp: 2026-08-02T14:31:00-04:00
+timestamp: 2026-12-06T13:30:17-05:00
 ---
 
 # CADR browser pointer and interactive lifecycle reimplementation specification
@@ -22,7 +22,7 @@ It claims tested synthetic host semantics and a reconstructed browser/core
 delivery boundary. It does not claim that an unmodified `usim` binary consumes
 these entries; that `CDRINP1` is historical; or that a `CDRSTATE6` snapshot
 block, historical source/API/binary compatibility, Pointer Lock behavior, a saved
-DOM state, runnable System 303 application workflow, or the `CW2-INTERACTIVE`
+DOM state, equivalent browser application workflow, or the `CW2-INTERACTIVE`
 exit gate has been established.
 The direct-core tests are not a native input trace or a guest workflow observation.
 
@@ -41,6 +41,7 @@ that the selected historical executable used these JavaScript objects.
 | `P1-CORE` | Tracked ABI 1.8 core/IOB implementation and direct C conformance test | Exact record validation, completed-boundary delivery, mouse word packing, readiness behavior, and post-delivery witness | Native `usim` equivalence or a preserved-machine behavior claim |
 | `M6-SRC` | Tracked selected M4 block-service and M6 READY4 receipt validator | Digest-only host-service receipt operation/count and overlay-transition contract | A native M6 runtime observation or an historical wire format |
 | `P1-TEST` | Synthetic Node, worker, and direct-core conformance tests | The exact implemented host behavior, dedicated-worker dispatch, core delivery, and shared browser request ordering | Preserved-machine behavior |
+| `NATIVE-X11` | Named System 303-0 harness runs below | Pre-IOB event order, X pointer position and bounded guest observations | Browser or direct-run equivalence |
 | `TODO-RUNTIME` | Unperformed harness oracle | Nothing yet | A claim that the branch has been exercised |
 
 `USIM-X11-SRC` controls the chosen three-button mapping where this contract needs
@@ -62,15 +63,15 @@ bit `0/1/2`, X11 button `1/2/3`, and DOM `PointerEvent.button` `0/1/2`.
 
 | Contract | Source witness | Runtime witness | Status |
 | --- | --- | --- | --- |
-| X11 event surface | [`x11.c` lines 22–26](https://tumbleweed.nu/r/usim/file?ci=330d8248ec2e12af071e287920e681600f75df9ffd854aada5f8a64c9adad64d&name=x11.c&ln=22-26) and [244–263](https://tumbleweed.nu/r/usim/file?ci=330d8248ec2e12af071e287920e681600f75df9ffd854aada5f8a64c9adad64d&name=x11.c&ln=244-263), `USIM-X11-SRC` | None in this phase | selects motion/press/release, dispatches x/y/button, and performs a pending X warp |
-| Mouse state and mapping | [`mouse.c` lines 13–69](https://tumbleweed.nu/r/usim/file?ci=330d8248ec2e12af071e287920e681600f75df9ffd854aada5f8a64c9adad64d&name=mouse.c&ln=13-69), `USIM-X11-SRC` | None in this phase | names tail/middle/head, maps X buttons 1/2/3, and requests warp on transition to cursor state `Son` |
-| IOB mouse words/readiness | [`iob.c` lines 149–171](https://tumbleweed.nu/r/usim/file?ci=330d8248ec2e12af071e287920e681600f75df9ffd854aada5f8a64c9adad64d&name=iob.c&ln=149-171) and [201–210](https://tumbleweed.nu/r/usim/file?ci=330d8248ec2e12af071e287920e681600f75df9ffd854aada5f8a64c9adad64d&name=iob.c&ln=201-210), `USIM-X11-SRC` | None in this phase | source-visible IOB packing, readiness, vector, and read-clearing behavior; not a browser mapping or runtime result |
+| X11 event surface | [`x11.c` lines 22–26](https://tumbleweed.nu/r/usim/file?ci=330d8248ec2e12af071e287920e681600f75df9ffd854aada5f8a64c9adad64d&name=x11.c&ln=22-26) and [244–263](https://tumbleweed.nu/r/usim/file?ci=330d8248ec2e12af071e287920e681600f75df9ffd854aada5f8a64c9adad64d&name=x11.c&ln=244-263), `USIM-X11-SRC` | `NATIVE-X11` | selects motion/press/release, dispatches x/y/button, and performs a pending X warp |
+| Mouse state and mapping | [`mouse.c` lines 13–69](https://tumbleweed.nu/r/usim/file?ci=330d8248ec2e12af071e287920e681600f75df9ffd854aada5f8a64c9adad64d&name=mouse.c&ln=13-69), `USIM-X11-SRC` | `NATIVE-X11` | names tail/middle/head, maps X buttons 1/2/3, and requests warp on transition to cursor state `Son` |
+| IOB mouse words/readiness | [`iob.c` lines 149–171](https://tumbleweed.nu/r/usim/file?ci=330d8248ec2e12af071e287920e681600f75df9ffd854aada5f8a64c9adad64d&name=iob.c&ln=149-171) and [201–210](https://tumbleweed.nu/r/usim/file?ci=330d8248ec2e12af071e287920e681600f75df9ffd854aada5f8a64c9adad64d&name=iob.c&ln=201-210), `USIM-X11-SRC` | `NATIVE-X11` register sampler | button bits and coordinate fields sampled; readiness, vector, and read-clearing ordering from source |
 | Profile selection | `C303-SRC`, exact `USIM-X11-SRC` witnesses above, `S46-SRC` pins below | None in this phase | selected evidence boundary |
 | EDGE32, queue, coalescing, lifecycle, transforms, controls | `P1-INF` | `P1-TEST` only | normative reconstruction |
 | `CDRINP1` / ABI 1.8 IOB subset | `P1-INF`, selected `iob.c` source witness | `P1-CORE` only | reconstructed delivery, not native equivalence |
 | READY4 `CDRM6HS1` host receipt | `M6-SRC` | `P1-TEST` only | M6 native observation or a claim that digest-only records publish completion bytes |
 | `CDRSTATE6` block | `P1-INF` | None | proposed future contract; not serialized by ABI 1.8 |
-| Listener/editor/window workflow | None | `TODO-RUNTIME-CW2-01` | open |
+| Listener/editor/window workflow | Listener and Zmacs | `NATIVE-X11` | browser comparison open |
 
 ## Architecture and ownership
 
@@ -413,22 +414,116 @@ adds ABI 1.8 IOB delivery coverage; neither test claims a native runtime result.
 
 ## Preserved-system comparison procedure and open probes
 
-`TODO-RUNTIME-M9-X11-01`: using the CADR Xvfb computer-use harness, record an
-isolated System 303 run from the pinned base/private artifact identity.  Send each
-X11 button transition and move at inside/outside edges, capture typed input and
-resulting state, and shut down according to the harness policy.  This discriminates
-the selected X11 mapping, source-visible chord order, and actual legacy cursor
-encoding from this inferred host bridge.
+### Native System 303 input witness
 
-`TODO-RUNTIME-M9-WARP-01`: in the same isolated harness, cause cursor state `3` if
-reachable and compare the next physical move with a no-warp control.  It closes only
-the profile's rebase/warp behavior; it must record exact source and runtime evidence
-and cannot be inferred from a screenshot.
+The native observations below resolve the selector, boundary and observable warp portions of `TODO-RUNTIME-M9-X11-01` and `TODO-RUNTIME-M9-WARP-01`.
 
-`TODO-RUNTIME-CW2-01`: complete a harmless Listener/editor/window workflow through
-both the native and browser machines, retaining equivalent logical input trace,
-framebuffer checkpoints, Lisp results, base/private artifact checksums, session,
-and clean/forced termination status.  Only this closes `CW2-INTERACTIVE`.
+On 2026-12-06, session `t68-native-input`, generation 1, recorded motion and
+all three button selectors in the running X11 machine. Each isolated press and
+release carried the same selector (1 tail, 2 middle, 3 head). A chord pressed
+1 then 3 and released 1 then 3. Its nonzero selector records, at ordinals
+320, 323, 325 and 326, were exactly `1,3,1,3`. Selector-zero motion can
+intervene during a button action. A test requiring exactly one total witness
+record for each button action diverges in this editor context.
+
+| Input in the 768 × 963 window | Native observations in order (decimal coordinates) |
+| --- | --- |
+| Move to (0,0), then (767,962) | Both extreme pixels arrived; the bottom-right move was followed by motion to (767,938). |
+| Move outside to root (800,970), then (820,972), with no button held | No records in either measured interval. Reentry at (100,120) emitted keyboard all-up before motion, at the same machine boundary. |
+| Press 1 inside and move outside to (800,970) | The witness received the outside coordinate, keyboard all-up, then (767,938). Release 1 arrived at (767,938). This distinguishes native routing from the browser rule that retains the last in-bounds point. |
+| Start at (100,120), evaluate `(tv:mouse-warp 100. 120.)`, move to (101,121) | Listener returned NIL. X reported (100,120) before the physical move. Witness ordinals 94–95 carried (100,120), (101,121). |
+| Reset to (100,120), evaluate `(tv:mouse-warp 225. 275.)`, make the same physical move | Listener returned T. X reported (225,275) before the move. Ordinals 157–158 carried (225,275), (101,121). The next move used absolute X coordinates in both trials. |
+
+The unchanged and changed targets take distinct branches in the downloaded
+`window/mouse.lisp` (`MOUSE-WARP`, SHA-256
+`facf7f3dd979a758bd70b0644120ccceb0f243188acd180dcbf0a70a836ec6b2`).
+In this executable, `mouse_poll` schedules a warp when its sampled cursor state
+changes to 3; `x11_event` clears the pending flag before `XWarpPointer`.
+The host query and pre-IOB records establish the externally visible warp and
+next move. They do not sample the intermediate state or count poll iterations.
+The browser's logical rebase remains a separate compatibility target.
+
+A second fresh disk, session `t68-native-register`, generation 1, distinguished
+the Lisp cursor position from the two Unibus coordinate fields. A Listener
+sampler retained changes in `(tv:mouse-x tv:mouse-y tv:mouse-cursor-state
+(si:%unibus-read #o764104) (si:%unibus-read #o764106))` over 950 iterations,
+sleeping one tick per iteration. The initial rows were `(620 620 1 0 0)`
+and `(620 620 3 0 0)`. After a physical move to (210,260), the guest reported
+state 3 throughout the chord. Pressing 1, 2, 3 and releasing 2, 3, 1 gave
+decimal values **0, 4096, 12288, 28672, 20480, 4096, 0** for register
+`0764104`. Register `0764106` stayed zero. The final row was
+`(660 700 3 0 0)`. Thus the three state bits accumulate in the Y register
+while native pre-IOB selectors describe individual changes. Neither register's
+coordinate field followed the absolute Lisp coordinates in these trials.
+The experiment reads the Y register, which clears readiness in the selected
+source; timing and unsampled changes remain open.
+
+The Listener evaluated `(+ 2 3)` to 5, `(ed t)` opened Zmacs, and entering
+`a` put it in the Lisp buffer. These are native checkpoints for
+`TODO-RUNTIME-CW2-01`. Comparing the same workflow, Lisp value, and frame
+checkpoints in a running browser machine remains open.
+
+![Zmacs displaying a fresh Lisp buffer and its mode line](../assets/mit-cadr-screenshots/zmacs-lisp-buffer.png)
+
+Runtime observation from the separately reviewed editor-entry session. The
+local witness run captured its own blank buffer and subsequent typed character.
+[Image provenance and publication review](../assets/mit-cadr-screenshots/index.md)
+
+#### Reproduction and capture identities
+
+Boot a fresh private System 303-0 copy through the CADR computer-use harness
+with the X11 witness override. Build the public `usim.tar.gz` (SHA-256
+`28ce246df6a044126825c346018067b5c04bfa63f76f2a99e4a5ba81401a5d50`)
+with the native support files and patches 0002, 0003, and 0004 for M8/M9,
+in that order. Use the `m8-m9-x11-witness` release target and the local Chaos
+build. The downloaded trees matched all 122 usim and 138 Chaos file digests
+in the [source manifest](../../cadr-web/oracle/source-files.json). The rendered
+configuration selected Cadet, `Mod4 = Super`, and `track_mouse = false`.
+This run used GCC 14.4.0, Make 4.4.1, libX11 1.8.14, Xvfb 21.1.24,
+xdotool 4.20260303.1, Python 3.14.8 and ImageMagick 7.1.2-35. The harness
+digest was `3b11f7a13557a3a95a9da4e566a47b3dc05647d202ac63f11f7a640c1b75e5cd`.
+The M8/M9 patch digest was `ddd31d883c9ecb7d99efdff1d69bc021456542a1e70059cd722365db1615bd4b`.
+
+| Shared machine input | SHA-256 |
+| --- | --- |
+| Base and private disk at start, 269,562,880 bytes | `4e2ddb91e0f71b70fcc80aff1a8484594251f4765d7f94a5b429b64cca136a00` |
+| `usim_sha256_at_start` and `usim_sha256_at_exec` (execution identity from `run.json`), 1,219,816 bytes | `173a7175363758bde29563a774c66e822f3030d295625df2a7caa467c4f3d838` |
+| Private `promh.mcr`, `promh.sym`, `ucadr.sym` | `2c667f99f014a7130a55b255d31df02588d9396beace78abfe9325269e4ff3e6`, `e9e3dd6a541511dd9541ae96b99dae19cb185d8b79fa09959f21fa52224f233d`, `9071decf16fa8f11d7970c4662db0d6e95600fe43ec86ac41c77b37dbd7caa2a` |
+| Copy-time and start tree digests, system, chaos, usite respectively | `d4be27063996748b155ed64c55317fe252db96c3f153de0f9f4fcdda36827ac7`, `d596d67fe8ba1fcb9b6473e2a07dedd9be40730a52cf342dab4d6d976665e13a`, `748caf4149849687e01860aab3e27f5ec15e3259b22595b3c6cb1c03a26a6b4b` |
+
+The harness reported null current revisions for all five public roots and null
+private copy-time revisions for system, chaos and usite. These were archive
+copies; the profile pins above identify the intended source. The copied trees
+matched their start digests. The input session's final private disk digest was
+`bb16e46ad81decfe1efe691d36b6aa4ce3fd4ffb82474365de3520989d397cb5`;
+the base retained its original digest. Only the post-run private digest matches
+the disk pinned by the CADR-WEB profile. The initial disk differs, so this
+run cannot certify the profile’s boot-time media identity. Both processes exited 0, with
+`forced_stop=false` and `state_may_be_incomplete=false`. The complete
+`CDRM8N1` stream has SHA-256
+`a9894e35dd2b1f9f883ec2ed9546b41a6180d59d082aa018110d1df6e774bedf`.
+The [keyboard dispositions](cadr-keyboard-input-reimplementation-specification.md#preserved-system-comparison-procedure)
+identify the normalized keyboard stimuli and live map. The joined O0/O2 campaign below requires both direct receipts and browser
+Wasm artifacts, which were unavailable in this checkout.
+
+| Local checkpoint (768 × 963) | PNG SHA-256 | Pixel SHA-256 |
+| --- | --- | --- |
+| `0002-listener-5` | `b9887b99442de03b7d9b17228fd37d5ef6b43bd9b0ae015743dc6c0a6c5b1a85` | `606b8d00959733d61af80a61c24975b7c76359aecc2225410dcce6e52184bfb0` |
+| `0003-warp-control` | `37ea8b264234592668dfc86ed3c3aa7776064077f8855b3918411d29fec11d88` | `16f63a4b7e576da5ffbcdcbe1321fd5ffeb8374f4eef40bf040ad8928e3f1af3` |
+| `0004-editor-entry` | `18e32492272abcd839dc7533a216a8bb823254c0f04dca2c16b246b620639ebc` | `f23493ee7a5638aa749731d5f1e2d4b9a0df7565414a06eea4935bb9596079a2` |
+| `0005-editor-a` | `deb6a724662ac3c98528f9b404ddad7c7cb082e4c31bfe5fd7a9b9346c3a49e5` | `e17a7b453a97f6ca81b1284a5b76b28fbd2b803e3f014ba56d000072773c79cd` |
+
+The register session used the same machine inputs and an independently copied
+private disk. Its final private disk digest also equaled
+`bb16e46ad81decfe1efe691d36b6aa4ce3fd4ffb82474365de3520989d397cb5`.
+Both processes exited 0, the base digest was unchanged, and both shutdown flags
+were false. Its `CDRM8N1` digest was
+`929afa8c9c9ef92f193690a421780c04b22fcf8777241e5e3bace1e9ea7c3f08`.
+The 768 × 963 capture `0005-guest-rows` records the printed register tuples
+(PNG `a74b5f1c9b858c647c4becc5f2ad7a29e6d8c8a51787245a561299966eab215f`, pixels `ec72f1bca18bfffd74be943a90d46d83abd346ef29558f60a685181319179a35`). The new screenshots remain local pending
+individual publication review.
+
+### Joined campaign and remaining obligations
 
 The tracked [`cadr-m8-m9-native-input-oracle.py`](../../scripts/cadr-m8-m9-native-input-oracle.py)
 now has a fail-closed `native-capture` entry point. It creates a fresh private
@@ -648,8 +743,7 @@ guix shell node -- node scripts/run-cadr-m8-m9-input-conformance.mjs --execute -
 ```
 
 This command was not launched while the M6 benchmark was active. `make -C cadr-web
-m8-m9-unit` is the public static preflight only. The campaign cannot replace
-`TODO-RUNTIME-M9-X11-01`, `TODO-RUNTIME-M9-WARP-01`, or `TODO-RUNTIME-CW2-01`:
+m8-m9-unit` is the public static preflight only. The direct campaign exercises a separate boundary from the native X11 results above and the outstanding `TODO-RUNTIME-CW2-01`:
 it contains no native X11 observation, screenshot review, Listener/editor/window
 workflow, or Lisp-result equivalence claim.
 
@@ -671,9 +765,9 @@ record for motion and each press and release of all three mouse buttons. This
 is deliberately not an all-100 native acceptance claim.
 A separate fresh session captures Listener evaluation, `(ED T)` Zmacs entry,
 editor input, framebuffer screenshots, and the harness shutdown record. The
-entry point is implemented and statically tested but unexecuted. It captures
+joined entry point is statically tested; the native-only runs above did not execute it. It captures
 the live X keycode/keysym and modifier maps, rendered `Mod4 = Super` profile,
-and source identities before accepting a disposition. The currently prepared
+and source identities before accepting a disposition. The previously recorded
 ignored closure has patch SHA-256
 `76244361da1d1306503e6ff81bfa3b4bafe23f15d0e03286ac40406b27bc0c06`,
 source-tree SHA-256
@@ -728,8 +822,7 @@ Lisp result.
 ## Known unknowns and nonclaims
 
 - The selected historical X11 source/runtime's exact pointer queue/chord timing,
-  legacy cursor storage, `MOUSE-SEIZE` routing, and warp behavior are not yet
-  independently exercised in a named System 303 session.
+  legacy cursor storage across arbitrary states and `MOUSE-SEIZE` routing remain open beyond the native trials above.
 - `MOUSE-SEIZE` is represented here only as a future guest routing concern; it is
   never authority to request browser Pointer Lock.
 - No source-level API/module closure, native pointer import, binary
@@ -753,5 +846,5 @@ Lisp result.
 - MIT CADR System Software, [System 46 source pin](https://github.com/mietek/mit-cadr-system-software/tree/8e978d7d1704096a63edd4386a3b8326a2e584af), verified as the selected public reference on 2026-07-29.
 - Linux kernel documentation, [Yama ptrace_scope](https://docs.kernel.org/admin-guide/LSM/Yama.html), mode definitions verified 2026-08-02.
 - Linux man-pages, [user_namespaces(7)](https://man7.org/linux/man-pages/man7/user_namespaces.7.html), parent-owner capability rule verified 2026-08-02.
-- Maintained LM-3 System 303 and `usim` Fossil pins listed above are separate selected source profiles. The two `usim` files were hashed from the prepared public-source copy on 2026-07-29; the preparation record asserted the Fossil identity from its pinned manifest but did not live-verify the unavailable local Fossil administrative database. Their exact pointer runtime behavior remains a `TODO-RUNTIME`, not an asserted observation.
+- Maintained LM-3 System 303 and `usim` Fossil pins listed above are separate selected source profiles. The two `usim` files were hashed from the prepared public-source copy on 2026-07-29; the preparation record asserted the Fossil identity from its pinned manifest but did not live-verify the unavailable local Fossil administrative database. The named December sessions above add runtime observations for the measured input sequences.
 - The staged browser deliverable and its future `CW2-INTERACTIVE` gate are defined in the [CADR browser WebAssembly implementation roadmap](cadr-browser-webassembly-implementation-roadmap.md).
