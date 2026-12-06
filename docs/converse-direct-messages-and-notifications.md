@@ -3,7 +3,7 @@ type: Historical Article
 title: Converse, direct messages, and notifications on CADR and Genera
 description: A source, manual, help, and bounded runtime study of QSend, Converse, SHOUT, NOTIFY, saved sends, notification delivery, and their complete local command surfaces.
 tags: [mit-cadr, lm-3, genera, converse, qsend, notifications, chaosnet, zwei]
-timestamp: 2026-12-06T09:24:43-05:00
+timestamp: 2026-12-06T11:06:20-05:00
 ---
 
 # Converse, direct messages, and notifications on CADR and Genera
@@ -46,7 +46,7 @@ reply and prompt contexts, command effects, network adapters, and failure behavi
 | --- | --- | --- |
 | MIT CADR System 46 | Public source snapshot at commit `8e978d7d1704096a63edd4386a3b8326a2e584af` | Absence from this snapshot does not prove absence from every MIT band or later CADR release |
 | LM-3 System 303 | Maintained Fossil tree at check-in `4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91`, release notes, and a fresh isolated System 303 run | The maintained restoration tree and the loaded world are distinct historical artifacts; source presence does not prove that a subsystem is already loaded |
-| Symbolics source and Genera 8.5 world | Licensed local System 452.1 / Zmail 442.0 source; Genera 8 manuals and installed Sage help; and the separately identified Genera 8.5 System 452.22 world | The selected source and compiled world are not proven load-identical; licensed source and extracted documentation remain untracked, and no peer-to-peer exchange was attempted in the isolated museum network |
+| Symbolics source and Genera 8.5 world | Licensed local System 452.1 / Zmail 442.0 source; Genera 8 manuals and installed Sage help; and the separately identified Genera 8.5 System 452.22 world | The selected source and compiled world are not proven load-identical; licensed source and extracted documentation remain untracked, and the private TCP exchange described below used synthetic identities |
 
 The command inventories below include every command installed directly in each
 specialized command table. Ordinary inherited Zwei/Zmacs editing, numeric arguments,
@@ -933,13 +933,105 @@ private worlds remained byte-identical, the harness invoked neither Save World n
 process checkpoint, unsaved Lisp state was discarded, and no session process
 remained.
 
-### The peer-dependent boundary remains
+### Selecting CONVERSE over private TCP
 
-The harness has no configured Lisp Machine peer. This run therefore does not claim
-delivery, reply identity, multi-recipient grouping, broadcast behavior, duplicate
-filtering, or Converse history ordering. A later peer-enabled experiment must use a
-deliberately isolated, disposable site; it must not fabricate a peer or infer
-network behavior from these two local application states.
+The released Internet table assigns TCP port 262 to `:CONVERSE`. The TCP
+byte-stream medium looks up the protocol selected by the service access path
+and opens that port. The application requests service `:SEND`; a host entry
+of `SERVICE SEND TCP CONVERSE` selects the newer protocol. The distributed
+configuration also lists SEND over Chaos and SEND via SMTP. The port number
+alone therefore cannot establish which protocol QSend used.
+
+The TCP output stream's EOF operation flushes buffered data and sends FIN.
+This matters to a peer: after sending the body it must keep the receiving
+half of the connection open to read the final application acknowledgement.
+The character stream defaults to native character translation when the caller
+supplies no translation option.
+
+| Release file below `sys.sct/` | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `network/internet.lisp.~30~` | 11,592 | `6c0d37e0ba36f88aff633903276df6af7b07c2b7da9ca13756a26e7fa5fc7aef` |
+| `ip-tcp/tcp-network.lisp.~4004~` | 3,599 | `1ba2ec62f56babd0e2c7deb341fb2f8cb76f4f619a0da5b5b28396aeab9d5e40` |
+| `ip-tcp/tcp-user.lisp.~4054~` | 18,121 | `35e7d94e93e4bf9126e1a4fee73c27391cbc637407ce6fe54e64851b5df3227b` |
+| `network/distribution.lisp.~348~` | 77,357 | `fbd8baa7934636fdc12f220d338871b50aa792c83b553b8a2121f4805315e027` |
+
+### A private conversation and reply on stock 8.5
+
+In session `d09-private-converse-20261206`, generation 1, CURATOR on EXHIBIT
+sent a message to FELLOW on DIS-EMB-HOST. The private peer answered and CURATOR
+used `QREPLY` to send a third message. All three messages carried the same
+`IDENT`. Opening Converse showed one FELLOW conversation, with the last
+outgoing message first, the incoming reply second and the original outgoing
+message third. FELLOW was a Python fixture with a transcript, while CURATOR
+used the running Genera application.
+
+To repeat the exchange, prepare the [private MUSEUM site](genera/namespace-administration-and-editor.md#running-the-private-museum-site)
+in a fresh stock session. In its **private** host records add
+`SERVICE SEND TCP CONVERSE` to both EXHIBIT and DIS-EMB-HOST. Give FELLOW
+a private user record with DIS-EMB-HOST as home and mail host. Start with
+application media, select MUSEUM and log in as CURATOR. The Listener returned
+262 for `(tcp::protocol-name-tcp-port :converse t)` and reported
+`(:SEND :TCP :CONVERSE)` on the destination host. Set
+`zwei::*converse-mode*` to `:notify` and evaluate
+`(sys:enable-services (list :converse) nil)`.
+
+Run the [focused peer](../scripts/genera-converse-peer.py) with Python in
+the VLM's private user and network namespaces, from the supervisor's PID view,
+using the current run's VLM PID. The helper checks the private TAP route and
+uses only 10.0.0.1 and 10.0.0.2. Start its `exchange` operation before the
+guest send. The `ready` record means the listener is bound.
+
+```sh
+nsenter --preserve-credentials --no-fork --user="/proc/$vlm_pid/ns/user" \
+  --net="/proc/$vlm_pid/ns/net" -- python3 scripts/genera-converse-peer.py exchange
+```
+
+1. In the Listener evaluate
+   `(zwei::qsend-msg "FELLOW@DIS-EMB-HOST" "d09-private-first")`.
+   The peer received DATE, FROM, TO and IDENT, in that order, with native
+   Return (hex `8d`) after each line and another Return after the last.
+   The guest used bracketed numeric addresses on the wire. The peer
+   acknowledged the headers, read the 17-byte body to TCP EOF, and returned
+   the final positive acknowledgement.
+2. The peer opened a fresh connection to the guest and sent the same IDENT,
+   a matching private recipient and a tagged answer. Genera returned a
+   positive proceed line before accepting the body and a positive delivery
+   line after the peer half-closed. In the Listener the head of
+   `zwei::*saved-sends*` contained the answer, and `zwei::*last-ident*`
+   matched the peer transcript.
+3. Evaluate `(zwei::qreply "d09-private-last")`. The peer checked the
+   recipient, body and original IDENT. Use `(zwei::qsend-msg)` to open the
+   frame and inspect the three entries. A second exchange in the same boot
+   repeated the checks with the tracked peer.
+4. For the two receipt controls, retain the current objects in
+   `zwei::*saved-sends*`, `zwei::*last-recipients*` and `zwei::*last-ident*`.
+   Run the peer with `controls` in the same namespace. A private request for
+   FELLOW on CURATOR's machine elicited a negative response naming CURATOR,
+   before any body. A notification addressed to CURATOR elicited both positive
+   responses. Its text appeared in the Listener notification. All three
+   retained objects still compared `EQ` to their respective variables.
+
+The repeated exchange and controls transcripts have SHA-256
+`be0aaed12e139ac854039da19210b40d785923c8792d6a9a1d56f31880b26724` and
+`c0bf43166d27b45a870c2c845b514fee12eba2f7f027a6bed15975767e111e61`.
+The private screenshots await image-specific review. Both use the main window
+`Genera on EXHIBIT`, X ID 4194310 at (72,55), 1200 × 900.
+
+| Capture | Input intent/outcome records and SHA-256 | PNG SHA-256 | Pixel SHA-256 |
+| --- | --- | --- | --- |
+| `0006-conversation` | 24, `1df4610271a837f0ecf762173b6921ce42275f38c88383d6099e6efe4019ff0a` | `ecda00fdafc84a876d903765c58fbc4a2c1151a7963a3a52749b1367967cc496` | `471da4fc1d505f7d179e927436e0262cfeef852585b96b4a75f9b913186fb5f6` |
+| `0007-notification-state` | 30, `b8accaa532242357e87688e6e5b1315c2b112e8b90cc53aeb5dde81fc61c9f9e` | `ce150ca7c015e8ebf9624ad8e70c2ec687ea366768464ec90c0ec30536ab3c85` | `027a6fe53de05e87089940f66864f8ab1d232e2378075daa4d1119edc848c02a` |
+
+The run used the same stock/private VLOD, debugger, VLM, preloads, responder,
+configuration and Guix manifest as the [private CL-HTTP run](cl-http-and-contributed-web-systems.md#serving-a-text-file-to-a-private-http-client).
+The run record retains the execution identities, action sequence, X and time
+gates, and Bubblewrap isolation. The TAP had no default or external route.
+Shutdown prompted, accepted confirmation and began cleanup, then required
+forced termination after the confirmed stall. The launcher exited 137 and
+Xvfb exited 0. Base and private world bytes remained unchanged. In-guest
+Save World and checkpoint status remain unknown.
+Old Chaos SEND, multi-recipient grouping, styled text fallback and datagram
+NOTIFY duplicate suppression still require separate experiments.
 
 ## Findings that manuals alone do not expose
 
@@ -1002,8 +1094,8 @@ network behavior from these two local application states.
   `PERSON` defect, or does a loaded patch redefine that function?
 - Does timing a real Genera notification confirm the ten-second pop-up throttle in
   this world, and is the stale five-second comment inherited from an older constant?
-- What minimal isolated peer setup can exercise SEND, CONVERSE, SHOUT/site notify,
-  reply identity, and duplicate suppression without external networking or licensed
+- What minimal isolated peer setup can exercise old Chaos SEND, SHOUT/site notify
+  and datagram duplicate suppression without external networking or licensed
   data leakage?
 
 ## Sources

@@ -3,12 +3,12 @@ type: Preservation Roadmap
 title: Roadmap for running Genera applications and site services
 description: Sequenced work and acceptance tests for private release media access, optional products, CLIM examples, site services, and XL1200 application recovery.
 tags: [genera, open-genera, preservation, applications, networking, xl1200]
-timestamp: 2026-12-06T11:07:57-05:00
+timestamp: 2026-12-06T11:12:00-05:00
 ---
 
 # Roadmap for running Genera applications and site services
 
-**Stock Open Genera 8.5 can read the purchased release, load Joshua and Jericho, and return the expected answer to the supplied grandparent inference example.** That exercises the common dependency for most optional 8.5 products. CLIM Demo can then use the same media path on the CLIM increment. The private MUSEUM primary now supports persistent namespace edits. Zmail delivery and replies work with the private SMTP peer. Converse still needs a compatible messaging peer.
+**Stock Open Genera 8.5 can read the purchased release, load Joshua and Jericho, and return the expected answer to the supplied grandparent inference example.** That exercises the common dependency for most optional 8.5 products. CLIM Demo can then use the same media path on the CLIM increment. The private MUSEUM primary now supports persistent namespace edits. Zmail delivery and replies work with the private SMTP peer. Converse exchanged messages and a threaded reply with the private TCP peer.
 
 The milestones below are proposed work. The [availability guide](application-availability.md) records what already works, including the stock development tools and the locally exercised CLIM 72 frame. The [historical list cross-check](preservation-media-cross-check.md#coverage-of-the-historical-application-list) identifies products whose implementation media we still need to find.
 
@@ -82,7 +82,7 @@ Begin with two private endpoints and synthetic identities. Give the guest a writ
 | --- | --- | --- |
 | Namespace administration | [Prepare MUSEUM and select EXHIBIT](namespace-administration-and-editor.md#running-the-private-museum-site). | Verified CURATOR and EXHIBIT lookup and a Project edit that survived a stock guest restart. Secondary replication remains open. |
 | Zmail delivery and retrieval | Use the [private SMTP peer and NFS mailboxes](zmail.md#private-smtp-delivery-and-reply). Introduce the optional Mailer when testing queued or store-and-forward delivery. | Verified direct delivery from LISP-MACHINE, explicit mailbox retrieval by CURATOR after restart, and delivery of a threaded reply to the sender. Automatic inbox collection and queued delivery remain open. |
-| Converse peer chat | Provide two signed-in test users and peers implementing a compatible message service. Publish the relevant service and address in the test namespace. | Send a tagged message, observe it in the second user's conversation, reply, and verify both histories. |
+| Converse peer chat | Configure the private MUSEUM hosts, synthetic users and TCP CONVERSE mapping, then start the tracked fixture. | QSend, the incoming answer and QReply shared one identifier. The peer recorded delivery and the guest displayed three entries. [Private exchange](../converse-direct-messages-and-notifications.md#a-private-conversation-and-reply-on-stock-85) |
 | Terminal and CL-HTTP | Provide a private compatible login endpoint for Terminal. CL-HTTP 67.91 served a synthetic page to a private client twice. | Complete a login and remote command in Terminal. Both HTTP bodies matched. Repeat durable logging and compare HEAD with GET. [Private service run](../cl-http-and-contributed-web-systems.md#serving-a-text-file-to-a-private-http-client) |
 | Printing and distribution | Configure the relevant Print/PostScript systems and a private spool destination. Give Distribute Systems and Restore Distribution disposable source and destination storage. | Recover a print job at the sink. Separately distribute a tiny researcher-authored system, restore it, and compare its files. |
 

@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: Software areas, applications, and programs in the inspected Genera 8.5 environment
 description: Evidence-bounded catalog of interactive programs, command areas, release systems, optional products, services, and demonstrations present in the inspected Open Genera media and world.
 tags: [genera, open-genera, applications, software-catalog, preservation]
-timestamp: 2026-12-06T11:06:00-05:00
+timestamp: 2026-12-06T11:12:00-05:00
 ---
 
 # Software areas, applications, and programs in the inspected Genera 8.5 environment
@@ -449,7 +449,7 @@ their union has 25:
 
 | Activity | Purpose | Live table | Installed 8.5 selector help | Public handbook | Source/media observation |
 | --- | --- | :---: | :---: | :---: | --- |
-| [Converse](../converse-direct-messages-and-notifications.md) | Real-time person-to-person text conversation and notifications. | yes | yes | yes | Zwei-derived frame, complete controls, and fresh empty-state runtime evidence; peer delivery remains blocked. |
+| [Converse](../converse-direct-messages-and-notifications.md) | Real-time person-to-person text conversation and notifications. | yes | yes | yes | Zwei-derived frame, complete controls, and a stock-world three-message conversation with a private TCP peer. |
 | Distribute Systems | Distribution-building UI. | yes | yes | yes | Full and small program frames present. |
 | [Document Examiner](../help-self-documentation-and-document-examiner.md) | On-line documentation browser. | yes | yes | yes | Standard and Small frames; size chosen at selection time; live Standard frame and search verified. |
 | Editor | Zmacs under the ordinary user-facing name. | yes | yes | yes | Same Zmacs frame is registered with both names. |

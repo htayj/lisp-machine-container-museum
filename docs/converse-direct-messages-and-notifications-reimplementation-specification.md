@@ -3,7 +3,7 @@ type: Reimplementation Specification
 title: Converse, direct messages, and notifications reimplementation specification
 description: A release-bounded reconstruction contract for MIT CADR QSend, System 303 Converse and notification facilities, and Genera Converse, network notices, central notification delivery, retained histories, complete input trees, failures, visuals, and conformance tests.
 tags: [lisp-machine, mit-cadr, lm-3, genera, converse, qsend, notifications, chaosnet, zwei, dynamic-windows, reimplementation, specification]
-timestamp: 2026-07-19T20:08:26-04:00
+timestamp: 2026-12-06T11:09:18-05:00
 ---
 
 # Converse, direct messages, and notifications reimplementation specification
@@ -29,7 +29,7 @@ This specification defines D09 as five separately selectable evidence profiles:
 - `DM-G85-RUN`, the bounded compiled-world behavior observed in the locally
   preserved Genera 8.5 System 452.22 world: entry to an empty Converse frame and
   retention of one researcher-authored notification in the separate Notifications
-  activity.
+  activity, plus the private TCP conversation and controls identified below.
 
 The contract is implementation-independent. A conforming implementation MAY replace
 Flavors, special variables, linked editor lines, extensible strings, TV sheets,
@@ -42,10 +42,9 @@ relationships, and explicitly selected historical defects.
 This specification does **not** claim source, package, ABI, QFASL, world-image,
 packet, byte-for-byte UI, font, or pixel compatibility. The source profiles do not
 prove that their bodies reside unchanged in either tested world. The runtime
-profiles do not prove unexercised source branches. No preserved run delivered a
-message to a peer, and this document therefore makes no runtime claim for peer
-delivery, replies, broadcast, duplicate filtering, group-conversation matching, or
-wire interoperability. A conforming implementation MAY use inert recording peers at
+profiles do not prove unexercised source branches. The private TCP witness covers single-recipient thin text,
+reply identity, acknowledgement order, private mismatch and notification bypass.
+Broadcast, duplicate filtering and multi-recipient matching remain open. A conforming implementation MAY use inert recording peers at
 levels below the preserved-peer comparison level.
 
 The public System 46 snapshot contains no full Converse application, SHOUT, or
@@ -72,7 +71,7 @@ named feature closure is selected.
 | `C303-RUN` | CADR Xvfb harness | absent Converse select key, failed normal load paths, direct-source initialization failure, compile-bridge boundary, and clean stop | a visible Converse frame or any network behavior |
 | `G452-SRC` | licensed local System 452.1 / Zmail 442.0 source | exact selected source-profile state, commands, old/new protocols, request ordering, background work, notification delivery, and reports | redistribution permission, configured-site behavior, or identity with the 8.5 world |
 | `G8-MAN` | public Genera 8 manuals | contemporary terminology, intended workflow, documented commands, and user options | every source branch, defect, timing constant, or live 8.5 result |
-| `G85-RUN` | isolated Genera harness | live `Select C` and `Select N` entry, empty Converse layout, one retained synthetic notification with pop-ups disabled, and exact capture provenance | peer delivery, multiple-record order, pop-up timing, group matching, or source-to-world identity |
+| `G85-RUN` | isolated Genera harness | live `Select C` and `Select N` entry, empty Converse layout, one retained synthetic notification with pop-ups disabled, and the private TCP conversation/controls | multi-recipient matching, general history order, pop-up timing, group matching, or source-to-world identity |
 | `INTERP` | stated reconstruction interpretation | a portable semantic representation justified by named evidence | a historical implementation fact |
 | `TODO-ORACLE-*` | named unresolved oracle | the precise experiment still needed | permission to guess or silently normalize releases |
 
@@ -91,7 +90,7 @@ MUST NOT be smoothed into an undocumented compromise.
 | `DM-C303-SRC` | Converse editor, listener QSend/reply, incoming pop-up, saved sends, SHOUT, Chaos `SEND`, network `NOTIFY`, TV pending/deferred/history facilities | System 303 ZWEI, TV, process/queue services, Chaos and site-machine adapters | Genera CONVERSE protocol; exact-recipient-set grouping; Notifications activity |
 | `DM-C303-3030-RUN` | observed select-key and load boundary only | exact recorded System `303-0` band and harness | any claim that Converse became usable in that run |
 | `DM-G452-SRC` | Converse editor and QSend, SEND and CONVERSE transports, asynchronous statuses, central notifications, Notifications activity, CP Send/Show reports, network `NOTIFY` | System 452.1 / Zmail 442.0 ZWEI, TV, Dynamic Windows, CP, namespace, network-service and process adapters | CLIM; arbitrary site patches; unselected Mailer or Zmail-reader semantics |
-| `DM-G85-RUN` | observed empty Converse and one-record Notifications states | exact recorded Genera 8.5 System 452.22 world and isolated harness | successful peer exchange, popup delivery, more than one record, or complete input execution |
+| `DM-G85-RUN` | empty Converse, one-record Notifications, private thin-text TCP conversation and controls | exact recorded Genera 8.5 System 452.22 world and isolated harness | old SEND, group conversations, popup delivery or complete input execution |
 
 `DM-C303-3030-RUN` and `DM-G85-RUN` are witness profiles. They MAY be combined
 with their respective source profile in a report, but they MUST keep provenance and
@@ -2052,7 +2051,7 @@ researcher-authored synthetic payloads.
    logs, world copies, and licensed output in the ignored session tree.
 4. For local UI tests, disable only the option needed by the test and record its
    unsaved lifetime. For network tests, create a deliberately isolated disposable
-   peer; the present harness has none.
+   peer. The private TCP fixture below exercises the new CONVERSE path.
 5. Compare source and runtime traces without assuming System 452.1 bodies match the
    Genera 8.5 world.
 6. Record prompt, confirmation, cleanup progress, forced-stall status, world hash
@@ -2062,11 +2061,21 @@ researcher-authored synthetic payloads.
 
 ### Recorded witnesses
 
-The current CADR witness closes only load/reachability and shutdown assertions. The
-current Genera witness closes only the fresh-frame visual state, local select entry,
-one synthetic notification's retention/view visibility with popup fallback disabled,
-and shutdown/isolation assertions. Every other runtime statement remains a named
-source-derived contract or oracle.
+The CADR witness closes the recorded load/reachability and shutdown assertions.
+The July Genera witness covers the fresh frame, local select entry and one
+synthetic notification with popup fallback disabled. The December MUSEUM run
+adds a bidirectional TCP 262 comparison on the same stock world.
+
+For the December comparison, reproduce the tagged three-message exchange and
+two controls in the dossier. Assert the same IDENT on all three streams,
+positive preliminary and final replies, and the observed newest-first order
+in the single FELLOW conversation. Assert private mismatch rejection before
+body transfer. For a matched notification compare the three saved object
+identities before and after and check the notification text. The observed
+thin-text header terminator is byte `8d`; the empty line uses two consecutive
+terminators and TCP FIN ends the body. These are application-stream checks
+for this TCP profile. Segmentation and other character repertoires remain
+open. [Fixture, captures and provenance](converse-direct-messages-and-notifications.md#a-private-conversation-and-reply-on-stock-85)
 
 ## Known unknowns and nonclaims
 
@@ -2082,9 +2091,9 @@ source-derived contract or oracle.
   peers and check for a loaded patch.
 - `TODO-ORACLE-C303-NOTIFY-FORMAT`: observe hidden
   `:NOTIFY-WITH-MESSAGE` output against a synthetic peer.
-- `TODO-ORACLE-G85-PEER`: exercise old SEND, new CONVERSE, reply identity,
-  multi-recipient grouping, preliminary/final responses, style fallback, and
-  notification bypass with a disposable isolated peer.
+- `TODO-ORACLE-G85-PEER`: exercise old SEND, multi-recipient grouping and style fallback.
+  Single-recipient TCP CONVERSE, reply identity, both positive acknowledgements,
+  private mismatch and notification bypass have the December witness above.
 - `TODO-ORACLE-G85-SHOW-MESSAGES-ORDER`: observe Forward/Reverse under both append
   modes in the compiled world.
 - `TODO-ORACLE-G85-POPUP-DELAY`: time popup separation and selected-window/handoff
@@ -2099,8 +2108,8 @@ source-derived contract or oracle.
   phase are already normative source contracts.
 - `TODO-ORACLE-SOURCE-WORLD`: compare selected licensed source functions with loaded
   world definitions before claiming body identity.
-- `TODO-ORACLE-WIRE-BYTES`: capture exact old SEND, CONVERSE, and NOTIFY bytes,
-  character encodings, segmentation, and size limits against pinned stacks.
+- `TODO-ORACLE-WIRE-BYTES`: capture old SEND and datagram NOTIFY. Extend the observed
+  TCP CONVERSE thin-text stream to additional encodings, segmentation and size limits.
 
 The specification makes no claim about which MIT release first introduced
 Converse; System 46 and maintained System 303 only bracket the evidence. It does not
