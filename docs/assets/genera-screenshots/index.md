@@ -1572,3 +1572,5 @@ The empty run history appears above the six command choices and first-run prompt
 - [D41 — Statice persistent object system reimplementation specification](../../statice-persistent-object-system-reimplementation-specification.md) uses [XL1200 second-boot bank query lists Museum with balance 10 alongside the original accounts](statice-xl1200-reopen.png) as a runtime witness.
 
 - [D43 — NS electronic-design family reimplementation specification](../../ns-electronic-design-family-reimplementation-specification.md) uses [The NS command menu offers Edit Schematic above an interaction-pane debugger with a Chaos-address restart.](schematic-ns-interaction-error.png) as a runtime witness.
+
+- [D42 — Macsyma 421 on Open Genera 8.5](../../macsyma-421-reimplementation-specification.md) uses [Version 421.45 banner and notice that this machine needs a Macsyma password](macsyma-password-prompt.png) as a runtime witness.

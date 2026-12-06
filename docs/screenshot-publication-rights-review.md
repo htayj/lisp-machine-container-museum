@@ -3,7 +3,7 @@ type: Rights Review
 title: Publishing runtime screenshots for museum documentation
 description: Capture-specific U.S. copyright review and publication policy for CADR and Genera runtime screenshots used as historical evidence.
 tags: [screenshots, copyright, fair-use, preservation, cadr, genera]
-timestamp: 2026-12-06T08:39:45-05:00
+timestamp: 2026-12-06T08:42:37-05:00
 ---
 
 # Publishing runtime screenshots for museum documentation
@@ -1021,3 +1021,5 @@ These specifications reuse individually reviewed runtime stills for comparison w
 - [D41 — Statice persistent object system reimplementation specification](statice-persistent-object-system-reimplementation-specification.md) uses the [reviewed still](assets/genera-screenshots/statice-xl1200-reopen.png). Its observable evidence is described by the specification: XL1200 second-boot bank query lists Museum with balance 10 alongside the original accounts.
 
 - [D43 — NS electronic-design family reimplementation specification](ns-electronic-design-family-reimplementation-specification.md) uses the [reviewed still](assets/genera-screenshots/schematic-ns-interaction-error.png). Its observable evidence is described by the specification: The NS command menu offers Edit Schematic above an interaction-pane debugger with a Chaos-address restart.
+
+- [D42 — Macsyma 421 on Open Genera 8.5](macsyma-421-reimplementation-specification.md) uses the [reviewed still](assets/genera-screenshots/macsyma-password-prompt.png). Its observable evidence is described by the specification: Version 421.45 banner and notice that this machine needs a Macsyma password.

@@ -381,6 +381,7 @@ machine-readable metadata layer while retaining ordinary Markdown as the source.
 - [D39 — Conversion Tools 436 on Genera reimplementation specification](conversion-tools-reimplementation-specification.md)
 - [D40 — Joshua rule and inference environment reimplementation specification](joshua-rule-and-inference-environment-reimplementation-specification.md)
 - [D41 — Statice persistent object system reimplementation specification](statice-persistent-object-system-reimplementation-specification.md)
+- [D42 — Macsyma 421 on Open Genera 8.5](macsyma-421-reimplementation-specification.md)
 - [D43 — NS electronic-design family reimplementation specification](ns-electronic-design-family-reimplementation-specification.md)
 - [D44 — CLOE 3.1 development and runtime reimplementation specification](cloe-development-and-runtime-reimplementation-specification.md)
 - [D57 — CADR HACKS, display, sound, and novelty suite reimplementation specification](cadr-hacks-display-sound-and-novelty-suite-reimplementation-specification.md)
