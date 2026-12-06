@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: FSEdit and File System Maintenance in Symbolics Genera
 description: A rights-conscious, manual- and artifact-grounded dossier on Genera FSEdit, the four File System Maintenance menu levels, LMFS salvage, partitions, and destructive-operation boundaries.
 tags: [genera, fsedit, fsmaint, lmfs, salvage, file-system, preservation]
-timestamp: 2026-12-06T13:04:30-05:00
+timestamp: 2026-12-06T13:29:05-05:00
 ---
 
 # FSEdit and File System Maintenance in Symbolics Genera
@@ -172,8 +172,7 @@ on another file system.
 The installed FSEdit Help defines no dedicated keyboard command table.
 It refers to ordinary scrolling and to keyboard continuation after
 typeout, while the encompassing Lisp Interaction pane accepts commands.
-Without the missing implementation source or a runtime audit, this page
-does not infer additional FSEdit keys.
+The XL1200 tree also responds to the keyboard Help key. Its behavior depends on the active pane and on whether typeout or an object menu is already visible. [Loaded Help observations](#deleted-files-directory-links-and-help-on-the-xl1200)
 
 ## Complete FSEdit object-command inventory
 
@@ -503,6 +502,37 @@ On a third private overlay, Tree Edit Any prompted for a pathname and offered th
 
 With the child open and one file visible, the Listener created a second file there. Returning with Select F and choosing Refresh Display still showed only the first. Choosing Decache on the open child immediately showed both files in name order. The private captures `xl-fs-d18-cache/refresh-stale.png` and `decache.png` have respective PNG SHA-256 hashes `e96040e0743c24ce9da93c0d19a07613d5465f6c69d52fa52746b8bffd18755c` and `7a2168354d5956802e38521740cbfc808fcd8ab7272960c91c0d7bccc7a42a18`.
 
+### Deleted files, directory links and Help on the XL1200
+
+On local LMFS, Middle on the synthetic `XL1200:>Museum>child>one.text.1` opened a confirmation naming that exact version. Left to confirm kept the row in place with a leading D. Right still offered nine choices in the file order above, with Undelete in the first position. Choosing Undelete cleared the D immediately. Reopening the same row's menu showed Delete first and the same eight remaining choices. The adjacent `two.text.1` stayed visible throughout.
+
+Create link on the Museum base accepted `alias.directory.1` with target `XL1200:>Museum>child.directory.1`, the existing directory containing both files. The link appeared as an arrow row after the expanded child and its contents. Right opened **File operations**, with the same ten choices, in order, as the link to a text file above. Show resolved the target and reported that opening a directory was permitted only for a probe. Typing `x` dismissed the error and restored the expanded tree. A replacement that selects the directory menu from the target's type would incorrectly offer Open here.
+
+| Context and input on the loaded 8.3 world | Visible result |
+| --- | --- |
+| Idle tree, Help (host F8 in the XL keyboard map) | Displays the level-one FSEdit overview as typeout. Left on the panel's Help button shows the same overview. |
+| Overview, plain `x` | Dismisses typeout and reveals the tree. On the separate panel-Help trial, pressing Help again left the overview visible. |
+| Idle tree, Control-Help | The tree remained visible. No input-editor command listing appeared. |
+| Right menu on the restored file, Help | The same object menu and highlighted choice remained visible. No choice was activated in the capture. |
+| Lisp Interaction Window at the command prompt, Control-Help | Lists inherited input-editor commands and reaches a More prompt. The listing identifies Control-digit, Control-minus and Control-U as numeric argument inputs. |
+| Select followed by Help | Displays system activity bindings, including F for File System Operations and L for Lisp. |
+| Function followed by Help | Displays system window and display bindings, including numeric arguments. Both prefix Help screens advertise End to exit. |
+
+The individual editing and system commands advertised in Help were not all invoked. Full modifier, prefix, repeat and scrolling coverage remains open.
+
+The private session `xl-fs-d18-bindings` started from a copy of the cache session's halted overlay, SHA-256 `a17d4f87cb79df67b328605cc403a017a4bf70be4d06f81dfef5bc844e06ac22`, with the same read-only base, PROM, emulator, core, 8 MW and isolated Xvfb configuration. From FEP Hello and Boot, Select F opened the frame, local login selected Museum, and Tree Edit Any accepted the default home wildcard. The private 1280 × 1024 PNGs identify the observations below. Help captures remain private because they include documentation prose. [Base media and emulator provenance](../assets/genera-screenshots/index.md#xl1200-fsedit-directory-menu)
+
+| Capture | PNG SHA-256 |
+| --- | --- |
+| Deleted file menu | `29c9f451a56157851276abd7f53339649ffb218fea908fd14ffd568af0ca0409` |
+| Same menu after Undelete | `be0b19f89d1aaf500886c53bd32f50ed15a9cc2b46dbf6efbe5021002e8e9272` |
+| Directory link menu | `3852aa9c2e627f8d627d9a82011cf825453b64fcf79911bb2530215e59f1c62f` |
+| Show on the directory link | `48834069678f39efa9f96fe6f8cbafeaaf4ce5a2cd9b3b4b74c3ec60f23a2a0d` |
+| Keyboard Help in the tree | `c025d1e36b87f2799d5cdd0b9b8c0099282ec627ade34459d2499c307524da32` |
+| Control-Help in Lisp Interaction | `e862b94702ac6bca5bd65c2ab09ae497142eb01702cde40a58cdd65e52121622` |
+
+After those captures the host job exited with status 137 during a separate Listener query. It recorded no guest halt or emulator exit status. The action log hashes to `3bbd3c424d10733064a4dfc5441f08e2c6ce3631e02c71fce4807b98b5c54fac` and the possibly incomplete final overlay to `b79a5fbe5f076bb88a65bb15e1c2287d874a909b3fe3d2609d795cc809205033`. A retry, `xl-fs-d18-keymap`, started from another copy of the same halted overlay and also exited 137 before capturing a query result. Its action log and possibly incomplete overlay hash to `56061cbd1bc9285756102d8b36efa4ced26cd01884b9696cf6113cf16b47eef7` and `8d4aefbbd5bc84d0e5738ae8b6e54ded4eca015c04bcd9679bd6934006896355`. A final scripted replay, `xl-fs-d18-dispatch`, exited 137 before its first application input or capture. Its overlay still matched the starting hash. The termination cause is unknown. Enumerating the loaded tree-pane methods and tracing their dispatch remains open.
+
 ### Nested maintenance panels on the XL1200
 
 Starting on a second fresh overlay, Left on Local LMFS Operations, LMFS Maintenance Operations and LMFS Internal Tools successively appended panels below the earlier controls and reduced the available interaction area. All four levels were visible together. Entry required no login on this boot. Levels 3 and 4 each printed a warning in the interaction pane after opening. The warning described the risk and left a command prompt. The operator could leave immediately. Each numbered Exit removed its panel on the reverse traversal. Level 1 Exit then returned to the launching Dynamic Lisp Listener 1.
@@ -558,4 +588,4 @@ prerequisites for safely capturing the menus.
 - The licensed installed-Help and source artifacts identified above,
   inspected locally without reproducing their payloads.
 
-Last verified: 2026-07-18.
+XL1200 runtime fixtures last verified 2026-12-06.
