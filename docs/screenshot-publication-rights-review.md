@@ -3,7 +3,7 @@ type: Rights Review
 title: Publishing runtime screenshots for museum documentation
 description: Capture-specific U.S. copyright review and publication policy for CADR and Genera runtime screenshots used as historical evidence.
 tags: [screenshots, copyright, fair-use, preservation, cadr, genera]
-timestamp: 2026-12-06T07:57:18-05:00
+timestamp: 2026-12-06T07:57:21-05:00
 ---
 
 # Publishing runtime screenshots for museum documentation
@@ -899,3 +899,4 @@ These crops support historical analysis of how individual applications operate o
 | [CLIM Plot Demo](assets/genera-screenshots/clim-demo-plot-demo.png) | The city plot appears above the graph options and their source data table. |
 | [Zmacs Dired](assets/genera-screenshots/genera-dired-directory.png) | Dired lists catalog.txt and observations.txt in the private example directory. |
 | [Bitmap Editor](assets/genera-screenshots/genera-bitmap-drawing-controls.png) | The lower edge of the blank raster sits above drawing, transform and gray-plane controls. |
+| [Stipple Editor](assets/genera-screenshots/genera-stipple-sample-diagnostic.png) | The Stipple editor debugger offers to skip redisplay of pane SAMPLE. |

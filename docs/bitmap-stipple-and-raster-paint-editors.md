@@ -3,7 +3,7 @@ type: Historical Article
 title: Bitmap, stipple, and raster paint editors on CADR and Genera
 description: A source-, help-, and runtime-grounded guide to MIT PAINT and NPAINT and the Symbolics Genera Bitmap and Stipple editors, including their complete local controls, data models, workflows, formats, limitations, and preservation status.
 tags: [lisp-machine, mit-cadr, lm-3, genera, paint, bitmap-editor, stipple-editor, raster-graphics]
-timestamp: 2026-12-06T07:57:18-05:00
+timestamp: 2026-12-06T07:57:21-05:00
 ---
 
 # Bitmap, stipple, and raster paint editors on CADR and Genera
@@ -734,6 +734,14 @@ On Color CLIM with the release tree mounted, enter `Load System Graphic-Editing`
 ![The lower edge of the blank raster sits above drawing, transform and gray-plane controls](assets/genera-screenshots/genera-bitmap-drawing-controls.png)
 
 *Runtime observation. The lower edge of the blank raster sits above drawing, transform and gray-plane controls.*
+
+### Stipple Editor on Open Genera 8.5
+
+After the same Bitmap-Editor load, `Select Activity Stipple Editor` opened the frame and entered a debugger in COPY-ARRAY-PORTION. One offered restart skips redisplay of the SAMPLE pane. Tile editing and saving remain unverified.
+
+![The Stipple editor debugger offers to skip redisplay of pane SAMPLE](assets/genera-screenshots/genera-stipple-sample-diagnostic.png)
+
+*Runtime observation. The Stipple editor debugger offers to skip redisplay of pane SAMPLE.*
 
 ## Preservation and reconstruction guidance
 

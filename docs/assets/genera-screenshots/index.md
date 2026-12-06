@@ -1427,3 +1427,13 @@ The lower edge of the blank raster sits above drawing, transform and gray-plane 
 - roadmap-color-clim, generation 2, `0005-survey-Bitmap-Editor`, 2026-12-06T12:55:53+00:00. Action log through record 18, SHA-256 `6ef1717e6bf9a2b0131647d75513622effe17890e1866ca77450bff1c1d41d6a`.
 - Raw PNG `c5cb5081c0aba10d0b10a7199a4a708dd10a4d5d23133b680303efa894566288`, RGB `e3bdaf8b8e7f81d28e41d28679f4471a7306e0c9cbba676bcd37d48c5f6c8bd4`.
 - Crop `1200x150+0+660`, PNG `c1ed9a8ecc25b586186f8809a4a36b485d67952c80f941745d3a2173824a9ed6`, RGB `60e190fe4e0f39ec0e71d7927b1c686ac42bebd58c9e7b6760fc5d295afa6266`.
+
+### Stipple Editor
+
+[Published crop](genera-stipple-sample-diagnostic.png) · [Application overview](../../bitmap-stipple-and-raster-paint-editors.md#stipple-editor-on-open-genera-85)
+
+The Stipple editor debugger offers to skip redisplay of pane SAMPLE. Implementation evidence: `bitmap-editor/stipple-editor.lisp.~15~`.
+
+- roadmap-color-clim, generation 2, `0006-survey-Stipple-Editor`, 2026-12-06T12:56:00+00:00. Action log through record 22, SHA-256 `0cccb9932c41c933414d7133ca9be69ad0885b6eb962a989d5ffadcdcf924e0b`.
+- Raw PNG `6a4b5743f53a456a885e17fd4d3fd971ba155da95bd4e860157c8f230e3ee0cd`, RGB `143aa1930fbc3a732167878f8b38590ab8421dbf17310c11b5e735c116e8e780`.
+- Crop `500x330+0+0`, PNG `a9615f8e5426e091f7bd6d8838da4d1b8c3e84f089d9917675884da664e1183e`, RGB `38d33e1ad3c440f053536752063c91a820f1703b9b626aebffdf10de84853969`.
