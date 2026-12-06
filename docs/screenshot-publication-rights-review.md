@@ -3,7 +3,7 @@ type: Rights Review
 title: Publishing runtime screenshots for museum documentation
 description: Capture-specific U.S. copyright review and publication policy for CADR and Genera runtime screenshots used as historical evidence.
 tags: [screenshots, copyright, fair-use, preservation, cadr, genera]
-timestamp: 2026-12-06T13:43:18-05:00
+timestamp: 2026-12-06T13:47:25-05:00
 ---
 
 # Publishing runtime screenshots for museum documentation
@@ -1121,3 +1121,14 @@ from the repository's software and content licenses. Raw captures remain private
 4. This excerpt supplies neither the scripted conversation corpus nor a working program or manual. Its use for this comparison presents little risk of substituting for them.
 
 These factors support U.S. fair use for the single comparison in the [Doctor dossier](mit-cadr/doctor.md#the-lisp-response-memory-and-abort-on-system-303-0). No contrary contractual term was identified. Credit the program and script authors and respective rights holders. No endorsement is implied. Exclude the image from repository-wide licenses.
+
+## XL1200 legacy FED control panel
+
+The [FED dossier](fed-and-font-editor-generations.md) uses this single region to distinguish the unsupported FED 1.1 controls from the modern Bitmap-Editor 436.
+
+1. Purpose and character. The museum uses live evidence to identify which application the legacy entry point selected and to let readers compare its distinctive commands to the modern editor. This is a limited historical and technical comparison.
+2. Nature. The source is a commercially distributed proprietary software interface. The visible elements are short functional command labels, group dividers, and a selection highlight. They convey the available operations and organization of the program.
+3. Amount and substantiality. The 320 × 167 native-scale region isolates the relevant groups. It excludes the surrounding window, alphabet display, register pane, font specimens, Help, artwork, other applications and user data. It is one state and shows no interaction sequence.
+4. Market effect. Readers can identify the control panel. The region cannot supply a working font editor, reusable fonts, implementation, or a substitute for the manual or release media. This limited evidentiary use is unlikely to affect the market for those works.
+
+Conclusion: U.S. fair use for this specific museum comparison. No specific contractual restriction on this image was identified in the repository review. Credit Symbolics and the respective rights holders; no affiliation or endorsement. Exclude the pixels from the repository-wide content and software licenses. Reassess changed uses or new contract evidence.

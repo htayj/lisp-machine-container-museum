@@ -1746,3 +1746,15 @@ possibly incomplete. Private VLOD unchanged. Guest save/checkpoint unknown.
 
 
 The [image-specific rights review](../../screenshot-publication-rights-review.md#connected-terminal-label-on-stock-genera-85) records the fair-use basis. Symbolics and respective rights holders retain copyright. No endorsement is implied. The PNG is excluded from project licenses.
+
+## XL1200 legacy FED control panel
+
+`xl1200-legacy-fed.png` documents the unsupported FED 1.1 implementation selected on Genera 8.3. It accompanies the [editor comparison](../../fed-and-font-editor-generations.md). The crop records the Set Points selection and the separate gray-plane and font operations.
+
+Session xl-fed-83, December 6, 2026, 18:35:17 UTC. Root display 1280 × 1024 × 24, top-left origin. The private image fed.png is already the direct capture, selected by ImageMagick import -window root -crop 320x167+834+163 +repage fed.png. Original capture and proposed unchanged crop have the same PNG SHA-256 a4c378fcd210aa00f4acc209d17f16fa0a93e5503ded3eb32d2decf5ac9f626e, 2,171 bytes, normalized alpha-off 8-bit RGB SHA-256 492a367955f306582fb1c42ab068326b60bedb95576f1b427c5bdeb9cf22a9e1. No uncropped image was retained or hashed. Earlier OCR probes were transient.
+
+Read-only boot0.vhd, 3,072,000,000 bytes, SHA-256 75b2f2daf0a483092b18cfe73c275899c13338006ebea989cd3b0beb81117758. Session-local start.sh and check.sh ran with agent-job under Bubblewrap --unshare-all. Guest and Xvfb shared an isolated network namespace. SDL X11, Xvfb :1 with TCP and MIT-SHM disabled. Emulator e3c4a6209e1345d53ab776460cf6e58cf95ce8f4, options --autostart --core-so /emu/libivory_core.so --rom /boot/prom.dump --disk-overlay /boot/boot0.vhd --overlay-file /session/scratch.ovl --ram-mw 8 --no-debug-sock. SHA-256 emulator 076cfa15b765fd28d8d15e2366897f297f379b105a65804a569510feba9de82f, core c90e80fac1f9dd271daade2a8040d8e81a31f04d48722e5a435baf7347a24a3a, PROM 36321788fe8f6c6fbb72807c92ebd4c0c11cd1630725008a9fa690c0556ce197.
+
+The launcher clicked the console and entered Hello then Boot. The default world is FEP7:>Genera-8-3-fat-init.ilod.1. The ordered live request ledger is actions (SHA-256 f439d7564e9d3788751182f4646fca07e2fb01f8d4187f2e6c23ec62afd75fed, includes an initial OCR request from a discarded startup overlay). On the successful boot load XL1200:>sys>unsupported>fed-sysdcl.lisp.4, issue Load System FED, then evaluate (zl:fed). The ledger records OCR, left and middle pointer clicks, then this direct region capture. The visible highlight is Set Points in the capture. After further tests the guest accepted Halt Machine and yes, and displayed the Continue instruction. Harness requested SIGTERM, wait returned 0. No SIGKILL. Final private overlay a738c7187a872f93f073eafb2526fa8a9c81fad90e59aacd4ad978fe0a57e55e. Modern control overlay was independently halted and stopped (exit 0), with no saved image.
+
+Symbolics and respective rights holders retain copyright. No endorsement is implied. Exclude the PNG from repository licenses. [Image-specific rights decision](../../screenshot-publication-rights-review.md#xl1200-legacy-fed-control-panel)

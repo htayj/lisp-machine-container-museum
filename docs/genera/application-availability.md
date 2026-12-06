@@ -3,7 +3,7 @@ type: Preservation Note
 title: Genera application availability in the museum
 description: What runs in the museum's Open Genera 8.5 world, which products have loadable media, what the separate XL1200 disk adds, and which implementations remain unidentified.
 tags: [genera, open-genera, applications, preservation, xl1200]
-timestamp: 2026-12-06T11:12:15-05:00
+timestamp: 2026-12-06T13:46:17-05:00
 ---
 
 # Genera application availability in the museum
@@ -124,6 +124,16 @@ and recovered a new Statice bank account after restarting the emulator.
 [Disk identities and extraction](preservation-media-cross-check.md#the-xl1200-disk)
 · [Maintainer's product inventory](https://github.com/jakesjews/Symbolics-XL1200_MiSTer/blob/582b2993999f21af16b0eb14fa3104032c4f10ac/docs/applications.md)
 · [Maintainer's application tests](https://github.com/jakesjews/Symbolics-XL1200_MiSTer/blob/582b2993999f21af16b0eb14fa3104032c4f10ac/docs/app-testing.md)
+
+### Which font editor does the XL1200 launch?
+
+**The Genera 8.3 fat-init world can run both editors.** At a fresh Listener, `Select Activity Font Editor` opened the modern Font Editor, and `Select Activity Bitmap Editor` opened its raster-editing counterpart. SCT already reported major version 436 for both Bitmap-Editor and Graphic-Editing. Legacy FED required an explicit load on a separate private overlay. [Editor generations and release boundaries](../fed-and-font-editor-generations.md)
+
+1. At cold boot, `(find-package "FED")` returned a package, but `ZL:FED` had no function binding and `(sct:get-system-version "FED")` returned NIL. The Listener rejected bare `FED` as a command and `Select Activity FED` as an activity. A case-insensitive search for FED or FONT in the activity names returned only Font Editor.
+2. Evaluate `(load "XL1200:>sys>unsupported>fed-sysdcl.lisp.4")`, then enter `Load System FED`. SCT found no designated released version, selected the latest, loaded `fed.ibin.1` and applied patch 1.1. It reported FED 1.1 with status `:EXPERIMENTAL`. The mounted filesystem also contains `fed.lisp.1565` and both source and binary for `patch>fed-1>fed-1-1`. The separate modern application has its own site registration and files under `>sys>bitmap-editor>`, including `font-editor.lisp.124` and `font-editor.ibin.31`. [Mounted filesystem census](preservation-media-cross-check.md#census-of-the-mounted-xl1200-filesystem)
+3. Evaluate `(zl:fed)`. The legacy control panel offers Set Points, Clear Points and Flip Points above separate black-plane, gray-plane and font operations. The Listener command `Edit Font` selected the same editor. After loading, the Programs menu registry contained `Font Edit` with the form `(ZL:FED)`, and the functions `FED::FED-TOP-LEVEL` and `FED::COM-FED` were bound. The activity lookup for FED still returned NIL. Typing `2` then `x` in the legacy grid produced `X out of range: -2`.
+
+The two runs on December 6, 2026 used independent 8 MW overlays on the read-only disk and emulator identified in the [XL1200 boot procedure](preservation-media-cross-check.md#booting-the-default-world-and-exercising-its-listener). The legacy session `xl-fed-83` ended with overlay SHA-256 `a738c7187a872f93f073eafb2526fa8a9c81fad90e59aacd4ad978fe0a57e55e`. Its reviewed 320 × 167 control-panel crop has PNG SHA-256 `a4c378fcd210aa00f4acc209d17f16fa0a93e5503ded3eb32d2decf5ac9f626e`. The modern session `xl-modern-font-83` ended with overlay SHA-256 `8e1754904ef0b3023e399b6faa9a45e8fcda9028bdc11fc1af5f156cb8640d82`. Both guests accepted Halt Machine and displayed the Continue instruction before their emulators exited with status 0. The legacy working-plane probes found one positive cell in Set mode and then two in Clear mode. Installing, writing and reopening a glyph remains untested. [Reviewed control panel](../fed-and-font-editor-generations.md#xl1200-legacy-fed-11) · [Loaded bindings and source-defined menus](../fed-and-font-editor-generations.md#xl1200-keyboard-inventory)
 
 ## Hamburg application exhibition
 

@@ -3,7 +3,7 @@ type: Historical Article
 title: FED and the Font Editor generations
 description: A source-, help-, and runtime-grounded guide to the bitmap font editors preserved across MIT CADR, LM-3 System 303, and Symbolics Genera materials.
 tags: [lisp-machine, mit-cadr, lm-3, genera, fed, font-editor, bitmap-editor]
-timestamp: 2026-12-06T13:32:05-05:00
+timestamp: 2026-12-06T13:46:17-05:00
 ---
 
 # FED and the Font Editor generations
@@ -21,7 +21,8 @@ replaced the preceding one. The System 46 archive contains an old-window FED, an
 listing calls it `NFED`. Their archived dates overlap. The maintained LM-3
 System 303 tree contains a much larger FED with gray-plane, register, and
 optional frame-grabber facilities. Genera 8.5 distributes a separate Dynamic
-Windows Font Editor implemented on a reusable Bitmap Editor framework.
+Windows Font Editor implemented on a reusable Bitmap Editor framework. On the XL1200,
+Genera 8.3 runs both that editor family and the separately loadable legacy FED 1.1.
 
 This page treats each inspected implementation as its own release-bounded
 program. “Complete” command or binding lists mean complete for the literal
@@ -37,7 +38,7 @@ loaded extensions, or a different release.
 | New-window FED, historically listed as NFED | System 46 `src/lmwin/fed.73` | Full flavor-based source, generated source Help, menu and key tables, and KST/QFASL/AL paths. This is the FED named by the System 46 package declaration. | No compatible System 46 load band is currently wired to the harness. |
 | System 303 FED | LM-3 check-in `4df393c`, `l/sys/window/fed.lisp` | Full maintained source: frame, menus, gray plane, registers, file formats, unsaved-change tracking, and optional frame grabber. | The preserved System 303-0 band does not contain the optional FED system; loading it attempted to reach an unavailable configured file server. No editor UI was reached. |
 | Genera Font Editor | Licensed Genera 8.5 `sys.sct/bitmap-editor/` source and compiled files | Full distributed implementation of the Font Editor and inherited Bitmap Editor commands, plus a five-part installed Font Editor manual from an earlier documentation release. | The cold base world did not have the application loaded: the Select gesture had no visible effect and `Edit Font` was not a command name. The later Color CLIM session opened the frame from private media. |
-| Genera legacy `FED` | Installed selector name, 8.5 FED package declaration and contemporary user reports | A separately named legacy program is present in the product's Help inventory. No matching legacy implementation was found in the distributed source tree inspected here. | Observed by users on Releases 4.1, 4.5 and Genera 7.0. A local 8.5 launch and its relationship to the five-part book remain open. |
+| XL1200 legacy FED | Genera 8.3 unsupported FED 1.1, source generation 1565, loaded Ivory binary and patch | TV frame, complete loaded key and grid-button tables, source-defined menu and register behavior | Explicit system load and launch, working-plane edit, draw-mode change and signed numeric argument verified. A separate cold overlay opened modern Bitmap-Editor 436 and its Font Editor. |
 
 `FED` is consistently described by the sources as a font editor, but this audit
 did not find a primary-source declaration that it is an acronym with a longer
@@ -628,23 +629,79 @@ describes how to reproduce the local decode without distributing the prose.
 
 ## What happened to legacy FED in Genera?
 
-The Genera software inventory names both a legacy `FED` and the newer Font
-Editor. An exhaustive search of the distributed source inspected for this page
-found the modern Bitmap Editor/Font Editor implementation and references to
-“old FED,” but not a separately loadable legacy FED implementation. The
-five-part installed book calls its subject Font Editor and overlaps conceptually
-with the modern program; that does not prove that every record describes the
-Genera 8.5 implementation, nor that the book is the Help for the separately
-named legacy activity.
+The XL1200 Genera 8.3 fat-init world runs two font editors. On a fresh boot, `Select Activity Font Editor` opened the modern editor, and `Select Activity Bitmap Editor` opened its general raster editor. SCT reported major version 436 for both Bitmap-Editor and Graphic-Editing. On a separate boot of the same world, the FED package existed, but SCT had no FED version, the function `ZL:FED` was unbound, and neither bare `FED` nor `Select Activity FED` opened an editor. The only activity name matching “font” or “fed” was Font Editor. [XL1200 entry procedure](genera/application-availability.md#which-font-editor-does-the-xl1200-launch)
 
-Until a system declaration, implementation file, activity registration, or live
-launch establishes the relationship, the responsible catalog state is:
+### XL1200 legacy FED 1.1
 
-- legacy `FED`: historical command, pane and format evidence below; 8.5 activity implementation, effective bindings and entry procedure remain open;
-- modern Font Editor: implementation and source-level command surface
-  established as documented above; and
-- Release 6.0 Font Editor book: intended-use evidence with an explicit release
-  boundary, not silently reassigned to either name.
+Load the declaration with `(load "XL1200:>sys>unsupported>fed-sysdcl.lisp.4")`, issue `Load System FED`, then evaluate `(zl:fed)`. SCT selected the latest version in the absence of a designated released version, loaded `fed.ibin.1`, applied patch 1.1 and reported experimental status. The declaration names one serial module. The patch, dated August 18, 1989, identifies generation 1564 as its patch source. It removes the obsolete keyboard-button variable from the normal mouse-wait predicate while retaining motion, queued button, current button and modifier-change wakeups. Generation 1565 is the readable main file on this disk. These are distinct witnesses to the loaded system.
+
+Legacy FED constructs a TV flavor frame with its own command loop, grid, menus, alphabet, registers, prompt and transient typeout. It uses a Dynamic Windows margin scroll bar and exposes a font-name edit-definition translator and a global command. The modern Font Editor uses the Dynamic Windows program and Bitmap Editor command framework. The frame and command definitions identify TV and Dynamic Windows as the respective application substrates. On the loaded legacy overlay the Listener's `Edit Font` returned to FED, the Programs registry contained `Font Edit` calling `ZL:FED`, and both `FED::COM-FED` and `FED::FED-TOP-LEVEL` were bound. The activity lookup for FED still yielded NIL. The same 8.3 disk thus supplies both an activity-selected editor and a separately installed global command. The 8.5 media search established the newer implementation there. Whether 8.5 can launch the legacy editor and how the Release 6.0 book relates to it remain open.
+
+| On the XL1200 | Unsupported FED 1.1 | Modern Font Editor, Bitmap-Editor 436 |
+| --- | --- | --- |
+| Entry tested | Load declaration and system, then call `ZL:FED`. After load, `Edit Font` reselects the legacy frame. | `Select Activity Font Editor` works immediately after boot. `Select Activity Bitmap Editor` opens the separate general editor. |
+| Recognizing the panel | Set, Clear and Flip Points sit above the black-plane tools. Add in Gray opens the plane-combination choices. | The Draw menu includes Draw Rect and Flood. The Gray group includes Merge Gray and Swap Rgn. The Font menu includes Rename Char and Save Char. |
+| Depth of runtime evidence | Two plane inspections, the X diagnostic, and complete plain-code and grid-button lookup tables. | System versions and visible frames. The detailed modern key and translator inventory elsewhere on this page comes from the 8.5 implementation. |
+
+![Legacy FED control panel with Set Points highlighted above black-plane, gray-plane and font commands](assets/genera-screenshots/xl1200-legacy-fed.png)
+
+*Runtime observation, December 6, 2026.* After legacy entry and pointer input on the XL1200 the panel groups Set, Clear and Flip Points above the three command groups. The single 320 × 167 crop documents how to recognize this editor. Symbolics and respective rights holders retain rights. Used under fair use for historical comparison, without endorsement, and excluded from repository-wide licenses. [Screenshot catalog](assets/genera-screenshots/index.md) · [Publication review](screenshot-publication-rights-review.md)
+
+In session `xl-fed-83`, the first Listener inspection found mode 7 (Set) and one positive cell. After re-entry, a left stroke and middle click, the same probe found mode 2 (Clear) and two positive cells in the square from −80 to +80 on both axes. The count describes the working plane. No font or character installation was demonstrated. Typing `2 x` produced the X range diagnostic for −2. Both this session and the modern control `xl-modern-font-83` used independent 8 MW overlays on read-only `boot0.vhd`, booted `FEP7:>Genera-8-3-fat-init.ilod.1`, accepted Halt Machine and confirmation, displayed the Continue instruction, and exited after SIGTERM with status zero. The modern control retained its action log and OCR, with no saved screenshot. [Disk, emulator, overlay and capture identities](genera/application-availability.md#which-font-editor-does-the-xl1200-launch)
+
+### XL1200 keyboard inventory
+
+The loaded FED 1.1 grid supplied the raw slot and resolved lookup for **every decimal code 0–159**. Lowercase a–z redirect to their uppercase slots, including the unbound ones. Every omitted code resolves to NIL. The lookup bounds check rejects larger codes. Unassigned input beeps and reports an undefined command. Space is an explicit no-op. The numbers below identify Genera characters, independently of host keyboard layout.
+
+| Input | Effective operation |
+| --- | --- |
+| 1, 11, 24, 25 | Obsolete scrolling keys report that scrolling has moved to the grid scroll bar. |
+| 13, 23 | Rotate right, or choose reflection about X, Y, X=Y or X=−Y, respectively. |
+| Space (32), period (46) | No-op, or complement the cell under the non-mouse cursor. Period rejects an inactive cursor. |
+| Slash (47), left bracket (91), backslash (92), right bracket (93) | Move the cursor down, left, up or right. Motion enables it. Without a numeric argument the source computes the distance as one shifted by the command's modifier bits. |
+| 0–9 (48–57) | Accumulate one argument for the next command. Each digit is **subtracted** from ten times the previous value, initially zero. Thus 23 supplies −23 by source. The live single-digit X test confirms the sign. There is no decimal repeat loop or mnemonic prefix tree. |
+| ? (63), Help (134) | Display FED's built-in Help text. |
+| @ (64) | Set the cell scale from the argument, default 12. Reject a nonpositive scale, one above 32 or one reaching half the pane width or height. |
+| C, D, E, F | Select character, display font, erase the working image with confirmation on keyboard entry, select font. Control-C changes the character identity while keeping the drawing. |
+| G, M | Fetch a character into gray. Control asks for another source font, Meta requests numerator and denominator for scaling, both combine the options. A supplied argument gives the character number. |
+| H, K, P | Center the view, stretch horizontally (Control for vertical), or report that font parameters have moved to the parameter pane. |
+| Q or End (148), R, S | Bury FED and wait for re-exposure, read a font file, or install the working character. |
+| V, W | Set the sample string or write the current font. For R and W, plain infers type, Control requests BFD, Meta requests BIN, both request KST. |
+| X, Y | Set the corresponding cursor coordinate from the argument (default 1). Report out-of-range values and clamp to the nearest valid coordinate. |
+| Refresh (139), Escape (159) | Refresh the grid or prompt for a Lisp expression to evaluate. |
+
+The modifier cases above come from the handlers, which retain the invoking character after code-based lookup. The runtime enumeration measured the plain code table. It did not inject every modified physical key. The old hand-key entries are commented out. In character prompts the alphabet menu can answer in place of a typed character. Incomplete typeout consumes Space on dismissal and pushes back another event for dispatch. At a flushable More prompt Return or Rubout flushes with a queued Space. The static Help describes common operations but does not enumerate every slot or the signed-digit behavior.
+
+### XL1200 pointer and menu inventory
+
+The live grid table had three buttons and four modifier columns per button (plain, Control, Meta, both). All four entries in each row selected the same handler. Once drawing starts, the handler samples modifier state again. Control temporarily clears, Meta sets and both preserve the cell. Moving within one cell with unchanged modifiers does not repeat the edit. On release the highlight returns to the selected mode. The table dump verifies routing. The behaviors below are from the corresponding source handlers unless a live observation is identified above.
+
+| Context or control | Button or next input and effect |
+| --- | --- |
+| Grid | Left draws in the selected mode and hides the keyboard cursor. Middle cycles Set → Clear → Flip → Set. Right drags a nearby box edge or corner. The vertical references translate together, while either side can change advance. A miss reports an error. The who-line advertises double-right for the system menu. |
+| Mode and view | Set Points, Clear Points or Flip Points selects that mode directly. Configure chooses Tall or Wide. Grid Size prompts for scale. Center View homes the box. Move View takes two left points and moves the first to the second in the viewport. |
+| Black plane | Draw Line takes two left endpoints. Draw Spline collects left points, right finishes with at least two, middle aborts. Erase All clears the drawing. Stretch uses left for columns or middle for rows, then two left points, and right has a beep entry. Rotate uses left for 90° left, middle for 180°, right for 90° right. Reflect offers the four axes listed above. Move Black takes a source and destination point. |
+| Gray plane | Gray Char on left fetches from the current font, middle rejects, right offers character, font and scale ratio with Do It or Abort. Clear Gray empties gray. Swap Gray exchanges the planes. Move Gray takes a source and destination point. Add in Gray on left ORs into black, middle ORs then clears gray, right offers OR, XOR, clear black wherever gray is set, or OR then clear gray. Cancelling this chooser preserves both planes. |
+| Font and file menu | Edit Font selects on left, copies a font on middle and rejects right. List Fonts lists loaded fonts on left, beeps on middle and lists available fonts on right. Save Char installs, Rename Char retargets, Show Font displays the font, Set Sample prompts. Read File and Write File infer type on left, reject middle and open the direction-specific format menu on right. Exit buries and Help displays built-in Help. Single-action items use TV menu dispatch. |
+| Format choosers | Each offers BFD, KST, AST, the system's default binary type, AC, PXL and Any. Read additionally offers AL. Any defers type resolution to the pathname or a query. Dismissing the chooser skips the file operation. The actual binary conversion cases name BIN and QBIN. Check the selected Ivory type before claiming a binary round trip. |
+| Sample, alphabet, typeout, parameters | Clicking the sample prompts for a new string. Selecting one of 128 alphabet items edits that character. Sensitive font or character entries in typeout select the corresponding object. With a font selected, the parameter pane edits decimal blinker height, blinker width, baseline and character height. |
+| Registers | Default select on an empty nonzero register stores black. On an occupied register it fetches to black, first backing up black to slot zero if fetching from another slot. Default store into empty slot zero is rejected. Right offers store black, store gray, fetch black or fetch gray. Explicit fetch from empty fails. Fetch gray leaves the black backup alone. The record holds five box coordinates and a copied plane, but the box-restoration code is disabled. The Help's backup-on-store description disagrees with the fetch handler. |
+| Outside the grid | The Programs menu, global Edit Font command and font-name edit-definition gesture enter through the legacy launcher after installation. The translator supplies the font value. These entry points are distinct from the Edit Font menu item inside FED. |
+
+On grid point prompts, a left click must fall inside the grid. Other button events end or abort collection according to the command. A non-grid keyboard event is unread for later dispatch. No application-owned mnemonic menu accelerator tree appears in these tables. The inherited TV menus, scroll bars and system gestures were not exhaustively exercised.
+
+### XL1200 evidence identities
+
+The three source witnesses were read in the guest, written line by line into private FEP files, then recovered from the private overlay with guest newline and tab bytes normalized. The hashes identify those inspection copies. The dispatch witness was printed from the running command and mouse tables by the same route.
+
+| XL1200 witness | Normalized bytes | SHA-256 |
+| --- | ---: | --- |
+| Unsupported system declaration, fed-sysdcl.lisp.4 | 2,435 | `be4e9cc2187b8673c0ece7b72c13359552a8e82db4edafa3c2fe6e6af3482ea2` |
+| Main editor, fed.lisp.1565 | 140,117 | `e8c9c14fd0373b75380e6995fbebbc18540cc1d815bc0662717df0756ccf9669` |
+| Patch source, fed-1-1.lisp.1 | 6,394 | `e77a5c1d8b06f56a9bc6d95002cb8b485994d4a54caf111bf884fd950ff452b4` |
+| Loaded keyboard and pointer enumeration | 3,869 | `73eb52e3c509be0b3c886b674d39555ed9aa47eb5ecd44414eb290d770fb5a6b` |
+
+The legacy action ledger has SHA-256 `f439d7564e9d3788751182f4646fca07e2fb01f8d4187f2e6c23ec62afd75fed` and includes the first OCR request on a discarded startup overlay. Its observations hash is `01c84b6cd88d988e65e78a20546df33d6a5b82a4e03aecce5fbdd6acf7920f8a`. The modern action and observation hashes are `909533ac815d694d3f192ecd9a539fcac3e1ee66ba942b97a91f1183c9f73a0f` and `ff18425998db8547f84344225d35344e9271dae79842f18cc5cc78a91ccb978e`. The reviewed legacy image is a direct crop at +834,+163 of the 1280 × 1024 Xvfb root at 18:35:17 UTC. Its normalized RGB hash is `492a367955f306582fb1c42ab068326b60bedb95576f1b427c5bdeb9cf22a9e1`.
 
 ### What users actually ran on earlier Symbolics releases
 
@@ -668,19 +725,19 @@ file. [Generation 194](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5
 
 ## Cross-generation comparison
 
-| Capability | Old FED | XFED | New-window FED | System 303 FED | Genera Font Editor |
-| --- | --- | --- | --- | --- | --- |
-| Main point stroke | Complement | Set | Erase/flip/draw ALU, initially flip | Latch/draw/erase/flip, initially latch | Draw/erase/flip, initially draw |
-| Gray reference plane | No | No | No | Yes | Yes |
-| Reusable registers | No | No | No | Yes, with geometry | Yes, raster only |
-| Visible command menu | No | No | Four items | Full FED menu | Dynamic Windows Draw/Gray/Font menus |
-| Undo/redo | No explicit history | No explicit history | No explicit history | No general undo history | Integrated undo/redo |
-| Connected flood | No | Erase four-connected region | No exposed flood | Rectangle operations, no general flood command | Closed-region flood |
-| Line/spline | No | No | Line visible; spline dormant in source | Both visible | Both visible; polygon command also exists |
-| Font display/sample | Yes/yes | Yes/yes | Yes/yes | Yes/yes, including other FEDs' unsaved edits | Yes/yes, using current BFD and edited glyph |
-| File formats exposed by editor | KST | KST | KST, QFASL, AL read | KST, QFASL, AC, AL, KS, AST | BFD, binary, PXL, BDF, AST, KST, AC, AL |
-| Optional image capture | No | No | No | Medium-resolution frame grabber when color exists | No frame grabber in Font Editor; richer Bitmap Editor element types are separate |
-| Runtime UI verified in this museum | No | No | No | Blocked before optional system load | Initial frame and controls verified on Color CLIM |
+| Capability | Old FED | XFED | New-window FED | System 303 FED | XL1200 FED 1.1 | Genera 8.5 Font Editor |
+| --- | --- | --- | --- | --- | --- | --- |
+| Main point stroke | Complement | Set | Erase/flip/draw ALU, initially flip | Latch/draw/erase/flip, initially latch | Set/clear/flip, initially set | Draw/erase/flip, initially draw |
+| Gray reference plane | No | No | No | Yes | Yes | Yes |
+| Reusable registers | No | No | No | Yes, with geometry | Plane copies, box restoration disabled | Yes, raster only |
+| Visible command menu | No | No | Four items | Full FED menu | TV command menus | Dynamic Windows Draw/Gray/Font menus |
+| Undo/redo | No explicit history | No explicit history | No explicit history | No general undo history | Register zero backs up displaced black on fetch | Integrated undo/redo |
+| Connected flood | No | Erase four-connected region | No exposed flood | Rectangle operations, no general flood command | No flood menu | Closed-region flood |
+| Line/spline | No | No | Line visible; spline dormant in source | Both visible | Line and spline | Both visible; polygon command also exists |
+| Font display/sample | Yes/yes | Yes/yes | Yes/yes | Yes/yes, including other FEDs' unsaved edits | Yes/yes, working character in sample | Yes/yes, using current BFD and edited glyph |
+| File formats exposed by editor | KST | KST | KST, QFASL, AL read | KST, QFASL, AC, AL, KS, AST | BFD, KST, AST, binary, AC, PXL, AL read | BFD, binary, PXL, BDF, AST, KST, AC, AL |
+| Optional image capture | No | No | No | Medium-resolution frame grabber when color exists | No frame-grabber menu | No frame grabber in Font Editor; richer Bitmap Editor element types are separate |
+| Runtime UI verified in this museum | No | No | No | Blocked before optional system load | Launch, plane and mode probes, key and mouse table dump | Initial frame and controls verified on Color CLIM |
 
 The progression is not simply “more formats and more buttons.” System 303 FED's
 registers retain character-box geometry, whereas Genera Bitmap Editor registers
@@ -822,8 +879,7 @@ no recovered glyph raster, font file, manual passage, or proprietary source.
   loader/patch alter the command table?
 - Which exact release first added gray planes, registers, unsaved-change
   tracking, and the optional frame-grabber extensions?
-- Where is the Genera activity or implementation separately named legacy `FED`,
-  and how does it relate to the Release 6.0 Font Editor manual?
+- Can legacy FED also be launched on Open Genera 8.5? Which implementation and patch level does the Release 6.0 book describe?
 - The Color CLIM run established the starting draw mode and visible font
   controls. Test selecting, editing and reopening a synthetic character
   to verify the character-pane behavior. [Font Editor on Open Genera 8.5](#font-editor-on-open-genera-85)

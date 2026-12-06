@@ -3,7 +3,7 @@ type: Guided Tour
 title: Symbolics Genera application atlas
 description: Beginner-facing, D01-D60-complete tour map for opening, safely trying, or understanding the availability boundary of every Genera 8.5 software area.
 tags: [genera, tour, manual, applications, catalog]
-timestamp: 2026-12-06T13:04:33-05:00
+timestamp: 2026-12-06T13:46:17-05:00
 ---
 
 # Symbolics Genera application atlas
@@ -97,7 +97,7 @@ layout without reproducing a documentation article or claiming every search resu
 | --- | --- | --- | --- |
 | D28 Dynamic Windows | Build typed, presentation-based program interfaces. | Use Inspector and Accepting Values, then inspect one handler with Presentation Inspector. [Dossier](../../dynamic-windows-and-presentation-based-interaction.md) | Hands-on clients plus source-grounded substrate; not CLIM. |
 | D29 CLIM 2 | Build portable application frames, panes, commands, and presentations. | Inspect the drawing pane and interactor of the [native CLIM frame](../../clim-2-on-genera.md#native-frame-probe-on-the-clim-increment). | The CLIM increment runs CLIM 72 on the native Genera port. Stock lacks CLIM. |
-| D30 Font Editor | Edit character rasters, metrics, families, and font generations. | Study the resident font identities and [FED dossier](../../fed-and-font-editor-generations.md). | The Font Editor opened with a blank character grid and raster controls. |
+| D30 Font Editor | Edit character rasters, metrics, families, and font generations. | On loaded 8.5 or the XL1200 8.3 fat-init world, enter `Select Activity Font Editor` and locate the character grid. On the XL1200, [load legacy FED separately](../../genera/application-availability.md#which-font-editor-does-the-xl1200-launch), then click a blank grid cell and use middle to change drawing mode. | Modern 436 offers Draw Rect and Flood. Legacy FED 1.1 groups Set, Clear and Flip Points above its commands. The grid exercise edits working pixels. [Compare the two panels](../../fed-and-font-editor-generations.md#xl1200-legacy-fed-11) |
 | D31 bitmap/stipple editors | Paint raster images and edit repeat patterns. | Open the verified Stipple Editor `HEARTS` state and compare named patterns. [Dossier](../../bitmap-stipple-and-raster-paint-editors.md) | Pattern screen may be published; extracted proprietary glyph/picture data may not. |
 | D32 Graphic Editor | Construct and edit structured drawings. | Read its command/presentation model in the [dossier](../../genera-graphic-editor-and-structured-drawing.md). | The frame opened with canvas, drawing, selection and transform controls. Completion of a drawing remains open. |
 | D33 Color Editor | Define colors and color maps and inspect device conversion. | Study the [color dossier](../../color-systems-and-color-editor.md) before changing the world palette. | Stock reported a 24-bit main screen, no Color screen, and an unbound EDIT-COLOR function. Color and Color CLIM increments load Color and Images. The editor workflow remains open. |

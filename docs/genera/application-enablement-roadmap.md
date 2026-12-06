@@ -3,7 +3,7 @@ type: Preservation Roadmap
 title: Roadmap for running Genera applications and site services
 description: Sequenced work and acceptance tests for private release media access, optional products, CLIM examples, site services, and XL1200 application recovery.
 tags: [genera, open-genera, preservation, applications, networking, xl1200]
-timestamp: 2026-12-06T13:04:33-05:00
+timestamp: 2026-12-06T13:46:17-05:00
 ---
 
 # Roadmap for running Genera applications and site services
@@ -93,7 +93,7 @@ The existing cluster gateway could later support a Chaosnet interoperability exp
 | Work item | Next decision or test |
 | --- | --- |
 | Symbolics C, FORTRAN, Pascal, compiler and conversion tools | Stock 8.5 compiled and ran arithmetic examples with C 440, FORTRAN 434 and Pascal 433. All three produced 42. Exercise Conversion Tools against a private sample and inspect the resulting edits. |
-| Font Editor, Bitmap Editor, and Metering Interface | Color CLIM with private application media opens all three frames. Load Graphic-Editing before Bitmap-Editor for the raster editors, or load Metering for the measurement interface. Graphic-Editor also opens after the raster systems load. Stipple Editor breaks during sample redisplay. Create and edit a synthetic glyph or bitmap in a private session. Meter a small known function and inspect the report. Track the separately named legacy FED as an implementation search. |
+| Font Editor, Bitmap Editor, and Metering Interface | Color CLIM with private application media opens all three frames. Load Graphic-Editing before Bitmap-Editor for the raster editors, or load Metering for the measurement interface. Graphic-Editor also opens after the raster systems load. Stipple Editor breaks during sample redisplay. Create and edit a synthetic glyph or bitmap in a private session. Meter a small known function and inspect the report. On the XL1200 8.3 fat-init world the modern 436 activities open at boot and the unsupported legacy FED 1.1 runs after loading its declaration and system. The legacy grid edit and signed argument are verified. Test Save Char, Write File and reopening an expendable glyph separately on each overlay. [Entries and controls](../fed-and-font-editor-generations.md#xl1200-legacy-fed-11) |
 | File System Maintenance and FEP-Tape | The usual Select-F entry is absent and the FEP-Tape activity failed selection on stock 8.5. Establish a compatible world and backing device or filesystem before testing maintenance on disposable media. The 8.5 VLM release excludes LMFS. |
 | XL1200 hardware profile | Booted the verified padded disk with an 8 MW configuration and a private overlay. Verified display, keyboard input, and the resident 8.3 Joshua grandparent example. Verified the Statice bank tutorial persisted a new account across two cold boots of the same overlay. Reproduce the Illustrate frame stall. Booted the separate 8.1.1 animation chain. S-Record 68.7 opens a frame but needs its options file on an unavailable file host. Resolve the file and test S-Graphics and S-Utilities in their respective worlds. |
 | Patched XLIB world and VLM shutdown | The patched world reaches the main X client but misses a modifier-map marker. Verify its guest-side behavior and define a profile-specific acceptance test before calling it interactive. Track the historical VLM's confirmed cleanup stall and forced termination independently of application success. |
