@@ -385,6 +385,7 @@ machine-readable metadata layer while retaining ordinary Markdown as the source.
 - [D43 — NS electronic-design family reimplementation specification](ns-electronic-design-family-reimplementation-specification.md)
 - [D44 — CLOE 3.1 development and runtime reimplementation specification](cloe-development-and-runtime-reimplementation-specification.md)
 - [D45 — Network transports and protocol architecture on System 46, System 303 and Genera 8.5](network-transports-and-protocol-architecture-reimplementation-specification.md)
+- [D49 — CL-HTTP and contributed Web systems reimplementation specification](cl-http-and-contributed-web-systems-reimplementation-specification.md)
 - [D57 — CADR HACKS, display, sound, and novelty suite reimplementation specification](cadr-hacks-display-sound-and-novelty-suite-reimplementation-specification.md)
 - [D58 — Genera HACKS 440.0 demonstration suite](genera-hacks-demonstration-suite-reimplementation-specification.md)
 - [D59 — CLIM demonstrations and tutorial reimplementation specification](clim-demonstrations-and-tutorial-reimplementation-specification.md)
