@@ -3,7 +3,7 @@ type: Rights Review
 title: Publishing runtime screenshots for museum documentation
 description: Capture-specific U.S. copyright review and publication policy for CADR and Genera runtime screenshots used as historical evidence.
 tags: [screenshots, copyright, fair-use, preservation, cadr, genera]
-timestamp: 2026-12-06T08:34:03-05:00
+timestamp: 2026-12-06T08:34:15-05:00
 ---
 
 # Publishing runtime screenshots for museum documentation
@@ -1005,3 +1005,5 @@ These specifications reuse individually reviewed runtime stills for comparison w
 - [D37 — Symbolics C, FORTRAN, and Pascal environments reimplementation specification](symbolics-c-fortran-and-pascal-environments-reimplementation-specification.md) uses the [reviewed still](assets/genera-screenshots/symbolics-pascal-result.png). Its observable evidence is described by the specification: Pascal execution line shows 42 at the right and NIL on the following line.
 
 - [D33 — Color systems and Color Editor reimplementation specification](color-systems-and-color-editor-reimplementation-specification.md) uses the [reviewed still](assets/mit-cadr-screenshots/system-menu.png). Its observable evidence is described by the specification: System 303 Windows column with Create through Set Mouse Screen and no Color Window entry.
+
+- [D36 — Concordia 444 structured documentation and book design](concordia-reimplementation-specification.md) uses the [reviewed still](assets/genera-screenshots/concordia-authoring-frame.png). Its observable evidence is described by the specification: Concordia with an empty editing buffer, Editor commands and Collected Record Names.

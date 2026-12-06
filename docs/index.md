@@ -373,6 +373,7 @@ machine-readable metadata layer while retaining ordinary Markdown as the source.
 - [D31 — Bitmap, stipple, and raster paint editors — reimplementation specification](bitmap-stipple-and-raster-paint-editors-reimplementation-specification.md)
 - [D32 — Genera Graphic Editor and structured drawing reimplementation specification](genera-graphic-editor-and-structured-drawing-reimplementation-specification.md)
 - [D33 — Color systems and Color Editor reimplementation specification](color-systems-and-color-editor-reimplementation-specification.md)
+- [D36 — Concordia 444 structured documentation and book design](concordia-reimplementation-specification.md)
 - [D37 — Symbolics C, FORTRAN, and Pascal environments reimplementation specification](symbolics-c-fortran-and-pascal-environments-reimplementation-specification.md)
 - [D57 — CADR HACKS, display, sound, and novelty suite reimplementation specification](cadr-hacks-display-sound-and-novelty-suite-reimplementation-specification.md)
 - [D58 — Genera HACKS 440.0 demonstration suite](genera-hacks-demonstration-suite-reimplementation-specification.md)
