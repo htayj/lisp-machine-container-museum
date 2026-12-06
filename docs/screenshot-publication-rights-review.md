@@ -3,7 +3,7 @@ type: Rights Review
 title: Publishing runtime screenshots for museum documentation
 description: Capture-specific U.S. copyright review and publication policy for CADR and Genera runtime screenshots used as historical evidence.
 tags: [screenshots, copyright, fair-use, preservation, cadr, genera]
-timestamp: 2026-12-06T08:29:27-05:00
+timestamp: 2026-12-06T08:31:46-05:00
 ---
 
 # Publishing runtime screenshots for museum documentation
@@ -995,3 +995,5 @@ These specifications reuse individually reviewed runtime stills for comparison w
 - [D31 — Bitmap, stipple, and raster paint editors — reimplementation specification](bitmap-stipple-and-raster-paint-editors-reimplementation-specification.md) uses the [reviewed still](assets/genera-screenshots/genera-stipple-sample-diagnostic.png). Its observable evidence is described by the specification: Stipple Editor debugger offers the restart that skips SAMPLE pane redisplay.
 
 - [D25 — Source Comparison, Compare/Merge, and Version Control Reimplementation Specification](source-comparison-compare-merge-and-version-control-reimplementation-specification.md) uses the [reviewed still](assets/genera-screenshots/zmacs-two-window-layout.png). Its observable evidence is described by the specification: Two stacked Genera Zmacs editing windows with a separate buffer selected below.
+
+- [D32 — Genera Graphic Editor and structured drawing reimplementation specification](genera-graphic-editor-and-structured-drawing-reimplementation-specification.md) uses the [reviewed still](assets/genera-screenshots/genera-graphic-editor-controls.png). Its observable evidence is described by the specification: Graphic Editor canvas beside Undo, Redo, Skip, drawing and selection commands, with Box if selected and four No settings highlighted.

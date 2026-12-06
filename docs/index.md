@@ -371,6 +371,7 @@ machine-readable metadata layer while retaining ordinary Markdown as the source.
 - [D29 — CLIM 2 on Genera reimplementation specification](clim-2-on-genera-reimplementation-specification.md)
 - [D30 — FED and Font Editor generations reimplementation specification](fed-and-font-editor-generations-reimplementation-specification.md)
 - [D31 — Bitmap, stipple, and raster paint editors — reimplementation specification](bitmap-stipple-and-raster-paint-editors-reimplementation-specification.md)
+- [D32 — Genera Graphic Editor and structured drawing reimplementation specification](genera-graphic-editor-and-structured-drawing-reimplementation-specification.md)
 - [D57 — CADR HACKS, display, sound, and novelty suite reimplementation specification](cadr-hacks-display-sound-and-novelty-suite-reimplementation-specification.md)
 - [D58 — Genera HACKS 440.0 demonstration suite](genera-hacks-demonstration-suite-reimplementation-specification.md)
 - [D59 — CLIM demonstrations and tutorial reimplementation specification](clim-demonstrations-and-tutorial-reimplementation-specification.md)

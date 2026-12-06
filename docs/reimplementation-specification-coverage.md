@@ -3,7 +3,7 @@ type: Coverage Index
 title: Reimplementation specification coverage
 description: The finite D01-D60 worklist for release-bounded, implementation-ready specifications of the CADR, LM-3, and Genera software areas documented by this museum.
 tags: [lisp-machine, mit-cadr, lm-3, genera, reimplementation, specification, coverage]
-timestamp: 2026-12-06T08:29:27-05:00
+timestamp: 2026-12-06T08:31:46-05:00
 ---
 
 # Reimplementation specification coverage
@@ -91,7 +91,7 @@ profiles without treating those implementation milestones as application dossier
 | D29 | CLIM 2 on Genera | Partial | [CLIM 2 on Genera](clim-2-on-genera-reimplementation-specification.md) |
 | D30 | FED and Font Editor generations | Partial | [FED and Font Editor generations](fed-and-font-editor-generations-reimplementation-specification.md) |
 | D31 | Bitmap, stipple, and raster paint editors | Specified | [Bitmap, stipple, and raster paint editors](bitmap-stipple-and-raster-paint-editors-reimplementation-specification.md) |
-| D32 | Genera Graphic Editor and structured drawing | Planned | — |
+| D32 | Genera Graphic Editor and structured drawing | Specified | [Genera Graphic Editor and structured drawing](genera-graphic-editor-and-structured-drawing-reimplementation-specification.md) |
 | D33 | Color systems and Color Editor | Planned | — |
 | D34 | Images, drawing primitives, and visual-asset substrates | Planned | — |
 | D35 | Hardcopy, Press, printing, and plot output | Planned | — |
