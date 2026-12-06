@@ -88,6 +88,8 @@ For the recorded **Find parts** test, enter the following additional forms befor
 
 The output pane displayed one parse and `Select * from PART;`. This test requests translation only. The normal interactive profile omits these two forms. In the tested session Meroko later reported a microinstruction halt and master-clock stop, while TigerVNC continued to display the last screen.
 
+To exercise Execute, start a fresh private boot and replace the last send in the before-method with `(send nlm::nlm :handle-execute nil nil)`. Launch Sessioner and select Parts-and-Suppliers. In the SDL/Xvfb run the output pane displayed the query and its completion message without rows. The separate RTMS test below exercises tuple retrieval.
+
 ## Try the native RTMS database
 
 On a disposable 4.1+ machine follow the [six Listener forms](../../docs/ti-explorer.md#a-working-rtms-database-on-the-explorer) to log in, create MUSEUM, insert two rows and retrieve them. RTMS 7.0 and its system-relation definitions are already in this load band. The grammar kit is unnecessary for this database test.

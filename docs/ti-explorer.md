@@ -3,7 +3,7 @@ type: Historical Article
 title: Texas Instruments Explorer machines, software and a working Explorer I boot
 description: An isolated Meroko boot of Explorer release 4.1+, a disk and application tape inventory, and separate evidence for the Explorer II and MicroExplorer.
 tags: [lisp-machine, ti-explorer, meroko, preservation, nlmenu]
-timestamp: 2026-12-06T14:20:26-05:00
+timestamp: 2026-12-06T14:35:38-05:00
 ---
 
 # Texas Instruments Explorer machines, software and a working Explorer I boot
@@ -142,6 +142,10 @@ We changed the physical portion of the mapping from `NLMENU;` to `MUSEUM;`, wher
 ![NLMenu showing Find parts, one parse and Select star from PART](assets/ti-explorer-screenshots/nlmenu-find-parts.png)
 
 *Runtime observation.* The selected sentence and generated SQL remain visible together after the parser updates its output pane. The screenshot establishes the translation independently of the example vocabulary recovered from tape. [Capture provenance](assets/ti-explorer-screenshots/index.md#find-parts-translation)
+
+**Execute returned to the Parts-and-Suppliers frame.** A separate cold boot of Explorer 4.1+ used the same two selection messages and sent `:HANDLE-EXECUTE NIL NIL` in place of Display Translation. A left click chose Parts-and-Suppliers. At 52 seconds the display showed “QUERY: Find parts” followed by “Execution Completed.” The same output remained at 97 seconds, with no relation heading, rows or tuple count. This establishes that the native NLMenu 3.3 handler reached its completion message. Whether NLMenu can submit this example to RTMS and return its rows remains open. The separate RTMS Listener experiment above gives a positive control for a populated relation.
+
+The private run `nlexecute5` used Meroko SHA-256 `4b5058aa8cf292598bb8a6203e5ddca7f33634102f02ea13117c2bff4d0862e6` with local SDL/Xvfb, the verified sample disks, and no grammar cache write. The 52- and 97-second 1024 × 864 captures have PNG SHA-256 `8573a0fb533503af5d52cc37d12ec5783f6e13c60432c7d120a2cc5ab1c00141` and `8b89dea140d633ac72e85f9fcae5a0effb8fe5af59e143b20026f374a1ceaa6d`. The host ended the emulator after the last capture. [Launcher and probe forms](../containers/ti-explorer/README.md)
 
 For a clean installation comparison, Bitsavers separately lists bootable 4.1 and 6.0 cartridges, system source for 3.0, 4.1 and 6.0, Visidoc and diagnostics. Unlambda exposes selected compiler, disk I/O, kernel, memory-management and microcode sources for lower-level questions. The release and model matter before comparing any of these results with the MIT CADR and Genera collections. [TI cartridges](https://bitsavers.org/bits/TI/Explorer/cartridge_tapes/) · [Selected Explorer system sources](https://www.unlambda.com/lispm/explorer-source/)
 
