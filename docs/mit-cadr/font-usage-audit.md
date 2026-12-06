@@ -3,16 +3,18 @@ type: Artifact Analysis
 title: MIT CADR font usage audit
 description: Evidence-graded uses and explicit unknowns for every source-backed and compiled-only font in System 46, with release-specific LM-3 and ITS printer evidence.
 tags: [mit-cadr, fonts, source-analysis, user-interface, preservation]
-timestamp: 2026-12-06T10:51:41-05:00
+timestamp: 2026-12-06T14:52:00-05:00
 ---
 
 # MIT CADR font usage audit
 
 ## Conclusion
 
-The audit identifies a role for **37 of 88 source-backed names** and **11 of 17 compiled-only names**. The System 46 tree supplies 17 executable source-backed consumers, three printer-name matches and three uses described in period documents. Maintained System 303 code supplies six further screen roles and five Dover translation rules. ITS printer workflows account for three more source-backed names.
+The audit identifies a role for **37 of 88 source-backed names** and **11 of 17 compiled-only names**. The System 46 tree records executable consumers for 17 source-backed names, three printer-name matches and three uses described in period documents. Maintained System 303 code supplies six further screen roles and five Dover translation rules. ITS printer workflows account for three more source-backed names.
 
 For the compiled-only names, System 46 code selects two fonts. Dated reports identify two more uses, in System 32.1 and a 1982 report referring to system 218. System 303 code selects three fonts and translates one TV font name for Dover output. ITS documents select three printer resources. A reference to a logical name alone leaves the historical raster version open.
+
+The System 99 partition confirms three of those screen consumers in an earlier preserved source collection. The German number printer selects `S35GER`, the Zmail universe editor selects `HL12BI`, and ZWEI extended search uses `SEARCH`. The check leaves 51 source-backed names and six compiled-only names without a specific application purpose. [System 99 records](#system-99-application-records)
 
 The machine-readable companion is the
 [`font-usage-catalog.json`](font-usage-catalog.json). It has one entry for every
@@ -116,7 +118,7 @@ glyph-for-glyph identical to the recovered `LMFONT` screen source.
 
 | Logical name | Qualified finding | Evidence |
 | --- | --- | --- |
-| `25FR3` | Configured as an XGP document font, including font 0 for the Lisp Machine progress report and font 5 in a CADR document. The recovered AST names the same `25FR3 KST` source, but exact print-time raster identity is unverified. | [`paper.105`](https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/lmdoc/paper.105#L1-L19), [`cadr.164`](https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/lmdoc/cadr.164#L1-L10), [`25fr3.ast`](https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/lmfont/25fr3.ast#L1-L8) |
+| `25FR3` | The Lisp Machine progress report switches to slot 0 for its abstract text. The CADR document switches to slot 5 for instruction-register descriptions, including the odd-parity bit and source address. Both slots name `25FR3 KST`. The exact print-time raster remains unknown. | [`paper.105` slot map](https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/lmdoc/paper.105#L1-L10), [abstract](https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/lmdoc/paper.105#L49-L60), [`cadr.164` slot map](https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/lmdoc/cadr.164#L1-L10), [instruction-register text](https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/lmdoc/cadr.164#L184-L187) |
 | `GACHA8` | The preserved editor environment assigns it to normal text when reformatting Interlisp prettyprinter output for Dover. Which recovered AST or Alto raster variant corresponds to the printer font is unknown. | [`lunar.:ej`](https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/moon/lunar.%3Aej#L492-L505) |
 | `MATH10` | Generated XGP output actually selects slot 9 twice for an error-handler right-arrow prompt and once for a greater-than-or-equal relation; the other eight preserved XGP bodies only declare it. Exact recovered raster-variant identity is unverified. | [`operat.xgp`](https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/lmwind/operat.xgp#L883), [`stream.xgp`](https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/lmwind/stream.xgp#L238), [XGP font-selection format](https://github.com/PDP-10/its/blob/8ea145f42cabccfad054321a35e1493c1c67970c/doc/info/xgp.24#L427-L432) |
 
@@ -172,6 +174,51 @@ To reproduce the comparison, decode each ITS KST with `evacuated_words` and `par
 When a file supplies TV font names, PRESS looks each one up before generating Dover output. The conversion pairs that resolve previously open names are HL6 → Helvetica6, HL7 → Helvetica7, TR8 → TimesRoman7, TR8B → TimesRoman7B, TR8I → TimesRoman7I and TR12B1 → TimesRoman10B. These are conditional substitutions. A specific print job still needs its own evidence. [`io1/press.lisp`](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=io1%2Fpress.lisp&ln=7-27) · [`io1/press.lisp`](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=io1%2Fpress.lisp&ln=556-565) · [`io1/press.lisp`](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=io1%2Fpress.lisp&ln=937-945)
 
 A System 46.1 user also describes editing HL7 in FED and reports that writing it replaced the original file. The report identifies an edited artifact but gives no text-display purpose. [`src/lmdoc/bug.lispm`](https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/lmdoc/bug.lispm#L346-L358)
+
+## System 99 application records
+
+Unlambda's `FILE.sys99` is a 134,217,728-byte source partition with SHA-256
+`867caaa1abc8cc84c40b956cd471380eae4eb218b3ac461349bf18867935064d`.
+The supplied directory reader was used in memory to walk live entries and validate
+the selected file headers, parent links, page markers and logical lengths. The
+catalog gives decimal directory slots and header records, plus SHA-256 digests of
+the logical payloads before normalization. Source line numbers treat Lisp Machine
+newline as a line break. [FILE partition archive](https://www.unlambda.com/download/cadr/disks/FILE.sys99.tar.gz) · [Partition provenance](cadr-microcode-microassembler-and-console-debugger.md#the-system-99-file-partition) · [Record metadata](font-usage-catalog.json)
+
+| Font | System 99 source record | Direct application selection |
+| --- | --- | --- |
+| `S35GER` | `>DEMO>deutsc.lisp.1`, slot 20, record 684, lines 80–98 | The `:GERMAN` printer selects slot 0 in a one-font map, writes the number in words, then restores the stream's font state. The normalized source matches the pinned LM-3 `deutsc.lisp.34`. The compiled sibling contains the `S35GER` symbol at decoded halfword 1308. [Version .34](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=demo%2Fdeutsc.lisp.34&ln=80-98) |
+| `HL12BI` | `>ZMAIL>filter.lisp.1`, slot 12, record 17168, lines 1735–1746 | Zmail's universe-definition frame assigns it to the Primary, Current and All menu entries. [System 303 implementation](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=zmail%2Ffilter.lisp&ln=1737-1749) |
+| `SEARCH` | `>ZWEI>screen.lisp.1`, slot 83, record 19178, lines 928–935. `>ZWEI>search.lisp.1`, slot 85, record 19261, lines 865–904. | The extended-search minibuffer places it in slot 1. The corresponding commands insert ten operator characters with that slot encoded. The normalized command source matches the pinned LM-3 `search.lisp.86`. [Version .86](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=zwei%2Fsearch.lisp.86&ln=865-904) |
+
+The System 99 font files for these three names unpack to halfword streams identical
+to the pinned LM-3 copies. Their streams differ from the decoded System 46 files.
+Stream equality identifies the later preserved files. The selections above establish
+the logical names used in code. The raster loaded on a particular historical machine
+remains open. System 46 also supplies distinct `GERM35` and `S35GER` bindings, with
+line heights of 40 and 35 pixels respectively. The German printer names `S35GER`.
+[System 46 font metrics](compiled-qfasl-font-recovery.md) · [System 99 file comparisons](font-usage-catalog.json)
+
+The literal search covered 880 readable eight-bit files and printable symbol and
+string candidates in 411 QFASLs outside `FONTS` and `UBIN`. For the wrapped
+QFASLs, take the low byte of each little-endian 16-bit storage unit, map octets
+`8D` and `8A` to `0A` and `0D`, then pack groups of five low-seven-bit
+values at shifts 29, 22, 15, 8 and 1. Read bits 20–35 and 4–19 as the two QFASL
+halfwords. Native QFASLs were scanned directly. The reader rejected 41 files with
+extended headers, including seven QFASLs and no Lisp source files. This pass
+covers literal names in the readable records and leaves indirect selection and
+other encodings open.
+
+The equivalence file gives five Helvetica aliases for unresolved names. The only
+literal hits outside the font directory were `Helvetica8` and `Helvetica8B` as
+Dover output names for `HL10` and `HL10B` in PRESS. Those output names supply no
+CADR screen selection for `HL8` or `HL8B`. [System 303 equivalence source](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=fonts%2Fequivalence.lisp)
+
+Live font records for `13FGB`, `APL14`, `ARR10`, `BIGVG`, `CYR12`,
+`GACH10`, `GACH12`, `HL18`, `SAIL12` and `TR18` also unpack byte for byte
+to their pinned LM-3 counterparts. No direct consumer for those ten surfaced.
+The partition contains a `S30CHS` font record and no live file named `LCHESS`.
+The `TIMES.9ROM` entry was checked at directory level only.
 
 ## No application purpose established
 
@@ -254,7 +301,7 @@ The common compiled-file evidence is the preserved
   select the `HIPPO10` slot.
 - `CPT-HL10`, `CPT-HL10B`, and `CPT-TR10I` are distinct compiled logical names, not
   aliases for the source-backed `HL10`, `HL10B`, and `TR10I` rows.
-- System 46 supplies separate TR12B1 and TR12B files. In System 303 the equivalence source assigns the symbol TR12B to TR12B1, and PRESS maps both names to TimesRoman10B. Neither establishes the raster used by an earlier world. [`fonts/equivalence.lisp`](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=fonts%2Fequivalence.lisp&ln=1-3)
+- System 46 supplies separate TR12B1 and TR12B files. In System 99 and System 303 the equivalence source sets the value of `TR12B1` to the symbol `TR12B`. PRESS lists both names as inputs mapped to TimesRoman10B. These records establish an alias and printer translation. The choice of raster in an earlier world remains open. [`fonts/equivalence.lisp`](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=fonts%2Fequivalence.lisp&ln=1-3)
 - `MAT10A` and `MATH10` are separate archive entries.
 
 ## Open questions
@@ -267,4 +314,4 @@ The common compiled-file evidence is the preserved
   world still would not prove every historical use.
 - Identify the exact printer resources used by the cited 25FR3, GACHA8 and MATH10 documents. For 25FR3, compare the two unequal KST/AST records with a contemporaneous printer version.
 
-Original audit verified 2026-07-17. Rechecked both LMDEMO references and investigated all outstanding names on 2026-12-06.
+Original audit verified 2026-07-17. Rechecked the LMDEMO references and outstanding names, including the System 99 partition pass, on 2026-12-06.

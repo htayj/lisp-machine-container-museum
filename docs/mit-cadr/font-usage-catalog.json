@@ -15,11 +15,270 @@
       "role": "ITS printer programs, documents and KST counterparts. The modern printing guide supplies a configuration example."
     }
   ],
+  "system99_partition": {
+    "archive_url": "https://www.unlambda.com/download/cadr/disks/FILE.sys99.tar.gz",
+    "member": "FILE.sys99",
+    "bytes": 134217728,
+    "sha256": "867caaa1abc8cc84c40b956cd471380eae4eb218b3ac461349bf18867935064d",
+    "evidence_scope": "Verified live directory entries and file records. The literal pass outside FONTS and UBIN covered 880 eight-bit files and 411 decoded QFASLs. The reader rejected 41 extended-header files, including seven QFASLs. The TIMES.9ROM payload was outside the audit.",
+    "application_source_records": [
+      {
+        "path": ">DEMO>deutsc.lisp.1",
+        "directory_slot": 20,
+        "header_record": 684,
+        "unit_bits": 8,
+        "logical_units": 5208,
+        "sha256": "a2d9fb5b4c1763c5d886045847b2f2f9857f09d7324f9145634a62c76b505ffd",
+        "matching_normalized_system303_path": "demo/deutsc.lisp.34",
+        "lines": "80-98",
+        "finding": "GERMAN-PRINC selects slot 0 of a one-font S35GER map on streams that support font maps, writes the spelled-out number, then restores the stream's font state."
+      },
+      {
+        "path": ">ZMAIL>filter.lisp.1",
+        "directory_slot": 12,
+        "header_record": 17168,
+        "unit_bits": 8,
+        "logical_units": 92776,
+        "sha256": "23ad410b16e72b4945e2ac1ebf2bbe7b2b8c64cd84726700347dab63a15e0734",
+        "lines": "1735-1746",
+        "finding": "Zmail assigns HL12BI to the Primary, Current and All choices of its universe-definition frame."
+      },
+      {
+        "path": ">ZWEI>screen.lisp.1",
+        "directory_slot": 83,
+        "header_record": 19178,
+        "unit_bits": 8,
+        "logical_units": 98533,
+        "sha256": "865bd7668ce0b3fd31edf0d07af0e33d937a2d02378de5929889d6a4f84e69f9",
+        "lines": "928-935",
+        "finding": "ZWEI assigns SEARCH to font slot 1 of its extended-search minibuffer."
+      },
+      {
+        "path": ">ZWEI>search.lisp.1",
+        "directory_slot": 85,
+        "header_record": 19261,
+        "unit_bits": 8,
+        "logical_units": 48698,
+        "sha256": "8c364648def635e38b6335310537149343fc2b72fe44cee4c1351a7f8b5d8fbf",
+        "matching_normalized_system303_path": "zwei/search.lisp.86",
+        "lines": "865-904",
+        "finding": "The extended-search commands insert operator codes 0 through 9 with font slot 1."
+      }
+    ],
+    "compiled_corroboration_records": [
+      {
+        "path": ">DEMO>deutsc.qfasl.1",
+        "directory_slot": 21,
+        "header_record": 687,
+        "unit_bits": 16,
+        "logical_units": 5615,
+        "sha256": "6d13dca874d968b5e17565fd2ee06c9f5fe551f3610d386f0efb60ce4d1cadf0",
+        "decoded_halfword_sha256": "5b6a3153ce3038b9b2248469b07b02545e863672550c405a7c5876054077f097",
+        "finding": "Decoded halfword 1308 contains the S35GER symbol. The Lisp sibling establishes the display operation.",
+        "offsets_16bit_units": [
+          1308
+        ]
+      }
+    ],
+    "font_definition_records": [
+      {
+        "path": ">FONTS>s35ger.qfasl.1",
+        "directory_slot": 57,
+        "header_record": 8143,
+        "unit_bits": 16,
+        "logical_units": 23610,
+        "sha256": "267076b0528faa9b8e0ebdf184e5fa7a631e3f6bfe5e38a5ad747a4e2f451d1d",
+        "decoded_halfword_sha256": "5d3844d9ce0f277cf1559bbde5a1fa09963f383d8cd4b314dbc00e61f0663478",
+        "matching_system303_path": "fonts/s35ger.qfasl.3",
+        "system46_halfword_sha256": "f6a4ed39b0bf31ad903a15e48985d008d913e77ee9f00cfa5b1f724dc3a54a2c"
+      },
+      {
+        "path": ">FONTS>hl12bi.qfasl.1",
+        "directory_slot": 40,
+        "header_record": 8054,
+        "unit_bits": 16,
+        "logical_units": 5685,
+        "sha256": "66688dda1016cbc37d039a8b467df8cc85b2fe5a8d597d07dd24b8314a740ad2",
+        "decoded_halfword_sha256": "a6950b637efe79e2a80fe739e4a37d45898e195d0d4028109008824c30ff90d4",
+        "matching_system303_path": "fonts/hl12bi.qfasl.10",
+        "system46_halfword_sha256": "06f0d178b4231266dbb1d68a57fb9f9c009fe68175ca11278be2d88f0fc337bc"
+      },
+      {
+        "path": ">FONTS>search.qfasl.1",
+        "directory_slot": 59,
+        "header_record": 8158,
+        "unit_bits": 16,
+        "logical_units": 2010,
+        "sha256": "9e2396937cd795e87a47eea5f07bb26a366a0963ecb65952c218abcd16e89f36",
+        "decoded_halfword_sha256": "6a21e917f0de5d67ddea8988b2b294cf1574d845e62c4ff9e4e0ce7e403a251e",
+        "matching_system303_path": "fonts/search.qfasl.9",
+        "system46_halfword_sha256": "d6ed2a772decc4189f27bc4d69c820781359644f39071b3df92b64cc205ccda9"
+      },
+      {
+        "path": ">FONTS>13fgb.qfasl.1",
+        "directory_slot": 1,
+        "header_record": 7869,
+        "unit_bits": 16,
+        "logical_units": 4330,
+        "sha256": "546c3a4cb394cf88e049c7659769326e993ccf35c1f2461b0d08839770752dc1",
+        "decoded_halfword_sha256": "67cf38a13756d77390f6be2afffa679b58964eff950064b6423f8b579c4381a3",
+        "matching_system303_path": "fonts/13fgb.qfasl.6"
+      },
+      {
+        "path": ">FONTS>apl14.qfasl.1",
+        "directory_slot": 12,
+        "header_record": 7938,
+        "unit_bits": 16,
+        "logical_units": 5630,
+        "sha256": "f576892ebfcd0f6478574743e422040c8e9978d6968d9aae4a118e3df93dcad5",
+        "decoded_halfword_sha256": "3e3888747c7d4950cba52863dc1c61baf8a16b46fa428fd4121aa343a7fc9faf",
+        "matching_system303_path": "fonts/apl14.qfasl.4"
+      },
+      {
+        "path": ">FONTS>arr10.qfasl.1",
+        "directory_slot": 13,
+        "header_record": 7942,
+        "unit_bits": 16,
+        "logical_units": 10645,
+        "sha256": "c23ff99de3486b56325597b25b1aad7ed625c9b81bd93abb7326d13fab304ec7",
+        "decoded_halfword_sha256": "0e94e78ea68e9e7c5668d76258284fc47b3297bfce093c7f3b240018a6c2574c",
+        "matching_system303_path": "fonts/arr10.qfasl.5"
+      },
+      {
+        "path": ">FONTS>bigvg.qfasl.1",
+        "directory_slot": 16,
+        "header_record": 7957,
+        "unit_bits": 16,
+        "logical_units": 16730,
+        "sha256": "aa6f4977f5f086073c0269423260c51fb05d8ab810ef7278e8d6a6124d42fc65",
+        "decoded_halfword_sha256": "84522900b8140d0733550e2940fa3e79fb79a405778e35c0fe69e234313cb990",
+        "matching_system303_path": "fonts/bigvg.qfasl.4",
+        "system46_halfword_sha256": "d02adad4349549a821e4c5d32cd47096e8e118ca0b95869274c9ff09f43bae0a"
+      },
+      {
+        "path": ">FONTS>cyr12.qfasl.1",
+        "directory_slot": 26,
+        "header_record": 8005,
+        "unit_bits": 16,
+        "logical_units": 5845,
+        "sha256": "ef4c1b9c7ca788de159e6bcc6ec1a0ccb59bbbc097d2a33b2a2c6a73f7cfc819",
+        "decoded_halfword_sha256": "4b563d62614b8ae7301e9ffbbff0ea7f4a1211992bfad3c798da5c64b7430307",
+        "matching_system303_path": "fonts/cyr12.qfasl.5"
+      },
+      {
+        "path": ">FONTS>gach10.qfasl.1",
+        "directory_slot": 29,
+        "header_record": 8020,
+        "unit_bits": 16,
+        "logical_units": 2430,
+        "sha256": "c0a87db4d215cffd2c4a124c371c7bf996fd0676b7f4519d00f088b560935cd4",
+        "decoded_halfword_sha256": "f8b49a8a3649fcaee969a17c02cc8f891838a5eb51aba41c1c03b5c8399728fa",
+        "matching_system303_path": "fonts/gach10.qfasl.3"
+      },
+      {
+        "path": ">FONTS>gach12.qfasl.1",
+        "directory_slot": 31,
+        "header_record": 8024,
+        "unit_bits": 16,
+        "logical_units": 3070,
+        "sha256": "96404edeb52ce4dc1c3f9d78201b593a5ebd148c27482c8483bc856b31862aaa",
+        "decoded_halfword_sha256": "4fc0b18b1ee482da83ca10959463f4fb12a486b96021e2096fa14d00eb0e928d",
+        "matching_system303_path": "fonts/gach12.qfasl.3"
+      },
+      {
+        "path": ">FONTS>hl18.qfasl.1",
+        "directory_slot": 42,
+        "header_record": 8062,
+        "unit_bits": 16,
+        "logical_units": 13365,
+        "sha256": "6f026c983959e8a91df3622474876c224a98803e469bb2a28e7b8c30edceb910",
+        "decoded_halfword_sha256": "1a8d0569925ea9f77c307763b72cf2a5fd5ac9df84a6c96d18431e5823945872",
+        "matching_system303_path": "fonts/hl18.qfasl.6"
+      },
+      {
+        "path": ">FONTS>sail12.qfasl.1",
+        "directory_slot": 58,
+        "header_record": 8155,
+        "unit_bits": 16,
+        "logical_units": 3705,
+        "sha256": "66763c6ccf4c5be162043db084e379084b78f0dd41b57b05b0181306067856cc",
+        "decoded_halfword_sha256": "05a9e7ed69690ffed8f0f7a662c3dea761657d98bd69cc70e1db6f50e7696892",
+        "matching_system303_path": "fonts/sail12.qfasl.6",
+        "system46_halfword_sha256": "4d95c1c086d823f1d772e2fec7147f689b077e29a83ef2b45ebf59a571c5cbc9"
+      },
+      {
+        "path": ">FONTS>tr18.qfasl.1",
+        "directory_slot": 77,
+        "header_record": 8229,
+        "unit_bits": 16,
+        "logical_units": 14705,
+        "sha256": "47d9622446527850bc696b927c0c3733204d037efa1f3511fd7ff979b5018751",
+        "decoded_halfword_sha256": "6629a8404ecedd88cd33063452ff33d2635068fe17e793d624449c1c3e5d63fa",
+        "matching_system303_path": "fonts/tr18.qfasl.7"
+      },
+      {
+        "path": ">FONTS>s30chs.qfasl.1",
+        "directory_slot": 56,
+        "header_record": 8133,
+        "unit_bits": 16,
+        "logical_units": 19645,
+        "sha256": "8e82e6f319b3207fc2023c5e101f3794be8a6f0cc1056caf258eecad3c350948",
+        "decoded_halfword_sha256": "b780e0b256f3204a9aa9ccba8568a91d671c10f40f76d39a217aafb6b529d148",
+        "matching_system303_path": "fonts/s30chs.qfasl.5",
+        "system46_halfword_sha256": "204527782525845c0327a3b178472750a9f5cd3e99b967d1476a9b8e0d852347"
+      },
+      {
+        "path": ">FONTS>tr12b1.qfasl.1",
+        "directory_slot": 74,
+        "header_record": 8216,
+        "unit_bits": 16,
+        "logical_units": 6250,
+        "sha256": "0cec626c67dc41a8a038f70bb3c6a796c14790e67cb813f4f4920df2fae87b36",
+        "decoded_halfword_sha256": "6f4f6b35c70377f30aea11b4b09f80f9d0c204610808f188e5956d325b6ad2e3",
+        "matching_system303_path": "fonts/tr12b1.qfasl.8",
+        "system46_halfword_sha256": "e1d4f391fd73cd49c79632f79c6e28f20e145c3078b4cbdfb31f0b5f68be7232"
+      }
+    ],
+    "alias_translation_and_inventory_records": [
+      {
+        "path": ">FONTS>equivalence.lisp.1",
+        "directory_slot": 28,
+        "header_record": 8019,
+        "unit_bits": 8,
+        "logical_units": 1114,
+        "sha256": "0f52898ddbe22d64bd4629640d96c7b3c3654d009026a1162f37580d8f3df68d",
+        "matching_normalized_system303_path": "fonts/equivalence.lisp.1",
+        "lines": "1-3",
+        "finding": "Sets the value of TR12B1 to the symbol TR12B. This is a name alias."
+      },
+      {
+        "path": ">IO1>press.lisp.1",
+        "directory_slot": 34,
+        "header_record": 9003,
+        "unit_bits": 8,
+        "logical_units": 61017,
+        "sha256": "59afa966cdf10dccc799c942b1fae8b3f528123daef9dbc1862d8d56f4246f30",
+        "lines": "19-21",
+        "finding": "PRESS translates both TR12B and TR12B1 to TimesRoman10B. This is a printer translation rule."
+      },
+      {
+        "path": ">DOC>lmtape.text.1",
+        "directory_slot": 92,
+        "header_record": 6448,
+        "unit_bits": 8,
+        "logical_units": 77949,
+        "sha256": "432a32a7a9ea4d390e140d175008af28e2457f5b23a63e5ea253dbeea2e76b5c",
+        "matching_normalized_system303_path": "doc/lmtape.text.1",
+        "lines": "789-888",
+        "finding": "Tape inventory lists physical font names including S30CHS, N43XMS and NTOG."
+      }
+    ]
+  },
   "scope": {
     "source_backed_logical_font_count": 88,
     "compiled_only_logical_font_count": 17,
     "variant_policy": "Usage is cataloged by logical name. The 62 retained source variants inherit the logical-name finding unless a source explicitly distinguishes a variant.",
-    "search_boundary": "Complete System 46 src tree at the pinned revision, including binary-aware literal-name scans and manual inspection of every surviving context, supplemented by a byte-level literal scan of all outstanding names in the System 303 tree, an unpacked System 46 QFASL string search and ITS printer-source checks. Dynamically constructed or interactive uses may not leave a literal name."
+    "search_boundary": "Complete System 46 src tree at the pinned revision, including binary-aware literal-name scans and manual inspection of every surviving context, supplemented by a byte-level literal scan of all outstanding names in the System 303 tree, unpacked System 46 and System 99 QFASL string searches, the readable System 99 partition records, and ITS printer-source checks. Dynamically constructed or interactive uses may not leave a literal name."
   },
   "status_definitions": {
     "direct-runtime": "Executable System 46 Lisp source or a decoded compiled function uses the font for an identified role.",
@@ -99,10 +358,12 @@
         "equal_advance_and_pixels": 125
       },
       "status": "document-output-name-match",
-      "purpose": "Configured as an XGP document font, including as font 0 for the Lisp Machine progress report and font 5 in a CADR document. The recovered AST identifies the same 25FR3 KST source, but exact print-time raster identity is unverified.",
+      "purpose": "The Lisp Machine progress report switches to slot 0 for its abstract text, and a CADR document switches to slot 5 for instruction-register descriptions. Both slots name 25FR3 KST. The exact print-time raster remains unknown.",
       "evidence": [
         {"path": "src/lmdoc/paper.105", "lines": "1-19", "url": "https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/lmdoc/paper.105#L1-L19"},
+        {"path": "src/lmdoc/paper.105", "lines": "49-60", "url": "https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/lmdoc/paper.105#L49-L60"},
         {"path": "src/lmdoc/cadr.164", "lines": "1-10", "url": "https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/lmdoc/cadr.164#L1-L10"},
+        {"path": "src/lmdoc/cadr.164", "lines": "184-187", "url": "https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/lmdoc/cadr.164#L184-L187"},
         {"path": "src/lmfont/25fr3.ast", "lines": "1-8", "url": "https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/lmfont/25fr3.ast#L1-L8"}
       ]
     },
@@ -521,8 +782,13 @@
         {"path": "src/lmwind/bug.omail", "lines": "1507-1516", "url": "https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/lmwind/bug.omail#L1507-L1516"}
       ]
     },
-    "GERM35": {"status": "compiled-inventory-only", "purpose": "TODO"},
+    "GERM35": {
+      "status": "compiled-inventory-only",
+      "purpose": "TODO",
+      "evidence_boundary": "The System 46 GERM35 and S35GER files bind distinct symbols and have line heights of 40 and 35 pixels. The DEUTSC selector names S35GER."
+    },
     "HL12BI": {
+      "system99_record_paths": [">ZMAIL>filter.lisp.1"],
       "status": "cross-version-direct-runtime",
       "purpose": "Primary, Current and All choices in the System 303 Zmail universe-definition frame.",
       "primary_snapshot_status": "standard-load-no-purpose",
@@ -548,6 +814,7 @@
       "primary_snapshot_status": "reported-use-no-purpose"
     },
     "S35GER": {
+      "system99_record_paths": [">DEMO>deutsc.lisp.1", ">DEMO>deutsc.qfasl.1"],
       "its_kst_comparison": {
         "system46_qfasl": "src/lmfont/s35ger.qfasl",
         "system46_qfasl_sha256": "702d3408a83df9654b5e1d704513378b07b5f50755076b4bd38ec7e790689b4a",
@@ -566,6 +833,7 @@
     },
     "SAIL12": {"status": "compiled-inventory-only", "purpose": "TODO"},
     "SEARCH": {
+      "system99_record_paths": [">ZWEI>screen.lisp.1", ">ZWEI>search.lisp.1"],
       "status": "cross-version-direct-runtime",
       "purpose": "Ten labeled operators used by the extended-search minibuffer: open nesting, close nesting, OR, AND, negate the next character, whitespace, any number of the next character, delimiter, alphabetic character, and any character.",
       "evidence": [
@@ -583,6 +851,7 @@
       ]
     },
     "TR12B1": {
+      "system99_record_paths": [">FONTS>equivalence.lisp.1", ">IO1>press.lisp.1"],
       "status": "cross-version-font-translation",
       "purpose": "System 303 PRESS translates TR12B1 in a file or TV font list to TimesRoman10B for Dover output.",
       "primary_snapshot_status": "compiled-inventory-only",

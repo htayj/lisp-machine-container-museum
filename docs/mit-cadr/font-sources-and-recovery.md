@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: MIT CADR font sources and recovery
 description: Source-first recovery of the public MIT CADR bitmap fonts into inspectable BDF files and font-sheet images.
 tags: [mit-cadr, fonts, source-recovery, preservation]
-timestamp: 2026-12-06T14:01:07-05:00
+timestamp: 2026-12-06T14:52:00-05:00
 ---
 
 # MIT CADR font sources and recovery
@@ -239,6 +239,14 @@ Across all checked releases and print workflows, the audit identifies roles for 
 This separation matters because the tracked 150 files include 62 alternate source
 representations. Usage belongs to a logical name unless primary evidence identifies
 a particular AST, KST, or Alto variant.
+
+The read-only System 99 partition check corroborates earlier source-level selections
+of `S35GER` by the German number printer, `HL12BI` by Zmail and `SEARCH` by
+ZWEI. Their System 99 font files unpack to the same QFASL streams as the pinned LM-3
+copies. The decoded System 46 streams differ. Other verified System 99 font records,
+including `APL14`, `CYR12`, `BIGVG` and `SAIL12`, still lack an application
+selector. The System 99 evidence consists of file metadata and source observations.
+[System 99 application records](font-usage-audit.md#system-99-application-records)
 
 ## Open questions
 
