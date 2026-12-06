@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: Statice persistent object and database environment
 description: Source-, manual-, Help-, and artifact-grounded study of Symbolics Statice, its persistent object model, DBFS storage and server, Browser, commands, maintenance, transactions, and recovery.
 tags: [genera, statice, database, persistent-objects, dbfs, application, source-code, preservation]
-timestamp: 2026-12-06T07:41:06-05:00
+timestamp: 2026-12-06T09:27:36-05:00
 ---
 
 # Statice persistent object and database environment
@@ -643,13 +643,10 @@ fetch; the displayed count should be read as an estimate at confirmation time.
 
 ### Screenshot status
 
-**Screenshot TODO:** the base licensed world did not have the Statice packages
-or Browser system loaded, and the safe probe deliberately did not load optional
-software or create a database.  A meaningful Browser capture additionally needs
-a disposable, rights-cleared test database and loaded matching template schema.
-Without those prerequisites, a blank or error window would not verify the
-query, presentation, or edit behavior described here.  No screenshot is
-published in place of that missing runtime evidence.
+The reviewed stock 8.5 capture shows an unopened Browser with empty query and
+candidate panes. Observing query, presentation and edit behavior requires
+a working 8.5 page service and a disposable database with a matching schema.
+[Browser load and capture](#opening-statice-browser-on-open-genera-85)
 
 ## Statice File System Operations program
 
@@ -940,9 +937,9 @@ The crop below shows the result after restart.
 - **TODO:** map system version 466 and documentation version 426 to an exact
   marketed Statice release, if surviving release media or patch records establish
   the relationship.
-- **TODO:** safely load Statice into a disposable derived world, create a
-  rights-clear test schema/database on disposable DBFS storage, and exercise the
-  Browser and operations frame through the Xvfb harness.
+- Exercise the loaded 8.5 Browser against a disposable schema/database on a
+  working page service and test the separate operations frame. The XL1200 8.3
+  bank run verified account persistence on that disk profile.
 - **TODO:** verify whether release 466 still imposes the documented Statice 2.1
   `for-each*` limitations.
 - **TODO:** confirm at run time whether Browser conflict comparison omits
