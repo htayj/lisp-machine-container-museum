@@ -3,7 +3,7 @@ type: Guided Tour
 title: MIT CADR and LM-3 application atlas
 description: Beginner-facing, D01-D60-complete tour map for opening, safely trying, or understanding the runtime boundary of every CADR and LM-3 software area.
 tags: [mit-cadr, lm-3, tour, manual, applications, catalog]
-timestamp: 2026-07-26T14:31:35-04:00
+timestamp: 2026-12-06T09:24:50-05:00
 ---
 
 # MIT CADR and LM-3 application atlas
@@ -128,7 +128,7 @@ every Inspector release.*
 | D53 MUNCH | Generate the XOR-based Munching Squares display. | Read the [MUNCH writeup](../../mit-cadr/munch.md), then use the audited stop control. | Source-grounded; use a disposable runtime session. |
 | D54 LEXIPHAGE | Watch a word-oriented display process consume and transform text. | Read the [LEXIPHAGE writeup](../../mit-cadr/lexiphage.md) before loading it. | Source/runtime boundary is recorded in the dossier. |
 | D55 Spacewar | Play the two-ship gravity-and-torpedo game. | Learn both players' controls, then enter the verified playfield. [Dossier](../../mit-cadr/spacewar-on-the-lisp-machine.md) | Live playfield reviewed; keyboard mapping is part of the exercise. |
-| D56 Doctor | Converse with the ELIZA-style rule program. | Start Doctor, enter a harmless sentence, and learn its explicit exit phrase. [Dossier](../../mit-cadr/doctor.md) | Synthetic conversation reviewed; historical rule/source defects are documented. |
+| D56 Doctor | Converse with the ELIZA-style rule program. | Start Doctor, enter a harmless sentence, and try the historical stop token `10-4`. [Dossier](../../mit-cadr/doctor.md) | The maintained engine stayed in Doctor after `10-4`. The 1977 engine calls QUIT on the corresponding rule. |
 | D57 CADR HACKS | Explore graphics, sound, novelty programs, and QIX. | Begin with QIX because its live start/stop path is verified. [Dossier](../../mit-cadr/cadr-hacks-display-sound-and-novelty-suite.md) | Each demo has its own dependencies and controls; do not bulk-run the suite. |
 | D58 Genera HACKS | Explore the later Genera demonstration suite. | Read the [Genera suite dossier](../../genera/genera-hacks-demonstration-suite.md). | Not the CADR suite and not runnable in the CADR band. |
 | D59 CLIM demos | Learn CLIM concepts through demonstration frames. | Read the [CLIM demonstrations dossier](../../clim-demonstrations-and-tutorial.md). | Genera optional system; no CADR CLIM tour. |

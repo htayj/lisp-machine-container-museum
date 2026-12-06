@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: DOCTOR, the ELIZA-style conversational program on MIT CADR and LM-3
 description: Source- and runtime-grounded study of the CADR DOCTOR engine, its DOCSCR property-list rule base, controls, lineage, state, and preservation limits.
 tags: [mit-cadr, lm-3, doctor, eliza, conversational-program, rule-system, hacks]
-timestamp: 2026-07-18T12:56:34-04:00
+timestamp: 2026-12-06T09:24:50-05:00
 ---
 
 # DOCTOR, the ELIZA-style conversational program on MIT CADR and LM-3
@@ -90,10 +90,9 @@ The maintained source headers identify the immediate inputs more narrowly:
 - the source path contains the initials `bsg`, and the script comment calls
   some removed code “BSG hacks.”
 
-Neither inspected source expands `DLW` or `BSG`, so this page does not guess at
-the names. The headers establish a Multics-to-Lisp-Machine source path, but not
-byte identity with Weizenbaum's original implementation or sole authorship of
-the intervening versions. The script header dates its readtable cleanup to 18
+Contemporary mail identifies `DLW` as Daniel L. Weinreb and `BSG` as Bernard S. Greenberg. The headers credit Weinreb with the named edits and associate Greenberg with the Multics input. The identity of the first porter remains open. [Weinreb message](https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/nzwei/bugs.bugs#L1-L5) · [Greenberg message](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=doc/bug.lispm10&ln=1360-1364)
+
+The script header dates its readtable cleanup to 18
 December 1980; that internal historical note must likewise be distinguished
 from the later Fossil restoration check-in date.
 
@@ -293,9 +292,7 @@ exhaustive in the file:
 | any other code at least `200` | ignore it |
 | a lower code | echo it and append it to the line |
 
-These are un-dotted numeric reader literals from the old source, not modern
-host keysyms. The inspected material does not establish their physical
-keyboard labels, so this page does not rename them as particular keys. The
+The System 46 old-keyboard table maps raw positions 21, 20, 46 and 62 (octal) to Clear, Call, Rubout and Return respectively. Each yields the same code in the ordinary, Shift and Top columns. Doctor dispatches on the translated character. The keyboard supervisor can intercept Call before delivery, so the table alone cannot establish that pressing Call reaches Doctor in a given session. [Keyboard translation](https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/lmio/kbd.123#L287-L349) · [Interrupt check](https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/lmio/kbd.123#L206-L235) · [Character chart](https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/lmdoc/char.18#L42-L55) The
 maintained `.14` engine removes this reader and calls standard `READLINE`.
 
 ## Workflows and observable behavior
@@ -514,13 +511,11 @@ tree.
   this load band that static inspection predicts?
 - Does the live System 303 reader collapse `Multics` and `multics` in this file,
   and if so, does the final alias make that keyword path self-referential?
-- Which people are identified by the source initials `DLW` and `BSG`, and who
-  performed the original Multics-to-Lisp-Machine port?
+- Who performed the original Multics-to-Lisp-Machine port?
 - Where is the exact rule script paired with the inventoried 1977 System 46
   engine, and did it differ from `docscr.lisp.6` beyond readtable cleanup and
   later local jokes?
-- Which physical Lisp Machine keys generated the old private reader's numeric
-  codes? Source-visible effects are known, but the keyboard mapping is not.
+- Under which interrupt settings does the old keyboard deliver Call to the private reader?
 - Was `doctor.lisp.14` ever rebuilt into a surviving HACKS load artifact after
   the stale `QUIT` warning, or is the source ahead of the available compiled
   state?
@@ -555,4 +550,4 @@ mutation.
   [`HACKS` compiler-warning record](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=patch/cwarns-hacks.lisp),
   used only as evidence about the saved build and its stale warning.
 
-Last verified: 2026-07-18.
+Original audit verified 2026-07-18. Rechecked Doctor attribution and the old-keyboard table on 2026-12-06.
