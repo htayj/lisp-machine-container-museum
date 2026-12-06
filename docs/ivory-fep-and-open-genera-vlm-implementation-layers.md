@@ -3,7 +3,7 @@ type: Architecture Note
 title: Ivory, FEP, and Open Genera VLM implementation layers
 description: A source-, manual-, and runtime-grounded account of the Ivory architecture, physical FEP and IFEP control planes, Open Genera Life Support and VLM, boot and debugger controls, architecture-specific compiler systems, and adjacent platform facilities, with a CADR comparison.
 tags: [genera, open-genera, ivory, i-machine, fep, ifep, vlm, life-support, compiler, linker, boot, debugger, mit-cadr, lm-3]
-timestamp: 2026-12-06T08:52:38-05:00
+timestamp: 2026-12-06T08:54:42-05:00
 ---
 
 # Ivory, FEP, and Open Genera VLM implementation layers
@@ -646,7 +646,7 @@ Open Genera.
   function cell and `'` selects a symbol address.
 - Backquote input supports Q, O, and S object/input forms.
 - Segment modifiers are `@V`, `@P`, `@R`, and `@U` for the documented virtual,
-  physical, region, and unmapped/address-space interpretations.
+  physical, debugger register number, and unmapped/address-space interpretations.
 - Escape/lozenge acts as a command modifier that changes a second or default
   argument where the command defines one.
 
@@ -689,11 +689,11 @@ The typeout formats are complete at the documented one-character format grain:
 
 | Command | Accelerator | Direct arguments/options |
 | --- | --- | --- |
-| `Bottom` | Meta-`>` | Move to bottom frame |
+| `Bottom of Stack` | Meta-`>` | Move to bottom frame |
 | `Find Frame` | Control-S | Search string, detailed, reverse |
-| `Next` | Control-N, Meta-N | Detailed, number of frames |
-| `Previous` | Control-P, Meta-P | Detailed, number of frames |
-| `Top` | Meta-`<` | Move to top frame |
+| `Next Frame` | Control-N, Meta-N | Detailed, number of frames |
+| `Previous Frame` | Control-P, Meta-P | Detailed, number of frames |
+| `Top of Stack` | Meta-`<` | Move to top frame |
 
 ### DDT location commands
 
