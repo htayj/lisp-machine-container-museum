@@ -1,9 +1,9 @@
 ---
 type: Artifact Analysis
 title: Namespace administration and the Namespace Editor in Genera
-description: A source-, Help-, and runtime-grounded dossier on Genera 8.5 login identity, Namespace database files, object classes, editor commands, keybindings, CP administration commands, and safety boundaries.
+description: Genera 8.5 namespace administration and runtime evidence distinguishing the supported and legacy TV editors on the Genera 8.3 XL1200.
 tags: [genera, namespace, site-administration, namespace-editor, login, source-code, preservation]
-timestamp: 2026-12-06T09:27:13-05:00
+timestamp: 2026-12-06T14:04:21-05:00
 ---
 
 # Namespace administration and the Namespace Editor in Genera
@@ -480,11 +480,42 @@ nonprivate Namespace object.
   unconfigured world. It does not validate object-specific fields, server
   propagation, or mutation commands.
 
+## Two Namespace editors on the XL1200
+
+The default XL1200 Genera 8.3 world opens a Dynamic Windows Namespace Editor. The same disk carries a separately loadable TV editor in `XL1200:>sys>unsupported>namespace-editor.lisp.8`. They share the Lisp entry point `TV:EDIT-NAMESPACE-OBJECT`. Its presence alone cannot identify which editor a caller will get.
+
+**Disk and loaded-world evidence.** Before loading the unsupported file, `NETI::START-NAMESPACE-EDITOR` had no function binding, the TV entry point was fbound, and the activity table returned a program activity for Namespace Editor. Select Activity opened the thirteen-command frame. Loading the original unsupported pathname asked permission to redefine the TV entry point previously supplied by `SYS:NETWORK;NAMESPACE-EDITOR-ACTIVITY`. The newest Lisp source at that logical pathname resolved to version 3033. The loader identified the previous module, without establishing a byte-for-byte match to that source generation. After the load, Select Activity still returned to the supported frame and its existing history.
+
+**Supported 8.3 activity, observed.** At the Listener, Create Namespace Object with class User and Locally Yes opened an unsaved STANDALONE draft, MUSEUM-NS-A. Save Object reported an empty Mail Address and refused to save. Not Modified cleared the title's modified marker. Insert Defaults set both the modified and insert-defaults markers. Revert Object reported reverting the session changes and cleared modified while leaving insert-defaults on. A second local User, MUSEUM-NS-B, opened without insert-defaults. Previous Object with Count 1 kept B current. Show History then displayed B, B, A in that order. Selecting A with the left button restored its local title and insert-defaults marker.
+
+In A's Home Host field, entering `XL12` and pressing Tab tried the incomplete name and produced a lookup error that mentioned an unresponsive namespace server. In a fresh field edit, the XL Complete key (host F9) expanded the same prefix to XL1200. Entering the full host and pressing Return populated the default Mail Address with MUSEUM-NS-A and XL1200. Not Modified retained that address while clearing the modified marker. The local edit setting thus selected the update destination, while host-name input could still try to resolve a name.
+
+### Unsupported TV editor bindings and state
+
+The version-8 source defines a TV process frame with a shared input buffer, a name strip, a mouse-sensitive text scroll window, a command menu and an interactor. The class template supplies scrollable attribute rows. Each row contains a tree of sensitive values for scalars, sets, pairs or triples. Required rows precede optional ones. Repeated attributes get a spare empty row. This frame uses TV window and menu protocols. The supported activity uses Dynamic Windows command presentations and Accept Values. Neither identification depends on CLIM terminology.
+
+| Legacy frame input | Source-defined action |
+| --- | --- |
+| Help, E, S, C, V, O | Help, Edit, Save, Create, Show, Copy. These are the first six menu entries. Show disables value sensitivity. Copy retains the current rows, including naming properties. |
+| D, N, A, L, Q | Delete, Primary Name, Add Namespace, Locally, Quit. These are the remaining menu entries. Rename requires editing and stages a new name in the same namespace. Add Namespace requires editing and immediately requests an update with a nickname linking to the old name. Locally toggles the destination flag. |
+| End | Clears the name and rows and buries the frame like Quit. Only Q participates in the dirty-draft question. |
+| Field left, middle, right | Replace from blank input, delete, or edit with the existing printable value as initial input. Middle on an empty value does nothing. For a populated set member it removes that member. Return submits the field. Empty input or Abort leaves the value alone. Conversion errors preserve the entry. |
+| Menu, Help and other keys | A menu choice injects its corresponding key. The character loop uppercases letters and dispatches one key at a time. Help displays editing guidance in Create/Edit and command guidance otherwise. Unmatched characters beep. The application defines no numeric prefix, repeat count, multi-key command, modifier-specific command or presentation translator. Field text goes to the interactor's input editor. |
+
+On A, C, E, Q, O or V from a modified Edit/Create draft, answering yes to the chance to save cancels the requested transition and leaves the draft open. The user must issue Save separately. Delete requires an existing shown or edited object and its own confirmation. Save refuses Empty and Show. In Edit/Create it serializes the rows, omits wholly empty values, checks incomplete compound values and lists missing required attributes before calling the namespace update with the local flag. Success enters Edit and clears modified. The source has no clean-draft suppression or routine save confirmation in this branch. The supported activity additionally offers Revert, Insert Defaults and history.
+
+**Legacy guest probes.** The default new-window call stalled. Debug Process found the caller waiting for the deactivated frame's sheet lock and its editor process waiting for output on that frame. For the successful probes, the Listener made the legacy frame with saved bits and immediate exposure (`:save-bits t :expose-p t`), queued its own `:enter-editor` event with Create and Locally true, then selected the frame. These are probe settings. The shipped frame defaults to unsaved bits.
+
+- For class User with only a synthetic Project, the loaded row constructor produced 17 rows. Serializing them returned only the supplied Project. The required-value check returned Lispm Name, Personal Name, Home Host and Mail Address in order. In the frame, MUSEUM-OLD displayed Project LAB. Pressing S listed the same four fields and kept the draft open.
+- For class Network, MUSEUM-NET with Type CHAOS, pressing S immediately reported a save. An independent Listener lookup by class and name returned the STANDALONE name and the view property list `(:TYPE :CHAOS)`. This establishes same-boot local readback. Durability and secondary propagation require separate oracles.
+
+**Reproduction and image handoff.** The parent export of the unsupported source contains 36,693 bytes after FEP text newline and tab normalization, SHA-256 `4fea78dd02bf8aa92bb3c00c2b5c10541bcf335be17c60c96325293fc266b9e2`. Lines 225–348 define the frame, menu and launcher, 349–418 the row conversion and requiredness check, and 448–901 dispatch, editing and value conversion. Session `xl-legacy-namespace-83` used one fresh overlay, 8 MW and the default fat-init world on the read-only disk. The guest confirmed Halt Machine and returned to the FEP. The emulator then exited 0 on TERM. Final overlay SHA-256 is `9b9179bbadb09e3b48838955889607758d142bf5ea10750b9d672db8c2b740ba`, ordered actions `2f2e2032b6de58d63dbad9e915efbdcece7aaf4f8b492470ea4fb858053a20fb`. [Disk, world, emulator and PROM provenance](preservation-media-cross-check.md#booting-the-default-world-and-exercising-its-listener)
+
+The private capture `legacy-user-save.png` (1280 × 1024, SHA-256 `e16f7aa0f4fa5c7c594a651398f352eec42e29bcca58f12fe5faca4e733e0e94`) records the eleven menu entries beside the failed Save. The candidate crop `legacy-menu-and-validation.png` (1024 × 150 at +125,+635, PNG SHA-256 `0cfa483f5fb1f30083d12781cf62eb1515d1db84ec34772aaf1f2659b67814bb`, RGB8 SHA-256 `63b0c14c2ca91d598c6700b023043831fbf49cba80d1ad7a2aea1c04d2e721e1`) remains local pending image-specific publication review.
+
 ## Open questions
 
-- TODO: use a synthetic local-only object in an expendable private world to
-  verify Accept Values field completion, validation errors, history selection,
-  Revert, Not Modified, and Insert Defaults without contacting a server.
+- The supported XL1200 probe above covers field completion, failed validation, history selection, Revert, Not Modified and Insert Defaults on local drafts. Repeat in stock Open Genera 8.5 to establish parity, including whether a missing host triggers a server lookup.
 - TODO: test a synthetic primary/secondary namespace laboratory before making
   timing claims about lazy cache propagation.
 - TODO: do not exercise Set Site or Define Site in the purchased base world;
