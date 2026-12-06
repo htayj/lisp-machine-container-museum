@@ -3,7 +3,7 @@ type: Historical Article
 title: Formatting, spelling, and text production utilities
 description: A release-bounded guide to FORMAT, FQUERY, grinders, dribbling, spelling, Bolio, Sage, fonts, and editor-side text production on the MIT and Symbolics Lisp machines.
 tags: [lisp-machine, mit-cadr, lm-3, genera, format, spelling, bolio, sage, fonts]
-timestamp: 2026-12-06T15:50:47-05:00
+timestamp: 2026-12-06T15:59:38-05:00
 ---
 
 # Formatting, spelling, and text production utilities
@@ -524,6 +524,37 @@ tried in binary and then text form. Dictionaries load lazily on first spell
 operation, with a prompt when expected files are unavailable. Logout policy is
 `:YES`, `:NO`, or `:ASK` for saving modified dictionaries.
 
+#### Released dictionary representation
+
+The binary `DICT` reader and writer in `io1/spell-core.lisp.~4015~` operate on
+16-bit elements. In the shipped Unix file, each element is little-endian.
+The format starts with a count of used 32-bit packed words, low half first,
+followed by that many packed words. A 16-bit spelling length introduces
+each table. Its header has three 32-bit fields in hash modulus, allocated
+slots, and live entries order. The header is followed by one 32-bit
+offset per slot, measured in packed words from the start of the word pool.
+A zero spelling length ends the file. There is no preceding magic or version
+field in this representation.
+
+The low five bits of a packed word hold its first character, followed by
+successive five-bit groups for up to six characters. A–Z map to 1–26,
+irrespective of case, and apostrophe maps to 27. The table length determines
+how many packed words to compare. Lookup XORs the packed words, takes the
+remainder modulo the table's modulus, then checks up to 20 consecutive slots.
+Offset `-1` ends an unsuccessful probe. Offset `-2` is a deleted entry that
+lookup skips while continuing the probe. The character-file reader instead
+scans runs of letters and apostrophes and ignores single-character runs.
+The dictionary loader dispatches on the stream's character/binary mode.
+
+The shipped `basic.dict.~6~` matched this layout. Its leading count is
+73,258 packed words. It has 20 populated length tables spanning 2 through
+28 characters, with 40,843 live offsets in total. The zero terminator
+starts at byte 831,308, exactly two bytes before EOF. The file contains
+both empty and deleted slots. Inspection used little-endian reads and
+offset/count checks without decoding or exporting the word list. The stock
+guest also wrote and reopened the two-entry synthetic dictionary below.
+[Core source and artifact identities](#licensed-genera-files) · [Stock runtime](#synthetic-spelling-popup)
+
 ## Bolio and the MIT document pipeline
 
 Bolio is present in the public evidence principally as a document source
@@ -879,9 +910,9 @@ process remained.
 
 ## Runtime observations in stock Genera 8.5
 
-The stock world displayed a formatted Zmacs region, reached the spelling
-correction interaction, and opened the Lisp Listener's `Show Font` argument
-reader. The spelling popup itself remained unverified. The formatting probe used a
+The stock world displayed a formatted Zmacs region, opened the spelling
+popup and replaced a marked word on a pointer click, and reached the Lisp
+Listener's `Show Font` argument reader. The formatting probe used a
 disposable Text-mode buffer and the plain-text case from conformance test P1.
 The selected line was `The museum records ink @@ noon.@*A second line records paper.`,
 between the unselected lines `Outside before.` and `Outside after.` The
@@ -911,9 +942,9 @@ misspelled. Control-O returned to editing with `speling` unchanged and the
 mark cleared. The default placement and diagnostic `:mouse` and `:right`
 placements yielded no visible popup in the captured client. The X window tree
 at the last placement showed no separate popup client. The keyboard outcome
-establishes the accept-once interaction. Candidate labels, mouse selection,
-and substitution remain unverified. The probe issued no dictionary save or
-dictionary-add action.
+establishes the accept-once interaction for that invocation. The probe
+issued no dictionary save or dictionary-add action. A third stock boot
+made the popup visible with a controlled dictionary and `Spell Buffer`.
 
 In the Dynamic Lisp Listener, typing `Show Font` followed by a space reached
 the CP prompt `(font name)`. The second boot repeated this and entered
@@ -922,18 +953,55 @@ submission. This verifies entry through the Listener command table. Font
 resolution, rendering, and the Zmacs alias remain source evidence. Neither
 probe produced a glyph sheet.
 
+### Synthetic spelling popup
+
+In a fresh stock boot, the Listener logged in as the synthetic
+`LISP-MACHINE` user on `DIS-EMB-HOST` without a user init file.
+`SPELL:MAKE-EMPTY-DICTIONARY` created a dictionary for
+`DIS-EMB-HOST:/work/zspell.dict`. The probe inserted `ZET` and `ZELD`
+with `SPELL:ENCODE-STRING` and `SPELL:ADD-WORD`, wrote it with
+`SPELL::WRITE-BINARY-DICTIONARY`, and reopened it with
+`ZWEI::READ-SPELL-DICTIONARY` using default menu membership. The
+guest returned `T` on reload. The synthetic file was the sole loaded
+dictionary. The Listener's `ZWEI::GET-ALL-CORRECTIONS` returned
+`("Zet" "Zeld")` for `"Zelt"`.
+
+In a disposable Fundamental-mode buffer containing only `Zelt`, the probe
+queued guest Meta-X via the editor frame and entered `Spell Buffer`.
+The word was underlined while the popup appeared in the lower right of
+the editor pane. Its title was `Spelling: Zelt`. The rows read, from top
+to bottom, `Prompt`, `Accept once`, `Accept`, `ZSPELL`, `Zet`, and
+`Zeld`. The source associates the separate `Accept once` and `Accept`
+rows with the scan's temporary dictionary. `ZSPELL` identifies the loaded
+file-backed dictionary. A left click at client-relative (715, 762) chose
+the second suggestion, `Zeld`. The popup closed, Zmacs displayed
+`Correcting "Zelt" to "Zeld".`, and the buffer showed `Zeld` with its
+initial uppercase letter and no region underline.
+
+The follow-up scan used one line, `Zelt Zelt Zelt`. When the word was
+underlined but the popup was out of view, moving the pointer to
+(715, 714) exposed the chooser in the captured client. Clicking
+`Accept once` on the first occurrence opened the chooser again with the
+second occurrence underlined. Clicking `Accept` there finished the scan
+without prompting on the third occurrence or changing the text. A new
+`Spell Buffer` invocation prompted on the first occurrence again.
+
 ### Stock Genera run provenance
 
 Session `text-utilities-stock-20261206` used the exclusive harness VLM slot
-for two fresh generations on 2026-12-06. Generation 1 ran 19:59:04–20:03:03 UTC
+for three fresh generations on 2026-12-06. Generation 1 ran 19:59:04–20:03:03 UTC
 without a file service. Generation 2 ran 20:03:16–20:05:46 UTC with the
 existing read-only release export and an empty writable NFSv2 work export
-in the private network. Both used Bubblewrap user, mount, network, PID, IPC
-and hostname isolation with no default or external route. Neither configured
+in the private network. Generation 3 reused the prepared private media peer
+and wrote only the synthetic dictionary to its work export. All three used
+Bubblewrap user, mount, network, PID, IPC and hostname isolation with no default
+or external route. None configured
 a site. Xvfb was 1440 × 1100 × 24 with MIT-SHM disabled and verified absent.
 The main client was `Genera on DIS-LOCAL-HOST`, XID 4194310, at (72, 55),
 1200 × 900. Both exact X relay substitutions completed and the validated
-RFC 868 responder exited zero in each generation.
+RFC 868 responder exited zero in each generation. Generation 3 used the same
+artifact and Guix identities below. It ran the existing harness from the
+prepared private Guix environment because the host's default PATH lacked Guix.
 
 Generation 1 selected Zmacs, tried host modifier chords in scratch buffers,
 entered the CP font command and aborted, then queued guest Meta-X to enter
@@ -961,6 +1029,7 @@ order, setup attempts, and linked XTEST outcomes.
 | Python harness at execution | `bd6540604ef65d745c229ac6dbee36a336316c1f9a76dc42f96c99774a75e21c` |
 | Guix manifest | `3adae999bbe420182f22adc2499fcc82449a46eaf580a362de9c0e718fa6b37d` |
 | Generation 2 dictionary `data/basic.dict.~6~`, 831,310 bytes | `fe05593806585365f8e8a7fff46fb216ac935747d3f602b8718286ea43a33fdf` |
+| Generation 3 synthetic `zspell.dict`, 2,610 bytes | `43fdf51e4065628b571307e70fedcc106b98c8bb2d739df9219ba99cc72162a5` |
 
 Guix channel `230aa373f315f247852ee07dff34146e9b480aec` supplied Python
 3.11.14, Xorg server 21.1.21, and Bubblewrap 0.11.0.
@@ -1000,19 +1069,57 @@ is pending.
 **TODO: screenshot pending rights review.** This probe keeps all formatting,
 spelling, and font-prompt captures private. Publication would require a
 capture-specific review of the licensed interface and incidental Listener
-content. A correction-menu screenshot also needs a run that makes the menu
-itself visible.
+content. The generation 3 popup and substitution captures also remain private
+pending image-specific review.
+
+#### Generation 3 spelling evidence
+
+The harness reached `running` at 20:54:09 UTC and recorded final stop at
+20:58:42 UTC. The private NFSv2 peer exposed the read-only release and the
+writable `/work` export on the sandbox network. The generated dictionary
+contains two packed words and two tables, one each for lengths 3 and 4.
+Both tables have modulus 301, 321 slots and one live entry. The probe used
+a single title-cased unknown word for pointer replacement, then three
+occurrences for the accept-scope checks. The repeat scans used left clicks
+at (715, 698) for `Accept once` and (715, 714) for `Accept`. Control-A
+dismissed the final scan. The complete action ledger also retains the
+intervening minibuffer recovery attempts.
+
+| Generation 3 record | SHA-256 |
+| --- | --- |
+| Final run record `generation-0003.json` | `9d7cce56ded19b24f6418d4e1823efd4c9adf0e52e78c9da2dcd3de6159e37eb` |
+| Ordered action ledger, 67 linked intent/outcome pairs | `bc696b4aa8068ccb3ac06869d4450b42666ef380367a687cc64878ef5f73d35b` |
+| Validated RFC 868 evidence | `3b0c848bacc33d6679cdd5ddb6d39bdf3959fd93579ea83ac42faa1adf1fa905` |
+| Successful responder completion | `b238f8a7892d3401a0fdfa264759c80c5ab11f932924c2b08532d18bd896d52e` |
+
+The VLM prompted on termination. The harness sent `yes`, observed
+confirmation accepted and cleanup begin, and forced termination after the
+confirmed stall. The final flags were `forced_stop: true`,
+`state_may_be_incomplete: true`, and `orderly_vlm_host_shutdown: false`.
+The launcher returned 137 and Xvfb returned 0. The launcher, supervisor,
+VLM and Xvfb were all down. Base and private world hashes were unchanged.
+The harness invoked no Save World and made no host process checkpoint.
+Guest save and checkpoint status are unknown.
+
+The raw 1200 × 900 captures are from the main client above. `0038` shows
+the marked word and actual chooser, and `0040` shows the result after
+selecting `Zeld`. `0054` through `0057` show the repeat-scan transitions.
+The action record count includes intents and their linked outcomes.
+
+| Capture label | Action records | PNG SHA-256 | Decoded pixel SHA-256 |
+| --- | ---: | --- | --- |
+| `0037-spell-dictionary-loaded` | 16 | `a61db537d747154d27a3ef2a4bf6276ae306bbe787523d622bdb329d0065c4bc` | `f6d651d1f55a32a8469bfead9e0fe2ec0bbcca6b5d008d8f4c08e49f614aa6dd` |
+| `0038-spell-popup-attempt` | 32 | `19758a470d5ee3183e5ce90ed209fa8591436d27445bacff5a9828cf8dbf9b40` | `baff7224c1e61b85b7fe51072f929184e44ca6389b4e1c26f3d9af086f76efb8` |
+| `0040-spell-popup-replaced` | 36 | `e475565c03227d7888cb1fce64a3281c77c5d9fff1a3d045a4dd29d78e2748a3` | `e9eb66c3294bd1b584929bf4de64ca5568cc1d0b1b3e05ed14dfdedea82861f3` |
+| `0054-spell-rescan-positioned` | 114 | `9306415b10008f04c5abc6df156e3e24bd333581c6bd5d063c32166b20076908` | `cf6962c9e301dd88e6710388282759f462c4184359d84699bbd6991b29e7fc92` |
+| `0055-spell-rescan-second` | 116 | `15bdb6881ee4ee91b8296d777f6ebff5d2d47ff5970a602bc0fd9487b68680b1` | `24f3b1970a2c9ecc3e46b694022bb74f8763cb46d1c01b4f4d3c9ddff53dde70` |
+| `0056-spell-rescan-complete` | 118 | `e838b4991b4189aac4944aa8ea890309ed7468c3dda4ac91814a22f431aeae99` | `7ba6005d36af6f15d261217e51b4411766f362369ecdfe0cbd56ca56b159f993` |
+| `0057-spell-rescan-reset` | 132 | `1d0b17ce5f318b814aa3d1afd9bef6e3250b775de9217e16a4f7c8e5fa46190b` | `fd09c9130e94958e539565f6540853215eee6c4210bac46f2d9d3b3c136c845e` |
 
 ### Remaining runtime work
 
-- **TODO:** load the optional local System 303 Ispell in a disposable Zmacs
-  buffer and verify the suggestion menu, including the source-visible digit
-  edge, without modifying a dictionary.
 - **TODO:** test Genera `Format Region` with explicit zero, a device choice,
   and a Sage-mode buffer. The default screen path on plain text is verified above.
-- **TODO:** verify the Genera spelling popup's visible choices and a pointer
-  substitution with an available dictionary. The unknown-word and Control-O
-  transitions are verified above.
 - **TODO:** exercise the System 303 indentation region against a synthetic
   multiline string on a cursor-position-aware stream.
 
