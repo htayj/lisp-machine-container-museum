@@ -3,7 +3,7 @@ type: Historical Article
 title: Formatting, spelling, and text production utilities
 description: A release-bounded guide to FORMAT, FQUERY, grinders, dribbling, spelling, Bolio, Sage, fonts, and editor-side text production on the MIT and Symbolics Lisp machines.
 tags: [lisp-machine, mit-cadr, lm-3, genera, format, spelling, bolio, sage, fonts]
-timestamp: 2026-12-06T08:26:49-05:00
+timestamp: 2026-12-06T15:06:00-05:00
 ---
 
 # Formatting, spelling, and text production utilities
@@ -32,7 +32,7 @@ commented out. A System 303-0 probe found the case-conversion and indentation ha
 | --- | --- | --- |
 | MIT CADR | Public System 46 source at Git revision `8e978d7d1704096a63edd4386a3b8326a2e584af` | Source definitions and contemporary manual source. |
 | LM-3 | Maintained System 303 source at Fossil check-in `4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91`, tag `system-303`; System 303-0 load band | Current files at that check-in, retained historical file versions, public manual source, and one fresh isolated listener probe. A maintained restoration is not silently treated as an untouched 1980s release. |
-| Symbolics Genera | Genera 8.5 purchased archive, `og2/sys.sct`, plus locally extracted Help | Licensed source and Help were inspected locally. Only hashes, paths, counts, and original analysis are published. No licensed source or recovered Help is tracked. |
+| Symbolics Genera | Genera 8.5 purchased archive, `og2/sys.sct`, plus locally extracted Help and the stock `Genera-8-5.vlod` | Licensed source and Help establish the inventories. [Two stock Genera boots](#runtime-observations-in-stock-genera-85) establish the exercised formatting, spelling, and font-entry behavior. |
 
 “Complete” below has an explicit grain. For `FORMAT`, it means the directives
 registered by the selected core implementation file, plus named directives
@@ -369,12 +369,10 @@ kind and character style; an explicitly typed uppercase letter is respected.
 The correction menu's complete semantic controls are:
 
 - `Prompt` or Control-P: type an arbitrary replacement;
-- `Accept`: when a temporary command dictionary exists, accept the word for the
-  rest of that command; otherwise it behaves as accept once;
-- `Accept Once` or Control-O: permit only the present occurrence;
+- `Accept`: accept the word for the rest of the command when a temporary
+  dictionary exists. Otherwise accept only the current occurrence;
+- `Accept once` when displayed, or Control-O: permit only the present occurrence;
 - Control-A: choose the context-appropriate accept behavior;
-- `Accept Command`: the explicit menu label used when a temporary dictionary
-  exists;
 - one item per writable menu dictionary: accept and add the word there;
 - one item per suggested spelling: replace the word;
 - Abort: cancel.
@@ -743,15 +741,142 @@ and Python 3.11.14. Shutdown was clean: `usim` and Xvfb both exited zero,
 `forced_stop` is false, `state_may_be_incomplete` is false, and no session
 process remained.
 
+## Runtime observations in stock Genera 8.5
+
+The stock world displayed a formatted Zmacs region, reached the spelling
+correction interaction, and opened the Lisp Listener's `Show Font` argument
+reader. The spelling popup itself remained unverified. The formatting probe used a
+disposable Text-mode buffer and the plain-text case from conformance test P1.
+The selected line was `The museum records ink @@ noon.@*A second line records paper.`,
+between the unselected lines `Outside before.` and `Outside after.` The
+default-device `Format Region` output showed a single at-sign after `ink`
+and placed `A second line records paper.` on a new line. Both outside lines
+were absent from the output. Dismissing the output returned to the editor
+with the source line and both outside lines still visible.
+
+The tested editor command arrived through the stock Zmacs extended-command
+reader. The Xvfb host Meta chords tried during setup did not reach that
+reader. From the Lisp Listener, the probe queued the Genera Meta-X character
+with `(send zwei::*zmacs-main-frame* :force-kbd-input (code-char 88 2))`,
+then returned to Zmacs and typed the command name. The capture establishes
+Zmacs's receipt and handling of the guest character. Physical Meta-key
+translation, numeric device selection, heading suppression, and Sage-mode
+rejection remain separate tests.
+
+The first boot exercised the default spelling command without a file service
+and recorded no correction result. On a second stock boot, the existing private
+application-media fixture supplied the shipped `BASIC.DICT` through its
+read-only release export. From the Listener, the probe read that file explicitly
+with `zwei::read-spell-dictionary` and the menu-membership argument `nil`.
+The call returned `T`. In Zmacs, the probe queued Meta-$ through the same
+editor input path using `(code-char 36 2)`. With point at the end of
+`speling`, the editor marked the word and reported it as unknown and possibly
+misspelled. Control-O returned to editing with `speling` unchanged and the
+mark cleared. The default placement and diagnostic `:mouse` and `:right`
+placements yielded no visible popup in the captured client. The X window tree
+at the last placement showed no separate popup client. The keyboard outcome
+establishes the accept-once interaction. Candidate labels, mouse selection,
+and substitution remain unverified. The probe issued no dictionary save or
+dictionary-add action.
+
+In the Dynamic Lisp Listener, typing `Show Font` followed by a space reached
+the CP prompt `(font name)`. The second boot repeated this and entered
+`CPTFONT` in the argument field, then cleared the pending command before
+submission. This verifies entry through the Listener command table. Font
+resolution, rendering, and the Zmacs alias remain source evidence. Neither
+probe produced a glyph sheet.
+
+### Stock Genera run provenance
+
+Session `text-utilities-stock-20261206` used the exclusive harness VLM slot
+for two fresh generations on 2026-12-06. Generation 1 ran 19:59:04–20:03:03 UTC
+without a file service. Generation 2 ran 20:03:16–20:05:46 UTC with the
+existing read-only release export and an empty writable NFSv2 work export
+in the private network. Both used Bubblewrap user, mount, network, PID, IPC
+and hostname isolation with no default or external route. Neither configured
+a site. Xvfb was 1440 × 1100 × 24 with MIT-SHM disabled and verified absent.
+The main client was `Genera on DIS-LOCAL-HOST`, XID 4194310, at (72, 55),
+1200 × 900. Both exact X relay substitutions completed and the validated
+RFC 868 responder exited zero in each generation.
+
+Generation 1 selected Zmacs, tried host modifier chords in scratch buffers,
+entered the CP font command and aborted, then queued guest Meta-X to enter
+Text Mode. It entered the three fixture lines, moved point to the middle
+line, marked its start with Control-Space and moved to its end. Queuing
+guest Meta-X again opened the command reader for `Format Region`. Space
+dismissed the display. A separate spelling scratch buffer contained `teh`.
+Generation 2 logged in without an init file, read the existing dictionary from
+the private release export, then tried `teh` and `speling` with guest Meta-$.
+Control-O dismissed the `speling` interaction. The probe then repeated it
+with the two diagnostic placements, returned to the Listener, and cleared
+the unsubmitted font command. The generation action ledgers retain the exact
+order, setup attempts, and linked XTEST outcomes.
+
+| Shared artifact | SHA-256 |
+| --- | --- |
+| Purchased `opengenera2.tar.bz2`, 206,213,430 bytes | `89fb3e76b91d612834f565834dea950b603acf8f9dbacacdd0b1c3c284a2d36e` |
+| `Genera-8-5.vlod`, 54,804,480 bytes, base and private at start and stop | `a8ee5e86cc7e322f7385af3e0cd579d7650d4dcfc3ce328acbf8b25515dd0672` |
+| VLM at execution | `9f5e18d5770f973879716182b6856ef5a8ee9d3b2bb907476ea0cf35986aa4c7` |
+| Debugger | `2db918cfe8f35f52c7ff4b7695b0ecd3bb85e41a3327ea5a94874edf05edb54a` |
+| X compatibility preload | `acd71dbcb948f05b7fd2730b2b4706c08f16f46d792bd9aa6aa64370e855e4b1` |
+| `ifconfig` preload | `f45f45461622975996ab41138f64bb84a4b17c51fba0dbb649208914898c26b7` |
+| VLM configuration | `5ce6509f5adf2cf2d054d34eb4ba777ce462285b8cd9b01bc071bf819139e086` |
+| RFC 868 responder | `cc3a2274149c5593b52e6608d732d4048518c766134df5e0f018746ad5cf98bb` |
+| Python harness at execution | `bd6540604ef65d745c229ac6dbee36a336316c1f9a76dc42f96c99774a75e21c` |
+| Guix manifest | `3adae999bbe420182f22adc2499fcc82449a46eaf580a362de9c0e718fa6b37d` |
+| Generation 2 dictionary `data/basic.dict.~6~`, 831,310 bytes | `fe05593806585365f8e8a7fff46fb216ac935747d3f602b8718286ea43a33fdf` |
+
+Guix channel `230aa373f315f247852ee07dff34146e9b480aec` supplied Python
+3.11.14, Xorg server 21.1.21, and Bubblewrap 0.11.0.
+
+| Evidence | Generation 1 SHA-256 | Generation 2 SHA-256 |
+| --- | --- | --- |
+| Final generation record | `2228ca872b63c5d63f8ca92c8ca06a0179b7d87e4fb6853e13ba6e937fccaa89` | `436c71ff7344fc59bfb27d752b81fc0c51bd68da522731f81916f160e3470f63` |
+| Ordered actions, respectively 63 and 34 intent/outcome pairs | `07a679645bee6dcd5e34c9c360984e0325cb4e3199ad3960e206365141221608` | `63e80b144dfacccb1acc9153846f6a211bb4d18b78ca8ff1b8250ed3a0e8293e` |
+| Validated RFC 868 evidence | `8d11ddec9fca86751f4768a3e2b0342c7b795c533a8bea40055db92231364a13` | `a63b7a18ea1b844b46e474b0444b1c5ea176ae377d0c62da7ff5acc62cb729a5` |
+
+Both stops observed the shutdown prompt, sent `yes`, recorded acceptance,
+and saw cleanup begin. The confirmed stall required bounded forced
+termination both times. Each ended `forced-stopped`, with launcher status
+137, Xvfb exit 0, and `state_may_be_incomplete` true. The launcher,
+supervisor, VLM, and Xvfb were down at the final check and the exclusive slot
+was available. Base and private world hashes were unchanged. The harness
+invoked no Save World and created no host process checkpoint. Guest save and
+checkpoint status are unknown.
+[Genera computer-use harness](genera/genera-computer-use-harness.md)
+
+The raw PNGs and sidecars remain private with the session. Publication review
+is pending.
+
+| Generation and capture label | PNG SHA-256 | Decoded pixel SHA-256 |
+| --- | --- | --- |
+| 1, `0012-cp-show-font` | `3f94729be6681e56f203179bdc72dca385f98e38127f041ccc4858f5d7ebf0c5` | `39dd2ef23c5da90de82f8d18207f4fe576fa989ead20c249d1065ad0fa1a95f1` |
+| 1, `0017-plain-region` | `d5e0c93cb5fb6cbf40f6b0f7c837700da5e2c2e7c82d734efbae12a7748be92e` | `4975659ffffe3f61072be361ac8572f82b9a746fa77414ee12aee89c4314b807` |
+| 1, `0018-plain-format` | `18d64529f7d048d4dbbbcf3b237a9dab51f1fb3c6b671ee1b5441bf25e1016b4` | `de33db80e9a556963a5e2c42fa2c571f1aa194b114ee8bc54bfd2340539803b0` |
+| 1, `0019-unchanged-source` | `e0ae549917ef355646f2d02c1460485c137c4c22dbe089e35e1b5c939177b6ae` | `dbd95e069bd2ae5be0155852b12905382164c9819e618ca04382950c71e9fbf0` |
+| 2, `0026-basic-dictionary` | `186314dfa86a21b53784321cc5b7f90791122b1c63aa67a872a1a6619007b7b9` | `9d0b0c4ada08225c748217cda02ed8ad455f677cd4d0c4c9b6ecacdf6c1cb143` |
+| 2, `0028-spelling-speling` | `a80cf1997d655bc9589d1c931db8decf133133c22549e66272e1507ed231a20f` | `507f84e1246378b1fabcc8392ce897ee2c98f6f16fc562e2f4fb326fa5a475a7` |
+| 2, `0030-spelling-accept-once` | `8e15d463853c1e2eec8434293b41da8ac67b4a709407d15ddb2a08dd9b6f0bc8` | `a8b695accdecca0658ec914ec96af1b0323f00aff2c04943828832b834ac1d8a` |
+| 2, `0031-spelling-at-mouse` | `2492119a510310780da823f832d051f398f47207d9e47b1ed046a558627e1466` | `f9e6e028912d5a60a64e4e98108dfa6df9a2dc9e71955fe28df367a3294d663b` |
+| 2, `0033-spelling-right` | `7eae78f4a3bad1509834953aad8b0caf4d700a87830eb525106ac84fa3f06d60` | `9ebf975e736270abcadfd950b5a03a43735aa37c8cd211d47a1033f4ab4b651f` |
+| 2, `0034-font-name-unsubmitted` | `4d39235d92dc0fd1a12713575e4ff785eee08fb38c7451f635ab5004b8dc0d36` | `5292c140fb3e358f5a6fad3d1bf4f1ce31c75f2e271555038b71951d79d13d27` |
+
+**TODO: screenshot pending rights review.** This probe keeps all formatting,
+spelling, and font-prompt captures private. Publication would require a
+capture-specific review of the licensed interface and incidental Listener
+content. A correction-menu screenshot also needs a run that makes the menu
+itself visible.
+
 ### Remaining runtime work
 
 - **TODO:** load the optional local System 303 Ispell in a disposable Zmacs
   buffer and verify the suggestion menu, including the source-visible digit
   edge, without modifying a dictionary.
-- **TODO:** in an isolated Genera session, format synthetic unlicensed text and
-  capture only the minimal `Format Region` result and spelling-correction menu.
-- **TODO:** enter `Show Font` or Font Editor using a system font without
-  reproducing a font sheet, and verify the visible labels described here.
+- **TODO:** test Genera `Format Region` with explicit zero, a device choice,
+  and a Sage-mode buffer. The default screen path on plain text is verified above.
+- **TODO:** verify the Genera spelling popup's visible choices and a pointer
+  substitution with an available dictionary. The unknown-word and Control-O
+  transitions are verified above.
 - **TODO:** exercise the System 303 indentation region against a synthetic
   multiline string on a cursor-position-aware stream.
 
