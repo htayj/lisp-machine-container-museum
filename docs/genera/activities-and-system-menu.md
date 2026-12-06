@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: Activities, Select keys, and the System Menu in Symbolics Genera
 description: Code-, help-, manual-, and runtime-grounded study of Genera 8.5 activity registration, selection, window reuse, System Menu operations, layouts, and split-screen behavior.
 tags: [genera, activities, select-keys, system-menu, windows, runtime]
-timestamp: 2026-12-06T07:46:20-05:00
+timestamp: 2026-12-06T09:27:13-05:00
 ---
 
 # Activities, Select keys, and the System Menu in Symbolics Genera
@@ -443,9 +443,10 @@ Run-record SHA-256:
   the documented registration interfaces.
 - The current runtime session opened the System Menu and used three Select gestures;
   it did not execute every potentially destructive or service-dependent menu item.
-- Named-layout save and restore, screen editing, and Split Screen's odd-window
-  automatic layout should be exercised in a future isolated session. Until then,
-  their descriptions remain source- and manual-grounded rather than runtime claims.
+- Edit Screen opened the fifteen-item operation menu, and Exit returned to the
+  Listener. Changing a window’s geometry, saving and restoring a named layout,
+  and applying Split Screen’s automatic layout to an odd number of windows
+  still need runtime observations. [Screen Editor run](../screen-editor-and-frame-up.md#genera-85-screen-editor)
 - The isolated world was deliberately not configured as a Symbolics site. Menu
   presence does not establish working mail, namespace, hardcopy, distribution, or
   network services.
