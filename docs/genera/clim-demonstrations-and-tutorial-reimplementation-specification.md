@@ -3,7 +3,7 @@ type: Reimplementation Specification
 title: CLIM demonstrations and tutorial reimplementation specification
 description: A behavioral contract for the optional Genera CLIM Demo 72 frames, separately loaded test suite, and release-2 tutorial stages, including dispatch, frame state, file effects, and runtime comparisons.
 tags: [genera, clim, demonstrations, tutorial, reimplementation, specification]
-timestamp: 2026-12-06T09:40:22-05:00
+timestamp: 2026-12-06T10:56:18-05:00
 ---
 
 # CLIM demonstrations and tutorial reimplementation specification
@@ -31,6 +31,7 @@ The compatibility target is the application-level state, command routing, persis
 | Source | Licensed `sys.sct/clim/rel-2/` Demo, Tutorial and Test trees. The dossier's per-file byte counts, SHA-256 values and revisions identify the normative source inventory. Particularly discriminating definitions include Demo `start-demo`, `com-load-data`, `drop-a-marble`, Tutorial `which-way-to-move` and Test `define-test`. [Source manifests](../clim-demonstrations-and-tutorial.md#artifact-identities) |
 | Compiled | Twenty shipped Demo VBin modules total 617,368 bytes. The separate Test VBin is 269,118 bytes, SHA-256 `902d99205d76dca16d2110a2fbab83c9f378b05e1939a1a178781487aea49ba7`. The inspected Tutorial directory contains sources only. A module's presence establishes distribution. [Compiled census](../clim-demonstrations-and-tutorial.md#demo-source-manifest) |
 | Runtime | Base session `d28-d29-ui-clim-20260718` g3 and private-media session `roadmap-clim-apps` g1–4 and g8 distinguish absence, loaded code, launched frames and exercised commands. Session `d59-tutorial-four-20261206` adds independent cold boots of puzzle stages 1–4. The Xvfb records identify input history, isolation and artifact chain. [Base probe](../clim-demonstrations-and-tutorial.md#runtime-record-and-screenshot-decision) · [Increment and media configuration](application-enablement-roadmap.md) |
+| Host execution of source | SBCL 2.6.8 executed the numerical definitions from each licensed LSQ revision separately. A synthetic frame also exercised the original fit method with controlled menu returns. The [fit results](#least-squares-coefficients-and-failure-state) cover arithmetic and slot mutation. Display, input dispatch and Genera condition handling still require the CLIM increment. |
 | Manual | Symbolics Release 2.0, “Using the CLIM Demos” and the puzzle, least-squares and Tic-Tac-Toe tutorials establish the intended progression and interactions. Source controls Genera feature conditionals and side effects. No independent contemporary paper is used as a behavioral oracle. [CLIM Release 2.0 manual](https://bitsavers.org/pdf/symbolics/software/genera_8/Common_Lisp_Interface_Manager__CLIM__Release_2.0.pdf) |
 
 ## Frame architecture and launch lifecycle
@@ -204,6 +205,63 @@ Stage one uses an Edit gesture and a Set Axis Ranges dialog. Stage two has edita
 
 **Test Suite.** Register the six visual test groups (27 graphics, 6 redisplay, 5 output recording, 16 formatted output, 4 presentations and 11 menus/dialogs). Add a Benchmarks group and Exit. On selecting a test, replace the caption, clear the display pane, and run the named body against that pane. A test that accepts input can remain in its own loop. A presented form in command context can be selected for evaluation. Use a harmless literal in that fixture. The separate Benchmarks group has 39 individual leaves plus three management commands. Individual invocation requests ordinary timing. Batch invocation calls the benchmark functions in registration order in careful mode, gathering name/time pairs. With a destination, write descriptive comment lines followed by the printed list. Generate Report consumes labeled inputs and formats a comparison. Numerical timings depend on the environment.
 
+### Least-squares coefficients and failure state
+
+Both LSQ stages store coefficients in **descending powers**, with the constant
+last. The mapper supplies the dependent coordinate first. It visits every real
+point when building the normal equations and again when computing the displayed
+“Correlation”. Axis limits govern drawing. A real point outside those limits
+still contributes to the fit. Stage two keeps its incomplete table rows in a
+separate list.
+
+For the supplied polynomial bases, which all include a constant, the displayed
+statistic is the sum of squared fitted deviations from the observed mean divided
+by the sum of squared observed deviations from that mean. A descending line
+can therefore report +1. The code computes the ratio from accumulated sums
+without clamping it to 1. Constant dependent coordinates give a zero denominator
+even when the coefficient solve has succeeded.
+
+**Host execution, 2026-12-06.** In a fresh SBCL 2.6.8 process for each stage,
+read the four numerical definitions from `solve-lower-tri` through
+`general-linear-regression`, removing the embedded editor style escapes.
+Supply the points in the listed order and a 25-element coefficient vector with
+a fill pointer, as allocated by the frame. Both source revisions gave the
+following results. The numbers shown are rounded except for the explicitly
+reported single-float overshoot. [Source identities](../clim-demonstrations-and-tutorial.md#artifact-identities)
+
+| Fit and input points (X, Y) | Coefficients | Reported correlation |
+| --- | --- | --- |
+| Linear, (0,1), (1,3), (2,5) | 2, 1 | ≈ 1 |
+| Linear, (0,5), (1,3), (2,1) | −2, 5 | ≈ 1 |
+| Linear, (0,1), (1,2), (2,2) | 1/2, 7/6 | ≈ 0.75 |
+| Same three points, X as a function of Y | 3/2, −3/2 | ≈ 0.75 |
+| Quadratic, (−1,6), (0,3), (1,4), (2,9) | 2, −1, 3 | 1.0000007 |
+| Cubic, (−2,−17), (−1,0), (0,3), (1,4), (2,15) | 2, −1, 0, 3 | ≈ 1 |
+
+**Command ordering and failures.** A second host probe retained the original
+curve classes, registrations, fit methods and printers. A synthetic frame
+provided the six slots read by the fit command. A stand-in chooser returned a
+selected object or NIL, and a notification hook recorded calls. On a fresh load
+stage one passes Linear, Quadratic, Cubic to the chooser. Stage two passes
+Cubic, Quadratic, Linear. Both stages increment the data tick before asking.
+The selected curve is installed before either the count check or arithmetic.
+
+| Action after a successful linear fit | State in both source stages on SBCL |
+| --- | --- |
+| Chooser returns NIL | Current curve becomes NIL. The coefficient vector and correlation retain their values. No notification. |
+| Choose Cubic for three real points | The count check issues one notification and clears the curve. The previous numbers remain. |
+| Fit Linear to (0,3), (1,3), (2,3) | The reused vector holds (0,3) when the correlation division signals a floating-point invalid operation. Linear remains selected and the correlation slot still holds its previous value. Calling the numerical routine with correlation disabled returns just that vector after one traversal. |
+| Fit Linear to (0,1), (0,2), (0,3) | Point count passes. The first Cholesky pivot is zero. The host signals a floating-point invalid operation before the correlation traversal. The reused vector still contains the accumulated right-hand side (0,6). Linear remains selected and the old correlation survives. |
+
+For a preserved-world comparison, record the chooser order, coefficient vector
+and its fill pointer, correlation, current curve and data tick before and after
+each action. Compare numerical values with a tolerance such as 0.00001 on
+these fixtures. Capture the equation for a successful fit and the condition
+and offered restarts for each arithmetic failure. Genera’s precise float
+behavior and any subsequent redisplay remain open. The attempted fresh CLIM
+launch on 2026-12-06 stopped before guest startup because the Guix daemon socket
+was unavailable.
+
 ## Failure, abort and recovery
 
 | Operation | Boundary, partial effects and restart |
@@ -246,4 +304,4 @@ Record release and world hash, loaded system/stage, frame and pane, logical inpu
 
 TODO-RUNTIME-FRAMES covers Bitmap Editor cell cycling after changing the palette radio, Browser class/package graphs and snapshots, Color Chooser drag versus commit, Activity Demo peer selection, Flight Planner map/log and cost editing, Graphics Demos wait interruption, Graphics Editor's background launch condition, Ico halt and palette release, Peek refresh/options, and Custom Output Records hit selection. Each has source and a comparison fixture above. No verified D59 frame capture is available here for those states. For Address Book capture an actual field edit, for CAD select an output and inspect its expression, for Listener enter a synthetic nested restart, and for Plot compare bar/pie and save/load. Thinkadot has one observed endpoint, with exhaustive transitions still pending.
 
-TODO-RUNTIME-TUTORIAL still covers command-dispatch and output-record traces for the first four puzzle stages, legal versus diagonal hover in stage 5, LSQ numerical results, point filtering and tabular edits in each applicable layout, Tic-Tac-Toe edited starts, and the separately loaded test workbench. Runtime Help, error restarts, redraw order on abnormal exits, and precise timing remain open. These obligations apply to the named December increment and loaded modules. The earlier negative base-world result has no bearing on their attainability there.
+TODO-RUNTIME-TUTORIAL still covers command-dispatch and output-record traces for the first four puzzle stages, legal versus diagonal hover in stage 5, LSQ numerical results and arithmetic conditions on Genera, point filtering and tabular edits in each applicable layout, Tic-Tac-Toe edited starts, and the separately loaded test workbench. Runtime Help, error restarts, redraw order on abnormal exits, and precise timing remain open. These obligations apply to the named December increment and loaded modules. The earlier negative base-world result has no bearing on their attainability there.
