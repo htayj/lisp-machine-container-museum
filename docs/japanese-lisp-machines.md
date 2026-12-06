@@ -3,7 +3,7 @@ type: Historical Article
 title: Japanese Lisp machines, TAO and the surviving ELIS environment
 description: A guide to the Japanese hardware lineages, the ZEN and KANZEN editing environment, evidence for the Celis emulator, and offline runs of UtiLisp and Prolog/KR on an emulated mainframe.
 tags: [lisp-machine, japan, elis, tao, preservation]
-timestamp: 2026-12-06T14:43:21-05:00
+timestamp: 2026-12-06T14:49:44-05:00
 ---
 
 # Japanese Lisp machines, TAO and the surviving ELIS environment
@@ -20,6 +20,12 @@ timestamp: 2026-12-06T14:43:21-05:00
 | RIKEN FLATS, 1984 | RIKEN pursued symbolic formula manipulation, including the possibility of running REDUCE with hashing-based HLisp. The machine paired a computational back end with a service processor for I/O and maintenance. | A distinct symbolic-mathematics lead. Recovering its software would support comparison with the museum's Macsyma work. [FLATS record](https://museum.ipsj.or.jp/en/computer/other/0005.html) |
 | Fujitsu FACOM α, announced 1984 | Fujitsu developed its research machine in 1982 and commercialized it in 1985. A steelworks blast-furnace diagnostic expert system is a documented application. | The Japanese account gives July 1984 for the announcement. The English page prints 1974 in that parenthesis. [Japanese account](https://museum.ipsj.or.jp/computer/other/0006.html) · [English account](https://museum.ipsj.or.jp/en/computer/other/0006.html) |
 | NEC LIME | JAL and NEC announced operational monthly flight-crew scheduling in February 1990, for a workforce of 2,200. LIME used 40-bit words with eight bits for type. | A named production application and customer. The account establishes deployment, while implementation media still need identification. [LIME record](https://museum.ipsj.or.jp/en/computer/other/0008.html) |
+
+## Kyoto NK3 ran a measured Lisp 1.5 interpreter
+
+The Kyoto team built NK3 to study workloads that included pattern matching and the control flow needed by natural-language analysis. A 16-word hardware stack held 32-bit words. Quadruple buffering let the machine transfer stack data to or from main memory independently of the CPU. Exchange and Initialize instructions supported coroutine environments sharing that single hardware stack. The paper identifies PLATON as an earlier natural-language analysis system that motivated these choices. It identifies the software actually timed on NK3 as a Lisp 1.5 interpreter written with the machine’s macroinstructions. [Nagao, Tsujii, Nakajima, Mitamura and Ito, IJCAI 1979](https://ijcai.org/proceedings/1979/136)
+
+The benchmark suite included sorting and a theorem prover. The authors estimated roughly half the performance of the M190 comparison system and several times that of the small-computer Lisp implementations they tested. They also reported two- to threefold changes in execution time while refining the instruction set. Those are historical measurements and estimates for their workloads. The paper gives an emulator project an instruction and buffering design to investigate. We have yet to identify the matching microprogram and interpreter image. [Architecture and evaluation, pp. 625–627](https://ijcai.org/proceedings/1979/0136.pdf)
 
 ## Why FLATS paired hashing hardware with a multiplier
 
