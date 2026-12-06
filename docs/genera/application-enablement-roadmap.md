@@ -3,7 +3,7 @@ type: Preservation Roadmap
 title: Roadmap for running Genera applications and site services
 description: Sequenced work and acceptance tests for private release media access, optional products, CLIM examples, site services, and XL1200 application recovery.
 tags: [genera, open-genera, preservation, applications, networking, xl1200]
-timestamp: 2026-12-06T07:30:00-05:00
+timestamp: 2026-12-06T07:30:15-05:00
 ---
 
 # Roadmap for running Genera applications and site services
@@ -77,7 +77,7 @@ Begin with two private endpoints and synthetic identities. Give the guest a writ
 | Workflow | What to configure | Evidence of completion |
 | --- | --- | --- |
 | Namespace administration | [Prepare MUSEUM and select EXHIBIT](namespace-administration-and-editor.md#running-the-private-museum-site). | Verified CURATOR and EXHIBIT lookup and a Project edit that survived a stock guest restart. Secondary replication remains open. |
-| Zmail delivery and retrieval | Configure a synthetic sender and recipient, a private SMTP endpoint, mailbox storage, and a compatible retrieval path. Introduce the optional Mailer when testing queued or store-and-forward delivery. | Send a uniquely tagged message from Zmail, observe SMTP acceptance, retrieve it in the recipient's Zmail, and reply. Record each stage so queueing, delivery, and retrieval failures can be distinguished. |
+| Zmail delivery and retrieval | Zmail can [read a Unix mailbox](zmail.md#reading-a-private-unix-mailbox) from private NFS. Configure a synthetic sender and recipient, a private SMTP endpoint, and delivery into a recipient inbox. Introduce the optional Mailer when testing queued or store-and-forward delivery. | Send a uniquely tagged message from Zmail, observe SMTP acceptance, retrieve it in the recipient's Zmail, and reply. Record each stage so queueing, delivery, and retrieval failures can be distinguished. |
 | Converse peer chat | Provide two signed-in test users and peers implementing a compatible message service. Publish the relevant service and address in the test namespace. | Send a tagged message, observe it in the second user's conversation, reply, and verify both histories. |
 | Terminal and CL-HTTP | Provide a private compatible login endpoint for Terminal. Load CL-HTTP from the release tree and serve a synthetic page to a private client. | Complete a login and remote command in Terminal. For CL-HTTP, request the page and compare the returned body. |
 | Printing and distribution | Configure the relevant Print/PostScript systems and a private spool destination. Give Distribute Systems and Restore Distribution disposable source and destination storage. | Recover a print job at the sink. Separately distribute a tiny researcher-authored system, restore it, and compare its files. |

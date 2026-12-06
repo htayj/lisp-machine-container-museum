@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: Zmail and mail composition in Symbolics Genera
 description: Source-, manual-, help-, and runtime-grounded study of Genera 8.5 Zmail, its reader, composition editors, storage formats, transport boundary, and background work.
 tags: [genera, zmail, mail, zwei, application, source-code, runtime]
-timestamp: 2026-07-19T18:44:32-04:00
+timestamp: 2026-12-06T07:30:15-05:00
 ---
 
 # Zmail and mail composition in Symbolics Genera
@@ -338,6 +338,33 @@ an export/import surface, not a round-tripping Zmail mailbox: writing separates
 messages, while reading an arbitrary Text input constructs one message from the
 whole input. Zmail cannot safely treat all mail files as interchangeable bags of
 RFC 822 text.
+
+### Reading a private Unix mailbox
+
+Stock Genera 8.5 displayed a saved Unix mailbox over the harness NFS service
+in `roadmap-apps` generation 26. To repeat, place this synthetic message in
+`application-media/work/museum-zmail.mbox` in a prepared session. Use Unix
+line endings and finish the body with a newline.
+
+```text
+From curator Sun Dec  6 12:00:00 2026
+Date: Sun, 6 Dec 2026 12:00:00 +0000
+From: curator@museum.example
+To: reader@museum.example
+Subject: Museum mailbox 42017
+
+Private mailbox readback 42017.
+```
+
+Start with `--application-media`, log in to DIS-EMB-HOST and evaluate
+`(zwei::zmail "DIS-EMB-HOST:/work/museum-zmail.mbox")` in the Listener.
+Zmail initially displayed an empty summary while its background reader ran.
+Capture `0116-step` shows one summary row, the matching headers and body,
+and a status line identifying the Unix mail format. Its PNG SHA-256 is
+`cf4809abb95c4a6aa330e4d9d1affaac38664fff4565ac5a87b9a6dcd1dd0347`.
+The capture remains private pending image review. This exercises file access
+and mail parsing. Delivery into an inbox, automatic retrieval and SMTP reply
+remain open.
 
 ## Sending, transport discovery, and the Mailer boundary
 
