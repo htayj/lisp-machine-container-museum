@@ -3,7 +3,7 @@ type: Museum Article
 title: SUPDUP, Telnet, and the Genera Terminal program
 description: Source-, help-, manual-, and runtime-grounded study of the MIT CADR network virtual terminals and their substantially redesigned Symbolics Genera descendant.
 tags: [lisp-machine, mit-cadr, lm-3, genera, supdup, telnet, terminal, networking]
-timestamp: 2026-07-19T21:25:12-04:00
+timestamp: 2026-12-06T13:01:00-05:00
 ---
 
 # SUPDUP, Telnet, and the Genera Terminal program
@@ -25,12 +25,11 @@ adding Dynamic Windows scrollback and marking, keyword-controlled connection set
 Command Processor commands, journal files, kill-ring transfer, and pluggable Glass
 TTY, Ambassador, Imlac, and VT100 simulation.
 
-No successful remote session is asserted. The preserved machines are deliberately
-network-isolated, and neither was pointed at an uncontrolled peer. Genera application
-entry and its disconnected state were verified directly. The CADR run verified the
-base band's missing S/T keys and reached only explicitly source-injected Supdup and
-Telnet shells, not a pristine loaded application. End-to-end negotiation and display
-behavior require deterministic peers inside the disposable network namespaces.
+Stock Genera 8.5 connected to a project-owned TCP peer in the VLM's private
+network namespace. Terminal displayed the peer's text, sent keystrokes and protocol
+controls, and retained numbered Telnet output across more than one screen. The
+CADR observation remains limited to the base band's missing S/T keys and the
+explicitly source-injected Supdup and Telnet shells.
 
 The implementation-ready contract is the
 [network terminal applications reimplementation specification](network-terminal-applications-reimplementation-specification.md),
@@ -406,8 +405,8 @@ effective surface is larger because the Terminal participates in the Dynamic Win
 | menu **Yank From Kill Ring** | Send the selected shared kill-ring entry |
 | menu **Save Marked Text** | Push marked text to the shared kill ring |
 | menu **Unmark** / conditional clear and extend actions | Update the selected marked region |
-| conditional **Hardcopy marked text** | Print the marked region when Hardcopy and a route are resident |
-| conditional **Pick up image from screen** | Image Substrate global handler; source-visible but exact world residency is unverified |
+| conditional **Hardcopy marked text** | The stock menu offered this action after a drag marked output. The probe left the printer idle. |
+| conditional **Pick up image from screen** | Image Substrate supplies this optional action in source. Stock Genera lacked its screen-image action symbol and pickup function. |
 | scroll bar | Navigate recorded input/output history when the active protocol/simulator permits it |
 
 The Terminal does not attach semantic application-object presentation types to remote
@@ -420,9 +419,10 @@ absent, but presentation-based control paths are not.
 The Release 7 manual describes protocol-dependent history depth: Telnet and CTERM can
 retain the full recording, while SUPDUP, 3600-LOGIN, and VT100 simulation expose only
 one screenful because remote cursor addressing and destructive operations make deeper
-scrollback misleading. The selected readable source and System 452.22 runtime have
-not yet confirmed those exact per-protocol limits; they remain the normative
-specification's `TODO-ORACLE-G-HISTORY-*`, not a source/runtime fact.
+scrollback misleading. The stock-world test recovered line 001 after 120 lines in Ambassador, and line 002
+in VT100 even after a screen erase and cursor home. SUPDUP and 3600 wrapped their
+numbered output within the viewport. The VT100 result qualifies the manual's
+one-screen description for this recording-enabled connection.
 
 ### Login protocols and filter composition
 
@@ -548,30 +548,40 @@ reproduced for criticism, scholarship, and historical documentation under 17 U.S
 section 107. No affiliation or endorsement is implied.*
 
 The live prompt contradicts the manual's nearby wording, and the rendered label is
-exactly `Terminal 1`. The pixels cannot reveal the hidden label tag or establish when
-source-profile label recomputation occurred; that relationship remains an oracle.
+exactly `Terminal 1`. In a separate probe, a freshly constructed window returned its name from
+`:LABEL` while its internal label tag already contained the disconnected suffix.
+Disconnecting an established session made that suffix visible.
 The capture contains no Help/manual prose, source, peer data, artwork, or private
 content. A later raw Network-Help capture remains ignored. Exact provenance is in the
 [curated Genera asset catalog](assets/genera-screenshots/index.md#d10-terminal-disconnected-state-session),
 under the same [D10 rights decision](screenshot-publication-rights-review.md#d10-network-terminal-captures-reviewed-2026-07-19).
 
-### What still requires deterministic isolated peers
+### Genera connected to a synthetic terminal peer
 
-The following remain explicit oracles:
+On December 6, 2026, the stock world connected from `10.0.0.2` to a scripted
+listener at `10.0.0.1:23` inside its disposable network namespace. The fixture
+had no account, shell or filesystem service. Entering `DIS-EMB-HOST :Login Protocol
+TELNET` selected Ambassador. The window displayed the fixture banner and the peer
+received the typed text and Return as ASCII followed by CR LF. Network-A sent a
+Telnet interrupt and data mark. Network-L sent the logout option and the peer saw
+the connection reset. Terminal then offered the host prompt again.
 
-- successful native Chaos SUPDUP and gateway Telnet connection establishment;
-- Telnet first-IAC and steady-state negotiation, binary and echo transitions;
-- SUPDUP terminal-variable exchange and every display/graphics effector;
-- interrupt, logout, More, literal escape, wallpaper and disconnect behavior while
-  connected;
-- protocol-specific history limits and simulator output;
-- send/receive file behavior using disposable project-owned data; and
-- exact source-to-compiled-world identity for both tested bands.
+Network-Help exposed ten single-key rows and six extended names. The live command
+tables contained all 63 accelerator cells and 16 command names in the binding
+companion. Network-F opened a file prompt despite its absence from Help. Marking a
+region added Hardcopy to the marking menu. The Control-Y Help row had a command
+object under the pointer, but an ordinary left click produced no argument prompt
+or wire data. These observations distinguish a recorded command presentation from
+a working shortcut.
 
-Each peer must live inside the throwaway namespace, expose no external route, real
-credentials, or uncontrolled login service, and record both byte directions. It must
-not pretend that a protocol test fixture is an historical ITS, TOPS-20, Unix, VMS, or
-Symbolics site.
+The peer also supplied raw SUPDUP, 3600, TELSUP, CHAT, TTY and LISPM-null inputs
+on separate connections using the explicit TELNET connection path. The login
+protocol selected how Terminal interpreted that stream. For example, the ordinary
+letter A typed in lower case produced a three-byte record under 3600 and one byte
+under LISPM-null. Network-A under LISPM-null reported a character type error and
+returned to the host prompt. The specification records the wire values, screen
+checkpoints, and remaining limits, including native service discovery and file
+transfer. [Connected-session oracles](network-terminal-applications-reimplementation-specification.md#stock-genera-connected-session)
 
 ## Preservation notes
 
@@ -604,4 +614,4 @@ recast the protocols as composable filters beneath one user-facing Terminal prog
   compatibility behavior.
 - [MIT CADR and LM-3 software catalog](mit-cadr/software-areas-and-applications.md) and [Genera 8.5 software catalog](genera/software-areas-and-applications.md), for registration and release reconciliation.
 
-Last verified: 2026-07-19.
+Genera connected-session evidence verified 2026-12-06. Earlier source and CADR verification dates are recorded above.

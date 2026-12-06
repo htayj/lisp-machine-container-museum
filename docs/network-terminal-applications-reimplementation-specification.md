@@ -3,7 +3,7 @@ type: Reimplementation Specification
 title: Network terminal applications reimplementation specification
 description: A release-bounded reconstruction contract for MIT CADR Supdup and Telnet and the Symbolics Genera Terminal activity, including complete effective input trees, connection state, protocol filters, simulators, failure order, runtime evidence, and conformance tests.
 tags: [lisp-machine, mit-cadr, lm-3, genera, supdup, telnet, terminal, network, dynamic-windows, reimplementation, specification]
-timestamp: 2026-07-19T21:25:12-04:00
+timestamp: 2026-12-06T13:01:00-05:00
 ---
 
 # Network terminal applications reimplementation specification
@@ -48,10 +48,9 @@ abort behavior, window relationships, and selected historical defects.
 This specification does **not** claim source, QFASL, ABI, world-image, memory-layout,
 packet-timing, font, or pixel compatibility. It does not claim that the maintained
 LM-3 tree is a pristine historical System 303 release, or that the licensed System
-452.1 source bodies reside unchanged in the Genera 8.5 world. The CADR runtime did
-not establish a network peer; the Genera runtime did not connect to one. Connected
-runtime interoperability, timing, and destructive display effects therefore remain
-named oracles unless a test below is satisfied by a deterministic isolated peer.
+452.1 source bodies reside unchanged in the Genera 8.5 world. The CADR runtime remains disconnected. The stock Genera observations below cover
+specific connected transitions, displays and wire exchanges with an isolated peer.
+Each observation applies to its stated login interpretation and connection path.
 
 Licensed Genera source, manuals, the VLOD, and raw captures remain evidence-only
 local inputs. This original-language contract and one capture-specific reviewed
@@ -73,6 +72,7 @@ named feature closure is selected.
 | `G452-SRC` | licensed selected source | Genera Terminal state, filters, commands, protocols, simulators, failure order, and source-visible defects | redistribution rights or definition identity with System 452.22 |
 | `G7-MAN` | licensed installed manual | contemporary user terminology, intended workflows, and documented limits | exhaustive commands, exact implementation order, or later-world behavior |
 | `G85-RUN` | isolated Genera harness | `Select T`, exact disconnected prompt/label/chrome, harness boundary, and shutdown result | connected behavior, source identity, site configuration, or peer interoperability |
+| `G85-PEER` | stock System 452.22 with a synthetic TCP peer | the [connected-session oracles](#stock-genera-connected-session) below | site interoperability, complete protocol coverage or source identity |
 | `RFC` | RFC Editor primary standards | protocol vocabulary and standards cross-checks | proof that either Lisp-machine implementation conforms |
 | `INTERP` | stated reconstruction interpretation | a portable representation justified by named evidence | a historical implementation fact |
 | `TODO-ORACLE-*` | named unresolved oracle | the exact experiment still required | permission to guess, normalize, or promote source behavior to runtime fact |
@@ -94,7 +94,7 @@ oracle. An implementation MUST NOT resolve it by unlabelled preference.
 | `NT-C303-303-0-RUN` | observed base-band registration plus source-injected disconnected shell appearance | exact recorded System `303-0` band, private source bridge and harness | successful connection; unmodified source-to-band equivalence; System 46 runtime |
 | `NT-G4521-U445-SRC` | outgoing Terminal application, commands, filters, protocols, simulators, output records, wallpaper, and file transfer | TV, Dynamic Windows, Command Processor, network-service, process and filesystem adapters | incoming Remote Terminal server commands; CLIM; System 452.22 identity |
 | `NT-G-MAN-R7-I440` | documented Release 7 user workflow as an optional compatibility overlay | explicit manual-profile selector | authority over contradictory source/runtime details |
-| `NT-G85-S45222-RUN` | observed initial Terminal state and `Select T` route | exact recorded Genera 8.5/System 452.22 world and harness | connected state; configured Symbolics site; exact readable-source identity |
+| `NT-G85-S45222-RUN` | initial Terminal state, `Select T` route and the named synthetic-peer observations | exact recorded Genera 8.5/System 452.22 world and harness | unexercised connected states; configured Symbolics site; exact readable-source identity |
 
 `NT-C303-303-0-RUN` and `NT-G85-S45222-RUN` are witness profiles. They MAY accompany
 a source profile in a comparison report, but their claim sets MUST remain separate.
@@ -490,8 +490,8 @@ The reader-commented mouse-position translator in the Genera source is inactive.
 Help is curated and not exhaustive. Network-F is live but omitted. The seven
 single-key Help rows that are presentations and the six long command-name
 presentations MUST be tested as pointer paths; the Control-Y presentation lacks the
-accelerator-supplied string argument and remains `TODO-ORACLE-G-HELP-CY` for the
-System 452.22 world.
+accelerator-supplied string argument. In the observed accelerated reader and
+colon reader the visible row offered no left-click action. See the pointer probe below.
 
 ### Exhaustive enumeration requirement
 
@@ -555,7 +555,7 @@ does not visibly call label recomputation. Separately, the live
 `NT-G85-S45222-RUN` initial frame displayed `Terminal 1`. A strict source profile MUST
 preserve the initialized field, and a runtime-witness profile MUST preserve the
 visible label, but the screenshot cannot reveal hidden state or establish when
-recomputation occurred. That relationship is `TODO-ORACLE-G-INITIAL-LABEL`.
+recomputation occurred. The fresh-instance slot and label readbacks below resolve the initial-state question.
 
 Function-bury and the Bury Window command preserve connection state. The command may
 wait indefinitely for deexposure followed by reexposure. Kill terminates the two
@@ -846,8 +846,7 @@ and malformed bucky quoting require byte tests.
   codes at or above 128 become Escape plus low seven bits.
 - CHAT consumes and beeps for every list event, so interrupt/logout list signals are
   unavailable through that filter.
-- LISPM-null passes full Lisp characters to a character stream; exact list-event
-  failure remains `TODO-ORACLE-G-LISPM-LIST`.
+- LISPM-null passes full Lisp characters to a character stream; the interrupt list event caused a character type error and disconnection on the stock TCP path. Other list events require separate probes.
 
 ### 3600 output and SUPDUP-OUTPUT
 
@@ -901,7 +900,7 @@ An implementation MUST test the dead keypad state and MUST NOT infer commented o
 unread behavior.
 
 The Genera companion gives the exact supported CSI/ESC inventory and Ambassador
-deltas. Connected System 452.22 timing and pixels remain runtime oracles.
+deltas. The stock connected-session comparison below tests sampled glyphs and numbered text. Exact timing and full-renderer compatibility remain open.
 
 ## Failure, abort, and recovery semantics
 
@@ -995,9 +994,7 @@ rightsholders; reproduced for criticism, scholarship, and historical documentati
 under 17 U.S.C. section 107. No affiliation or endorsement is implied.*
 
 The live prompt is `Connect: (the name of a host)`, not the manual article's wording,
-and the rendered label is `Terminal 1`. The image cannot reveal the source-profile's
-hidden label tag or prove when label recomputation occurred; that relationship remains
-`TODO-ORACLE-G-INITIAL-LABEL`. The image contains no Help prose, source, peer data,
+and the rendered label is `Terminal 1`. The later fresh-instance probe below independently compares the label and its internal tag. The image contains no Help prose, source, peer data,
 manual, artwork or private content. It does not establish completion choices,
 connection, negotiation, commands, scrollback depth, simulator behavior, or
 source-to-world identity.
@@ -1069,6 +1066,155 @@ required bounded termination: `forced_stop=true`,
 harness invoked no Save World and created no process checkpoint; save/checkpoint
 state remains unknown except for those negative harness facts.
 
+### Stock Genera connected session
+
+`G85-PEER` used the unmodified stock VLOD in session
+`terminal-synthetic-20261206`, generation 1. The Python fixture accepted the guest at `10.0.0.2` on
+`10.0.0.1:23` inside the VLM network namespace. A separate listener on the
+same interface at port 95 recorded no connections. The namespace had only the two link routes, no default route and no
+guest-visible filesystem service. As in the harness media setup, the fixture
+set the TAP MAC to
+`40:00:00:00:00:00` and installed the same permanent neighbor address for
+`10.0.0.2`. An initial TCP open timed out before this setup took effect.
+Resume retried with a new source port and reached the fixture. No remote
+credentials or real host login were involved.
+
+**Bindings and Help.** In the Listener, walk `CP::MAP-OVER-COMMAND-TABLE-INHERITANCE`
+from `"Telnet"`. Read the character and function pairs from each table, then look
+up each character from the leaf with `CP::LOOKUP-ACCELERATED-COMMAND`. Capture
+0077 recorded 63 distinct cells and zero function mismatches. Captures 0040–0041
+record the 11 local cells, 37 Standard Arguments, three Colon Full Command and
+12 Unshifted Arguments cells, plus the 16 local long names specified in the
+binding companion. This tests effective dispatch identity. Network-Help (F2 F12)
+displayed the ten single-key rows and six extended command names and reprompted.
+Network-F opened the file reader. Network-0-M disabled More as confirmed in
+Network-X. The options sheet exposed all four registered simulators.
+
+At the Control-Y Help description (142,137 in a 1200 × 900 client), the pointer
+legend offered the right menu. Left-clicking the description left the command
+reader in place and the peer received no data. Right-clicking the same description
+on TELSUP identified the object as the zero-argument `(COM-SEND-STRING)`. Its
+menu exposed generic operations only. The colon reader also left the click
+without effect. Typing Send String with an explicit argument in the latter
+reader sent the supplied string. These are context-specific pointer and keyboard
+results. No argument-count error was observed.
+
+**Conditional actions.** Control-Right in a blank area with no marked output
+offered region marking. After a Control-Left drag across synthetic text, the menu
+also offered Hardcopy, pushing the selection to the kill ring, unmarking and
+yanking. No print operation was invoked. Neither menu offered image pickup.
+The IMAGES package existed, `FIND-SYMBOL` for `SCREEN-IMAGE` returned NIL, and
+`GET-SCREEN-IMAGE-WITH-MOUSE` had no function binding. This closes stock residency
+of the named source action. It leaves the separately loadable module's rectangle
+selection and default-image assignment outside the stock profile.
+
+**Protocols.** Filtering the live protocol registry by service LOGIN yielded
+LISPM-NULL-TELNET, CHAT, TTY-LOGIN, 3600-LOGIN, TELSUP, SUPDUP and TELNET, in
+that order. Simulator display names in registry order were VT100, Ambassador,
+Imlac and Glass TTY. The stock host provided a TELNET access path. Specifying
+SUPDUP alone failed at service resolution before the listener on port 95 saw a
+connection. For each non-Telnet interpretation below, specify its Login Protocol
+and select TELNET as Connection Protocol. All wire values in the table are hex.
+
+| Login interpretation and stimulus | Compiled-world observation |
+| --- | --- |
+| TELNET, default Ambassador, banner plus typed `museum42` and Return | Banner displayed, peer received `6d 75 73 65 75 6d 34 32 0d 0a`. Network-A sent `ff f4 ff f2`. |
+| TELNET, first WILL ECHO then DO SGA | Peer sent `ff fb 01 ff fd 03`. Concatenated replies were `ff fd 01 ff fd 03 ff fd 01 ff fb 03`. |
+| TELNET, Network-L | Peer received `ff fd 12` before connection reset. The host reader offered its previous host and the label showed the disconnected suffix. |
+| SUPDUP over the explicit TCP path | Peer received 42 setup bytes followed by the location record. CR, a synthetic greeting, octal 210 and printable bytes produced guest output. After 120 wrap-newline records the cursor report request returned `1c 10 04 00`. Network-D reset the socket. |
+| 3600-LOGIN | Geometry and location records began `01 92 3a` and `02 07`. Lowercase A sent `03 00 61`, and Network-L sent `00` before reset. |
+| TELSUP | Synthetic text displayed with Imlac selected. Lowercase A sent `61`. Extended Send String transmitted exactly the supplied ASCII bytes. |
+| CHAT | Lowercase A sent `61`. Network-A kept the connection open with no interrupt bytes before the subsequent Network-D. |
+| TTY-LOGIN | Lowercase A sent `61`. Network-A reached `:SEND-BREAK` on the TCP binary stream, which lacked that operation. Terminal returned to disconnected state. Physical serial Break needs a serial adapter. |
+| LISPM-NULL-TELNET | Lowercase A sent `61`. Network-A supplied `(:INTERRUPT)` where CHAR-LDB required a character. Terminal reported the error, reset the connection and returned to Connect. |
+
+**Scrollback and rendering.** Enable output recording and disable More. Send
+numbered lines 001 through 120. For Telnet use CR LF. For SUPDUP and 3600 use
+their wrap-newline bytes (octal 207 and 201 respectively). Compare the tail with
+a middle click near the top of the left scrollbar.
+
+| Display path | Observed extent |
+| --- | --- |
+| Telnet with Ambassador | The tail began at 063. Middle click at (9,25) recovered 001–059. |
+| Telnet with VT100 selected at connect | Middle click at (9,16) recovered 002 near the top. After CSI 2J, CSI H and a new marker, the marker appeared and the same gesture still recovered 002. The Release 7 manual's one-screen description does not hold for this sequence. |
+| SUPDUP | The wrapped display started at 117, continued through 120, and showed 063 below the wrap. A top-margin jump still showed that overwritten arrangement. |
+| 3600-LOGIN | The wrapped display started at 119, 120 and later 063. The same scrollbar test did not retrieve 001. |
+
+On VT100, place identical six-character text at column one of rows one and two
+using SGR 0 and SGR 5 respectively. The live screen's character-attribute slot
+returned `:BLINK`. At three checkpoints both 48 × 14 glyph regions (x=20,
+y=4 and 18) had identical eight-bit gray samples, SHA-256
+`823085df501d03680f57e80bf60871ae925289976ae41ad802e032f3d2cb58fb`.
+All three samples showed the text. An unrestricted timing
+claim would require continuous observation and a specified period.
+
+**Instance lifecycle.** Before selecting a newly constructed NVT window, the
+name and `:LABEL` both read `Terminal 3` and the internal label tag already
+contained `-- Not connected`. This explains how the July bare-label capture
+can coexist with the source initializer. After a real connection ended, the
+suffix appeared. Killing a separate connected Terminal from the Listener removed
+it from the main screen's inferiors and reset the peer socket. The retained TCP
+stream did not implement `:CLOSED-P`, so that query supplies no internal close
+state. The test covers externally visible closure on this path.
+
+**Reproduction and evidence.** Generation 1 ran on December 6, 2026 in the private
+Guix environment, using the media audit wrapper with the offline outer-namespace
+and private daemon-socket settings. The normal harness started the stock world
+without application media. Bubblewrap isolated the filesystem, user, process,
+network, IPC and hostname namespaces. Xvfb reported MIT-SHM absent, both required
+X substitutions succeeded, and the RFC 868 responder exited 0. The main client
+was `Genera on DIS-LOCAL-HOST`, XID 4194310, 1200 × 900 at (72,55).
+Guix channel `230aa373f315f247852ee07dff34146e9b480aec`, Python 3.11.14,
+manifest SHA-256 `3adae999bbe420182f22adc2499fcc82449a46eaf580a362de9c0e718fa6b37d`.
+
+| Private input or record | SHA-256 |
+| --- | --- |
+| Archive | `89fb3e76b91d612834f565834dea950b603acf8f9dbacacdd0b1c3c284a2d36e` |
+| Base and private-start VLOD (54,804,480 bytes) | `a8ee5e86cc7e322f7385af3e0cd579d7650d4dcfc3ce328acbf8b25515dd0672` |
+| Debugger | `2db918cfe8f35f52c7ff4b7695b0ecd3bb85e41a3327ea5a94874edf05edb54a` |
+| VLM | `9f5e18d5770f973879716182b6856ef5a8ee9d3b2bb907476ea0cf35986aa4c7` |
+| Network preload | `f45f45461622975996ab41138f64bb84a4b17c51fba0dbb649208914898c26b7` |
+| X preload | `acd71dbcb948f05b7fd2730b2b4706c08f16f46d792bd9aa6aa64370e855e4b1` |
+| Time responder | `cc3a2274149c5593b52e6608d732d4048518c766134df5e0f018746ad5cf98bb` |
+| VLM configuration | `5ce6509f5adf2cf2d054d34eb4ba777ce462285b8cd9b01bc071bf819139e086` |
+| Final generation record | `954b09a0d485d1981146ed2231266042829b4be4b2ac184cf03a6c807b702947` |
+| Final action log | `6bddd3b2d13b2b1c2132d8e038b92a79f5ad2163feafc3c7715862498cb7b538` |
+| Telnet peer log | `19f97d8c7196323198c7b107e852261a65ba9824ff5ceaf9b964d7bb8f5d7b15` |
+| Subsequent peer log | `a584f1f03a9f80e0974ce7a328c964cba12335444598764f65a36d55b3b9b772` |
+
+The private fixture and ordered input batches are in the ignored
+`terminal-probe-driver` directory beside the named session. The 121 XTEST
+intents and 121 linked successful delivery outcomes identify what was sent to
+the guest. Guest results come from the screen captures and peer traces. The
+following private witnesses identify representative states by PNG and decoded
+pixel digest. All 78 raw captures and sidecars remain private. The published
+disconnected image retains its separate July rights review.
+
+| Capture | PNG SHA-256 | Pixel SHA-256 |
+| --- | --- | --- |
+| `0005-retry` | `f63e9a4e5f6c80aa0cbe03f63af2c8563b721eec09c96c0c668da6829d0083d9` | `90360e43c759dc06d7f875e26cc0f77f74eacddec67938e36857d3304c48d1f2` |
+| `0006-connected-help` | `4af4754f73fb0c20bfe1825bede5fecb59bc9926253d39b41a3053f1ab8feb28` | `08729b5fd65c217d00ef7f0a8d157e2bcf721c8eec60cc26b5f326fe491ead2b` |
+| `0014-history-top` | `c8f4dd2d84bebd0cb43bb686f3371ef7d5b935663a88def7c5762be67605f3db` | `f90b9868515bd0be2f68eb62a099159e74e67373aa308e7bfc13adbed62f47a7` |
+| `0018-image-functions` | `9250283c8c699069bfd43335a3e974e3e31027412d1c2c6a35d7129e0c77702f` | `12d49ae5f63aa6c162b09a5413d2006e04852633342fafde1bea778fe3ee714c` |
+| `0035-supdup-top` | `e2aded6ba0b6efb1ed766251b12f0b5018bb91d3bbea08be91efa8fee0df6f4c` | `818f4cdd72e4078910115abfe038f7d5b8b5853b0007af1ae08dd41c1eee14c9` |
+| `0037-null-list` | `c14c78dcb56a0509b644009343daeb8dd12fd0f817a94d26f94175e2943f5e65` | `c691df3c7f159851599bbb4eb5fbcb3089c0bf22af113e4e22341b0a5fe981b0` |
+| `0041-command-list` | `96afc76b7bb49b9c9a63b341bcc3873b8da3279c5ab7754629f26e565afd517b` | `e6e02ba50ab5abf18676488b61a842a4c258dca985381936a461a2d163bcd483` |
+| `0052-vt-independent-clear-first` | `2e412085b5c68c70de37f0289b1bb3f12fd5ac7c1c2dd162c89bfa627401bf1c` | `d6ca30a235ec7187f2665f5f65da3bf386c3c7c4ddcef20281378f591865f166` |
+| `0058-kill-state` | `ba6286dc6de639e8ee58a611d8bf9b9928c585bb41af35a67f8255d9cdc8f4cc` | `1eeaa24d9e3d3d75531ae7fc883d898f86c8d2e1e470ae7557f3cd1d99039521` |
+| `0061-3600-first` | `ddb6083354feb82f5d9d603126b5333254ee33efba73991f69b6b51c6537fedc` | `95ed84ae9d87776414caaabb77d2938122d22cb37cdbf336a7a41c939501fec1` |
+| `0064-cy-operations` | `2c6cf705b7b83df1a66871216de1922d4f8afa2a589d42db5409533be762bddb` | `6fefb20f1f37d620c3d9c32fb3125a2eb6cb79d43937a198062237b026a4ebed` |
+| `0068-marked-menu` | `b564a9a3ee7b564b5d761ca1dc4cc6d137b8e7ddc05de42352c95e1d17258b4f` | `cc85196350ab58fc83325fc32c8f4d03945705b278f5b2ce39dd256a5b86f2f9` |
+| `0075-tty-interrupt` | `1536ba15c9aa244785a5d0a06a876689a4f65e94acac930fcc433a0104d8367e` | `599b1444c4069e8fae196f086485793d860766ecd7dd02a80605e2be49caa6f3` |
+| `0076-initial-slots` | `bd9338065333b681bd60645ca19795a6d9814d998d7ac3727b1b6a1ac7ae62f9` | `a139d9e8b5f2a266848311f2b9903b4bd69032e27957d9543f7f91ea83d9b4ab` |
+| `0077-binding-lookup` | `261a74051834f6df9326949924e695dca98992fa0a3c89da0fc3edb9691ec606` | `4a366eff773401f7440a852265b9866e17bc6837c67f8a4b3cba63ad34d5dd7e` |
+
+The harness observed the shutdown prompt, sent confirmation and saw cleanup
+progress. Its 15-second stop budget expired before confirmation acceptance was
+recorded. The supervisor fallback marked the generation forced, possibly
+incomplete, and non-orderly. The confirmed-stall flag was false. The private world
+remained byte-identical to the base. The harness created no host checkpoint.
+In-guest Save World and guest checkpoint status remain unknown.
+
 ### Visual compatibility rules
 
 `VISUAL-L1` requires semantic regions and relative relationships, not exact pixels:
@@ -1099,7 +1245,7 @@ host X position and compare semantic bounding relationships with recorded tolera
 | CADR recording | alternate flavor only, not default Supdup |
 | `telnet-code` / `telnet-front-hack` | compatibility experiments, not third applications; LM-character server work belongs to `telnet-code` |
 | Genera prompt | runtime `Connect: (the name of a host)` |
-| Genera initial label | source initializes a disconnected tag; runtime renders `Terminal 1`; their relationship is `TODO-ORACLE-G-INITIAL-LABEL` |
+| Genera initial label | source initializes a disconnected tag; runtime renders `Terminal 1`; fresh-instance inspection confirms separate tag and displayed label |
 | Meta-Scroll | source intercepts backward local scroll despite manual limitation |
 | Meta-W | source pushes/unmarks marked strings; manual “wipes” wording is misleading |
 | Record Output | live source keyword omitted from manual keyword table |
@@ -1177,7 +1323,7 @@ dossiers/specifications.
 - `NT-G-BIND-05`: exhaust all 96 raw pointer cells, winning handlers, optional
   Hardcopy/Image handlers, application marked-text behavior and unbound fallthrough.
 - `NT-G-BIND-06`: execute Help command presentations and command-name presentations,
-  including `TODO-ORACLE-G-HELP-CY`.
+  including the stock Control-Y context test below.
 
 ### Lifecycle and state tests
 
@@ -1230,7 +1376,7 @@ dossiers/specifications.
 - `NT-G-3600-01`: input triples, logout, initial exchange and all eight output opcodes.
 - `NT-G-TTY-01`: ordinary, high-bit, Break, unsupported list event and flush order.
 - `NT-G-CHAT-01`: ordinary and every list-event beep/consume path.
-- `NT-G-LISPM-01`: character-stream behavior and `TODO-ORACLE-G-LISPM-LIST`.
+- `NT-G-LISPM-01`: character-stream behavior and interrupt-list failure, including connection cleanup.
 - `NT-G-GLASS-01`: all controls and CR lookahead cases.
 - `NT-G-IMLAC-01`: binary/CR paths, literal escape operand 1, valid operands 2
   through octal 201, lower/upper unchecked bounds, and force-before-index-error order.
@@ -1313,18 +1459,23 @@ untested. `L4` may not claim a connected closure while any corresponding
   private System `303-0` band and maintained source.
 - `TODO-ORACLE-G-SOURCE-WORLD`: definition-by-definition relationship between
   selected System 452.1 source and System 452.22 world.
-- `TODO-ORACLE-G-REGISTRIES`: exact live login-protocol, simulator, presentation and
-  optional pointer-handler residency.
-- `TODO-ORACLE-G-HELP-CY`: pointer activation of the argument-less Control-Y Help
-  command presentation.
-- `TODO-ORACLE-G-KILL-CLEANUP`: inherited stream cleanup after killing Terminal.
-- `TODO-ORACLE-G-LISPM-LIST`: list-event behavior on the character-stream protocol.
-- `TODO-ORACLE-G-HISTORY-*`: connected scrollback depth and destructive-output
-  behavior for each protocol/simulator combination.
-- `TODO-ORACLE-G-PEER-*`: all connected System 452.22 negotiation, transfer,
-  wallpaper, interrupt, logout, simulator and failure behavior.
-- `TODO-ORACLE-G-BLINK`: runtime rendering/timing of selected blink state.
-- `TODO-ORACLE-G-IMAGE-HANDLER`: Image Substrate handler residency in the exact world.
+- **Registries and Help.** The stock run enumerated every login protocol, simulator,
+  local command name and effective accelerator. Exercising every handler, inherited
+  pointer combination and numeric argument remains a separate conformance test.
+  The Control-Y Help presentation did not activate in either tested reader. A
+  modified context that makes that command eligible would need its own oracle.
+- **Lifecycle.** Killing the observed connected TCP window removed it and reset the
+  connection. `TODO-ORACLE-G-KILL-CLEANUP` still applies to a kill during pending
+  transfer, wallpaper output or a partially constructed connection.
+- **History and blink (`TODO-ORACLE-G-HISTORY-*`, `TODO-ORACLE-G-BLINK`).** The line probes establish lower bounds or viewport wrap
+  for their exact input. Capacity at exhaustion, history with recording disabled,
+  CTERM on a separately supplied adapter, and long-period blink timing are open.
+- **Protocols and files (`TODO-ORACLE-G-PEER-*`).** The peer exercised ordinary byte-stream paths. It lacked
+  serial Break, PUP marks, a file export, an XMODEM counterpart and a native
+  SUPDUP service entry. File selection reached a pathname prompt. Journal bytes,
+  successful send/receive, native transport behavior and the remaining negotiation
+  and display matrix require those respective fixtures. Image pickup requires a
+  profile loading the optional action and its implementation.
 
 No claim is made that an Internet host is reachable, that the preserved world is a
 configured Symbolics site, that any real credential works, that remote login is safe
@@ -1362,4 +1513,4 @@ Help, world data, font, or peer transcript is redistributed.
   [Genera computer-use harness](genera/genera-computer-use-harness.md), and
   [screenshot publication rights review](screenshot-publication-rights-review.md).
 
-Last verified: 2026-07-19.
+Genera connected-session evidence verified 2026-12-06. Earlier source and CADR verification dates are recorded above.

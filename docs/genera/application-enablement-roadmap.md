@@ -3,7 +3,7 @@ type: Preservation Roadmap
 title: Roadmap for running Genera applications and site services
 description: Sequenced work and acceptance tests for private release media access, optional products, CLIM examples, site services, and XL1200 application recovery.
 tags: [genera, open-genera, preservation, applications, networking, xl1200]
-timestamp: 2026-12-06T11:12:00-05:00
+timestamp: 2026-12-06T13:04:33-05:00
 ---
 
 # Roadmap for running Genera applications and site services
@@ -83,7 +83,7 @@ Begin with two private endpoints and synthetic identities. Give the guest a writ
 | Namespace administration | [Prepare MUSEUM and select EXHIBIT](namespace-administration-and-editor.md#running-the-private-museum-site). | Verified CURATOR and EXHIBIT lookup and a Project edit that survived a stock guest restart. Secondary replication remains open. |
 | Zmail delivery and retrieval | Use the [private SMTP peer and NFS mailboxes](zmail.md#private-smtp-delivery-and-reply). Introduce the optional Mailer when testing queued or store-and-forward delivery. | Verified direct delivery from LISP-MACHINE, explicit mailbox retrieval by CURATOR after restart, and delivery of a threaded reply to the sender. Automatic inbox collection and queued delivery remain open. |
 | Converse peer chat | Configure the private MUSEUM hosts, synthetic users and TCP CONVERSE mapping, then start the tracked fixture. | QSend, the incoming answer and QReply shared one identifier. The peer recorded delivery and the guest displayed three entries. [Private exchange](../converse-direct-messages-and-notifications.md#a-private-conversation-and-reply-on-stock-85) |
-| Terminal and CL-HTTP | Provide a private compatible login endpoint for Terminal. CL-HTTP 67.91 served a synthetic page to a private client twice. | Complete a login and remote command in Terminal. Both HTTP bodies matched. Repeat durable logging and compare HEAD with GET. [Private service run](../cl-http-and-contributed-web-systems.md#serving-a-text-file-to-a-private-http-client) |
+| Terminal and CL-HTTP | Stock Terminal reached a synthetic private TCP peer and exchanged data under Telnet. CL-HTTP 67.91 served a synthetic page to a private client twice. | An authenticated login and remote command need an endpoint implementing those functions. [Terminal negotiation and history](../network-terminal-applications-reimplementation-specification.md#stock-genera-connected-session) Both HTTP bodies matched. Repeat durable logging and compare HEAD with GET. [Private service run](../cl-http-and-contributed-web-systems.md#serving-a-text-file-to-a-private-http-client) |
 | Printing and distribution | Configure the relevant Print/PostScript systems and a private spool destination. Give Distribute Systems and Restore Distribution disposable source and destination storage. | Recover a print job at the sink. Separately distribute a tiny researcher-authored system, restore it, and compare its files. |
 
 The existing cluster gateway could later support a Chaosnet interoperability experiment. These local tests depend on actual application endpoints, user records, and storage. A route to the gateway supplies none of those by itself. [Namespace Editor](namespace-administration-and-editor.md) · [Zmail transports](zmail.md) · [Converse peer evidence](../converse-direct-messages-and-notifications.md) · [Network services](../network-services-and-site-utilities.md) · [Hardcopy](../hardcopy-press-printing-and-plot-output.md)

@@ -3,7 +3,7 @@ type: Guided Tour
 title: Symbolics Genera application atlas
 description: Beginner-facing, D01-D60-complete tour map for opening, safely trying, or understanding the availability boundary of every Genera 8.5 software area.
 tags: [genera, tour, manual, applications, catalog]
-timestamp: 2026-12-06T11:15:00-05:00
+timestamp: 2026-12-06T13:04:33-05:00
 ---
 
 # Symbolics Genera application atlas
@@ -62,7 +62,7 @@ Genera session. They do not claim real-time timing or omitted pointer motion.
 | D07 Document Examiner/Help | Search structured installed documentation and ask contextual Help. | `Select D`; identify Current Candidates, Bookmarks, Commands, and the menu; then ask Zmacs Help. [Dossier](../../help-self-documentation-and-document-examiner.md) | Initial DEX frame reviewed; do not reproduce licensed Help prose. |
 | D08 Zmail | Read collections, inspect messages, compose, filter, and send mail. | `Select M`; study the empty reader panes, then open a blank Text Mail composition buffer. [Dossier](../../genera/zmail.md) | The stock session opens both frames. With private SMTP and a Unix mailbox, Zmail sent to CURATOR, reopened the delivered mail after restart, and sent a threaded reply. |
 | D09 Converse/Notifications | Hold direct conversations and review retained notifications. | `Select C` for an empty form; `Select N` for the synthetic notification record. [Dossier](../../converse-direct-messages-and-notifications.md) | Private TCP peer verified the three-message exchange and shared reply identifier. |
-| D10 Terminal | Connect to remote hosts with Telnet/NVT and terminal simulators. | `Select T`; inspect the `Connect:` prompt and abort. [Dossier](../../network-terminal-applications.md) | Disconnected state verified; no route or connected negotiation. |
+| D10 Terminal | Connect to remote hosts with Telnet/NVT and terminal simulators. | `Select T`; inspect the `Connect:` prompt and abort. [Dossier](../../network-terminal-applications.md) | Stock Terminal connected to a private peer. Ambassador and VT100 retained earlier numbered lines. The peer recorded Telnet negotiation and input. |
 | D11 Inspectors | Browse Lisp objects and diagnose presentation types/handlers. | `Select I` on a short list; then follow the Presentation Inspector's integer example. [Dossiers](../../genera/inspector-and-peek.md) | Synthetic objects verified; Presentation Inspector is a distinct diagnostic client. |
 | D12 Debuggers | Navigate conditions, frames, restarts, and graphical stack displays. | Signal the documented synthetic condition; compare ordinary Debugger and Display Debugger. [Dossier](../../genera/debugger-and-display-debugger.md) | Reviewed safe probe; never casually proceed from an unfamiliar real condition. |
 | D13 Trace/Stepper | Trace calls, step execution, install breakpoints, and find callers. | Trace a researcher-owned function and remove the trace afterward. [Dossier](../../trace-stepper-breakpoints-and-call-analysis.md) | Basic trace/call analysis verified; disruptive breakpoint paths deferred. |
