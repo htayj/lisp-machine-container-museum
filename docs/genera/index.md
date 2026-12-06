@@ -5,6 +5,7 @@ as its Virtual Lisp Machine implementation hosted on Unix.
 
 ## Articles
 
+- [Lisp-machine preservation web](../lisp-machine-preservation-web.md#leads-for-the-genera-collection) identifies Express Windows source, an 8.3 CLIM patch record, and the contemporary Plexi brochure.
 - [CADR and Genera interface style guide](../cadr-and-genera-interface-style-guide.md)
   provides a source- and runtime-grounded Genera visual profile, contrasts it with
   CADR without averaging the systems, and links the public Genera 8.5 font

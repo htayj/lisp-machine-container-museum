@@ -17,6 +17,7 @@ machine-readable metadata layer while retaining ordinary Markdown as the source.
 
 ## Collections
 
+- [Lisp-machine preservation web](lisp-machine-preservation-web.md) traces links from Hamburg to software distributions, original developers, manuals and related workstation collections.
 - [Guided tour](tour/index.md) - Linear beginner stories for learning the UI
   language while moving through CADR and Genera applications, with reviewed runtime
   views, many short interaction animations, and separate exhaustive atlases.

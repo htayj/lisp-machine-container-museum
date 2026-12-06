@@ -3,7 +3,7 @@ type: Preservation Note
 title: Genera application availability in the museum
 description: What runs in the museum's Open Genera 8.5 world, which products have loadable media, what the separate XL1200 disk adds, and which implementations remain unidentified.
 tags: [genera, open-genera, applications, preservation, xl1200]
-timestamp: 2026-12-06T09:01:01-05:00
+timestamp: 2026-12-06T09:20:42-05:00
 ---
 
 # Genera application availability in the museum
@@ -141,10 +141,14 @@ The University of Hamburg's Symbolics Lisp Machine Museum lists twelve entries i
 | [WIP](https://www.chai.uni-hamburg.de/~moeller/symbolics-info/wip.html) | DFKI's *Wissensbasierte Informationspräsentation* (knowledge-based information presentation) project. | Historical project identified. The release, machine configuration, and implementation media remain open. |
 | [CL-HTTP](https://www.chai.uni-hamburg.de/~moeller/symbolics-info/symbolics-images/cl-http.gif) | Common Lisp web software illustrated by a historical screen. | The 8.5 media contain system definitions, source, and patches. The fresh stock world lacked a loaded CL-HTTP system. [CL-HTTP dossier](../cl-http-and-contributed-web-systems.md) |
 | [S-Products](https://www.chai.uni-hamburg.de/~moeller/symbolics-info/s-products.html) | Symbolics graphics and animation family. Hamburg names S-Paintamation, S-Paint, S-Geometry, S-Dynamics, S-Render, S-Convert, S-Record, S-Utilities and S-Composer. | Partial XL1200 evidence. The 8.1.1 animation world reported PaintAmation 8.10, S-Record 68.7, S-Compositor 12.0 and S-Convert 9.9. S-Record reached its options-file error. Hamburg's spelling *S-Composer* remains an unresolved identification. [World and startup evidence](preservation-media-cross-check.md#booting-the-animation-chain-and-starting-s-record) |
-| [Plexi](https://www.chai.uni-hamburg.de/~moeller/symbolics-info/plexi/plexi.GIF) | Neural-network simulation system, illustrated by a historical screen. | No implementation identified in the audited holdings. |
+| [Plexi](https://www.chai.uni-hamburg.de/~moeller/symbolics-info/plexi/plexi.GIF) | Neural-network simulation system. The 1989 brochure shows its Network Editor and lists 3600-series, MacIvory and XL400 systems. | Product literature and a historical screen are identified. Implementation media remain open. [Brochure and inspection record](../lisp-machine-preservation-web.md#leads-for-the-genera-collection) |
 | [SiteController](https://www.chai.uni-hamburg.de/~moeller/symbolics-info/AITR-1408.pdf) | Philip Greenspun's *Site Controller*, documented in MIT AI Technical Report 1408. The author describes building a Common Lisp system on a Symbolics machine to model terrain and plan earthworks. | Primary technical report only. Look for the author's system files or a preserved installation. Genera Namespace site administration is a separate facility. |
 
 **Scope of the media check.** For the five new leads, a case-insensitive search of the 5,575 paths in `var_lib_symbolics.manifest` (SHA-256 `f33aa90042a4c0adedc3690dafcc0ea3533f1769e6df207d68754698883c53b3`) and the contents of the 1,989 `*.lisp*` and `*.system*` files in the extracted 8.5 `sys.sct` tree found no matching names. The search allowed a separator in ImagCalc and Site Controller and used whole words for Leonardo, NAOS and WIP. Differently named modules and the contents of unexamined XL1200 guest files remain open. No new guest run was needed for this catalog comparison.
+
+## Third-party software located through other collections
+
+CMU preserves both the original and Goodwill distributions of **Express Windows**. The latter includes an SCT system registration and an archived Symbolics compilation transcript. It is a candidate for an 8.5 compatibility test. CMU also catalogs **SNePS 2.1** as a possible Symbolics Common Lisp port, with tests documented on other Lisps. Neither package has a museum guest run. [Archive identities and evidence](../lisp-machine-preservation-web.md#leads-for-the-genera-collection) · [SNePS platform record](https://www.cs.cmu.edu/afs/cs.cmu.edu/project/ai-repository/ai/areas/kr/systems/sneps/0.html)
 
 ## Which implementations are still missing?
 

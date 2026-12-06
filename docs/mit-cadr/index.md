@@ -5,6 +5,7 @@ the public LM-3 software and the `usim` emulator.
 
 ## Articles
 
+- [CADR and neighboring preservation collections](../lisp-machine-preservation-web.md#cadr-and-neighboring-workstation-collections) locates intermediate source partitions and related TI, LMI, Xerox and ELIS research collections.
 - [CADR and Genera interface style guide](../cadr-and-genera-interface-style-guide.md)
   provides a source- and runtime-grounded CADR visual profile, contrasts it with
   Genera without averaging the systems, and links the public System 46 font
