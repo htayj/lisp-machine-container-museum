@@ -3,7 +3,7 @@ type: Preservation Note
 title: Genera application availability in the museum
 description: What runs in the museum's Open Genera 8.5 world, which products have loadable media, what the separate XL1200 disk adds, and which implementations remain unidentified.
 tags: [genera, open-genera, applications, preservation, xl1200]
-timestamp: 2026-12-06T07:58:21-05:00
+timestamp: 2026-12-06T09:01:01-05:00
 ---
 
 # Genera application availability in the museum
@@ -124,6 +124,27 @@ and recovered a new Statice bank account after restarting the emulator.
 [Disk identities and extraction](preservation-media-cross-check.md#the-xl1200-disk)
 · [Maintainer's product inventory](https://github.com/jakesjews/Symbolics-XL1200_MiSTer/blob/582b2993999f21af16b0eb14fa3104032c4f10ac/docs/applications.md)
 · [Maintainer's application tests](https://github.com/jakesjews/Symbolics-XL1200_MiSTer/blob/582b2993999f21af16b0eb14fa3104032c4f10ac/docs/app-testing.md)
+
+## Hamburg application exhibition
+
+The University of Hamburg's Symbolics Lisp Machine Museum lists twelve entries in its *Application Software Exhibition*. Seven already had entries in this museum. Five add preservation leads: ImagCalc, Leonardo, NAOS, WIP, and SiteController. The exhibition includes university and industrial research systems as well as commercial products. Checked December 6, 2026. [Hamburg exhibition](https://www.chai.uni-hamburg.de/~moeller/symbolics-info/)
+
+| Hamburg entry | What the exhibit identifies | Evidence in this museum |
+| --- | --- | --- |
+| [Macsyma](https://www.chai.uni-hamburg.de/~moeller/symbolics-info/literature/9501-NKNS-survey-jsc.ps) | Symbolic mathematics. | Stock 8.5 loaded 421.45 and reached the machine-password prompt. An algebra result remains unverified. [Macsyma dossier](../macsyma-421-symbolic-mathematics-environment.md) |
+| [Scope](https://www.chai.uni-hamburg.de/~moeller/symbolics-info/scope.html) | Symbolic and numeric image processing. | No product implementation identified. The two similarly named 8.5 Help files describe Lisp variable scope. [Media cross-check](preservation-media-cross-check.md#coverage-of-the-historical-application-list) |
+| [ImagCalc](https://www.chai.uni-hamburg.de/~moeller/symbolics-info/imagcalc.html) | Lynn H. Quam's SRI image-analysis environment. Its 1988 guides and illustrated interface cover multiresolution display, image operators and perspective views. | Historical documentation only. Search for an identifiable SRI distribution or an installed system definition. Hamburg lists CME, 3DIUS and RADIUS as related projects. |
+| [Leonardo](https://www.chai.uni-hamburg.de/~moeller/symbolics-info/leonardo/leonardo.html) | An exhibit of Lisp-machine computer graphics. The linked Craig Reynolds paper describes flocking and explicitly identifies S-Geometry as a dependency of that work. | Exhibit and paper only. The Leonardo name still needs a product, system, or project record that ties it to identifiable code. Track it separately from the XL1200 animation modules. [Reynolds paper](https://www.chai.uni-hamburg.de/~moeller/symbolics-info/leonardo/Reynolds.text) |
+| [Concordia](https://www.chai.uni-hamburg.de/~moeller/symbolics-info/concordia/concordia.html) | Structured authoring and maintenance of documentation. | Stock 8.5 loaded Concordia 444 from private media and opened the authoring frame. [Concordia dossier](../concordia-document-and-book-design.md) |
+| [KEE](https://www.chai.uni-hamburg.de/~moeller/symbolics-info/kee.html) | IntelliCorp's Knowledge Engineering Environment. Hamburg preserves a slide introduction and a worked puzzle example. | Trademark reference on 8.5 media. No identified product implementation. |
+| [NAOS](https://www.chai.uni-hamburg.de/~moeller/symbolics-info/naos/naos.html) | Hamburg's street-scene research system. A Genera trajectory editor supplied motion paths, a 3D viewer showed the scene, and an event recognizer interpreted it. The exhibit identifies a Symbolics 3640 for rendering. | Historical project and machine identified. The editor, viewer, and recognizer remain acquisition leads. |
+| [WIP](https://www.chai.uni-hamburg.de/~moeller/symbolics-info/wip.html) | DFKI's *Wissensbasierte Informationspräsentation* (knowledge-based information presentation) project. | Historical project identified. The release, machine configuration, and implementation media remain open. |
+| [CL-HTTP](https://www.chai.uni-hamburg.de/~moeller/symbolics-info/symbolics-images/cl-http.gif) | Common Lisp web software illustrated by a historical screen. | The 8.5 media contain system definitions, source, and patches. The fresh stock world lacked a loaded CL-HTTP system. [CL-HTTP dossier](../cl-http-and-contributed-web-systems.md) |
+| [S-Products](https://www.chai.uni-hamburg.de/~moeller/symbolics-info/s-products.html) | Symbolics graphics and animation family. Hamburg names S-Paintamation, S-Paint, S-Geometry, S-Dynamics, S-Render, S-Convert, S-Record, S-Utilities and S-Composer. | Partial XL1200 evidence. The 8.1.1 animation world reported PaintAmation 8.10, S-Record 68.7, S-Compositor 12.0 and S-Convert 9.9. S-Record reached its options-file error. Hamburg's spelling *S-Composer* remains an unresolved identification. [World and startup evidence](preservation-media-cross-check.md#booting-the-animation-chain-and-starting-s-record) |
+| [Plexi](https://www.chai.uni-hamburg.de/~moeller/symbolics-info/plexi/plexi.GIF) | Neural-network simulation system, illustrated by a historical screen. | No implementation identified in the audited holdings. |
+| [SiteController](https://www.chai.uni-hamburg.de/~moeller/symbolics-info/AITR-1408.pdf) | Philip Greenspun's *Site Controller*, documented in MIT AI Technical Report 1408. The author describes building a Common Lisp system on a Symbolics machine to model terrain and plan earthworks. | Primary technical report only. Look for the author's system files or a preserved installation. Genera Namespace site administration is a separate facility. |
+
+**Scope of the media check.** For the five new leads, a case-insensitive search of the 5,575 paths in `var_lib_symbolics.manifest` (SHA-256 `f33aa90042a4c0adedc3690dafcc0ea3533f1769e6df207d68754698883c53b3`) and the contents of the 1,989 `*.lisp*` and `*.system*` files in the extracted 8.5 `sys.sct` tree found no matching names. The search allowed a separator in ImagCalc and Site Controller and used whole words for Leonardo, NAOS and WIP. Differently named modules and the contents of unexamined XL1200 guest files remain open. No new guest run was needed for this catalog comparison.
 
 ## Which implementations are still missing?
 

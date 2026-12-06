@@ -3,7 +3,7 @@ type: Museum Catalog
 title: Software areas and programs of the MIT CADR and Symbolics Genera
 description: A release-bounded map of the interactive applications, development tools, services, language products, system facilities, and demonstrations preserved for the two Lisp-machine environments.
 tags: [lisp-machine, mit-cadr, lm-3, genera, applications, software-catalog]
-timestamp: 2026-07-18T13:47:14-04:00
+timestamp: 2026-12-06T09:01:01-05:00
 ---
 
 # Software areas and programs of the MIT CADR and Symbolics Genera
@@ -23,6 +23,8 @@ This page is the cross-system map. The release-bounded detailed catalogs are:
 - [Symbolics Genera software areas and applications](genera/software-areas-and-applications.md),
   covering the inspected Genera 8.5/Open Genera 2.0 world and its installed source
   and system declarations.
+
+The [Hamburg application exhibition cross-check](genera/application-availability.md#hamburg-application-exhibition) tracks twelve historically exhibited applications and product families, including third-party research software whose implementation media the museum is still seeking.
 
 The [application dossier coverage matrix](software-application-dossiers.md) turns
 these exhaustive release catalogs into a finite 60-topic research queue and links

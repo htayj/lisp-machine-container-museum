@@ -3,7 +3,7 @@ type: Preservation Roadmap
 title: Roadmap for running Genera applications and site services
 description: Sequenced work and acceptance tests for private release media access, optional products, CLIM examples, site services, and XL1200 application recovery.
 tags: [genera, open-genera, preservation, applications, networking, xl1200]
-timestamp: 2026-12-06T07:58:12-05:00
+timestamp: 2026-12-06T09:01:01-05:00
 ---
 
 # Roadmap for running Genera applications and site services
@@ -100,6 +100,8 @@ The existing cluster gateway could later support a Chaosnet interoperability exp
 | Unidentified products | Keep a provenance and media search open for CLOE implementation media, Plexi, Scope, Gatekeeper, ART, ICAD, KEE, Knowledge Craft, Siemens Metal, and the other gaps in the availability guide. Require identifiable product files or world evidence before scheduling load tests. |
 
 [Application and utility inventory](software-areas-and-applications.md) · [XL1200 disk and VLM findings](preservation-media-cross-check.md) · [Harness behavior and shutdown](genera-computer-use-harness.md) · [Missing implementations](application-availability.md#which-implementations-are-still-missing)
+
+The [Hamburg exhibition cross-check](application-availability.md#hamburg-application-exhibition) adds five media searches to this milestone: ImagCalc, Leonardo, NAOS, WIP, and SiteController. Record a release-specific distribution, system definition, or installed-world identity before adding a load test.
 
 ## Recording a completed milestone
 
