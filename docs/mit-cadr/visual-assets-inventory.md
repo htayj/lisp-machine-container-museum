@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: Visual assets in the MIT CADR and LM-3 software
 description: An evidence-graded inventory of stored pictures, graphical fonts, paint patterns, hardware drawings, and procedural imagery in public CADR and LM-3 sources.
 tags: [mit-cadr, lm-3, graphics, visual-assets, preservation]
-timestamp: 2026-07-17T01:22:13-04:00
+timestamp: 2026-12-06T11:20:00-05:00
 ---
 
 # Visual assets in the MIT CADR and LM-3 software
@@ -254,9 +254,9 @@ The System 46 tree contains a large hardware-design corpus:
 | --- | ---: | ---: | --- |
 | `.drw` | 324 | 4,776,539 | SUDS drawing/editor material. |
 | `.plt` | 86 | 669,231 | 36-bit plot streams containing vector, text, and diamond commands. |
-| `.patxy` | 3 | 20,195 | Adjacent CADR memory-board fabrication/layout data; exact render semantics are **TODO**. |
-| `.ray` | 3 | 575,360 | Adjacent design/manufacturing data; not classified as a picture without a decoder. |
-| `.augat` | 2 | 412,671 | Adjacent design/manufacturing data; not classified as a picture without a decoder. |
+| `.patxy` | 3 | 20,195 | Ordered Multiwire run coordinates in mils. Each archived run omits its final named pin. |
+| `.ray` | 3 | 575,360 | Raytheon from–to wire-wrap cards, with two physical endpoints and a wrap level. |
+| `.augat` | 2 | 412,671 | Augat from–to cards. Both decks match the corresponding Raytheon decks wire for wire. |
 
 The
 [`README`](https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/README#L26-L30)
@@ -275,6 +275,14 @@ structure, and system or network topology. System 46 has companion `.PLT` export
 for all of those names except `FIG5`; System 303 has the eight `.DRW` revisions but
 no companion `.PLT` files. These are structured technical drawings, not runtime
 screen assets.
+
+### Reading the fabrication decks
+
+The original board instructions give the card layout in one-based columns. Raytheon uses 15–22 and 23–30 for the endpoints, 31–67 for the signal comment, 68 for the wrap level and 72–80 for sequence. Augat uses 20–28 and 40–48 for endpoints, 2–13 for the comment, 55 for the level and the same sequence field. Right-pad short archived lines with spaces to column 80. A row describes one physical wire. Preserve the given order and level. The shop instructions say signal names may repeat and must not be used to regroup wires. The SUDS router selects a distinct formatter for each deck after computing the endpoints. [Board instructions](https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/cadrm/mem.wwinfo#L78-L125) · [Historical from–to writer](https://github.com/PDP-10/its/blob/f036013539366d98db22723a50315aff58d1a166/src/wl/wlrout.523#L1574-L1741)
+
+Reading the decks in order, the TV pair has 2,373 matching wires and the memory pair has 2,751. Both endpoints, signal comment, wrap level and sequence agree on every row. For a socket, Raytheon `A06   07` and Augat `A  06 007` identify row A, column 6, pin 7. For an edge connector, `F     1T` and `FJ 01 0T1` identify paddle F, side 1, contact T. These two endpoint forms account for all 10,248 endpoints across the paired wires. The unpaired `dc.ray` has 2,068 wires, of which 1,357 are level 1 and 711 level 2. These observations concern the ASCII archive representations. Tape densities, record blocking and EBCDIC encoding are separately documented manufacturing outputs.
+
+**Multiwire coordinates.** Read MW3 and MW4 as newline-separated records and MW5 as consecutive 80-character records. The first field is the decimal run number, which repeats across continuation cards. Group the remaining tokens by that number, preserving order. In each of the three revisions, the PATCH file has 526 named positions in 14 runs. Its PATXY counterpart has 512 coordinate pairs. Applying the original board geometry to every named pin except the last in each run reproduces **all 512 pairs in each revision**. For example, the first capacitor `5A1C` maps to (2400, 7700) mils and DIP pin `6A1` maps to (2500, 7700). Run 1 ends its named list with `29A1C`; the coordinate list ends one position earlier at (14000, 7700). A reconstruction of the as-preserved route must keep that endpoint discrepancy visible. The surviving converter exposes the pin geometry, scaling and optional routing. The match establishes the coordinate interpretation independently of which converter revision wrote the files. [Pin conversion and mil scaling](https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/cadrmw/mwconv.35#L141-L243) · [Memory-board files](https://github.com/mietek/mit-cadr-system-software/tree/8e978d7d1704096a63edd4386a3b8326a2e584af/src/cadrmw)
 
 ## Other bounded candidates
 
@@ -329,11 +337,10 @@ substitute for the program.
 - Establish the photographer and publication rights of `10LEAF`.
 - Find a consumer or documentation for `figs.texsq1` and determine what its two
   coordinate fields represent.
-- Decode the SUDS `.DRW` editor format and the `.PATXY`, `.RAY`, and `.AUGAT`
-  manufacturing formats without treating all of them as image formats by default.
+- Compare a full structural decode of the SUDS editor drawings with the matching PLT exports. The separate manufacturing decks are decoded above.
 - Find an executable consumer for the LM-3 `PANES` font and establish whether the
   full `ICONS` atlas had a standard system role.
 - Locate authoritative license or provenance metadata for the maintained LM-3
   Fossil corpus before tracking derived glyph sheets from its LM-3-only artifacts.
 
-Last verified: 2026-07-17.
+Fabrication decks verified December 6, 2026.
