@@ -3,7 +3,7 @@ type: Museum Guide
 title: CLX, remote X screens, and X server facilities on Genera
 description: An evidence-bounded guide to Genera's CLX implementation, X Remote Screen client, historical X11 Server, X documentation, CLX-CLIM port, controls, defaults, release boundaries, and relationship to the museum harness.
 tags: [genera, open-genera, clx, x11, remote-screen, x-server, clim, preservation]
-timestamp: 2026-12-06T09:33:55-05:00
+timestamp: 2026-12-06T09:44:16-05:00
 ---
 
 # CLX, remote X screens, and X server facilities on Genera
@@ -757,6 +757,40 @@ supplied Python 3.11.14.
 
 The ordered input ledger has 10 intent/outcome records, SHA-256
 `040341f0c81c8c8c5708ab7cc3a8ea041e2e9df69aa3df4cef9f561385df7cce`.
+The shutdown prompt appeared, the harness sent confirmation and observed cleanup
+progress. Confirmation acceptance was unverified. The harness forced the stop
+and marked state potentially incomplete. The private world hash remained
+unchanged. Guest Save World and checkpoint status are unknown. Raw captures
+remain private. [Harness provenance model](genera/genera-computer-use-harness.md)
+
+### Stock handler and arithmetic probes
+
+In generation 5 of `root-open-readonly`, both RPC and X-Remote-Screen were
+already loaded. Their presence leaves the dependency direction open.
+`ZL:ARGLIST` on the effective User handler for Show X Font Mapping returned
+an optional screen defaulting to `X-SCREEN::DEFAULT-X-SCREEN` and the keywords
+OUTPUT-DESTINATION and MORE-PROCESSING (the latter defaults to `:DEFAULT`).
+Set X Keyboard Mapping also exposed an optional KEYBOARD-SIGNATURE-TYPE
+defaulting to NIL. The Command Processor can still require the user to supply
+a signature. These observations establish handler parameters only.
+
+The world, helpers, configuration, toolchain, containment and window matched
+generation 2 above. In order, the Listener defined a command lookup helper,
+checked the two loaded systems, divided six integer pairs, compared floor,
+normalization and dynamic division, inspected the two handler argument lists,
+and queried the spooler and printer tables. Each form was submitted with Return.
+
+| Private capture | PNG SHA-256 | RGB SHA-256 |
+| --- | --- | --- |
+| `0009-helper` | `33aec910342ed38529ba2eb7b48451e9d48453bc88ee61f3102a22548e663a48` | `9b93b72f7ff576a40c0ad3a482713c3afc8cda100993f04b5ade1e5181118bb0` |
+| `0010-remote-rpc` | `cdf3b8b9eb7fc9ddaee368718330c466c093dfbc1abb58c057aaa9034276655a` | `38acc76fa8ab07a81cda0bccdb484e2d68c2e7b9f65f657ac28d1a7404367692` |
+| `0011-quotients` | `ed9968c14aa44c08c199a37f82f35937d93eb4ac7c0d6f81a9b928a5805032df` | `71203912c4e53c9ae68a85e9b61b08bbec1d4873e78032ce55aa02371f4e2e5c` |
+| `0012-normalize` | `a293112c1ff07c22e721484a62153604d5f08543c84a9f2b1c005518eba6f20e` | `665a60345c3b31e2f7d85a583b2399fc51dab4654154b54ac642c0fbbb53153a` |
+| `0013-x-args` | `ccc7c7a027b2fe8d3dc6bb4ed4395354bf9e988614dfdd6602d80868185b81cc` | `9170d76735a2d9dbd22b2833fd321c5330c45d1c225906830971a8d94efc7b07` |
+| `0014-spool` | `29e7e3f5f665a2cc61254dec2063dc0ea983da3c55179ed85fc073e977cc4d20` | `868e82200c4ee9d298145b126cf8bb1db4c475ebfa75af0516840c2bd3c7d567` |
+
+The ordered input ledger has 12 intent/outcome records, SHA-256
+`1d315372f4f906626a8a7139bbb72cc9acb58a1d1d659734cfb0c9b45f60f2aa`.
 The shutdown prompt appeared, the harness sent confirmation and observed cleanup
 progress. Confirmation acceptance was unverified. The harness forced the stop
 and marked state potentially incomplete. The private world hash remained
