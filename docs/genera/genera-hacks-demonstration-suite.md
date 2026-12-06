@@ -3,7 +3,7 @@ type: Historical Article
 title: The Genera HACKS demonstration suite
 description: A source-, descriptor-, manual-, and runtime-bounded guide to all 18 Genera HACKS demonstrations, their visible behavior, controls, implementation, and historical boundaries.
 tags: [genera, open-genera, hacks, demonstrations, graphics, sound, preservation]
-timestamp: 2026-12-06T07:48:47-05:00
+timestamp: 2026-12-06T08:22:43-05:00
 ---
 
 # The Genera HACKS demonstration suite
@@ -32,7 +32,8 @@ The stock world needs the private release to load Hacks 440. With that media mou
 | Symbolics *Genera 8.3 Software Installation Guide* | `Hacks` is an optional system containing Genera demos, has no dependency on another loadable system, and is loaded with `Load System Hacks`. | Public manual; UX guide page 28 and 3600 guide page 31. |
 | Licensed Open Genera 2.0 / Genera 8.5 media | `HACKS` 440.0, all 18 descriptor revisions, the system declaration, implementation source, fonts, component directory, and release directory. | Exact local media identified in the provenance tables. No licensed source, descriptor text, font, binary, or raw screenshot is tracked by this article. |
 | Maintained LM-3 source | Same-named older modules and entry points, including Abacus, the clocks, GEB patterns, Hollerith editor, Munch, Lexiphage, Life, Qix, Rotate, Splines, TV Bug, and Worm. | Fossil check-in `4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91`; a maintained restoration tree, not a date for the Genera code. |
-| Isolated Open Genera runtime | The system and descriptor registry are absent from the fresh base world; the default site lookup is not usable without site configuration. | Session `d58-hacks-20260718`, generation 1. No HACKS application window was reached. |
+| Isolated Open Genera runtime | The system and descriptor registry are absent from the fresh base world; the default site lookup is not usable without site configuration. | Session `d58-hacks-20260718`, generation 1. No HACKS application window was reached in this session. |
+| Stock world with private release media | Abacus and Multiple Hollerith Editor accepted synthetic input after loading Hacks 440. | Session `roadmap-apps`, generation 35. The two captures below record those application states. |
 
 The release directory marks 440 as both the released and latest HACKS version. Its
 component directory was written on 30 September 1997 in an Open Genera 2.0 / Genera
@@ -161,7 +162,7 @@ simply redrawing the final value.
 
 The maintained LM-3 tree has the same `ABACUS-DEMO` entry family; Genera adds the
 modern descriptor and retains the older `DEFDEMO` registration for the HACKS menu.
-No current runtime image is claimed because neither entry point was resident.
+Loading Hacks 440 from the private release made the Genera entry reachable. The December capture above shows Abacus set to 42.
 
 ## BIRDS
 
