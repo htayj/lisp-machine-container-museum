@@ -365,6 +365,7 @@ machine-readable metadata layer while retaining ordinary Markdown as the source.
 - [D22 — Lisp runtime, compiler, and development environment reimplementation specification](lisp-runtime-compiler-and-development-environment-reimplementation-specification.md)
 - [D23 — Compiled objects, QFASL, relocation, and UNFASL reimplementation specification](compiled-objects-qfasl-relocation-and-unfasl-reimplementation-specification.md)
 - [D24 — System construction, patches, worlds, bands, and distribution](system-construction-patches-worlds-bands-and-distribution-reimplementation-specification.md)
+- [D26 — Formatting, spelling, and text-production utilities reimplementation specification](formatting-spelling-and-text-production-utilities-reimplementation-specification.md)
 - [D27 — Mathematical and numeric facilities reimplementation specification](mathematical-and-numeric-facilities-reimplementation-specification.md)
 - [D29 — CLIM 2 on Genera reimplementation specification](clim-2-on-genera-reimplementation-specification.md)
 - [D30 — FED and Font Editor generations reimplementation specification](fed-and-font-editor-generations-reimplementation-specification.md)

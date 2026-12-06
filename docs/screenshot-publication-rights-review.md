@@ -3,7 +3,7 @@ type: Rights Review
 title: Publishing runtime screenshots for museum documentation
 description: Capture-specific U.S. copyright review and publication policy for CADR and Genera runtime screenshots used as historical evidence.
 tags: [screenshots, copyright, fair-use, preservation, cadr, genera]
-timestamp: 2026-12-06T08:27:28-05:00
+timestamp: 2026-12-06T08:27:46-05:00
 ---
 
 # Publishing runtime screenshots for museum documentation
@@ -987,3 +987,5 @@ These specifications reuse individually reviewed runtime stills for comparison w
 - [D29 — CLIM 2 on Genera reimplementation specification](clim-2-on-genera-reimplementation-specification.md) uses the [reviewed still](assets/genera-screenshots/clim-native-frame.png). Its observable evidence is described by the specification: A thin outlined rectangle encloses CLIM 72 in the application pane, above a separate interactor showing command prompts.
 
 - [D30 — FED and Font Editor generations reimplementation specification](fed-and-font-editor-generations-reimplementation-specification.md) uses the [reviewed still](assets/genera-screenshots/genera-font-editor-controls.png). Its observable evidence is described by the specification: Font Editor's blank grid beside Draw points, Edit font, Rename Char and Save Char controls.
+
+- [D26 — Formatting, spelling, and text-production utilities reimplementation specification](formatting-spelling-and-text-production-utilities-reimplementation-specification.md) uses the [reviewed still](assets/genera-screenshots/zmacs-character-style-prompt.png). Its observable evidence is described by the specification: Genera Zmacs shows the character-style question beneath the edited text, with NIL.NIL.NIL as the default.

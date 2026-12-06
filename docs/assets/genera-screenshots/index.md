@@ -1540,3 +1540,5 @@ The empty run history appears above the six command choices and first-run prompt
 - [D29 — CLIM 2 on Genera reimplementation specification](../../clim-2-on-genera-reimplementation-specification.md) uses [A thin outlined rectangle encloses CLIM 72 in the application pane, above a separate interactor showing command prompts.](clim-native-frame.png) as a runtime witness.
 
 - [D30 — FED and Font Editor generations reimplementation specification](../../fed-and-font-editor-generations-reimplementation-specification.md) uses [Font Editor's blank grid beside Draw points, Edit font, Rename Char and Save Char controls](genera-font-editor-controls.png) as a runtime witness.
+
+- [D26 — Formatting, spelling, and text-production utilities reimplementation specification](../../formatting-spelling-and-text-production-utilities-reimplementation-specification.md) uses [Genera Zmacs shows the character-style question beneath the edited text, with NIL.NIL.NIL as the default.](zmacs-character-style-prompt.png) as a runtime witness.
