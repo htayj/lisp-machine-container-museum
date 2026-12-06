@@ -3,7 +3,7 @@ type: Preservation Note
 title: Genera application availability in the museum
 description: What runs in the museum's Open Genera 8.5 world, which products have loadable media, what the separate XL1200 disk adds, and which implementations remain unidentified.
 tags: [genera, open-genera, applications, preservation, xl1200]
-timestamp: 2026-12-06T09:41:41-05:00
+timestamp: 2026-12-06T09:45:19-05:00
 ---
 
 # Genera application availability in the museum
@@ -31,7 +31,7 @@ The [application enablement roadmap](application-enablement-roadmap.md) gives th
 | Stock Zmail and Converse | Zmail sent mail to CURATOR, opened the delivered Unix mailbox after restart, and sent a threaded reply. Converse opened its conversation buffer. | [Private SMTP setup](zmail.md#private-smtp-delivery-and-reply). Automatic inbox collection, queued mail and Converse peer chat remain open. |
 | Other stock activities | Terminal and Flavor Examiner open. Distribute Systems and Restore Distribution open separate specification and restoration frames. | Registration alone cannot establish a successful remote login, distribution build, or restore. File System Maintenance has neither an activity entry nor the expected Select-F binding in this world. |
 | CLIM increment | Ran a researcher-written CLIM 72 frame with drawing output and an interactor. | Loaded CLIM Demo 72 and moved tile 15 through its direct puzzle entry. The general chooser trapped on NIL coordinates. Ran all five [tutorial puzzle stages](clim-demonstrations-and-tutorial-reimplementation-specification.md#comparing-the-first-four-tutorial-stages-on-the-clim-increment). Stage one moved tile 15 using the direction buttons. Stages two through five showed a two-tile slide. Both least-squares stages plotted three input points on separate cold boots. |
-| Color and Color CLIM increments | Observed the Color and Images systems loaded. Color CLIM also has CLIM 72 loaded. | A color-screen session and an Images workflow remain untested locally. Color Demo was unloaded. |
+| Color and Color CLIM increments | Observed the Color and Images systems loaded. Color CLIM also has CLIM 72 loaded. | Images 431.2 on Color registered 14 readable formats, including eight writable formats, and returned zero visible named images. Codec round-trips and color-screen output remain untested. [Registry probe](../images-drawing-and-visual-asset-substrates.md#registry-on-the-color-increment) Color Demo was unloaded. |
 | C 440 with private media | The loaded C function returned 42 to Lisp. | [Source and Listener commands](../symbolics-c-fortran-and-pascal-environments.md#running-c-440-on-stock-85) |
 | FORTRAN 434 with private media | The loaded FORTRAN integer function returned 42 to Lisp. | [Source and Listener commands](../symbolics-c-fortran-and-pascal-environments.md#running-fortran-434-on-stock-85) |
 | Pascal 433 with private media | The Pascal program printed 42 and PASCAL:EXECUTE returned NIL. | [Source and Listener commands](../symbolics-c-fortran-and-pascal-environments.md#running-pascal-433-on-stock-85) |

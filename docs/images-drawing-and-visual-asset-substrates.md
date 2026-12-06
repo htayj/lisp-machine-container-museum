@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: Images, drawing primitives, and visual-asset substrates in Genera
 description: A source-, manual-, artifact-, and runtime-grounded guide to Genera's image object model, file formats, raster and drawing stack, FrameThrower hardware support, compression boundary, and installed visual-asset families.
 tags: [lisp-machine, genera, images, bitblt, graphics, framethrower, visual-assets, preservation]
-timestamp: 2026-12-06T05:35:00-05:00
+timestamp: 2026-12-06T09:44:16-05:00
 ---
 
 # Images, drawing primitives, and visual-asset substrates in Genera
@@ -702,10 +702,8 @@ The first six were not loaded; `Compression` was loaded. The form returned `NIL`
 after printing the list. The probe requested no optional load or file I/O, and
 touched no FrameThrower package, VME probe, board object, or image registry.
 
-This establishes only the starting state of this exact world. It does not mean
-the source systems are unavailable. It also explains why the audit did not claim
-a live named-image count or a live registry-format count: obtaining those would
-have required changing the world's loaded-system state.
+The stock probe established the loaded-system baseline. The Color increment
+below supplied the live registry without an additional system load.
 
 ### Portable runtime provenance
 
@@ -897,12 +895,58 @@ All Genera sources and manuals in these tables are local licensed artifacts. The
 checksums support identification and independent inspection by an authorized
 researcher; they are not download links.
 
+### Registry on the Color increment
+
+Images 431.2 on the Color 427.1 increment returned 14 formats in order:
+`:IMAGE :PPM :TIFF :TRUEVISION :UTAH-RLE :XWD :XIM :CBM :PBM :XBM :GIF :IMG :PCX :BIN`.
+Every entry accepted input. TRUEVISION, UTAH-RLE, XWD, XIM, IMG and PCX
+were input-only, leaving eight writable formats. PostScript, PICT and MacPaint
+were absent from this registry. `(length (images::named-images))` returned
+zero, a count of visible names. Unnamed or shadowed objects fall outside
+that enumeration.
+
+The three Listener inputs, each submitted with Return, enumerated format names
+and counted named images, read the input and output predicates in registry
+order, and checked the registered color screen and editor entry point.
+No codec or image file was opened. The increment is 30,924,800 bytes on
+stock parent SHA-256 `a8ee5e86cc7e322f7385af3e0cd579d7650d4dcfc3ce328acbf8b25515dd0672`.
+
+Session `root-open-images`, generation 1, booted the private Color increment of the
+Genera 8.5 world on December 6, 2026. The main window was
+`Genera on DIS-LOCAL-HOST`, XID 2097158, 1200 × 900 at (72,55).
+Bubblewrap isolated the writable private runtime from the host filesystem and
+used private process and network namespaces, a read-only Guix store, and a
+private TAP with no external route or guest file service. Xvfb disabled
+MIT-SHM. The time responder returned zero. Guix channel
+`230aa373f315f247852ee07dff34146e9b480aec`
+supplied Python 3.11.14.
+
+| Runtime input | SHA-256 |
+| --- | --- |
+| Base and private VLOD | `2204ba6444f5c6afd834c09b4d97ac03741d2ecb23088f81b05f0e1d6f32aa4a` |
+| Debugger | `2db918cfe8f35f52c7ff4b7695b0ecd3bb85e41a3327ea5a94874edf05edb54a` |
+| VLM | `9f5e18d5770f973879716182b6856ef5a8ee9d3b2bb907476ea0cf35986aa4c7` |
+| ifconfig preload | `f45f45461622975996ab41138f64bb84a4b17c51fba0dbb649208914898c26b7` |
+| X compatibility preload | `acd71dbcb948f05b7fd2730b2b4706c08f16f46d792bd9aa6aa64370e855e4b1` |
+| RFC 868 responder | `cc3a2274149c5593b52e6608d732d4048518c766134df5e0f018746ad5cf98bb` |
+| Configuration | `5ce6509f5adf2cf2d054d34eb4ba777ce462285b8cd9b01bc071bf819139e086` |
+
+| Private capture | PNG SHA-256 | RGB SHA-256 |
+| --- | --- | --- |
+| `0001-formats` | `b168e97de334fd7787a25935c577515a69278fa63ae2d486d4d140d2cef856f2` | `0332f4f5c5390fa9ac2693f5ebd1812fb585ba934eaaa46af31e0bbfa967c62a` |
+| `0002-directions` | `d2ad411b5f4ae579881af96b789c514108e55ba5dc8b186ed41766621cfe9e8e` | `b36c9125646da4ef1ac0a1f2fe647be78c11535922becd24ae1837f69ea3973f` |
+| `0003-color-screen` | `ea5e07416e1b05fe341f8be6f55f4098505df53484f7f887c4fc1d3dcdb12bc3` | `f43e9500146f6435bf6008e0185af05509d21c8a174fd3d00050060296a9d6b6` |
+
+The ordered input ledger has 6 intent/outcome records, SHA-256
+`927a3cd1186ca3875c56fc9efa4510a00605b6c1af57188d752dcec310004544`.
+The shutdown prompt appeared, the harness sent confirmation and observed cleanup
+progress. Confirmation acceptance was unverified. The harness forced the stop
+and marked state potentially incomplete. The private world hash remained
+unchanged. Guest Save World and checkpoint status are unknown. Raw captures
+remain private. [Harness provenance model](genera/genera-computer-use-harness.md)
+
 ## Open questions
 
-- **Live format registry:** Load only the image systems in a fresh disposable
-  world, enumerate the registered formats and named-image count, then discard
-  the state. Compare the result with the static registry without writing an
-  image file.
 - **Resident world assets:** Build an inert world scanner for essential-image
   instances, frames, properties, and array references. Keep recovered data
   ignored and distinguish descriptor-only, resident, displaced, and external

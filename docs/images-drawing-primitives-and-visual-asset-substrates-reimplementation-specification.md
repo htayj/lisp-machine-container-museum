@@ -2,7 +2,7 @@
 type: Reimplementation Specification
 title: Images, drawing primitives, and visual-asset substrates
 description: Release-specific contracts for CADR picture recovery and raster transfer, Genera image state, drawing, file dispatch and persistence, and the XL display boundary.
-timestamp: 2026-12-06T08:30:00-05:00
+timestamp: 2026-12-06T09:44:16-05:00
 ---
 
 # Images, drawing primitives, and visual-asset substrates
@@ -90,6 +90,8 @@ An XL profile must identify the framebuffer by configured board/system number an
 The System 303 QIX capture documents a TV client drawing XOR segments. Its source cycles a ring of endpoint tuples and replays surviving segments on normal exit. The Color CLIM Bitmap Editor capture identifies the raster pane and editor controls. Neither capture exercises image acquisition, native persistence or XL scanout. Their reviewed uses and runtime provenance remain with the client specifications. [QIX runtime evidence](assets/mit-cadr-screenshots/index.md#doctor-and-qix-session) · [QIX implementation](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=demo/qix.lisp&ln=83-132) · [Bitmap Editor runtime evidence](assets/genera-screenshots/index.md#bitmap-editor)
 
 **Missing service capture.** The stock D34 capture records only the loaded-system query. The Color increments provide a suitable guest for a future capture of Show Image drawing a researcher-created asymmetric raster beside its measured source rectangle and destination. No reviewed image of that service result is available here. XL scanout requires a separate run on a configured FrameThrower backend. Keep the stock census local and review each new image for that specific comparison before publication. [D34 capture decision and provenance](images-drawing-and-visual-asset-substrates.md#portable-runtime-provenance) · [Screenshot publication policy](screenshot-publication-rights-review.md)
+
+The Color increment returned 14 readable formats, eight writable formats and zero visible named images. This supplies a baseline for the registration and collision tests. [Color increment registry and run provenance](images-drawing-and-visual-asset-substrates.md#registry-on-the-color-increment)
 
 ## Conformance tests and open questions
 
