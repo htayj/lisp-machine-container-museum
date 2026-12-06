@@ -3,7 +3,7 @@ type: Historical Article
 title: Japanese Lisp machines, TAO and the surviving ELIS environment
 description: A guide to the Japanese hardware lineages, the ZEN and KANZEN editing environment, evidence for the Celis emulator, and offline runs of UtiLisp and Prolog/KR on an emulated mainframe.
 tags: [lisp-machine, japan, elis, tao, preservation]
-timestamp: 2026-12-06T14:17:58-05:00
+timestamp: 2026-12-06T14:25:51-05:00
 ---
 
 # Japanese Lisp machines, TAO and the surviving ELIS environment
@@ -53,7 +53,7 @@ The original eight assertions passed inside the container with networking disabl
 
 **Two relations can share a variable in the hosted interpreter.** In the offline container we inserted two synthetic unit clauses representing NTT → ELIS and ELIS → TAO. The library’s interpreted `PROVE-ALL` joined the clauses on an intermediate variable and returned TAO for the destination. The reverse edge failed. This exercises fact lookup and substitution beyond the earlier unifier test.
 
-A recursive two-clause path rule, applied to the same facts, returned NIL for the reachable two-edge path. In this revision the interpreted prover calls `RENAME-VARIABLES` on entry to a clause, but its variable collector `VARIABLES-IN/` returns an empty list. The same variables can therefore survive across recursive invocations. The compiled query entry point is a different path: a ground query with the profile loaded through `tao-f` signaled an undefined `TAO:LET`, while a query with a destination variable signaled an unbound variable. These observations describe the hosted revision. [Interpreter and variable collector](https://github.com/g000001/tao-compat/blob/5120d131cda703dd02b78491bbbd051b84aaef78/prolog.lisp#L80-L197) · [Offline test](../containers/tao/check.lisp)
+A recursive two-clause path rule, applied to the same facts, returned NIL for the reachable two-edge path. In this revision the interpreted prover calls `RENAME-VARIABLES` on entry to a clause, but its variable collector `VARIABLES-IN/` returns an empty list. In a separate disposable process we temporarily redirected that collector to the same library’s `VARIABLES-IN//`, which does enumerate named variables. The reachable path then succeeded, and the reverse path still failed. Restoring the original collector made the reachable path fail again. This isolates the variable-renaming dependency for this fixture. The compiled query entry point is a different path: a ground query with the profile loaded through `tao-f` signaled an undefined `TAO:LET`, while a query with a destination variable signaled an unbound variable. These observations describe the hosted revision. [Interpreter and variable collector](https://github.com/g000001/tao-compat/blob/5120d131cda703dd02b78491bbbd051b84aaef78/prolog.lisp#L80-L197) · [Offline test](../containers/tao/check.lisp)
 
 ## Where to look for the complete environments
 
