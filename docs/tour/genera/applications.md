@@ -3,7 +3,7 @@ type: Guided Tour
 title: Symbolics Genera application atlas
 description: Beginner-facing, D01-D60-complete tour map for opening, safely trying, or understanding the availability boundary of every Genera 8.5 software area.
 tags: [genera, tour, manual, applications, catalog]
-timestamp: 2026-12-06T09:26:21-05:00
+timestamp: 2026-12-06T11:15:00-05:00
 ---
 
 # Symbolics Genera application atlas
@@ -61,7 +61,7 @@ Genera session. They do not claim real-time timing or omitted pointer motion.
 | D06 directories/buffers | Stage file and buffer actions and compare directories. | From Zmacs, open Edit Buffers and mark a disposable buffer. [Dossier](../../directory-difference-and-buffer-editors.md) | Edit Buffers marking and Dired listing a private two-file directory were observed. |
 | D07 Document Examiner/Help | Search structured installed documentation and ask contextual Help. | `Select D`; identify Current Candidates, Bookmarks, Commands, and the menu; then ask Zmacs Help. [Dossier](../../help-self-documentation-and-document-examiner.md) | Initial DEX frame reviewed; do not reproduce licensed Help prose. |
 | D08 Zmail | Read collections, inspect messages, compose, filter, and send mail. | `Select M`; study the empty reader panes, then open a blank Text Mail composition buffer. [Dossier](../../genera/zmail.md) | The stock session opens both frames. With private SMTP and a Unix mailbox, Zmail sent to CURATOR, reopened the delivered mail after restart, and sent a threaded reply. |
-| D09 Converse/Notifications | Hold direct conversations and review retained notifications. | `Select C` for an empty form; `Select N` for the synthetic notification record. [Dossier](../../converse-direct-messages-and-notifications.md) | UI states verified; no peer delivery/reply transaction. |
+| D09 Converse/Notifications | Hold direct conversations and review retained notifications. | `Select C` for an empty form; `Select N` for the synthetic notification record. [Dossier](../../converse-direct-messages-and-notifications.md) | Private TCP peer verified the three-message exchange and shared reply identifier. |
 | D10 Terminal | Connect to remote hosts with Telnet/NVT and terminal simulators. | `Select T`; inspect the `Connect:` prompt and abort. [Dossier](../../network-terminal-applications.md) | Disconnected state verified; no route or connected negotiation. |
 | D11 Inspectors | Browse Lisp objects and diagnose presentation types/handlers. | `Select I` on a short list; then follow the Presentation Inspector's integer example. [Dossiers](../../genera/inspector-and-peek.md) | Synthetic objects verified; Presentation Inspector is a distinct diagnostic client. |
 | D12 Debuggers | Navigate conditions, frames, restarts, and graphical stack displays. | Signal the documented synthetic condition; compare ordinary Debugger and Display Debugger. [Dossier](../../genera/debugger-and-display-debugger.md) | Reviewed safe probe; never casually proceed from an unfamiliar real condition. |
@@ -80,7 +80,7 @@ layout without reproducing a documentation article or claiming every search resu
 | Area | What you would use it for | First tour stop | Preserved boundary |
 | --- | --- | --- | --- |
 | D17 file systems | Work with host files, NFILE, NFS, LMFS, Dired, and File Server. | Learn logical pathnames, then inspect Dired with synthetic data. [Dossier](../../file-systems-and-file-service.md) | Harness provides no guest-visible host file service. |
-| D18 FSEdit | Inspect and repair file systems. | Read the [FSEdit dossier](../../genera/fsedit-and-file-system-maintenance.md) and classify every command before use. | Destructive runtime intentionally deferred. |
+| D18 FSEdit | Inspect and repair file systems. | Read the [FSEdit dossier](../../genera/fsedit-and-file-system-maintenance.md) and classify every command before use. | Select F opened the eight-command maintenance frame on XL1200 Genera 8.3. Partition maintenance remains untested. |
 | D19 tape | Read/write formats, transports, distributions, and FEP tape media. | Tour the command inventory in the [tape dossier](../../tape-systems-and-tape-utility-frame.md). | No device or remote tape service; do not infer from installed commands. |
 | D20 Namespace Editor | Browse and edit namespace objects for sites, hosts, users, and services. | Open Namespace Editor from System Menu and study the empty frame. [Dossier](../../genera/namespace-administration-and-editor.md) | The stock frame opened empty. On the private MUSEUM primary, an edited synthetic user survived a cold boot. Secondary replication remains open. |
 | D21 service dashboards | Operate Mailer, Printer Spooler, Domain Server, and File Server programs. | Compare their common program/log architecture in the [dossier](../../background-services-and-operations-dashboards.md). | The idle File Server dashboard displayed its shutdown status. File serving requires a separate transaction. |
@@ -127,7 +127,7 @@ not documented defaults.*
 | D46 services | Configure and operate network/site utilities. | Read the live registry view and service-state vocabulary in the [dossier](../../network-services-and-site-utilities.md). | Disabled/unconfigured is the observed state. |
 | D47 RPC/embedding/Mac | Integrate Genera with UNIX, host RPC, MacIvory, and Keyboard Control. | Open Keyboard Control only for a read-only view; trace the layers in the [dossier](../../rpc-embedding-ux-and-macintosh-integration.md). | Host/product combinations vary; no blanket interoperability claim. |
 | D48 CLX/X | Create remote X screens or serve X facilities. | Read the [CLX dossier](../../clx-remote-x-screens-and-x-server-facilities.md). | Harness X11 is the VLM display transport, not proof of a configured Genera remote X service. |
-| D49 CL-HTTP | Run HTTP servers/clients, proxy, W3P/W4, and contributed systems. | Study controls and security findings in the [dossier](../../cl-http-and-contributed-web-systems.md). | Systems are contributed/media-present and unloaded. |
+| D49 CL-HTTP | Run HTTP servers/clients, proxy, W3P/W4, and contributed systems. | Study controls and security findings in the [dossier](../../cl-http-and-contributed-web-systems.md). | Initially unloaded. Server 67.91 delivered a 34-byte file twice to a private client. |
 | D50 CADR microassembler | Build CADR microcode. | Use the [CADR microassembler dossier](../../mit-cadr/cadr-microcode-microassembler-and-console-debugger.md) as historical comparison. | Not a Genera application. |
 | D51 CADR diagnostics | Checkout and diagnose physical CADR hardware. | Use the [CADR diagnostics dossier](../../mit-cadr/cadr-diagnostics-checkout-and-hardware-tools.md) as lineage comparison. | Not a Genera application. |
 | D52 Ivory/FEP/VLM | Understand processor, front end, Life Support, VLM host, and debugger layers. | Compare the live version probes with the [implementation-layer dossier](../../ivory-fep-and-open-genera-vlm-implementation-layers.md). | Hands-on read-only probes; guest Save World and host checkpoints are not inferred. |

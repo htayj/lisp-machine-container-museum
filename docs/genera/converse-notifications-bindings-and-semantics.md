@@ -3,7 +3,7 @@ type: Reimplementation Specification
 title: System 452.1 and Zmail 442.0 Converse and Notifications bindings and semantics
 description: A rights-safe normative companion for the System 452.1 and Zmail 442.0 source profile, kept distinct from bounded Genera 8.5 System 452.22 runtime evidence.
 tags: [genera, converse, qsend, notifications, dynamic-windows, zwei, command-processor, reimplementation]
-timestamp: 2026-07-19T20:08:26-04:00
+timestamp: 2026-12-06T11:15:00-05:00
 ---
 
 # System 452.1 and Zmail 442.0 Converse and Notifications bindings and semantics
@@ -1442,7 +1442,7 @@ identities](../converse-direct-messages-and-notifications-reimplementation-speci
 portable capture provenance remains in the [Genera screenshot
 catalog](../assets/genera-screenshots/index.md). Those images establish only the
 roles named there. They do not establish peer delivery, multiple-record order,
-popup timing, or remote-terminal behavior. Peer exchange, encrypted popup, host
+popup timing, or remote-terminal behavior. A later [private TCP exchange](../converse-direct-messages-and-notifications.md#a-private-conversation-and-reply-on-stock-85) displayed three messages in newest-first order, sharing the original identifier. Encrypted popup, host
 chooser, notification popup, and failure screens remain `TODO-RUNTIME`; no
 unreviewed raw capture may be substituted into publishable documentation.
 
@@ -1519,15 +1519,14 @@ configured source tuple.
 | `TODO-RUNTIME-CN-02` | Complete live installed Input Editor overlay in QSend/address contexts | Selected source gives the base; patches/site state were not dumped |
 | `TODO-RUNTIME-CN-03` | Three-second popup input gate and ten-second fallback throttle | Source constants and stale comment are known; no timed VLM run |
 | `TODO-RUNTIME-CN-04` | Scrollbar Shift-Mouse and auto-repeat on the preserved world | Source tree is complete; current screenshots prove geometry only |
-| `TODO-RUNTIME-CN-05` | Peer CONVERSE/SEND delivery, reply identity, private rejection, group recipients | Harness has no configured peer |
+| `TODO-RUNTIME-CN-05` | Old Chaos SEND, multiple recipients and styled-text fallback | The private TCP fixture verified CONVERSE delivery, reply identity and private-recipient rejection |
 | `TODO-RUNTIME-CN-06` | Multiple-record notification FIFO/display ordering and selected-stream race timing | Current run created one synthetic record |
 | `TODO-RUNTIME-CN-07` | Encrypted popup/decryptor and ambiguous-user momentary menu visuals | States were not safely reached or reviewed |
 | `TODO-RUNTIME-CN-08` | Exact loaded-world command-table additions from patches, site, or user state | No live registry dump; base profile remains selected-source exact |
 | `TODO-RUNTIME-CN-09` | Proof that selected licensed source compiled into the preserved VLOD | Source and world identities are separate artifacts |
 | `TODO-RUNTIME-CN-10` | Loaded-world debugger/typeout presentation after an unmatched normal message omits `FROM` | Source and selected string/header dependencies establish the partial state and type failure; no malformed-peer runtime was performed |
 
-No current evidence establishes a configured Symbolics site, external service peer,
-remote terminal, actual mail delivery, or broadcast datagram. No conformance claim
+The verified MUSEUM primary, private TCP peer and [SMTP mail run](zmail.md#private-smtp-delivery-and-reply) cover local test-site operation. Remote terminal and broadcast datagram behavior still require their own fixtures. No conformance claim
 may promote these TODOs to observed facts.
 
 ## Rights and publication boundary
