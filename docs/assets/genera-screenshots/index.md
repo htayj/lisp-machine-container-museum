@@ -1564,3 +1564,5 @@ The empty run history appears above the six command choices and first-run prompt
 - [D35 — Hardcopy, Press, printing, and plot output reimplementation specification](../../hardcopy-press-printing-and-plot-output-reimplementation-specification.md) uses [Hardcopy File form with a blank printer field and six explicit format choices](hardcopy-file-options.png) as a runtime witness.
 
 - [D35 — Hardcopy, Press, printing, and plot output reimplementation specification](../../hardcopy-press-printing-and-plot-output-reimplementation-specification.md) uses [Screen hardcopy form with source, cursor inclusion, destination, announcement and shutter choices](screen-hardcopy-options.png) as a runtime witness.
+
+- [D40 — Joshua rule and inference environment reimplementation specification](../../joshua-rule-and-inference-environment-reimplementation-specification.md) uses [Listener evaluation of the Jericho grandparent function, its printed match and the returned list (:ANSWER GRAMPS:ME)](jericho-grandparent-answer.png) as a runtime witness.

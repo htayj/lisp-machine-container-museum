@@ -378,6 +378,7 @@ machine-readable metadata layer while retaining ordinary Markdown as the source.
 - [D36 — Concordia 444 structured documentation and book design](concordia-reimplementation-specification.md)
 - [D37 — Symbolics C, FORTRAN, and Pascal environments reimplementation specification](symbolics-c-fortran-and-pascal-environments-reimplementation-specification.md)
 - [D38 — Compiler Tools, grammars, lexers, and the Syntax Editor](compiler-tools-grammars-lexers-and-syntax-editor-reimplementation-specification.md)
+- [D40 — Joshua rule and inference environment reimplementation specification](joshua-rule-and-inference-environment-reimplementation-specification.md)
 - [D57 — CADR HACKS, display, sound, and novelty suite reimplementation specification](cadr-hacks-display-sound-and-novelty-suite-reimplementation-specification.md)
 - [D58 — Genera HACKS 440.0 demonstration suite](genera-hacks-demonstration-suite-reimplementation-specification.md)
 - [D59 — CLIM demonstrations and tutorial reimplementation specification](clim-demonstrations-and-tutorial-reimplementation-specification.md)
