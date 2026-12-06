@@ -3,14 +3,14 @@ type: Research Guide
 title: Open questions in the museum documentation
 description: A reproducible, item-level inventory of research questions, evidence gaps, and TODO references across the museum, with source locations and results of the December 2026 evidence review.
 tags: [preservation, research, evidence, inventory]
-timestamp: 2026-12-06T13:24:56-05:00
+timestamp: 2026-12-06T13:55:30-05:00
 ---
 
 # Open questions in the museum documentation
 
 [Download the research-question inventory (CSV)](assets/research/open-questions.csv). Each row includes the page, heading, source passage, and a permanent link to its exact lines. Filter by `page` for a particular application, by `markers` for a named probe such as `TODO-RUNTIME`, or by `basis` to find questions that the author left untagged.
 
-The current inventory covers **2,301 passages on 190 of 221 pages** at revision [`2732e9558`](https://github.com/htayj/lisp-machine-container-museum/tree/2732e9558ddd220a913bbd3c4f1e182f272a898f/docs). It includes 888 passages with TODO or FIXME markers, 35 other question markers, 288 explicit statements of uncertainty, 177 headings and 913 passages of context. Each passage is counted once. Several pages can refer to one missing observation, and a paragraph can describe both a verified result and a remaining question.
+The current inventory covers **2,325 passages on 191 of 221 pages** at revision [`6a23d7cba`](https://github.com/htayj/lisp-machine-container-museum/tree/6a23d7cbaaea2d279eebb1d9831d62bc72e6ebb0/docs). It includes 870 passages with TODO or FIXME markers, 34 other question markers, 307 explicit statements of uncertainty, 177 headings and 937 passages of context. Each passage is counted once. Several pages can refer to one missing observation, and a paragraph can describe both a verified result and a remaining question.
 
 The [opening inventory](https://github.com/htayj/lisp-machine-container-museum/blob/b1b1cbc/docs/assets/research/open-questions.csv) recorded 2,098 passages at `731aad9`. During the review we extended the scanner to include untagged statements such as “remains unverified” and the contents of additional verification sections. With the current rules the opening tree has 2,404 entries, including 1,049 explicit marker passages.
 
@@ -50,6 +50,16 @@ At the start of this pass, the same scanner counted 1,003 explicit marker passag
 | How closely do CADR drawing and fabrication records agree? | Of 8,854 point-neighbor segments, 8,783 match exactly across 73 paired editor drawings and plot files. The memory and TV wire-wrap decks agreed on all 10,248 endpoints. [Drawing and deck comparisons](mit-cadr/visual-assets-inventory.md) |
 | What did the System 303 window primitives actually do? | The guest distinguished hidden-window output policies, restored saved pixels, and exercised menu dispatch, frame constraint failure and overlapping temporary windows. [Native TV evidence](mit-cadr/tv-window-system-reimplementation-specification.md#native-probes-on-system-303-0-december-2026) |
 | Which microload and error table belong to the selected CADR? | The MCR1 extent matches the complete released microload after halfword conversion, and all 704 resident error-table entries matched version 323. [Disk and guest checks](mit-cadr/cadr-microcode-microassembler-and-console-debugger-reimplementation-specification.md#selected-disk-microload-and-resident-error-table) |
+
+## Newly resolved editor, language and tape questions
+
+| Question | Observation |
+| --- | --- |
+| Which Dired commands reach real file operations? | The stock 8.5 guest copied and renamed disposable files, preserved a declined delete, recovered a failed rebuild and exposed 12,672 binding lookups. [Dired results](directory-difference-and-buffer-editors.md#stock-genera-dired-on-a-disposable-file-set) |
+| Did the two optional FED implementations run? | Native compilation on System 303 produced a working editor with reversible plane exchange. Separately, loading unsupported FED 1.1 on Genera 8.3 selected an editor distinct from Bitmap-Editor 436. [FED study](fed-and-font-editor-generations.md) |
+| What does the Doctor script's Lisp response do? | In the tested CADR guest the printed response precedes a free-variable condition. The same guest established the Multics symbol identity and the four-turn memory fixture. [Doctor run](mit-cadr/doctor.md#the-lisp-response-memory-and-abort-on-system-303-0) |
+| Was there a runnable FEP-Tape activity? | On the XL1200 the activity opened with twelve menu commands and an empty file display. The supplied source registers eight accelerator cells. [FEP-Tape comparison](tape-systems-and-tape-utility-frame.md#fep-tape-on-the-xl1200) |
+| Can original Japanese and TI language tools execute today? | An MTS guest compiled UtiLisp and ran Prolog/KR queries. The TI Explorer retrieved two researcher-supplied tuples using its resident RTMS database engine. [Japanese systems](japanese-lisp-machines.md) · [TI database test](ti-explorer.md#a-working-rtms-database-on-the-explorer) |
 
 ## What would resolve the remaining questions?
 
