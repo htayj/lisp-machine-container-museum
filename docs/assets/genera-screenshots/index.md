@@ -1490,3 +1490,7 @@ The empty run history appears above the six command choices and first-run prompt
 - [D13 — Trace, Stepper, breakpoints, and call analysis on System 46, System 303, and Genera 8.5](../../trace-stepper-breakpoints-and-call-analysis-reimplementation-specification.md) uses [Stock Genera Listener showing empty breakpoints, uninitialized callers mode, a traced result of 42, and entry into the Step reader.](trace-and-step-entry.png) as a runtime witness.
 
 - [D13 — Trace, Stepper, breakpoints, and call analysis on System 46, System 303, and Genera 8.5](../../trace-stepper-breakpoints-and-call-analysis-reimplementation-specification.md) uses [Cropped Genera Listener query on the Who Calls incremental world returning the researcher-defined result FOUND-WHO-CALLS T.](who-calls-verified-caller.png) as a runtime witness.
+
+- [D12 — Error Handler and graphical debugger reimplementation specification](../../error-handler-and-graphical-debuggers-reimplementation-specification.md) uses [Genera ordinary Debugger reports the command-loop evaluation frame and two choices, followed by a Previous Frame display of EVAL.](debugger-dynamic-choices.png) as a runtime witness.
+
+- [D12 — Error Handler and graphical debugger reimplementation specification](../../error-handler-and-graphical-debuggers-reimplementation-specification.md) uses [Genera Display Debugger after skipping history redisplay, with command buttons and backtrace on the left, proceed choices, code and frame variables on the right.](display-debugger-layout.png) as a runtime witness.

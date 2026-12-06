@@ -3,7 +3,7 @@ type: Rights Review
 title: Publishing runtime screenshots for museum documentation
 description: Capture-specific U.S. copyright review and publication policy for CADR and Genera runtime screenshots used as historical evidence.
 tags: [screenshots, copyright, fair-use, preservation, cadr, genera]
-timestamp: 2026-12-06T08:08:08-05:00
+timestamp: 2026-12-06T08:09:03-05:00
 ---
 
 # Publishing runtime screenshots for museum documentation
@@ -921,3 +921,11 @@ These specifications reuse individually reviewed runtime stills for comparison w
 - [D13 — Trace, Stepper, breakpoints, and call analysis on System 46, System 303, and Genera 8.5](trace-stepper-breakpoints-and-call-analysis-reimplementation-specification.md) uses the [reviewed still](assets/genera-screenshots/trace-and-step-entry.png). Its observable evidence is described by the specification: Stock Genera Listener showing empty breakpoints, uninitialized callers mode, a traced result of 42, and entry into the Step reader.
 
 - [D13 — Trace, Stepper, breakpoints, and call analysis on System 46, System 303, and Genera 8.5](trace-stepper-breakpoints-and-call-analysis-reimplementation-specification.md) uses the [reviewed still](assets/genera-screenshots/who-calls-verified-caller.png). Its observable evidence is described by the specification: Cropped Genera Listener query on the Who Calls incremental world returning the researcher-defined result FOUND-WHO-CALLS T.
+
+- [D12 — Error Handler and graphical debugger reimplementation specification](error-handler-and-graphical-debuggers-reimplementation-specification.md) uses the [reviewed still](assets/mit-cadr-screenshots/error-handler-dynamic-choices.png). Its observable evidence is described by the specification: System 303 EH shows the evaluator frame, its defaulted argument and the three Super choices for the synthetic error.
+
+- [D12 — Error Handler and graphical debugger reimplementation specification](error-handler-and-graphical-debuggers-reimplementation-specification.md) uses the [reviewed still](assets/mit-cadr-screenshots/window-error-handler.png). Its observable evidence is described by the specification: System 303 graphical EH with FERROR in Inspector and history, split arguments and locals, selected stack row, fourteen commands and interactor.
+
+- [D12 — Error Handler and graphical debugger reimplementation specification](error-handler-and-graphical-debuggers-reimplementation-specification.md) uses the [reviewed still](assets/genera-screenshots/debugger-dynamic-choices.png). Its observable evidence is described by the specification: Genera ordinary Debugger reports the command-loop evaluation frame and two choices, followed by a Previous Frame display of EVAL.
+
+- [D12 — Error Handler and graphical debugger reimplementation specification](error-handler-and-graphical-debuggers-reimplementation-specification.md) uses the [reviewed still](assets/genera-screenshots/display-debugger-layout.png). Its observable evidence is described by the specification: Genera Display Debugger after skipping history redisplay, with command buttons and backtrace on the left, proceed choices, code and frame variables on the right.

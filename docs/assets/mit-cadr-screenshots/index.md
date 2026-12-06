@@ -666,3 +666,7 @@ and [the D03 Screen Editor and Frame-Up specification](../../screen-editor-and-f
 - [D11 — Object Inspector and Presentation Inspector reimplementation specification](../../object-inspector-and-presentation-inspector-reimplementation-specification.md) uses [System 303 Inspector with interaction and history beside each other, a six-item menu below, and the synthetic list in the bottom pane.](inspector-list.png) as a runtime witness.
 
 - [D13 — Trace, Stepper, breakpoints, and call analysis on System 46, System 303, and Genera 8.5](../../trace-stepper-breakpoints-and-call-analysis-reimplementation-specification.md) uses [System 303 Listener showing the traced leaf returning 42, a completed Step returning 6, and two interpreted references to the leaf.](trace-step-and-who-calls.png) as a runtime witness.
+
+- [D12 — Error Handler and graphical debugger reimplementation specification](../../error-handler-and-graphical-debuggers-reimplementation-specification.md) uses [System 303 EH shows the evaluator frame, its defaulted argument and the three Super choices for the synthetic error.](error-handler-dynamic-choices.png) as a runtime witness.
+
+- [D12 — Error Handler and graphical debugger reimplementation specification](../../error-handler-and-graphical-debuggers-reimplementation-specification.md) uses [System 303 graphical EH with FERROR in Inspector and history, split arguments and locals, selected stack row, fourteen commands and interactor.](window-error-handler.png) as a runtime witness.
