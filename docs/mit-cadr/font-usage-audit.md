@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: MIT CADR font usage audit
 description: Evidence-graded uses and explicit unknowns for every source-backed and compiled-only font in System 46, with bounded LM-3 cross-checks.
 tags: [mit-cadr, fonts, source-analysis, user-interface, preservation]
-timestamp: 2026-07-17T01:17:24-04:00
+timestamp: 2026-12-06T09:29:41-05:00
 ---
 
 # MIT CADR font usage audit
@@ -25,7 +25,7 @@ recovered font. It does, however, support a complete evidence-graded audit:
 - 45 occur only in the source-archive compilation list, and 15 only as recoverable
   source representations.
 
-Thus 21 source-backed names have a specific, evidence-supported role and 67 have
+In the source and document catalog, 21 source-backed names have a specific, evidence-supported role and 67 have
 an explicit **TODO: no application purpose established**. “No purpose established”
 does not mean “never used”: font names could be entered interactively, constructed
 dynamically, or referenced only from compiled programs absent from this tree.
@@ -153,7 +153,7 @@ glyph-for-glyph identical to the recovered `LMFONT` screen source.
 
 ## No application purpose established
 
-Every name below is an explicit negative audit result for this snapshot. No role is
+The tables below preserve the source and document catalog results. A subsequent binary inspection identifies two additional application dependencies. No role is
 inferred from an abbreviation, apparent family resemblance, glyph shape, or metric.
 
 ### Loaded by the standard FONTS package
@@ -190,7 +190,7 @@ application role was identified:
 | `TR10` | `TR10B` | `TR12` | `TR12B` |
 | `TR14` | `TR18` |  |  |
 
-Each cell means **TODO: source build only; no application purpose established**.
+For the source scan these are build-list entries. Two also occur in the compiled System 46 demonstration driver. At zero-based 16-bit units 206 and 254 of `LMDEMO QFASL`, guarded load forms request NONS and NONM from MC or AI when the corresponding FONTS symbol is unbound. The compiled `DEMO-INTRODUCTION` frame at unit 2002 references NONS together with its introduction text window. The `MACSYMA-DEMO` frame at 2583 references NONM together with its title window. This identifies application consumers for both fonts. The selected raster variants and visible rendering still need a matching world. [Binary identity and inspection method](software-areas-and-applications.md#what-the-system-46-demo-binaries-install)
 
 ### Present only as recoverable source
 
@@ -260,7 +260,7 @@ the newer logical names are not automatically claims about those older artifacts
 ## Open questions
 
 - Search additional period load bands, user files, source tapes, manuals, and
-  application QFASLs for the 67 source-backed and 14 compiled-only names whose
+  application QFASLs for the other 65 source-backed and 14 compiled-only names whose
   purpose remains `TODO`.
 - Compare the running System 46 `FONTS` package and editor font maps with this static
   source audit. That can discover dynamically loaded names, but a single running
@@ -268,4 +268,4 @@ the newer logical names are not automatically claims about those older artifacts
 - Establish whether the `25FR3`, `GACHA8`, and `MATH10` printer resources are derived
   from, or merely share names with, the recovered `LMFONT` raster sources.
 
-Last verified: 2026-07-17.
+Original audit verified 2026-07-17. Rechecked the two LMDEMO font references on 2026-12-06.

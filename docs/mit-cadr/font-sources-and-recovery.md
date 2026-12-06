@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: MIT CADR font sources and recovery
 description: Source-first recovery of the public MIT CADR bitmap fonts into inspectable BDF files and font-sheet images.
 tags: [mit-cadr, fonts, source-recovery, preservation]
-timestamp: 2026-07-26T10:15:00-04:00
+timestamp: 2026-12-06T09:29:41-05:00
 ---
 
 # MIT CADR font sources and recovery
@@ -228,7 +228,7 @@ every logical name.
 
 It establishes direct executable roles for 15 of the 88 source-backed names,
 qualified printer/document roles for three, and contemporary documented roles for
-three. The other 67 remain explicit `TODO`s because the snapshot establishes only
+three. For the other 67, the source and document scan establishes only
 reported use without a role, standard loading, source compilation, or source
 survival. The audit also treats all 17 QFASL-only names separately: System 46 source
 establishes roles for `MEDFNB` and `SHIP`, while maintained LM-3 System 303 source
@@ -242,11 +242,11 @@ a particular AST, KST, or Alto variant.
 
 - Resolve the `10/17/81` versus `101780` source-tape date discrepancy from primary
   media documentation.
-- Locate additional primary evidence for the 67 source-backed and 14 compiled-only
+- The [LMDEMO binary](font-usage-audit.md#present-only-in-the-source-build-list) identifies consumers for NONS and NONM. Locate additional primary evidence for the remaining 65 source-backed and 14 compiled-only
   logical names whose purpose remains `TODO` after the complete literal-reference
   audit.
 - Compare both the source-derived and compiled-artifact outputs with fonts loaded by
   a running System 46 image. That would test the complete historical compilation and
   loading path, but it is not required to recover the public glyph data.
 
-Last verified: 2026-07-26.
+Original audit verified 2026-07-26. Rechecked the LMDEMO font cross-reference on 2026-12-06.
