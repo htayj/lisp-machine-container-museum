@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: Compiled objects, QFASL, relocation, and UNFASL
 description: A source and runtime dossier on CADR QFASL and QFASL-REL, Genera L-BIN, their inspection tools, load-time effects, and realistic source-recovery limits.
 tags: [mit-cadr, lm-3, genera, qfasl, rel, l-bin, unfasl, unbin, compiled-code, preservation]
-timestamp: 2026-12-06T11:07:57-05:00
+timestamp: 2026-12-06T15:42:17-05:00
 ---
 
 # Compiled objects, QFASL, relocation, and UNFASL
@@ -38,7 +38,7 @@ compiled-file format.
 | MIT System 46 | Public QFASL constants, loader, dumper documentation, and early `UNFASL` at Git commit `8e978d7d1704096a63edd4386a3b8326a2e584af` | The early 52-slot loader language, 16-bit group encoding, load-time effects, and an early disassembler |
 | Maintained LM-3 System 303 | Public `QFASL`, `QFASL-REL`, `QC-FILE`, and `UNFASL` sources at Fossil check-in `4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91` | The evolved 56-slot language, selectable QFASL/REL compiler output, relocation representation, and maintained inspection interface |
 | Genera 8.5/Open Genera | Licensed `L-BIN` definitions, dumper, loader, and `UNBIN` source, inspected locally without reproducing proprietary source | The version-5 command language, architecture-specific compiled-function paths, live loader effects, and limits of `UNBIN` |
-| Empirical recovery | The repository's public 19-file CADR font recovery and two System 303 guest sessions | That a restricted, non-evaluating QFASL parser can recover complete data objects, and that the resident inspector printed the maintained SHIP file through the local FILE bridge |
+| Empirical recovery | The repository's public 19-file CADR font recovery and private System 303 guest sessions | That a restricted, non-evaluating QFASL parser can recover complete data objects, that the resident inspector printed the maintained SHIP file through the local FILE bridge, and that a private compiler and area mapping repair enabled a paired QFASL and REL comparison |
 
 The word *complete* below has a precise grain. The QFASL inventory covers every
 entry in the inspected System 303 `FASL-OPS` vector and identifies every changed or
@@ -338,6 +338,210 @@ RGB `159a9566bab0e2e9bb509905f880e14c2315b5e1b95df3da7fd335ce21f1a8f7`).
 They include the login dialogue or debugger history. The call results and file
 identities above supply the evidence without publishing either full screen.
 
+## Paired System 303 compilation and REL load
+
+On December 6, 2026, a private System 303-0 guest produced an ordinary QFASL and
+two REL variants from the same 115-byte source. Both formats retained the same
+six instruction halfwords and the local-variable map. The ordinary binary
+loaded in the stock band. The REL writer required a corrected package handoff
+and an explicit file association. The REL loader also needed an explicit area
+mapping before it could install and run the function.
+
+```lisp
+;;; -*- Mode:LISP; Package:USER; Base:10.; Readtable:T -*-
+(defun d23-pair () (let ((x '(d23-tag 7))) (list x x)))
+```
+
+### Source comparison
+
+The pinned Fossil raw files, public harness copies and private guest-visible
+copies matched byte for byte. The resident functions recorded
+`SYS: SYS; QCFILE` and `SYS: IO1; RELDMP` as their source pathnames. The exact revisions used to build those resident functions remain unknown. The
+guest's failure sequence supplies independent behavioral evidence.
+
+| Source file in the private System tree | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `sys/qcfile.lisp` (also `.325`) | 36,112 | `4b9d8970349ef9c3339d94f99302df315d72650f752750d9f9eef01fd35dc290` |
+| `io1/reldmp.lisp` (also `.15`) | 18,048 | `1c2682725b4131f35918688f4d364fbc2831b290b8d54244c18bd9694d91729a` |
+| `io1/relld.lisp` (also `.14`) | 20,490 | `8f89c1d7df74123deea3a8fe0eca018f6a0a7308beef50aadfe74f0c89f35c2a` |
+
+System 46's `qcfile.172` gets a file-group symbol via `FS:GET-FILE-SYMBOLS`.
+Its REL writer uses symbolic provenance for the function store. The separate
+special that the writer reads is already visible in both S46 files, with no
+assignment to it in that compiler source. The maintained compiler switched to
+generic pathnames and uses `FDEFINE-FILE-PATHNAME` for normal bookkeeping.
+The maintained REL function writer still reads `QC-FILE-FILE-GROUP-SYMBOL`.
+The REL branch also gives `COMPILE-STREAM` a NIL FASD stream, so the stream
+compiler skips its file-property dump. The branch binds `QC-FILE-PACKAGE` to
+NIL and never captures the effective reader package there. It then binds
+`*PACKAGE*` to that NIL when calling the writer. The archived LM-3
+`.307` uses `PACKAGE` at this last handoff, while `.321`, `.323`, `.324` and
+`.325` use `*PACKAGE*`. In the maintained package implementation the old value
+cell forwards to the new one. The spelling change supplies no package value.
+[System 46 compiler](https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/lispm2/qcfile.172) ·
+[System 46 REL writer](https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/lmio1/reldmp.6) ·
+[Maintained compiler](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=sys/qcfile.lisp&ln=271-355) ·
+[Maintained writer](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=io1/reldmp.lisp) ·
+[Package value cells](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=sys/clpack.lisp&ln=12-17)
+
+### Compiler profiles and artifacts
+
+Use a raw `LOCAL-BRIDGE` pathname with directory `("d23pair")`, name `"pair"`
+and type `"lisp"`. After accepting the guest date and using the [local
+login](mit-cadr/cadr-computer-use-harness.md#loading-public-source-through-the-isolated-file-bridge),
+select the output through a dynamic binding of `COMPILER::QC-FILE-REL-FORMAT`.
+The fixture has a normal USER package attribute and no `:FASL` override. Leave
+the compile-in-core and compile-and-install flags NIL. In each failed profile,
+the output path was private and no complete REL file was produced.
+
+| Profile | Action and result |
+| --- | --- |
+| Resident compiler, normal defaults | `QC-FILE` with selector NIL produced `pair.qfasl`. With selector T it stopped in `DUMP-LAP-FSET` on the unbound file-group special. Binding that special to NIL and passing `"USER"` as the fifth QC-FILE argument still gave the NIL-package error when an internal read tried to resolve unqualified `T`. |
+| Compiled package handoff repair | Copy just `QC-FILE` from the maintained file into a COMPILER-package helper named `D23-QC-FILE`. Replace its final REL `LET` with `(QFASL-REL:WRITE-REL-FILE OUTFILE (IF PACKAGE-SPEC (PKG-FIND-PACKAGE PACKAGE-SPEC) *PACKAGE*))`. At this point the file's attribute bindings are still in force. Build and install the helper with `QC-FILE-LOAD` using an ordinary QFASL output pathname. With the file-group special dynamically bound to NIL and the default package, the helper wrote `pair.rel` through the resident REL dumper. |
+| Historical symbol association adapted to the maintained compiler | With the same compiled helper, bind the file-group special to the USER symbol `D23-PAIR-FILE` and pass `"USER"` explicitly. It wrote `symbol-assoc.rel`. Supplying the actual generic pathname object instead stopped in `AREA-SECTION` on the unbound `QFASL-REL::FASL-CONSTANTS-AREA`. That test reached the object dumper before the writer opened the output. |
+| Source-loaded package handoff repair | Cold-boot, load the helper Lisp source directly, and repeat the NIL-association compile. The helper's function object was a cons. The resulting `pair-source.rel` matched `pair.rel` byte for byte. |
+
+These are private experimental repairs informed by the historical source. The 4,005-byte helper `qcfix.lisp` had SHA-256
+`db105de824ae945f1a9286f3112d5d18328427befe4418a74b0953a2f77e79b3`.
+
+| Private FILE bridge artifact | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `pair.lisp` | 115 | `1aa3cbe193874dc7827a37a0f5e4e6b277060030814e7e24c6afcab25d46adb3` |
+| `pair.qfasl` | 574 | `e184c89cc379446c17c8bc3ff312e2962a0ddbc9f69093e131119d39ce2cd19e` |
+| `pair.rel` and `pair-source.rel` | 204 each | `9bfed49699fa2dcbfa5f6fba0b5ad897abae20c308844589d935611d5a064526` |
+| `symbol-assoc.rel` | 214 | `8880eb35f62749060a08fc9b96d83c98e354fb324aa90ebbef16477464db169b` |
+
+### Read-only comparison
+
+The host inventory used `inventory-cadr-qfasl.py --profile system303` for the
+ordinary file and the session-local `inspect-pair.py` walker for REL. Both walked
+little-endian 16-bit units without interning symbols in the guest or running
+loader actions. The REL walker checked the dictionary length, section spans,
+reference bounds and both terminators. Its `structure.txt` comparison has
+SHA-256 `f924680bd3cd75b4f0202ed364b8f636116ccec0ba922ae3c1392cd757b16727`.
+
+- Ordinary QFASL consumed all 287 halfwords. Its top-level offsets were 2
+  (`FILE-PROPERTY-LIST`), 208 (`FUNCTION-HEADER`), 215 (`FRAME`), 280
+  (`STOREIN-FUNCTION-CELL`), 284 (`FUNCTION-END`), 285 (`END-OF-WHACK`) and 286
+  (`END-OF-FILE`). The leading property list includes compile data, source file
+  identity, readtable, numeric base and package. The frame has nine boxed and
+  three unboxed words. It names `D23-PAIR`, `D23-TAG`, `LIST`, `LOCAL-MAP`
+  and `X`.
+- Both REL variants use version 1 and package USER. The ordered symbol entries
+  are `D23-PAIR`, `D23-TAG`, `LIST`, `COMPILER::LOCAL-MAP`, `X` and the
+  association (`NIL` or `D23-PAIR-FILE`). Only `LOCAL-MAP` carries the serialized
+  package prefix `COMPILER`. The dictionary entries, as (length in words, area
+  code, kind), are (24, 0, synthetic symbol slots), (3, 0, list), (12, 0,
+  structure) and (7, 4, list). The two variants differ only in the last
+  symbol's encoded name. The data sections are identical.
+- Section 1 contains exactly one code-2 function store. Its three words point
+  to section 0 offset 0, section 2 offset 0 and section 0 offset 20. In the
+  frame, offsets 2, 6, 7 and 8 refer to `D23-PAIR`, the literal list at section 3
+  offset 0, the `LIST` cell at section 0 offset 10, and the local map at
+  section 3 offset 2. The literal list is `(D23-TAG 7)`, and the local map
+  refers to the symbol `X`. This stream has no references to a future
+  section-1 evaluation result and no separate property-list command.
+- The REL frame header also divides nine boxed words from three unboxed words.
+  Both encodings carry the exact same raw halfwords at the end of the frame
+  (`4406 f740 8007 4540 c540 0000`, hexadecimal). The 204-byte REL has the
+  REL stop at halfword 100 and ordinary QFASL EOF at 101. The 214-byte variant
+  has them at 105 and 106.
+
+### Loader profiles
+
+- **Stock ordinary.** In generation 2, `FBOUNDP` was NIL before `LOAD` of
+  `pair.qfasl`. The ordinary loader returned the pathname. Calling the function
+  returned `((D23-TAG 7) (D23-TAG 7))`. The two inner lists were `EQ`, and
+  the tag was `EQ` to the Listener's USER symbol.
+- **Stock REL.** Remove the ordinary function binding, then run
+  `(SI:FASLOAD D23-R)`, where `D23-R` is the raw pathname of `pair.rel`.
+  `FASL-OP-REL-FILE` reached `REL-LOAD-STREAM`, which stopped while populating
+  the area vector on unbound `QFASL-REL::FASL-CONSTANTS-AREA`, before reading
+  the REL commands. The resident area list has eight entries. Slots 0–4 were
+  bound, slots 5 and 6 both named the unbound constants area, and slot 7 named
+  the unbound `QFASL-REL::DEBUG-INFO-AREA`. The function remained unbound.
+- **REL with area aliases.** An undeclared Listener `LET` of the two names
+  did not supply the values to the loader. In the private guest, `SETQ` the
+  constants name to `WORKING-STORAGE-AREA` and the debug name to
+  `SI::DEBUG-INFO-AREA`. This supplied vector `(38 37 35 32 33 32 32 43)`
+  in decimal. The same load then trapped on a write to read-only memory in
+  `SIMPLE-MAKE-ARRAY`, called by `ALLOC-SPACE-IN-AREA` for the length-three
+  section-1 array in area 38, `MACRO-COMPILED-PROGRAM`.
+- **REL with area aliases and slot 0 remapped.** Keep the two globals and
+  dynamically replace the first element of `QFASL-REL::AREA-CODE-LIST` with
+  the symbol `WORKING-STORAGE-AREA` around `SI:FASLOAD`. This also places the
+  section-2 frame in area 32. With residual ordinary-file provenance present,
+  declining the definition prompt still let `FASLOAD` return a pathname
+  without installing the function. After removing that scratch provenance,
+  the load installed the function and reachability of the ordinary EOF was
+  confirmed by successful return. The call returned the same list and both
+  `EQ` checks as the ordinary binary. The relocated frame had nine boxed
+  and twelve total words. Its name, literal and local map were readable at
+  offsets 2, 6 and 8.
+- **Independent cold load and symbol association.** In generation 3 the
+  function cell and source property were both absent before loading the same
+  `pair.rel` with the last mapping. It returned the same values and frame
+  sizes at a different FEF address (6,348,388 vs. 6,351,867, decimal). Then
+  remove the function and source property, load `symbol-assoc.rel` with the
+  same mapping, and invoke it. The call gave the same sharing and tag checks.
+  The function's `:SOURCE-FILE-NAME` property was `D23-PAIR-FILE`.
+
+The remap is specific to this probe. The decoded file uses area codes 0 and 4.
+It does not test placement for writer code 8, fixups to section-1 evaluation
+results, or a nonterminal ordinary group after the REL stop.
+[Maintained allocation and relocation](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=io1/relld.lisp&ln=297-456)
+
+### Private run record
+
+Session `d23-paired-20261206` used Xvfb and System 303-0, ZWEI 129.0 and
+microcode 323. Generation 1 was a fresh disk copy. Generations 2 and 3
+cold-booted the same private disk with no saved-state resume. The public
+269,562,880-byte distribution disk and generation-1 start hash were
+`4e2ddb91e0f71b70fcc80aff1a8484594251f4765d7f94a5b429b64cca136a00`.
+The private disk at the start of generations 2 and 3 and after final stop
+hashed to `bb16e46ad81decfe1efe691d36b6aa4ce3fd4ffb82474365de3520989d397cb5`.
+All three stops recorded `forced_stop=false`, `state_may_be_incomplete=false`,
+exit status 0 for both processes and an unchanged public disk.
+
+The [earlier d23-public identity table](#a-complete-ship-inspection-through-the-local-file-bridge)
+gives the same public archive check-ins, private System/site/Chaos tree
+hashes, private PROM and symbol-file hashes, and Nix tool versions used here.
+Each was checked against the three run records. The private source copy was made
+at 15:30:49 Eastern and the three copy-time tree digests matched all start digests.
+The public and private revision fields are null in the harness records because
+these are archive trees. The compiler and REL reader/writer files were also
+checked individually against the pinned Fossil raw files. Both
+`usim_sha256_at_start` and `usim_sha256_at_exec` were
+`c1fbc3d7fe0122a9cd76988897f01703030354701db67be360aebd23ad9b946f`
+in all runs. The latter comes from the run state. The executable harness copy
+matched `scripts/cadr-computer-use.py` at SHA-256
+`3b11f7a13557a3a95a9da4e566a47b3dc05647d202ac63f11f7a640c1b75e5cd`.
+The host manifest SHA-256 was
+`3adae999bbe420182f22adc2499fcc82449a46eaf580a362de9c0e718fa6b37d`.
+
+The chronological input log `actions.log` has SHA-256
+`6ebfffcdc6bc0bf508620c4ec58be2621db095565c042f5ba7a39eb2fd5fb293`.
+The final `run.json` has SHA-256
+`c2172d80267928ac9b72de42f5af035c8b06a4e18c4cf7d45850c55b10f7f609`.
+The following 768 × 963 private terminal captures identify the visible results.
+They include prior account dialogue or unrelated debugger text. The narrow
+transcriptions and artifact observations supply the evidence here, and the raw
+screens have not undergone a publication review.
+
+| Generation and capture | PNG SHA-256 | RGB SHA-256 |
+| --- | --- | --- |
+| 1, `0008-stock-result` | `1dd995db390ba6fd54a4824f3da762bd0dcbe1c25855082197deb031de51365a` | `db5dab7c07a416fe8ce74f28dc9c443e1c882e411fcaaa6472221caa90785fc0` |
+| 1, `0010-explicit-result` | `60e90e025be64b83e9808cfe8bf79f7c59f5c292a95e131d32ab555e18065389` | `a695f74999c15917419b2a3c5b6cccf8553fc5d05ff09ad2be3af297a14f58b1` |
+| 2, `0014-repair-nil` | `fd6b5c35e10fe4c3a9fd66f118535a99e8e19d4487469208fba88c41c7319eba` | `23cfca765f19f0a4d43fad57ed1656d2c634951dc77f8ef2d88e7e2a4e42161e` |
+| 2, `0015-path-assoc` | `7c6d78b99fde9366c47253603126b23481c543a0d2c76de29d571e8d5368a6ba` | `b0ec41a95ddb007e5cf8e871b80634d4f51b2f8ea9fb7fdcb3e87d5ebc821990` |
+| 2, `0016-ordinary-loaded` | `65460c869b1ab6c1a21a0b2509b2bccbd276bf38f1839ea06a4afbe2c034bca2` | `3208a5b54e9ee41db6ca301cff0b22ed22fe148b3a1444b4cd93b3cb7a669ac6` |
+| 2, `0017-stock-loader` | `8baac0544a7dbc556f2308cfd7b06251a46c52aeeccde81478e99a9ccfc1b719` | `784c5d60a9592076d55ad1119707de1dfbc113a41d72e80b33abf86f19dc6303` |
+| 2, `0019-area-globals` | `18402e0562e9f0f58a66a2d45fd5ff5ea01d1b850269af2b1ebe5e1a0f99ac6c` | `8f92aba31421d3eab849e250299ff3d077823db957b3911417df61b54b67ae60` |
+| 2, `0022-rel-witness` | `b4b8962f0fa8dc2b03c8a940098d6159ced4d5bf4934ad92fcdca3ff09483326` | `dc32f4d942eb11ca86b40f9ffac07d3b37034156d05d6c33b3b2d807af972c21` |
+| 3, `0024-source-writer` | `e97df8bc7c4f25f21ac7615a915fd81006e92a8f47469ff6a3f041475d311135` | `7386ab3e264b983ccf2e6bab0ce08ddce0842cbb3269bfc9a5056f230f82175d` |
+| 3, `0025-cold-rel` | `b39589adfdb31a64f30cdc50a1e39349b3ac99b40152048ca0aa27f04fb595bc` | `8c9621a93bd5b0f14424771c1b386bce118d4e600765fa603507144048f17b17` |
+| 3, `0028-symbol-invoked` | `71eb0b56119af1cc12ee732e4fee2d0d1bbab3666bb2b9b1f773a91958ec105f` | `77103a8e3022da45a3901662e2d662e529734e9976c41288c8170dc072e9733a` |
+
 ## Empirical QFASL recovery: the CADR fonts
 
 The repository's [compiled CADR font recovery](mit-cadr/compiled-qfasl-font-recovery.md)
@@ -575,8 +779,7 @@ committing the proprietary result.
 
 ## Open questions and deferred work
 
-- **TODO:** Compare actual QFASL and REL outputs of the same small public source file
-  to quantify which names, forms, and debug structures each retains. The [paired compile attempt](#a-complete-ship-inspection-through-the-local-file-bridge) produced ordinary QFASL and identified the first stock REL writer error.
+- **TODO:** Extend the [paired QFASL and REL probe](#paired-system-303-compilation-and-rel-load) with deferred section-1 fixups, a writer code-8 section, and a nonterminal ordinary group after the REL stop.
 - **TODO:** Extend the [stock serializer byte tests](#stock-genera-serializer-byte-tests) to the remaining string and stream cases, and complete byte-level specifications for
   Zmail `KBIN` and embedding/RPC octet-structure facilities. D08 now specifies
   KBIN's application-level integration, while its licensed byte oracle remains open.

@@ -2,7 +2,7 @@
 type: Reimplementation Specification
 title: Compiled objects, QFASL, relocation, and UNFASL reimplementation specification
 description: Release-specific contracts for decoding CADR loader groups, fixing up LM-3 REL sections, inspecting compiled functions, and interpreting Genera L-BIN commands.
-timestamp: 2026-12-06T11:07:57-05:00
+timestamp: 2026-12-06T15:41:26-05:00
 ---
 
 # Compiled objects, QFASL, relocation, and UNFASL reimplementation specification
@@ -20,10 +20,10 @@ In the normative language below, MUST denotes a requirement for the selected pro
 | Profile | Witness and boundary |
 | --- | --- |
 | S46 | MIT System 46 public Git commit `8e978d7d1704096a63edd4386a3b8326a2e584af`. The historical loader and host UNFASL have distinct calling environments. The contemporaneous format notes describe intent. [Group definitions](https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/lispm/qdefs.328) · [Loader](https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/lispm/qfasl.283) · [Host UNFASL](https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/lmcons/unfasl.60) · [Format notes](https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/lmdoc/fasld.1) |
-| S303 | Maintained LM-3 System tree, Fossil check-in `4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91`. Select ordinary QFASL or REL at compilation. The source contract covers this restoration revision. [Group definitions](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=cold/qdefs.lisp) · [Loader](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=sys/qfasl.lisp) · [File compiler](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=sys/qcfile.lisp) |
+| S303 | Maintained LM-3 System tree, Fossil check-in `4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91`. The compiler offers ordinary QFASL and REL selection. The following source contract covers this restoration revision, with separate stock-band and repaired runtime outcomes below. [Group definitions](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=cold/qdefs.lisp) · [Loader](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=sys/qfasl.lisp) · [File compiler](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=sys/qcfile.lisp) |
 | G85 | Symbolics Genera 8.5 distribution, licensed `sys.sct/l-bin/` revisions `defs.97`, `dump.186`, `load.310`, `unbin.85` (Lisp source version numbers). L-BIN version 5 with separate 3600 and Ivory handler selections. Identities verified against the dossier. [Byte sizes and SHA-256 identities](compiled-objects-qfasl-relocation-and-unfasl.md#licensed-genera-files) |
 | FONT46 | Museum inert-recovery profile limited to 19 identified S46 files. The named normative inventory is the [closed corpus manifest and opcode counts](assets/mit-cadr-qfasl-fonts/catalog.json). The [font recovery specification of packing, leader and raster](mit-cadr/compiled-qfasl-font-recovery.md) and [reference decoder](../scripts/extract-cadr-qfasl-fonts.py) define this projection. |
-| Runtime | System 303-0 D23 Listener and FILE bridge probes on separately identified starting disks, plus the Spacewar run below. The G85 handler behavior here is source evidence, supplemented by the two on-media framing observations below. |
+| Runtime | System 303-0 D23 Listener and FILE bridge probes, including an authored QFASL and REL pair with explicit writer and loader profiles, plus the Spacewar run below. The G85 handler behavior here is source evidence, supplemented by the two on-media framing observations below. |
 
 The pinned sources control the state transitions below. The file corpus supplies a byte oracle and the Xvfb records supply bounded runtime observations. The S46 format notes serve as reference documentation. No manual or contemporary paper supplies an independent oracle for the maintained REL loader or the G85 machine-specific bodies. File-level provenance for the original sources is collected in the [D23 dossier](compiled-objects-qfasl-relocation-and-unfasl.md#artifact-records).
 
@@ -65,13 +65,47 @@ Unless the format override is active, QC-FILE reads the file property `:FASL`. V
 
 The writer groups objects by area and list/structure representation, reuses a section-0 entry when it sees the same symbol, and preserves the displacement of an interior reference from its object header. Non-pointer payloads pass through. For other objects it reserves a contiguous extent, copies the object, then recursively replaces addresses in boxed words. It emits each data word low halfword first. Once an allocation pushes a section past octal 2000 words, the writer retires that section from its area lookup for subsequent allocations.
 
-The writer and loader area lists in this check-in differ. Writer codes 0–8 denote dump temporary, macro compiled program, symbol, print-name string, working storage, permanent storage, FASL constants, FASD temporary and debug info. The loader's active vector at indices 0–7 contains macro compiled program, symbol, print-name string, working storage, permanent storage, FASL constants, FASL constants and debug info. Its temporary-area entry is commented out. Thus a writer area code of 8 exceeds this loader's vector. Preserve both maps in source-profile comparisons. The effective band maps require a runtime oracle.
+The writer and loader area lists in this check-in differ. Writer codes 0–8 denote dump temporary, macro compiled program, symbol, print-name string, working storage, permanent storage, FASL constants, FASD temporary and debug info. The loader's active vector at indices 0–7 contains macro compiled program, symbol, print-name string, working storage, permanent storage, FASL constants, FASL constants and debug info. Its temporary-area entry is commented out. Thus a writer area code of 8 exceeds this loader's vector. Preserve both maps in source-profile comparisons. The stock band reports this eight-entry loader list and fails to resolve three entries during area-vector construction. The private area mapping below enables the authored fixture's used codes 0 and 4.
 
 1. Compare the version before processing the following symbols. Read strings as a halfword giving one plus the number of bytes, then character bytes low first within each halfword, discarding final padding. An explicitly specified load package takes precedence over the encoded package. For each of the counted symbols, read its name and a sequence of package reference names ending in a zero halfword. Resolve those names successively from the current package before interning.
 2. Build section 0 as four slots per symbol. Offsets 0, 1 and 2 contain the symbol and the locations of its value and function cells. Offset 3 is unused. The on-stream section dictionary gives the section count and two halfwords per section, length in words and area/representation. The latter's low 12 bits index the area vector and octal bit 10000 indicates structure storage. Require fewer than 1024 sections, each shorter than 16384 words, valid area indices, and a section-0 length of four times the symbol count. Section 0 consumes no section payload.
 3. Allocate destination bases before relocating any section. Give section 1 contiguous storage and a fixup-list head per entry. Read sections 1 onward in order. The historical loader inhibits scavenging across the raw read and relocation. In list sections examine every word. In structure sections examine only each structure's boxed prefix and step to the next object by total size. Consult the tag classifier in `INIT-DATA-TYPE-TABLES` before interpreting the 24-bit payload as a reference.
 4. Split a reference into section (high 10 bits) and word offset (low 14). For section 0 substitute the pointer from the symbol vector. For sections above 1 replace the address by destination base plus offset. For section 1 link the referring location onto the fixup list for that offset. Two references to the same future result MUST both survive this pass.
 5. After relocation, resume normal GC and walk section 1 in order. CDR code 0 evaluates one form and writes the result through every link at its index. Code 1 consumes the following word and sets the indicated symbol's value. Code 2 consumes two more words, definition then file identity, binds that provenance for the careful function setter, and installs the definition. Only the evaluation branch walks a result fixup chain. A symbolic inspector can emit these events without performing them.
+
+### Authored pair conformance and restored-band profiles
+
+Use the USER-package `pair.lisp` recorded in the dossier. Treat the resident
+ordinary compiler, the resident REL attempt, the package handoff repair and the
+loader area remap as separately selectable profiles.
+
+- In the resident compiler profile, the ordinary selection must emit one
+  frame and one function-cell store. REL selection must reproduce the
+  unbound file-group special. Supplying NIL provenance and an explicit USER
+  package must reach the NIL-package failure. An explicit source package
+  does not populate the separate writer package binding.
+- In the repaired writer profile, pass the effective package explicitly to
+  the resident writer and supply NIL or the historical-style symbol as the
+  third word of the function store. For the reference fixture require the REL
+  package USER, six symbol entries, the four dictionary entries and the
+  relative references in the dossier. The only binary difference between the
+  two REL association variants is the last encoded section-0 symbol name.
+  Require boxed/unboxed counts of 9 and 3 and identical unboxed halfwords in
+  both container formats. The ordinary file should carry its leading property
+  list. The REL should carry one code-2 command and no file-property command.
+  Source loading and ordinary compilation/loading of the helper produced
+  identical NIL-association REL bytes in two cold boots.
+- The resident loader must report the missing constants-area binding before
+  it processes REL commands. In the alias-only profile it must reach the
+  read-only write while allocating section 1 in area 38. In the alias and
+  slot-0 remap profile, require successful return through the outer EOF and
+  a defined function. Invoke it and check both inner-list identity and
+  USER tag identity. Across distinct FEF addresses compare the frame size,
+  function name, constants and local-map relationships. In the symbol
+  variant also check the `:SOURCE-FILE-NAME` value. A pathname return alone
+  is insufficient because a declined redefinition can return a pathname.
+
+[Fixture, exact repairs, structure, and runtime provenance](compiled-objects-qfasl-relocation-and-unfasl.md#paired-system-303-compilation-and-rel-load)
 
 ## Inspector interfaces and input bindings
 
@@ -154,13 +188,20 @@ Compare representations in logical halfwords after transport conversion. Record 
 | Failure boundaries | Clear the header check bit in a synthetic FIXED; expect failure before construction. Give INDEX no raw operand; expect count underflow. In inspector mode use a missing handler with one declared raw operand; expect the diagnostic, consumed operand and index zero. Distinguish it from explicit failure at SET-PARAMETER. | Check-bit and underflow cases tested with the inert parser. Inspector outcomes are source-derived. |
 | S46 FONT | Decode the 19 hash-identified originals with default font-only grammar and compare catalog, normalized glyphs, BDFs and sheets byte for byte with the tracked tree. In particular retain the recorded differences across the six source-font comparisons. | Reran extractor with reference assets in a fresh directory; recursive comparison equal. Catalog SHA-256 `8c45a90482a9399e5f66378107517c2124b020d9b93566c2867a42e1dac38ad3`. |
 | S303 UNFASL | Print the maintained SHIP file in default, verbose and terse modes. Then request a scratch output pathname with type `wrong`. | Guest returned `(T T T)`. Each listing reached end-of-file. The file call returned a pathname with type `unfasl` and wrote the same bytes as default print. [Inputs, transcript hashes and shutdown](compiled-objects-qfasl-relocation-and-unfasl.md#a-complete-ship-inspection-through-the-local-file-bridge) |
-| S303 REL | Use a synthetic symbol, two references to the same section-1 form yielding a fresh list, and a structure with unboxed payload. Decode twice at different bases. Both links must acquire the same result each time and unboxed bits must stay identical. A bad section-0 length must fail before section allocation. Follow stop with an ordinary group to check cursor handoff. | Source-derived fixture |
+| S303 REL deferred-result fixups | Use a synthetic symbol, two references to the same section-1 form yielding a fresh list, and a structure with unboxed payload. Decode twice at different bases. Both links must acquire the same result each time and unboxed bits must stay identical. A bad section-0 length must fail before section allocation. Follow stop with an ordinary group to check cursor handoff. | Source-derived fixture |
 | G85 values | Use version 5, a stored aggregate, then an initializer fetching its already-entered index. Check identity. Also test immediate `0xfff` equals −1 and large fetch halves 2 then 1 designate 65538. Use EOF, truncated input and version 3 with warning enabled as three separate termination cases. | Source-derived fixtures |
 | Interface ownership | Enumerate the designated entry points and dispatch tables in the pinned modules. For each distinct reachable inspector handler compare the printed group or explicit fallback. Any key, prefix or pointer binding claimed as D23-owned requires an installing definition and runtime route. | Source inventories; successful end-to-end inspector enumeration open |
 
 ## Open questions and closure probes
 
-* **TODO-RUNTIME-REL.** The [paired guest compile](compiled-objects-qfasl-relocation-and-unfasl.md#a-complete-ship-inspection-through-the-local-file-bridge) produced a complete ordinary QFASL. The stock REL writer stopped on the unbound file-group symbol. A retry with a NIL binding reached a package reader error. Establish the required file and package context, then repeat both output choices. Record both streams, effective area vectors, symbol identities, boxed boundaries, invocation result, and allocator-independent fixup trace in separate fresh worlds. Compare writer code 8 with loader bounds before predicting the placement of debug information. Test the zero command followed by ordinary QFASL. REL writer byte identity and the restored band's active destination conversion remain unverified.
+* **TODO-RUNTIME-REL.** The paired writer, structural comparison, ordinary
+  load and remapped REL load are covered by the authored pair above. Extend
+  the oracle with two references to the same deferred section-1 evaluation
+  result, a writer code-8 section, and a nonterminal ordinary group after the
+  REL zero command. The authored pair exercises the cursor handoff to EOF
+  and static symbol/storage relocation only. It has no deferred-result
+  links and requests no code-8 area. Test the destination and error behavior
+  of those additional cases in separate cold boots.
 * **TODO-RUNTIME-LBIN.** In a disposable licensed G85 world compile and inspect a researcher-written constant-returning function with a shared literal. Compare UNBIN table references, initialization order, family dispatch and output truename against actual load observations. Exercise version 3 resumption on synthetic data. Keep binaries and full tool output local. A machine-specific comparison remains open for each family lacking a runnable matching world.
 * **TODO-RUNTIME-S46.** Locate a matching host environment for the early FEXPR and run one manifest font through it. Compare printed table indices and the resolved output filespec. System 303 results cannot establish the host inspector's completion or cleanup behavior.
 
