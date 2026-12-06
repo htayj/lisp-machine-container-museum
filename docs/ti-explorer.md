@@ -3,7 +3,7 @@ type: Historical Article
 title: Texas Instruments Explorer machines, software and a working Explorer I boot
 description: An isolated Meroko boot of Explorer release 4.1+, a disk and application tape inventory, and separate evidence for the Explorer II and MicroExplorer.
 tags: [lisp-machine, ti-explorer, meroko, preservation, nlmenu]
-timestamp: 2026-12-06T16:26:51-05:00
+timestamp: 2026-12-06T16:32:25-05:00
 ---
 
 # Texas Instruments Explorer machines, software and a working Explorer I boot
@@ -20,7 +20,7 @@ On December 6, 2026 we booted a private copy of the three-disk set into Lisp Lis
 
 | Target | Machine and emulator evidence |
 | --- | --- |
-| Explorer I | TI's MIT/LMI-derived NuBus workstation. The Raven processor uses 56-bit microinstructions. Meroko emulates the processor and devices in C. Nevermore is a separate Lisp implementation that grew out of a Raven microcode disassembler. Its October 2005 release report identifies four diagnostics still failing. The museum boot used Meroko. [TI processor manual](https://bitsavers.org/pdf/ti/explorer/2243144-0001A_Ex1proc_Oct85.pdf) · [Nevermore project report](https://www.unlambda.com/index.php?n=Main.Nevermore) |
+| Explorer I | TI's MIT/LMI-derived NuBus workstation. The Raven processor uses 56-bit microinstructions. Meroko emulates the processor and devices in C. Nevermore is a separate Lisp implementation that grew out of a Raven microcode disassembler. Its October 2005 release report identifies four diagnostics still failing. The museum booted three releases with both Meroko and Nevermore. [TI processor manual](https://bitsavers.org/pdf/ti/explorer/2243144-0001A_Ex1proc_Oct85.pdf) · [Nevermore project report](https://www.unlambda.com/index.php?n=Main.Nevermore) |
 | Explorer II | TI's MegaChip implementation uses 64-bit microinstructions. The historical E3 emulator targeted the 16-bit macroinstruction level. Its published milestone was locating and dumping the first function in a band. Unlambda lists N928.LOAD among its band images. [TI processor description](https://bitsavers.org/pdf/ti/explorer/2537187-0001_E2-proc-gen.pdf) · [E3 design and milestone](https://www.unlambda.com/lispm/) · [Band directory](https://www.unlambda.com/lispm/explorer-bands/) |
 | MicroExplorer | An Explorer II-family processor on a NuBus card hosted by a Macintosh II-family machine. Bitsavers has a separate MicroExplorer directory including 4.1, 5.0 and 6.x material and a 6.1 Toast image. The Mac host software and board environment are separate recovery dependencies. [Hardware lineage](https://www.unlambda.com/lispm/) · [MicroExplorer media](https://bitsavers.org/bits/TI/MicroExplorer/) |
 
@@ -53,6 +53,15 @@ In the host Lisp implementation of the byte mask, depositing a single one into a
 With that single expression changed, the guest reported slots 2, 4, 5 and 6 passed. The simulator’s keyboard polling break occurred at micro-PC 1917, where its framebuffer character recognizer read the monitor choices for default load, menu load, retest and extended tests. This is a positive startup observation independent of the numeric checkpoints. It establishes the monitor’s slot results on the emulated boards. The sixteen EXPT entries in the historical release report are a separate diagnostic suite.
 
 **The corrected emulator booted Explorer System Release 4.1+ into Lisp Listener 1.** On fresh copies of the three disks used in the Zeta-C package probe, D and Return selected the default load. The guest timed out trying to read the historical nameserver configuration, continued standalone, and accepted `6 dec 2026` followed by Y. Its herald identified LOD1, EXP1-UCODE 534 and 8 MB of physical memory. It reported zero virtual memory and issued a no-swap warning. At the prompt, `(list (* 6 7) (+ 19 23))` returned `(42 42)`. The test delivered make/break scan codes through the emulated keyboard and read the original 1024 × 808 guest framebuffer. A repeat with the 2,048-byte Meroko NVRAM input preloaded also returned both values and issued the same warning. A separate run opened Nevermore’s native CLX window and showed the standalone network choice. [Capture and run identities](assets/ti-explorer-screenshots/index.md#nevermore-listener)
+
+Separate private disk copies reconstructed from the 4.1 and 6.0 cartridges also reached Lisp Listener 1. Each guest evaluated the same form and displayed `(42 42)`. The 4.1 herald identified EXP1-UCODE 534. The 6.0 herald identified the September 8, 1989 LOD1 and EXP1-UCODE 602. Both reported 8 MB physical and zero virtual memory. One extra N arrived at the bare prompt in each run and produced an unbound-variable message before the arithmetic input.
+
+| Cartridge | Starting disk SHA-256, c0-d0 then c0-d1 | Scan-code driver SHA-256 | Final guest framebuffer BMP SHA-256 |
+| --- | --- | --- | --- |
+| 4.1 | `2610cde90ca275b25d36fdb3a0a4950822d87edee0c81259a06ad51b2f40b2f8`, `f91c65c7fd0bcd680766e991471d7106c5d42eb05b1e506c3a784e7c3478da42` | `0bb22393c182e74d76e19305d204d030a1b7a17f04c7a38a2e5762078d02dfa8` | `536b3dc5fdeecde8963f6149b3de3a4ded997a6de6157fbfd833144ec8f06732` |
+| 6.0 | `08fc167119ba8aa7dc21f0b5216314350d022eb31c476abad195461802f71124`, `4aa90c97173a8e743b0d637e844d501a4aa334564963b1a750166eaf6a74bbfb` | `05fc3ba5904e13715c2e202437389c6d872762a4e465d3d4fec6a10237bfc332` | `19f7262d83fd94ac1ec8c1ffdef45ba21cec39307b6561151092308b7dc3dd57` |
+
+Both runs began with the same c2-d0 filesystem disk, SHA-256 `3ae763ec91ec7cd3627f12fa96895c865fc92ee325be5a7dd308f5a87263290e`. The arithmetic result tests the loaded world, keyboard path and console for each profile. The startup monitor’s separate EXPT diagnostic suite still requires a measured run.
 
 ![Explorer reports no swap space and prints (42 42) under the two arithmetic expressions](assets/ti-explorer-screenshots/nevermore-listener.png)
 
