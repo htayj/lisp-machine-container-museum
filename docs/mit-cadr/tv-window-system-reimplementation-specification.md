@@ -3,7 +3,7 @@ type: Reimplementation Specification
 title: MIT CADR and LM-3 TV window system reimplementation specification
 description: A reconstruction-grade behavioral and architectural specification of screens, sheets, streams, exposure, input, menus, frames, constraints, scrolling, and screen management in the MIT CADR and LM-3 TV system.
 tags: [mit-cadr, lm-3, tv, window-system, reimplementation, specification, preservation]
-timestamp: 2026-07-19T07:37:50-04:00
+timestamp: 2026-12-06T13:20:22-05:00
 ---
 
 # MIT CADR and LM-3 TV window system reimplementation specification
@@ -102,13 +102,13 @@ source will compile unchanged.
 
 | Subsystem | Readable implementation | Compiled or band evidence | Observed behavior | Contemporary description |
 | --- | --- | --- | --- | --- |
-| Raster, fonts, and sheets | `tvdefs`, `sheet`, `stream`, `shwarm`, `graphics` in both public source lines | System 46 QFASLs corroborate module/symbol surfaces with an exact `stream` version skew; the System 303 band draws the observed desktop and applications | Integrated applications exercise raster output; a focused listener probe confirms exact negative-origin inside clipping and reversible XOR | MIT *Lisp Machine Manual*, “The TV Display” and “The Window System” |
-| Exposure, priority, and screen management | `sheet`, `baswin`, `scrman` | Corresponding System 46 QFASLs; resident System 303 windows render overlapping menu/sheet states | System Menu appeared and disappeared over the Listener; no before/after restoration-region hash yet exists | MIT operations and window documentation |
+| Raster, fonts, and sheets | `tvdefs`, `sheet`, `stream`, `shwarm`, `graphics` in both public source lines | System 46 QFASLs corroborate module/symbol surfaces with an exact `stream` version skew; the System 303 band draws the observed desktop and applications | Inside clipping and XOR, all eight tested line octants, signed overlapping BITBLTs and translated array clipping | MIT *Lisp Machine Manual*, “The TV Display” and “The Window System” |
+| Exposure, priority, and screen management | `sheet`, `baswin`, `scrman` | Corresponding System 46 QFASLs; resident System 303 windows render overlapping menu/sheet states | Nested temporary menus restored their underlays bit for bit; a blocked popup held neither a partial lock set nor a visible rectangle | MIT operations and window documentation |
 | Keyboard, mouse, and selection | `stream`, `basstr`, `mouse`, `proces` | System 46 compiled modules; active System 303 input and selection registries | Right click opens System Menu, pointer hover changes documentation, System selection and typed Listener input work | MIT keyboard, mouse, and window chapters |
-| Typeout and notifications | `typwin`, `basstr`, selection/process mixins | System 46 `typwin`, `basstr`, and `proces` QFASLs | Integrated typeout/error windows are visible in applications, but the overlay and interesting-window state machines have not been isolated | MIT window selection and notification material |
+| Typeout and notifications | `typwin`, `basstr`, selection/process mixins | System 46 `typwin`, `basstr`, and `proces` QFASLs | Isolated typeout extent, completion, substitution, item invalidation and queued execution; a synthetic hidden writer emitted an output notice | MIT window selection and notification material |
 | Menus, scroll, choices | `menu`, `scroll`, `tscrol`, `choice`, `typwin` | System 46 QFASLs for all five families | Three-column System Menu, menu highlighting, ZWEI Help menus, and application choices | MIT menu and window documentation |
 | Frames and constraints | `frame` | System 46 `frame.qfasl`; frame objects are resident in the running System 303 environment | ZWEI, Inspector, Peek, Zmail, and Screen Editor show pane/frame composition | MIT frame and constraint documentation plus application manuals |
-| Who line and color | `shwarm`, `tvdefs`, `color` | Corresponding System 46 QFASLs; live band has a monochrome who line | Item-dependent mouse documentation is observed; process/file transitions and all color behavior remain unexercised | MIT who-line and color-screen material |
+| Who line and color | `shwarm`, `tvdefs`, `color` | Corresponding System 46 QFASLs; live band has a monochrome who line | Item documentation and process pin/unpin observed; file/server arbitration and color remain open | MIT who-line and color-screen material |
 | Environment integration | `sysmen`, `scred`, `wholin`, system declarations | Corresponding compiled modules where preserved; `System 303-0` is the live artifact | Exact System Menu, live System Help registry, Screen Editor menu, and who line captured | MIT operations manual |
 
 The runtime column establishes representative integration, not every destructive or
@@ -743,7 +743,7 @@ System 303 `window/sheet.lisp:L645-L669` uses the corrected
   `NIL`-versus-number case, but MUST identify it as a defect-compatibility option and
   contain any resulting type error; and
 - `TV-46` without that optional mode, `TV-303`, and `TV-DUAL` SHOULD use the
-  corrected comparator above. (`S46-SRC`, `303-SRC`, `INFERRED`, `TODO-RUNTIME`)
+  corrected comparator above. The three-by-three deexposed comparator probe below confirms this branch in the 303 band. (`S46-SRC`, `303-SRC`, `303-RUN`)
 
 Deexposed visibility is distinct from exposure. A deexposed sheet contributes saved
 pixels to uncovered regions only when it has a backing bit array and its priority is
@@ -898,15 +898,15 @@ action before obtaining a drawable mapping:
 | list/form | invoke the specified custom message or form, then re-evaluate state |
 | unknown | signal an error without changing pixels or exposure |
 
-`TV-303` adds `:NOTIFY`, which sends `:NOTICE :OUTPUT` and then follows the common
-output-hold wait rather than silently exposing the sheet. `:PERMIT` clears the packed
-output-hold flag only when a backing `SCREEN-ARRAY` is present. Because that clearing
-happens in the exception path on an actual output attempt rather than at deexposure,
-software can distinguish “writing was permitted” from “a deexposed write was
-attempted.” A reconstruction MUST retain this first-write detection and MUST NOT
-model `:PERMIT` as an unobservable Boolean bypass. No action may draw through a stale
-mapping into a sibling occupying the old visible rectangle.
-(`sheet.383:L1418-L1445`, `window/sheet.lisp:L1992-L2021`; `S46-SRC`, `303-SRC`)
+In the 303 band, a deactivated window with `:NOTIFY` issued an output notice,
+waited in `Output Hold` and resumed writing after exposure. For `:PERMIT`, the
+hold flag was already zero immediately after deactivation. With a backing array
+the hidden write succeeded. Without one the write signaled an argument type
+error. Preserve the observable failure and prevent writes through a stale
+mapping. In the maintained source, deexposure skips setting the flag for
+`:PERMIT`. The conditional clearing in the exception handler applies only if
+a hold exists on entry. See the matrix below. (`303-RUN`, `303-SRC`,
+`window/sheet.lisp` at the `:DEEXPOSE` and `:OUTPUT-HOLD-EXCEPTION` methods.)
 
 ## Window, process, and selection model
 
@@ -1290,7 +1290,7 @@ bits, and end-of-page handling mark or invalidate the affected extent. Deexposur
 clears the reached extent, and `MAKE-COMPLETE` marks the transient result consumed.
 Selecting the owner while incomplete selects the typeout representative; deexposing
 that representative returns selection to the superior before its pixels disappear.
-(`typwin.53:L295-L341`; `S46-SRC`, `303-SRC`, `TODO-RUNTIME`)
+(`typwin.53:L295-L341`; `S46-SRC`, `303-SRC`, `303-RUN` for the P11 sequence below.)
 
 The overlay handles pointer events only over the region actually reached by output.
 Outside that region it converts coordinates to the superior, forwards motion or the
@@ -1349,7 +1349,7 @@ The historical size language includes:
 | Form | Required interpretation |
 | --- | --- |
 | fixnum | Exact pixels on the stacking axis |
-| float | Proportion of the total axis extent passed to this calculation level |
+| float | Proportion of the axis extent available at entry to this descriptor group, after earlier groups have consumed their allocations |
 | `:EVEN` | Equal share of the final descriptor group's remaining extent |
 | `:FIXED` | For a pane leaf, retain its current extent on the stacking axis |
 | `:LIMIT (min max [unit [pane]]) rule` | Prefix another rule with optional lower/upper bounds and optional line/character conversion |
@@ -1461,10 +1461,8 @@ new implementation MUST NOT claim chronological ordering without evidence.
 `303-SRC`, `MIT-MAN`, `TODO-RUNTIME`)
 
 A process that first requests terminal I/O without an ordinary terminal lazily
-acquires a background Lisp interactor. The system labels and associates it with that
-process, clears and activates it, rings the bell, marks it interesting, and dispatches
-the pending stream operation. Merely creating a process MUST NOT allocate or expose
-this window. (`S46-SRC`, `S46-QF`, `TODO-RUNTIME`)
+acquires a background Lisp interactor. The system associates the interactor with that process. On 303, a :LISTEN poll alone left the default stream in place. A subsequent :NAME request allocated the interactor, and a hidden write requested attention. Merely creating a process MUST NOT allocate or expose
+this window. (`S46-SRC`, `S46-QF`, `303-RUN`, P12 below.)
 
 The notification transaction is:
 
@@ -1479,7 +1477,7 @@ The notification transaction is:
 A window's deexposed-typein policy can request `:NOTIFY`, turning attempted
 background input into interesting-window state instead of consuming unrelated
 keyboard input. Exact flavor defaults and user-visible wording remain
-`TODO-RUNTIME`; the routing and lifecycle above are source/manual requirements.
+`TODO-RUNTIME`; the 303 hidden-output notice and registry lifecycle have the native P12 trace below.
 (`basstr.163:L814-L895`; `S46-SRC`, `303-SRC`, `MIT-MAN`,
 `TODO-RUNTIME`)
 
@@ -1512,8 +1510,7 @@ live System 303 System Menu and Screen Editor captures confirm item-dependent
 documentation for **Attributes** and **Reshape**. They do not establish every
 modifier or grabbed-documentation transition. (`303-RUN`, `TODO-RUNTIME`)
 
-Package and run state normally describe the process returned by `:PROCESS` from the
-selected window after frame/substitute resolution. A non-`NIL` `WHO-LINE-PROCESS`
+In the maintained 303 implementation the normal process comes from the last output process of the selected I/O buffer. The run-state updater can recover that buffer from the selected window when the cached buffer is empty. A non-`NIL` `WHO-LINE-PROCESS`
 pins another process across selection changes; `LAST-WHO-LINE-PROCESS` records the
 most recently described process, including `NIL` when none exists. Run state derives
 from Lisp Machine process status, run reasons, and wait state, not merely host-thread
@@ -1664,9 +1661,7 @@ tests:
     rendered pixels.
 
 These rules are synthesized from method/wrapper order across the public sources
-(`S46-SRC`, `303-SRC`, `INFERRED`). Existing `303-RUN` images confirm only menu
-appearance/removal and item documentation. Queue order, lock order, verification
-rollback, notification routing, and hit-map invalidation remain `TODO-RUNTIME`.
+(`S46-SRC`, `303-SRC`, `INFERRED`). The named 303 probes below add semantic traces for selector routing, impossible-size rejection, output notification and hit-map invalidation. The two-sibling conflict below also exercises all-locks-before-drawing.
 
 ## Failure semantics and defensive requirements
 
@@ -1740,7 +1735,7 @@ not have identical instruction timing.
 | `TV-R02` | Established Boolean ALUs | `SETA`, `IOR`, `XOR`, `ANDCA`, and `SETZ` match every one-bit source/destination pair; any advertised extension names its extra truth tables and depth semantics |
 | `TV-R03` | Overlapping BITBLT in four directions | Result equals copying from an immutable pre-operation source |
 | `TV-R04` | Rectangle clip at every inside edge | No margin, sibling, or host pixel changes; a wholly clipped or nonpositive post-clip operation invokes no primitive |
-| `TV-R05` | Line endpoint control | Default `:DRAW-LINE` includes its terminal point, explicit false omits it, and every `:DRAW-LINES` segment uses the false path; exact octant tie breaking and reversal pixel equality do not gate conformance until a runtime or readable-microcode oracle closes the TODO |
+| `TV-R05` | Line endpoint control | Exercise the default inclusive endpoint and explicit false on a nonzero segment. Every `:DRAW-LINES` segment uses the false path. For the 303 band match the eight endpoint pairs and zero-length exception below |
 | `TV-R06` | Variable-width/kerned text | Cursor and pixels match font metrics and baseline alignment |
 | `TV-R07` | Reverse video | Character and erase operations exchange foreground/background behavior without changing text metrics |
 | `TV-R08` | Missing glyph | Profile fallback occurs without out-of-bounds raster access |
@@ -1763,7 +1758,7 @@ not have identical instruction timing.
 | `TV-S08` | Blinker-safe typeout | Drawing through the cursor region leaves text correct and one final cursor phase only |
 | `TV-S09` | Cursor controls | Return, line feed, CRLF, tab, backspace, home, insert, and delete match profile rules |
 | `TV-S10` | More processing | Crossing the penultimate-line threshold prompts once in font zero; ordinary, hold/stop, and permitted-timeout inputs take their profile paths; prompt erasure restores X and surrounding pixels; the returned input and rearmed state match the transaction |
-| `TV-S11` | Deexposed output matrix | `:NORMAL`, `:ERROR`, `:PERMIT`, `:EXPOSE`, custom, and unknown actions take distinct `TV-46` paths without stale writes; `TV-303 :NOTIFY` sends the output notice before the common wait, while an actual `:PERMIT` attempt clears hold only when backing exists |
+| `TV-S11` | Deexposed output matrix | `:NORMAL`, `:ERROR`, `:PERMIT`, `:EXPOSE`, custom, and unknown actions take distinct `TV-46` paths without stale writes; `TV-303 :NOTIFY` sends the output notice before the common wait, and the observed deactivated `:PERMIT` cases distinguish successful backed output from an unbacked argument type error |
 | `TV-S12` | Reparent subtree | Geometry, device stride, active membership, exposure, and locks remain coherent |
 | `TV-S13` | Recursive normal lock | Owner recursion and final release work; non-owner release fails safely |
 | `TV-S14` | Circular input buffer | Empty/full boundary, wraparound, hooks, no-hang, and non-overwrite behavior match the contract |
@@ -1891,12 +1886,284 @@ band was built from the pinned Fossil checkout. The session did not query
 `TYPEP`/`COMPILED-FUNCTION-P` on symbol functions, method functions, or combined
 Flavor methods, so it also makes no compiled-function-object representation claim.
 
+### Native probes on System 303-0, December 2026
+
+The following are `303-RUN` conformance cases for the D23 disk identified below.
+All numeric observations use decimal. A Lisp Listener drove resident TV methods,
+read back pixels or object state, and wrote short results to the private
+LOCAL-BRIDGE filesystem. Where an XTEST event was used, the case names it.
+
+**Line rasterization (TV-R05).** Clear a 19 × 19 rectangle, start at its
+center, draw with IOR, then query every pixel with `:POINT`. The table gives
+the minor-axis coordinate at major-axis steps 0 through 4, walking from the
+center toward the indicated displacement. The major coordinate advances by
+one unit with the sign of the displacement. Drawing from the far endpoint
+back to the center with the inclusive flag produced the same set in every row.
+
+| Displacement (dx, dy) | Minor axis | Coordinates with endpoint enabled |
+| --- | --- | --- |
+| (4, 2) | y | 0, 0, 1, 1, 2 |
+| (2, 4) | x | 0, 0, 1, 1, 2 |
+| (−2, 4) | x | 0, −1, −1, −2, −2 |
+| (−4, 2) | y | 0, 1, 1, 2, 2 |
+| (−4, −2) | y | 0, −1, −1, −2, −2 |
+| (−2, −4) | x | 0, −1, −1, −2, −2 |
+| (2, −4) | x | 0, 0, 1, 1, 2 |
+| (4, −2) | y | 0, 0, −1, −1, −2 |
+
+For each nonzero line, disabling the endpoint removed exactly the destination
+in the requested direction. **For coincident endpoints both flag values drew
+one pixel.** Apply this exception to the 303 band. Other slopes, clipping and
+the System 46 pixel walker need independent oracles.
+
+**BITBLT and tab stops (TV-R03, TV-R11).** Fill a 32 × 8 one-bit source with
+1 wherever `(x*x + 3*y + x*y) mod 11 < 5`, and with 0 elsewhere. For the
+clipped cases use a separate all-zero destination. For the overlap cases use
+the source itself. The guest compared every destination pixel with the
+translated pre-operation pattern or its previous value outside the copy.
+All nine cases had zero mismatches.
+
+| Operation | (width, height, source x, source y, destination x, destination y) |
+| --- | --- |
+| BITBLT-CLIPPED, SETA | (32,8,−2,−1,1,2), (32,8,2,1,−1,−2), (25,8,21,4,25,2), (20,6,32,0,1,1), (0,0,0,0,0,0) |
+| Primitive BITBLT, SETA | (−16,4,2,1,5,1), (16,4,5,1,2,1), (16,−4,1,1,1,3), (16,4,1,3,1,1) |
+
+In the Listener, send `:SET-CURSORPOS x 400`, output Tab, then read both
+cursor coordinates. The configured tab width was 64 pixels. Starting X values
+0, 1 and 63 produced 64. Starting at 64, 65 and 127 produced 128. Y stayed 400.
+
+**Priority and persistence (P0).** Make three deexposed TV windows sharing a
+superior, with priorities NIL, −1 and +1. Calling `SHEET-PRIORITY-LESSP` for
+all nine ordered pairs gave rows `000`, `100`, `110` in that order (1 is
+true). Thus even a negative explicit priority sorts ahead of NIL. This closes
+the historical comparator question for this band.
+
+For each save-bits setting, expose a 112 × 90 window at (300,200), clear its
+64 × 32 inside test region, OR a 19 × 14 rectangle at (3,4), and XOR a 33 × 9
+rectangle at (12,9). Read the region with `:BITBLT-FROM-SHEET`, deactivate,
+inspect the mapping, reexpose, then compare all 2,048 pixels. With save-bits T
+the inactive window had a screen array and restored all 383 set pixels with
+zero differences. With NIL it had no array and all 383 pixels cleared. A
+preliminary plain `:DEEXPOSE` trial sampled both windows exposed again.
+Deactivation made the intermediate hidden state reproducible.
+
+**Hidden output (TV-S11, P12).** After expose and deactivate, a separate
+synthetic process sent `:TYO` to the window. The controller sampled exposure,
+the packed hold flag, the writer's result or wait state, then exposed the window.
+
+| Action | Saved bits | Hold before write | Observed result |
+| --- | --- | --- | --- |
+| :PERMIT | T | 0 | Write succeeded while hidden |
+| :PERMIT | NIL | 0 | Hidden write signaled EH::ARG-TYPE-ERROR |
+| :EXPOSE | NIL | 1 | Exposed, cleared hold, wrote |
+| (:EXPOSE) | T | 1 | Custom message exposed, cleared hold, wrote |
+| :NORMAL | NIL | 1 | Waited in Output Hold until exposed, then wrote |
+| :NOTIFY | NIL | 1 | Output notice named the writer, then Output Hold until exposed, then wrote |
+| :ERROR or unrecognized :WRONG | T | 1 | Both signaled FERROR while hidden with hold still set |
+
+**Keyboard, recent windows and who line (P1–P3).** While Listener 2 waited for
+selection to change, the harness sent A, B, C (unshifted), System, Control-L
+in one key sequence. Listener 3 opened. Nonblocking reads of the two I/O
+buffers returned `(141 97 98 99)` from Listener 2 and NIL from Listener 3.
+The leading Return was already queued during setup. The selector reached the
+system dispatcher and the ordinary letters remained with their original
+Listener.
+
+Select disposable windows A, B, C and inspect the recent-window array after
+each selection, filtering by object identity to those three windows. The lists
+were empty, (A), then (B A). Deactivating B left (A) with C still selected.
+`SELECT-PREVIOUS-WINDOW NIL NIL NIL` selected A and left (C). Reverse
+Terminal rotation and the empty-history fallback remain open.
+
+With the calling Listener selected, explicitly refresh the who-line run-state
+field, pin a disposable process waiting under the name `TV pin wait`, refresh,
+then unpin and refresh. The identity in `LAST-WHO-LINE-PROCESS` was caller,
+worker, caller. The three run-state strings were `Run`, `TV pin wait`, `Run`.
+This tests pin precedence and release independently of scheduler refresh cadence.
+
+**Menu and choice evaluation (P5, P7, P10).** On a temporary menu, atom A,
+dotted pair ("d" . B), two-element ("two" C), and an explicit :VALUE D
+returned A, B, C, D respectively from both `:EXECUTE-NO-SIDE-EFFECTS` and
+`:EXECUTE`. For :EVAL, :FUNCALL, :FUNCALL-WITH-SELF and :WINDOW-OP the
+side-effect-free method always returned NIL and left a private counter alone.
+Execution incremented it on the first two and last operations. The self
+callback received the identical menu object.
+
+A three-item momentary menu centered on (350,350) occupied screen columns
+338 through 362. At y=350 the harness moved successively to x=386, 387, 388,
+then 390. The first three captures retained the menu. At 390 it dismissed,
+returned NIL and reported exposure NIL and final pointer (390,350). The
+measured cancellation path did not warp to the opening point. The sweep
+bounds the transition between the last two samples.
+
+Set up one multiple-choice row with switches A, B, C initially off. Give A
+positive implications B and C and negative implication C when switched on.
+With A on, B was on and C was off. Switching A back off left B on and C off.
+These are the three live box states after propagation, including the result
+of a conflicting rule within one switch action.
+
+**Numbered scroll window (P6).** In a window with 100 numbered items, 14-pixel
+lines, top margin 2 and inside height 156, reset the top item to 40 before
+each call. With multiclick timing disabled, send `:MOUSE-BUTTONS-SCROLL` at
+local y=58 with button masks 1, 2 and 4. The resulting top items were 44, 36
+and 36. Sending `:SCROLL-RELATIVE 58 :BOTTOM` and its reverse produced 34
+and 46. Absolute −1 and 120 clamped to 0 and 99.
+
+**Frames (P9).** Give a 160 × 201 frame four vertically stacked panes, with
+successive descriptor groups for 40 fixed pixels, a 0.25 fraction, and two
+even shares. The four heights were 40, 40, 60, 61. At 205 they were 40, 41,
+62, 62. The fraction uses the height remaining after the fixed group. A
+20-pixel frame failed verification with NIL and a constraint diagnostic.
+All four original edges were identical before and after the failure.
+Switching to a configuration containing only A and D left only those panes in
+the frame's inferior list, with heights 40 and 165.
+
+In a second 240-pixel-wide frame, constrain A to a 0.25 fraction rounded to
+lines and limited to two through four lines. Give B and C even shares. A had
+14-pixel lines and two pixels of margin at each end. Frame heights 100, 201,
+301 yielded pane heights (32,34,34), (46,77,78), (60,120,121). From height
+301, verifying height 280 visited A, B, C with candidate heights 60,110,110
+and returned (T NIL). Repeating with C set to refuse the same candidate
+returned NIL and a pane-refusal diagnostic after all three visits. The live
+heights remained 60,120,121, including both earlier consenting panes.
+
+**Typeout (P11).** Create a 240 × 128 mouse-sensitive typeout child of the
+selected Listener. Before exposure the reached extent and incomplete flag
+were NIL. `:EXPOSE-FOR-TYPEOUT` made the child selected and the owner's
+selection substitute, with extent 14 and incomplete T. Writing, moving the
+cursor to y=40 and returning to y=0 yielded extents 54 then 54. Marking the
+child complete cleared incomplete without removing selection. Writing X set
+incomplete again at the same extent.
+
+Register an outside-coordinate item `TOKEN SAMPLE` with edges (10,10,20,20).
+Queries hit at (10,10) and (19,19), and missed at (9,10), (20,19) and (19,20).
+Dispatching left-single to the hit and reading with `:ANY-TYI-NO-HANG`
+returned `(:TYPEOUT-EXECUTE INSPECT SAMPLE)`. In a separate run the ordinary
+`:TYI-NO-HANG` discarded this structured input and returned NIL. Clearing the
+screen erased the hit and advanced the extent to 128. Deactivation cleared
+exposure, extent, incomplete and substitution, and restored the owner's
+selection. Physical pointer forwarding remains a separate test.
+
+**Nested temporary pixels (P8).** Place an outer three-item temporary menu
+at (200,200) in the Listener and a one-item temporary menu at (3,3) in the
+outer menu. Read the same physical 64 × 32 screen region before exposure,
+after each exposure, and after each deactivation in reverse order. Set-pixel
+counts went 913 → 417 → 405. The first exposure changed 756 pixels and the
+second changed 142. Removing the inner menu restored the outer sample with
+zero differing pixels. Removing the outer menu restored the original sample
+with zero differences. This run exercised uncontended exposure.
+
+**More control characters (TV-S10).** At inside cursor position (16,400),
+enable More, queue test characters, set the More flag and invoke the
+resident `:MORE-EXCEPTION`. A alone returned 65. Hold Output (143) followed
+by B returned 66. Stop Output (144) followed by C returned 67. Each case
+restored (16,400) and left both More and end-page flags zero. Directly
+arming the handler leaves the automatic threshold and timeout paths open.
+
+**Lock conflict (P8).** Put two 80 × 90 siblings side by side at (100,300)
+and (180,300). Hold the second sheet's lock and have a worker expose a
+temporary menu at (150,310) across both siblings. The worker waited in
+`Temp Lock`. The menu was unexposed, the first sibling's lock was NIL and
+the second still belonged to the controller. All 2,048 sampled screen bits
+matched their initial values. Release the lock. Both siblings then listed
+the menu as a temporary locker, and the visible sample changed by 390 bits.
+Deactivation cleared both lock lists and restored every sampled bit.
+
+**Nested hit testing (P4).** Within a Listener, expose a 160 × 120 parent
+at (100,150) and an 80 × 60 child at parent-relative (20,24). Call
+`LOWEST-SHEET-UNDER-POINT` on the Listener with operation `:HANDLE-MOUSE`
+and filter `:EXPOSED`. At (99,150) and (260,200) it returned the Listener.
+At (100,150), (119,174), (200,233) and (199,234) it returned the parent.
+At (120,174) and (199,233) it returned the child. These are identity
+checks on the hit-test protocol. Motion and exit callbacks need their own trace.
+
+**Scroll-button multiplicity and command blips (P6, P7).** At y=86 in the
+same 100-item scroll window, use raw button masks 1, 2, 4, resetting top to
+40 each time. Without Shift the tops were 46, 54, 34. Holding physical left
+Shift via XTEST increased click multiplicity in the native encoder, giving
+36, 40, 44. The middle-double branch left the position unchanged. This probes
+the six decoded actions with click timing disabled. Separately, expose a
+two-item command menu with a private 16-slot I/O buffer. Send motion to local
+(13,8), verify current item "One", send button mask 4 there, and dequeue.
+The value was `(:MENU "One" 4 menu)` with the identical menu object.
+
+**Background I/O (P12).** A worker bound its terminal to the default
+background stream. `:LISTEN` returned NIL and retained that stream.
+A `:NAME` request allocated an interactor. A second request used the same
+object, whose process was the worker. Hidden output produced one registry
+entry and left the writer in `Output Hold`. A second output notice left the
+count at one, and `FIND-INTERESTING-WINDOW` returned that object. Selecting
+it removed the entry and let the write finish. Reselecting the owner and
+requesting attention again restored one entry. Deactivating the interactor
+removed it. The worker's name and request to type out appeared on the Listener.
+
+**Screen Editor (P13).** Open the editor over a disposable 160 × 98 pane
+with edges (100,320,260,418). Select Move window with the pointer, designate
+the pane and place it near (300,510). The resulting edges were
+(298,508,458,606). A second Listener supplied the ordinary Undo and Exit
+items through the menu's chosen-item setter. Undo restored exactly
+(100,320,260,418). All three move and both Undo edge-verification callbacks
+saw the command menu unexposed. This samples its state during verification.
+The controller had changed Listener selection, and the original owner was
+unselected at exit. Normal exit reselection, a rejected interactive reshape,
+and the precise instant of menu removal relative to snapshot acquisition
+remain open.
+
+#### Run identity and retained evidence
+
+Session `tv-oracles`, generation 1, cold-booted the D23 System 303-0
+distribution disk (269,562,880 bytes) via the Xvfb harness and used the
+private LOCAL-BRIDGE only. The base and private start SHA-256 were
+`4e2ddb91e0f71b70fcc80aff1a8484594251f4765d7f94a5b429b64cca136a00`.
+The base retained that digest. The stopped private disk hashes to
+`bb16e46ad81decfe1efe691d36b6aa4ce3fd4ffb82474365de3520989d397cb5`. Both
+`usim_sha256_at_start` and the execution-time digest in `run.json` were
+`c1fbc3d7fe0122a9cd76988897f01703030354701db67be360aebd23ad9b946f`.
+USIM and Xvfb exited 0 with `forced_stop=false` and
+`state_may_be_incomplete=false`. The final run record hashes to
+`4e29913e2b3fd5b7cce6af2cc06b7a9c2a540bfb13cf72c760fe7e0803ad91a7`.
+
+The copy and start System, Chaos and site tree hashes, PROM and symbol
+hashes, public archive pins, and host tool versions match the D23 fixture
+identity table. The run reported null checkout revisions for the public
+trees and the private copy. The archive identities supply the source pins.
+The probes used the resident TV methods without loading their counterparts
+from the comparison tree. [D23 fixture identity table](../compiled-objects-qfasl-relocation-and-unfasl.md#a-complete-ship-inspection-through-the-local-file-bridge)
+
+The operator answered the date prompt, opened the private probe directory
+through the Listener, then ran priority and menu evaluation, raster copies,
+line readback, tabs, typeout, frames, saved bits, output actions, scrolling,
+selection, who line, choices, selector routing, menu escape, nested menus,
+constraint veto, More, nested hit testing, background notification, Screen
+Editor and popup contention. Additional Listeners were opened with System
+Control-L. The numbered sidecars retain screen states during these sequences.
+The ordered method calls, test data and results above identify the semantic
+checks. The private probe directory retains their Lisp and text traces.
+
+All captures are 768 × 963. Selected raw evidence identifiers follow.
+The existing reviewed System Menu and Screen Editor illustrations provide
+the visible context. These new full-screen captures also include incidental
+Listener output and have no publication review.
+
+| Capture | PNG SHA-256 | RGB SHA-256 |
+| --- | --- | --- |
+| `0015-line-progress` | `246355bd25119599f9b0ecd4aa23f23cb91daf953a53e891860e564c702c9a16` | `0aa979809eaa6abac79212e5183b096b1b78854ae0e8c3e89d25df7600bd72ae` |
+| `0018-overlay-seen` | `1a48095330125e06499beb3034411f7a032225b12fa2ec475191d9ad01b542ff` | `033c35a33fe43984b98aa0f888d43fd3cc46d0ef95a44af93f063e738d1a338b` |
+| `0039-bar2` | `b5dbf5fca932387714659b5ddc0993a90e923c991096c7031add22dd4ee0c818` | `f9a1874b8db2c2c3aac86e500fe720f7a467fca34efc72a002811ecabda5f427` |
+| `0042-route` | `fefb94d463996682dfdbe405b0857a345b3f08b3465568a5944e6e766d8a1d12` | `78b694077a3144a8a02a00e4590780262ba9d811e06d5c02d8f5515fd5f5d7f0` |
+| `0043-halo-open` | `5ea6d37a7bb30685255ea63bf1fdbd0dfe46ffd8a8444598fd9d47a9c942dad1` | `f078bc71309666f2d5588850414182daaec52089362b60caf6026350bc7277cf` |
+| `0046-halo-388` | `d003e989d673b1bfdc77d6f0cad7f8aab8e44e2d8cfbdce99e25e1e8b5ac017a` | `eada96fadb3589b52a0393845bee5de507468aa72c5fb98fa3b8891d0756152b` |
+| `0047-halo-390` | `d24eac50cfcd54352889affd7c8a3558837dfbaf372b4635330152ea4c28f8e9` | `8aa3e8e1a45d29ec17922060dc72808027aa9750be9c68ae0d0779d21ac4f198` |
+| `0054-more-state2` | `35d2aace55bd6561a7eeefce5a777bac3d1733f6224215842dce32ef09815524` | `2e8c6cce3bc36eeffbea62966c216f84a58a562dce98ec11dd0089a071ff4eb5` |
+| `0057-bg-running` | `b1a7e67c5cded4eec00d085445641ac657313d94d1392860a32ccc8da8a89aff` | `979fe9f01785344bfe89e4d29ac94e0e24abdf6a526ce53851f37ebd4e02be53` |
+| `0058-edit-open` | `410bc7ee0706b195f9c2f3dc30675892699d4701195bed2d9a19a9a280ef2fd4` | `58d8f6387d13e1fe8f3e829bd3b3c180dcd7c559369712b4f85f22d70405110b` |
+| `0063-edit-new` | `7e7a2001737448eb00939d5f0c4e8f3cf76d82772d274bbb787c711972780220` | `c4e2c9bbae2ed9128a6b46ef21d718b334ca78d100cc7c871806300f13022eac` |
+| `0080-lock-stat` | `9f315a4000d8aecf9db9079092a75cfc09291befbfa9b62bb829a67dbf0e902d` | `3651838415a6865958ac5625550fcd9024c5d1f44c98b5fc3d83951c779ec7c8` |
+| `0081-undo-state` | `b54d9247180246899dec62719aff33479276a5183b6c4de3aae9cb58322aa914` | `a03460275e1666348f46f41574fa2744cb851622309bc81d6bd2b08349ce3c65` |
+
 ## System 303 runtime closure probes
 
-The following 15 probes close source-derived interaction requirements without using
-operational or licensed payloads as tracked test fixtures. Each probe remains
-`TODO-RUNTIME` until a named harness run records both screen evidence and semantic
-state. Existing screenshots provide the stated visible baselines only.
+The table defines the full target for each probe. The `tv-oracles` results above identify which assertions ran. An observed method call, sampled pixel region or queue entry closes only the corresponding assertion.
 
 | Probe | Safe live setup and action | Required observation | Requirements closed |
 | --- | --- | --- | --- |
@@ -1923,30 +2190,13 @@ needed for substantive documentation may enter the curated asset tree.
 
 ## Known unknowns and required follow-up
 
-- Closed runtime point: System 303 inside-relative negative-origin rectangle clipping
-  and double-XOR restoration are now exact 400-pixel observations, as recorded
-  above. Generic BITBLT and pixel accessor clipping remain separate claims.
-- `TODO-RUNTIME`: compare the exact System 303 line walker, overlapping and signed
-  BITBLT edge cases, robust source/destination clipping, tab stops, and More prompt
-  control characters against small synthetic live windows rather than only
-  integrated application output.
-- `TODO-RUNTIME`: exercise persistent save-bits and no-save-bits siblings with
-  controlled pixel patterns and verify restoration hashes.
-- `TODO-RUNTIME`: exercise each deexposed-typeout action without operational data.
-- `TODO-RUNTIME`: compare all scroll-bar buttons, hysteresis thresholds, and absolute
-  mapping with a synthetic list.
-- `TODO-RUNTIME`: exercise constraint rounding at minimum, maximum, odd remainder,
-  and impossible sizes in a researcher-created frame.
-- `TODO-RUNTIME`: determine whether the System 303 band ever exercises the corrected
-  NIL-versus-numeric priority branch differently from its maintained source.
-- `TODO-RUNTIME`: exercise typeout `bottom_reached`, incomplete/complete selection,
-  semantic-item invalidation, and forwarding outside the written extent.
-- `TODO-RUNTIME`: exercise background-interactor allocation, duplicate notification,
-  Terminal 0 S, and hidden-error wait behavior; exact bell/text wording is not yet a
-  runtime claim.
-- `TODO-RUNTIME`: measure who-line field refresh cadence, process pinning, and
-  file/server field arbitration independently of the already observed item
-  documentation.
+- Extend the 303 line oracle beyond the measured displacements. Test sheet-method clipping independently of array clipping, and exercise More timeout and automatic threshold crossing.
+- Exercise persistent restoration after a covered sibling changes the underlay, and independent screen-manager queue progress while another sheet is locked.
+- Measure scroll-bar entry and exit speeds, and deliver physical double-clicks through the full mouse handler.
+- Check horizontal character rounding and the order of pane exposure on commit.
+- Trace typeout pointer forwarding and blinker ownership across the reached boundary.
+- Exercise Terminal 0 S, hidden-error waits, and the bell and notification destination under a forwarding frame.
+- Measure who-line refresh cadence, package-cache changes across selection, and file/server arbitration.
 - `TODO-RUNTIME`: no current run exposes CADR color hardware; palette retrace and
   four-bit temporary restoration remain source/manual or emulator-unit evidence.
 - `TODO-RUNTIME`: obtain and run a compatible System 46 load band before making any
