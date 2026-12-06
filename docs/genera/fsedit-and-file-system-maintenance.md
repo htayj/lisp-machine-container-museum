@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: FSEdit and File System Maintenance in Symbolics Genera
 description: A rights-conscious, manual- and artifact-grounded dossier on Genera FSEdit, the four File System Maintenance menu levels, LMFS salvage, partitions, and destructive-operation boundaries.
 tags: [genera, fsedit, fsmaint, lmfs, salvage, file-system, preservation]
-timestamp: 2026-07-18T06:44:46-04:00
+timestamp: 2026-12-06T09:28:29-05:00
 ---
 
 # FSEdit and File System Maintenance in Symbolics Genera
@@ -90,9 +90,8 @@ Those are intended documented routes, not all confirmed behavior of the
 repository's live 8.5 world. A fresh runtime inventory documented in
 [Activities, Select keys, and the System Menu](activities-and-system-menu.md)
 found no Select F binding and no File System Maintenance entry in the
-live activity table. That world may differ by release, loaded systems,
-or site state. The discrepancy is preserved rather than “corrected”
-from one source.
+live activity table. The 8.5 release excludes LMFS on the VLM.
+[Release profile and selector evidence](../disk-labels-packs-salvage-and-file-system-maintenance-reimplementation-specification.md#preserved-runtime-evidence-and-screenshot-limits)
 
 The workbook assigns three gestures to Tree Edit Home Dir:
 
@@ -468,17 +467,12 @@ convenient.
 
 ## Runtime and screenshot status
 
-No FSEdit or File System Maintenance screenshot is published with this
-page. The root operator did not clear a Genera harness slot for this
-subtask, and the current private world is not documented as a configured
-Symbolics site with a disposable local LMFS. Entering Levels 2–4
-without that isolation would create an unnecessary risk of changing
-licensed world or FEP storage. The live activity-table discrepancy also
-means Select F cannot be treated as a verified route in this world.
+The stock 8.5 VLM provides a runtime check of the activity table. Capturing
+FSEdit itself requires a world with the LMFS implementation and matching FEP
+partition files. A private NFS workspace supplies file access but lacks this
+local filesystem implementation.
 
-TODO: copy the licensed world and all FEP/LMFS inputs into a named
-isolated Genera harness session; create a disposable test hierarchy;
-reach the frame through a route actually present in that world; capture
+On an identified LMFS-capable system with a disposable hierarchy, capture
 the initial Lisp pane, one FSEdit tree, an object-sensitive Right menu,
 and the four menu levels without invoking maintenance actions. Verify
 Left/Middle/Right behavior only on disposable objects. Record all
