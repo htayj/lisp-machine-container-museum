@@ -3,7 +3,7 @@ type: Architecture Note
 title: Ivory, FEP, and Open Genera VLM implementation layers
 description: A source-, manual-, and runtime-grounded account of the Ivory architecture, physical FEP and IFEP control planes, Open Genera Life Support and VLM, boot and debugger controls, architecture-specific compiler systems, and adjacent platform facilities, with a CADR comparison.
 tags: [genera, open-genera, ivory, i-machine, fep, ifep, vlm, life-support, compiler, linker, boot, debugger, mit-cadr, lm-3]
-timestamp: 2026-12-06T08:54:42-05:00
+timestamp: 2026-12-06T09:27:36-05:00
 ---
 
 # Ivory, FEP, and Open Genera VLM implementation layers
@@ -1047,12 +1047,10 @@ system states, and pause message. They remain under ignored session storage:
 | `0010-implementation-layer-loaded-states.png` | `a2eef9ebdc89291dea7deaad6d9961c167487f1daaa8d2e402188edb185b77a3` | `f023882a99d80878269152f9bc5813c33dab23fbc71a3dfbd9dffc061249c1f0` |
 | `0011-after-halt-request.png` | `657641e08c446c8333c89beffe67459a98776ab284357f2bb9cf666245e99dbc` | `619832e79ea747a2a77451d15c0a5c2ceacee0894f85a026be92dcc5f6d11e84` |
 
-These are raw, unreviewed local evidence rather than curated assets. Before
-publication, review a capture-specific scholarly need and crop, and record every
-required run/configuration/input field in the curated catalog. A visible
-architecture page would normally embed a reviewed runtime image; this page instead
-ships with the explicit blocker because the central control surface—the Cold Load
-window—was not safely selectable through the current harness.
+The July captures remain private. In December the harness selected the Cold
+Load client and dispatched the three debugger commands, but its framebuffer
+stayed black and the main Listener showed no arithmetic result after Start.
+The reviewed main-window capture records the pause instruction. [December run and capture provenance](#vlm-only-top-level-commands)
 
 ## Failure modes and preservation safety
 
@@ -1071,10 +1069,12 @@ window—was not safely selectable through the current harness.
 
 ## Open questions and next evidence tasks
 
-1. **VLM Debugger runtime:** use the harness's exact `cold-load` window target to
-   verify `:Show Version`, `:Show Status`, and `:Start` with a fresh private VLOD.
-2. **Screenshot publication:** review one minimal Cold Load/VLM Debugger capture and,
-   if justified, add it with full portable provenance. Do not publish a gallery.
+1. **VLM Debugger runtime:** establish command-reader readiness and guest
+   keyboard delivery after a pause. The existing exact-window test reached
+   the client. A visible debugger reply and a post-Start arithmetic result
+   would verify guest acceptance.
+2. **Debugger image:** a reviewed pause capture exists. A claim about the
+   debugger prompt needs a capture showing that prompt.
 3. **Physical IFEP variants:** obtain model-specific Ivory manuals and compare the
    exact command/keyword differences across XL, NXP, MacIvory, and 3600 FEPs.
 4. **Bus access witness:** locate an authoritative licensed or public implementation
