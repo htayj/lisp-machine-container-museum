@@ -3,7 +3,7 @@ type: Historical Article
 title: The Genera HACKS demonstration suite
 description: A source-, descriptor-, manual-, and runtime-bounded guide to all 18 Genera HACKS demonstrations, their visible behavior, controls, implementation, and historical boundaries.
 tags: [genera, open-genera, hacks, demonstrations, graphics, sound, preservation]
-timestamp: 2026-12-06T09:30:13-05:00
+timestamp: 2026-12-06T09:33:58-05:00
 ---
 
 # The Genera HACKS demonstration suite
@@ -756,10 +756,25 @@ final record is `forced-stopped`, `state_may_be_incomplete = true`, and not orde
 The base and private worlds were unchanged. `save_world_performed` and
 `guest_checkpoint_created` remain unknown; the harness created no host checkpoint.
 
+### Cold descriptor discovery on the X console
+
+In session `open-audit-munch`, generations 4 and 5 booted the stock 8.5 world with private release media. Each run logged in without an init file, disabled More, translated SYS to the private release tree, and enumerated the descriptors before loading Hacks. Generation 4 returned zero loaded and eighteen unloaded. Requesting instructions on the GOEDEL filename proxy loaded the file and failed. The registry then contained GODEL, and requesting instructions from that object produced 521 characters. Lookup under GOEDEL still returned NIL. Generation 5 repeated the proxy call without an error handler. The debugger identified the failing lookup as `DEMO::FIND-LOADED-DEMONSTRATION` for GOEDEL.
+
+Generation 4 also checked the console's actual predicates. Its `X-SCREEN::X-REAL-SCREEN` was a `TV:BASIC-REMOTE-SCREEN` with 1200 × 852 inside pixels, while `SYS:REMOTE-TERMINAL-P` returned NIL. Generation 5 asked the MUNCHING-SQUARES descriptor to run with instructions disabled. It reported the remote-screen restriction, terminated the demonstration and returned NIL before starting the child. The direct MUNCH call described above bypasses this check and reaches the first drawing operation.
+
+| Capture | Generation | Action records | Action SHA-256 | PNG SHA-256 | RGB SHA-256 |
+| --- | --- | --- | --- | --- | --- |
+| 0011-proxy-before | 4 | 12 | `f30f06a9f9421e477c4e0fa64bc471549e6e19c564e3558d9b710cc6784ccbb1` | `34eda1a4ac2645d891f5d7e24d803283b36fc9779c87f08649861cbf7ee75376` | `cfc45216dd33bb72b743486e043e58f3064713906be3ae639c21e76327537f9a` |
+| 0012-proxy-after | 4 | 16 | `d6f027f18135c69137c739d465445bc72d827afaff7123c902361448ac46d524` | `9917ece43ea0c033198a21d63478015d442c4f86dcb24a905386ae30e72a5722` | `0125a4fef558beb6ad08c9454082d6a3d0acfb9a12ca8ae3ced6aa3f032a5962` |
+| 0013-restriction-values | 4 | 20 | `0a4827f30f9efc67a370513d9430c0011f7f748a09af94f770cea8b5d3aacef9` | `842587ea4db0a7f8085dd74733338a8ce4f3ae6567d0b0e835230ddce07929d0` | `3d58392c62eb66ac5d8bd1b79d9eafc86a150d9225cc5b1d26772d795b34fda4` |
+| 0014-remote-screen-gate | 5 | 14 | `7a761612d6dbf1cba2e7f52e52f322c06def48932a3a5f6e8953d510affd708b` | `6c0c636750e1e6af7f9145d032241b51569c3d385fe32f8718f61ac977bcaae9` | `333f8c3904c16e7b327dae92e566eab1aec1b5520a1b5876fc87300a88199bfd` |
+| 0015-proxy-condition | 5 | 16 | `4ef99e1e3fbc9b30409eb1d1354fa45feae2aca5f2a9a910f608f31c8a9ae892` | `ee224767e04bff8b5b5f4cfa0b32c1876679a8c79d3976ece7fda5fc8c464150` | `aed454635f32fbb150ff773fecfda35df194ab3573e300670f25509d8c6e4784` |
+
+The captures use the stock world and harness identified in the [Munching Squares evidence catalog](../assets/genera-screenshots/index.md#munching-squares-on-stock-open-genera). Generation 4's archived run record still says running. Its shutdown prompt, confirmation sent and cleanup progress were recorded, but the final stop and world comparison are unknown. Generation 5 recorded the prompt, sent confirmation, observed cleanup and required forced termination. Confirmation acceptance and orderly shutdown were false. The private world was unchanged. Guest save and checkpoint status remain unknown for both runs.
+
 ## Open questions and next runtime work
 
-- Recheck the `local-screen-only` predicate on the actual X real screen once a
-  descriptor is loaded; screen type alone is not the predicate result.
+- Compare the Munching Squares descriptor on a local, array-backed screen with the recorded X-console refusal.
 - Exercise the digital clock's noon/midnight chime edge instead of resolving it from
   code inspection alone.
 - Confirm whether all “any character” exits behave as the source indicates through
