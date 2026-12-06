@@ -3,7 +3,7 @@ type: Reimplementation Specification
 title: Converse, direct messages, and notifications reimplementation specification
 description: A release-bounded reconstruction contract for MIT CADR QSend, System 303 Converse and notification facilities, and Genera Converse, network notices, central notification delivery, retained histories, complete input trees, failures, visuals, and conformance tests.
 tags: [lisp-machine, mit-cadr, lm-3, genera, converse, qsend, notifications, chaosnet, zwei, dynamic-windows, reimplementation, specification]
-timestamp: 2026-12-06T11:09:18-05:00
+timestamp: 2026-12-06T14:03:25-05:00
 ---
 
 # Converse, direct messages, and notifications reimplementation specification
@@ -2111,8 +2111,7 @@ open. [Fixture, captures and provenance](converse-direct-messages-and-notificati
 - `TODO-ORACLE-WIRE-BYTES`: capture old SEND and datagram NOTIFY. Extend the observed
   TCP CONVERSE thin-text stream to additional encodings, segmentation and size limits.
 
-The specification makes no claim about which MIT release first introduced
-Converse; System 46 and maintained System 303 only bracket the evidence. It does not
+The release notice for System 79.8 announces Converse as a new subsystem on February 12, 1982. System 85 changed the default incoming display, and System 94 changed End to send and stay. [Contemporary release notices](converse-direct-messages-and-notifications.md#mit-system-46-qsend-before-converse) This specification does not
 claim every historical site used the maintained source defaults. It does not specify
 user directories, authentication security, Chaos routing, namespace database
 contents, mail delivery, hardcopy devices, complete ZWEI/Zmacs internals, Dynamic

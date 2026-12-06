@@ -3,7 +3,7 @@ type: Reimplementation Specification
 title: CADR QSend, Converse, SHOUT, and NOTIFY bindings and semantics
 description: Normative public-source profiles for System 46 direct messaging and maintained LM-3 System 303 Converse, including complete local input trees, state, ordering, failures, and runtime gaps.
 tags: [mit-cadr, lm-3, converse, qsend, notifications, chaosnet, zwei, reimplementation]
-timestamp: 2026-07-19T20:08:26-04:00
+timestamp: 2026-12-06T14:03:25-05:00
 ---
 
 # CADR QSend, Converse, SHOUT, and NOTIFY bindings and semantics
@@ -1144,8 +1144,7 @@ for the application view.
   source-profile behavior.
 - The System `303-0` band did not load Converse, so the selected source's
   `Control-Z`, head-delete, NOTIFY prompt, and SHOUT defects have no world result yet.
-- The exact historical release that first introduced Converse is not established by
-  the System 46/System 303 bracket.
+- System 79.8 announced Converse as new on February 12, 1982, including its System-C entry. [Contemporary release notice](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=doc/sys79.msg)
 - `QREPLY` is documented and globalized but lacks a selected defining form.
 - TV menu cancellation and every user-mutated comtab/profile are outside static
   closure until dumped by the named oracle.

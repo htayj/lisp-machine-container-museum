@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: The MIT Lisp Machine Inspector
 description: Source- and runtime-grounded study of the Inspector's object browsers, history, live modification commands, keyboard and mouse interactions, and differences between System 46 and LM-3 System 303.
 tags: [mit-cadr, lm-3, inspector, debugging, window-system, source-code]
-timestamp: 2026-12-06T08:12:13-05:00
+timestamp: 2026-12-06T14:03:25-05:00
 ---
 
 # The MIT Lisp Machine Inspector
@@ -365,8 +365,7 @@ evidence schema and repeat procedure.
   claimed as individually runtime-confirmed.
 - No runnable System 46 band was used. Its behavior here is source- and
   manual-grounded only.
-- The exact first release that introduced locatives, arbitrary-rank array
-  browsing, `**`/`***`, or Hyper-left modification has not been established.
+- System 86's release notice introduces keyboard equivalents for menu operations, Hyper with mouse selection to modify a field, End returning the bottom object, and `*`, `**`, `***` for the three displayed objects, bottom to top. The notice does not specify a button. System 87 item Q explicitly announces display of any array rank and Control-V/Meta-V scrolling of the bottom pane. Alan Bawden's June 15, 1982 comparison of systems 79, 85, 86 and 210 reports that each showed one-dimensional elements and none of the higher-rank elements. These witnesses locate the change between 86 and 87 on that branch. The release introducing Inspector's locative display remains open. [System 86 item H](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=doc/sys86.msg&ln=528-543) · [System 87 item Q](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=doc/sys87.msg&ln=530-532) · [Contemporary four-system trial](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=doc/bug.lispm13&ln=6918-6942)
 - The populated-list capture received a separate per-image publication review;
   the unused initial-frame capture remains ignored and unreviewed for publication.
 
