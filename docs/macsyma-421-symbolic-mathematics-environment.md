@@ -3,7 +3,7 @@ type: Historical Article
 title: Macsyma 421 on Lisp machines
 description: An evidence-bounded guide to the Symbolics Macsyma 421 symbolic mathematics environment, its architecture, user interface, mathematical facilities, editors, help system, and earlier MIT Lisp-machine lineage.
 tags: [genera, mit-cadr, lm-3, macsyma, symbolic-mathematics, display-editor, plotting, preservation]
-timestamp: 2026-07-18T10:28:00-04:00
+timestamp: 2026-12-06T06:59:47-05:00
 ---
 
 # Macsyma 421 on Lisp machines
@@ -47,16 +47,14 @@ This dossier distinguishes four kinds of evidence:
   is reproduced here.
 - **Interpretation** connects those implementation surfaces into a workflow.
   Interpretations are labelled where the exact visible effect has not been run.
-- **Runtime observation** covers only the clean Open Genera 2.0 / Genera 8.5
-  world. It proves that this particular base world lacks the product; it does
-  not test an installed Macsyma 421 system.
+- **Runtime observation** covers the clean base and a private release-media load on stock 8.5. The latter reached patch 421.45. The Macsyma Listener and algebra evaluation still need verification.
 
 “Complete” in the command tables means every Macsyma-specific top-level and
 nested menu entry recovered from the exact 421 compiled media, plus every
 Macsyma-specific editor gesture found in the audited manual and compiled
 modules. It does not mean every inherited Genera command, every mathematical
 function among the 2,510 Help topics, every site extension, or an effective
-keymap reconstructed from a product which has not been loaded.
+keymap reconstructed from the running product.
 
 ## Release and artifact boundary
 
@@ -539,15 +537,18 @@ available as an optional contributed system.
 
 ## Screenshot decision
 
-No screenshot is published for this dossier yet. The only runtime image reached
-was the ordinary Dynamic Lisp Listener showing the negative registration query;
-it does not show Macsyma and adds little visual evidence beyond the recorded
-result. Publishing it would not satisfy the repository's “representative visible
-state” goal.
+In private session `roadmap-apps`, generation 8, SCT found the system
+declaration but stopped at an unknown MACSYMA file-server host. After setting
+up SYS as described in the [roadmap](genera/application-enablement-roadmap.md),
+evaluate `(load "SYS:SITE;MACSYMA.TRANSLATIONS.NEWEST")` before issuing
+`Load System Macsyma`. Generation 12 read the translations and loaded through
+patch 421.45. Capture `0039-product` shows the ordinary Listener prompt after
+the load. The action log includes an attempt to select Macsyma, but the capture
+does not establish a Macsyma frame, an activation prompt, or an algebra result.
+The archived generation 12 record lacks a final shutdown outcome. Raw captures
+remain private pending a representative Macsyma display and publication review.
 
-**TODO:** stage the licensed Macsyma directory only inside a disposable ignored
-harness session, load the product through ordinary Genera system mechanisms
-without bypassing any product checks, exercise the listener, command/topic panes,
+**TODO:** exercise the listener, command/topic panes,
 Display Editor, Help frame, and representative plot, then review the smallest
 necessary images individually under
 [the screenshot publication policy](screenshot-publication-rights-review.md).
