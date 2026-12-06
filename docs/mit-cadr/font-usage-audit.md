@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: MIT CADR font usage audit
 description: Evidence-graded uses and explicit unknowns for every source-backed and compiled-only font in System 46, with release-specific LM-3 and ITS printer evidence.
 tags: [mit-cadr, fonts, source-analysis, user-interface, preservation]
-timestamp: 2026-12-06T14:52:00-05:00
+timestamp: 2026-12-06T15:07:00-05:00
 ---
 
 # MIT CADR font usage audit
@@ -199,20 +199,56 @@ remains open. System 46 also supplies distinct `GERM35` and `S35GER` bindings, w
 line heights of 40 and 35 pixels respectively. The German printer names `S35GER`.
 [System 46 font metrics](compiled-qfasl-font-recovery.md) · [System 99 file comparisons](font-usage-catalog.json)
 
-The literal search covered 880 readable eight-bit files and printable symbol and
-string candidates in 411 QFASLs outside `FONTS` and `UBIN`. For the wrapped
-QFASLs, take the low byte of each little-endian 16-bit storage unit, map octets
-`8D` and `8A` to `0A` and `0D`, then pack groups of five low-seven-bit
-values at shifts 29, 22, 15, 8 and 1. Read bits 20–35 and 4–19 as the two QFASL
-halfwords. Native QFASLs were scanned directly. The reader rejected 41 files with
-extended headers, including seven QFASLs and no Lisp source files. This pass
-covers literal names in the readable records and leaves indirect selection and
-other encodings open.
+The read-only follow-up recovered all **41 previously rejected files**, comprising
+34 eight-bit mail files and seven QFASLs. Each primary directory slot agrees with
+the file header on identity and logical length, and the file header links back to
+that slot. In all 41, `hdfm` names two records and the header spans 1,260 words.
+Blocks 1–3 of the primary record retain their original data check words (UID
+and offsets 0, 252 and 504). Their contents now include the continuation of
+`fmap`, starting at header word 252. The actual first three data blocks are
+blocks 1–3 of the extension record. Its block 0 is marked as header word 1,008.
+The original reader expected header check words throughout the header and
+stopped at the first of the retained markers. The preserved 78.48
+`tree/lmfs/files.lisp` (`grow-file-header`, `get-record-address-for-io`) and
+`buffers.lisp` (`file-buffer-clear-from-address`, `check-the-actual-words`)
+explain the layout. Header growth moves the data, clears the old block
+interiors, and leaves the original check words in the first record, where the
+source checker tests only the UID. [System 78.48 source archive](https://www.unlambda.com/download/cadr/src-tree-78.48.tar.gz)
 
-The equivalence file gives five Helvetica aliases for unresolved names. The only
-literal hits outside the font directory were `Helvetica8` and `Helvetica8B` as
-Dover output names for `HL10` and `HL10B` in PRESS. Those output names supply no
-CADR screen selection for `HL8` or `HL8B`. [System 303 equivalence source](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=fonts%2Fequivalence.lisp)
+The corrected reader followed the maps and checked the UID and word offset
+at both ends of each required data block. A separate Python 3.14.8 pass over
+the archive's tar member indexed blocks by UID and logical word offset and
+excluded each primary header record by its directory identity. This pass
+reproduced all 41 logical payload SHA-256 digests independently of the file
+maps. After newline, tab and form-feed normalization, eight entire mail
+files also matched the pinned LM-3 collection. [Record identities and hashes](font-usage-catalog.json)
+
+The literal search now covers **914 eight-bit files and 418 QFASLs** outside
+`FONTS` and `UBIN`. For the wrapped QFASLs, take the low byte of each
+little-endian 16-bit storage unit, map octets `8D` and `8A` to `0A` and
+`0D`, then pack groups of five low-seven-bit values at shifts 29, 22, 15, 8
+and 1. Read bits 20–35 and 4–19 as the two QFASL halfwords. A final group
+of three or four units yields one complete halfword. An independent bit-string
+decoder reproduced all seven recovered halfword digests. The scan checked
+printable symbol and string candidates. Complete loader validation, indirect
+selection and other encodings remain open.
+
+The recovered `>WINDOW>menu.qfasl.1` corroborates the known menu selections
+of `MEDFNT` and `HL12I`. Their symbols occur at zero-based halfwords 18014
+and 18022. The source sibling sets a two-font map and explicitly assigns
+`HL12I` to special choices. The seven compiled files and 34 mail files
+supplied no new direct CADR application selection for an unresolved font.
+The October 1982 `LCHESS` report in `>DOC>bug.lispm14.1` repeats the
+`S30CHS` binding and the Display Font result in system 218. A May 1987
+Genera 7.1 message in `>DOC>bug.lispm41.1` uses `HL8` in slot 1 for the
+parenthesized Show System Plan prompts. This is evidence for that message's
+formatting on Genera. The corresponding CADR use and raster identity remain
+open. [Menu source](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=window%2Fmenu.lisp.105&ln=975-1010) · [Genera-era message](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=doc%2Fbug.lispm41.1&ln=7925-7972)
+
+The equivalence file gives five Helvetica aliases for unresolved names.
+Outside the font directory, only `Helvetica8` and `Helvetica8B` appeared,
+as Dover output names for `HL10` and `HL10B` in PRESS. CADR screen selection
+for `HL8` and `HL8B` remains open. [System 303 equivalence source](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=fonts%2Fequivalence.lisp)
 
 Live font records for `13FGB`, `APL14`, `ARR10`, `BIGVG`, `CYR12`,
 `GACH10`, `GACH12`, `HL18`, `SAIL12` and `TR18` also unpack byte for byte
