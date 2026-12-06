@@ -3,7 +3,7 @@ type: Historical Article
 title: Trace, Stepper, Breakpoints, and Call Analysis on Lisp Machines
 description: A release-bounded, source-, manual-, and runtime-grounded comparison of execution analysis on MIT CADR System 46, maintained LM-3 System 303, and Symbolics Genera 8.5.
 tags: [lisp-machine, mit-cadr, lm-3, genera, trace, stepper, breakpoint, who-calls, debugging]
-timestamp: 2026-12-06T08:12:13-05:00
+timestamp: 2026-12-06T09:44:16-05:00
 ---
 
 # Trace, Stepper, Breakpoints, and Call Analysis on Lisp Machines
@@ -704,8 +704,9 @@ or rebuilding a licensed world's global database: the live world returned
 `:UNINITIALIZED` with `:DISABLED` and emits `Who-calls database is disabled`.
 Enabling `:ALL` would have been a substantial global operation, while `:NEW`
 would have changed the system's maintenance policy; neither was justified for
-this read-mostly probe. Call-analysis behavior beyond that exact disabled-state
-boundary remains source-grounded rather than runtime-confirmed here.
+this read-mostly probe. The supplied Who Calls increment separately reported mode ALL and a nonempty
+database. In `roadmap-who-calls` generation 1 the callback found SI::WHO-CALLS
+among the callers of SI::CHECK-WHO-CALLS-MODE-FOR-LOOKUP-MAYBE-WARN. [Who Calls query and run provenance](trace-stepper-breakpoints-and-call-analysis-reimplementation-specification.md#preserved-system-comparison-and-image-specific-reuse)
 
 The final action log contains 70 intent/outcome records in a 33,665-byte JSON
 file, SHA-256
@@ -776,9 +777,9 @@ interpretation of their capabilities and risk, not a quoted vendor workflow.
 - Genera Step should be rerun through a stream or listener configuration that
   demonstrably passes its single-character controls through the Input Editor;
   this run establishes Step entry but not a verified key-to-Step path.
-- Genera callers lookup should be exercised in a disposable world whose
-  database is already enabled with a provenance-recorded mode. The inspected
-  world's `:UNINITIALIZED` state establishes only the disabled-state boundary.
+- Determine the relationship recorded for the observed caller, and whether
+  redefining that caller changes lookup under the selected maintenance mode.
+  The verified callback tested caller identity only.
 - Genera's complex Control-Meta-Right breakpoint dialog is source-grounded but
   was not invoked, because a read-only runtime probe was sufficient and safer.
 
