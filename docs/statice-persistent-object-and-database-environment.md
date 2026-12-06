@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: Statice persistent object and database environment
 description: Source-, manual-, Help-, and artifact-grounded study of Symbolics Statice, its persistent object model, DBFS storage and server, Browser, commands, maintenance, transactions, and recovery.
 tags: [genera, statice, database, persistent-objects, dbfs, application, source-code, preservation]
-timestamp: 2026-12-06T06:53:30-05:00
+timestamp: 2026-12-06T06:59:33-05:00
 ---
 
 # Statice persistent object and database environment
@@ -884,6 +884,19 @@ the run supplies load-state evidence only.
   and schema, test commit/abort and crash recovery before schema update, and
   preserve every pre-operation disk/volume identity.  Destructive maintenance
   commands must never be exercised against the purchased base media.
+
+## Opening Statice Browser on Open Genera 8.5
+
+Stock 8.5 also opens Statice Browser from private release media. In session
+`roadmap-apps`, generation 13, the Listener initialized Statice Runtime
+466.1 and Statice Browser 466. After the roadmap's login and SYS translation,
+use `Load System Statice-Runtime`, `Load System Statice-Browser`, then
+`Select Activity Statice`. Capture `0043-product` records the load and
+`0044-product` shows the Browser command prompt, Open Database and Query
+commands, and empty Current Candidates and Queries panes. Its PNG SHA-256 is
+`4dbeaa38076bf256753992db0f291905daa7d4bdb71e53ad89affa4040e8ce0f`.
+The stopped run records forced cleanup. Opening and querying a populated
+database on this 8.5 profile still requires a working page service.
 
 ## A persistent Statice account on the XL1200 disk
 
