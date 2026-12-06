@@ -1512,3 +1512,7 @@ The empty run history appears above the six command choices and first-run prompt
 - [D19 — Tape systems and the Tape Utility Frame reimplementation specification](../../tape-systems-and-tape-utility-frame-reimplementation-specification.md) uses [Restore Distribution showing Tape selected, an empty Files to Restore pane, and separate Initialize Restoration and Perform Restoration controls](restore-distribution-initial.png) as a runtime witness.
 
 - [D21 — Background services and operations dashboards reimplementation specification](../../background-services-and-operations-dashboards-reimplementation-specification.md) uses [Genera File Server command menu beside No Shutdown scheduled and an empty File Server Errors pane](file-server-idle-status.png) as a runtime witness.
+
+- [D22 — Lisp runtime, compiler, and development environment reimplementation specification](../../lisp-runtime-compiler-and-development-environment-reimplementation-specification.md) uses [Genera Listener shows 81, WHEN expanded to IF and an Ivory listing beginning with an argument-entry record.](compiler-macroexpand-disassembly.png) as a runtime witness.
+
+- [D22 — Lisp runtime, compiler, and development environment reimplementation specification](../../lisp-runtime-compiler-and-development-environment-reimplementation-specification.md) uses [Genera reports Common Lisp USER and decimal bases, ephemeral collection on and dynamic collection off in the same Listener.](lisp-context-gc-status.png) as a runtime witness.

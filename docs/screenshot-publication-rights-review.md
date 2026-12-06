@@ -3,7 +3,7 @@ type: Rights Review
 title: Publishing runtime screenshots for museum documentation
 description: Capture-specific U.S. copyright review and publication policy for CADR and Genera runtime screenshots used as historical evidence.
 tags: [screenshots, copyright, fair-use, preservation, cadr, genera]
-timestamp: 2026-12-06T08:17:06-05:00
+timestamp: 2026-12-06T08:18:26-05:00
 ---
 
 # Publishing runtime screenshots for museum documentation
@@ -953,3 +953,9 @@ These specifications reuse individually reviewed runtime stills for comparison w
 - [D21 — Background services and operations dashboards reimplementation specification](background-services-and-operations-dashboards-reimplementation-specification.md) uses the [reviewed still](assets/mit-cadr-screenshots/peek-processes.png). Its observable evidence is described by the specification: System 303 Peek Active Processes table with quantum and idle columns and the Clock Function List below.
 
 - [D21 — Background services and operations dashboards reimplementation specification](background-services-and-operations-dashboards-reimplementation-specification.md) uses the [reviewed still](assets/genera-screenshots/file-server-idle-status.png). Its observable evidence is described by the specification: Genera File Server command menu beside No Shutdown scheduled and an empty File Server Errors pane.
+
+- [D22 — Lisp runtime, compiler, and development environment reimplementation specification](lisp-runtime-compiler-and-development-environment-reimplementation-specification.md) uses the [reviewed still](assets/mit-cadr-screenshots/compiler-macroexpand-disassembly.png). Its observable evidence is described by the specification: System 303 Listener shows 81, WHEN expanded to COND and the three CADR instructions that square the argument.
+
+- [D22 — Lisp runtime, compiler, and development environment reimplementation specification](lisp-runtime-compiler-and-development-environment-reimplementation-specification.md) uses the [reviewed still](assets/genera-screenshots/compiler-macroexpand-disassembly.png). Its observable evidence is described by the specification: Genera Listener shows 81, WHEN expanded to IF and an Ivory listing beginning with an argument-entry record.
+
+- [D22 — Lisp runtime, compiler, and development environment reimplementation specification](lisp-runtime-compiler-and-development-environment-reimplementation-specification.md) uses the [reviewed still](assets/genera-screenshots/lisp-context-gc-status.png). Its observable evidence is described by the specification: Genera reports Common Lisp USER and decimal bases, ephemeral collection on and dynamic collection off in the same Listener.
