@@ -3,7 +3,7 @@ type: Reimplementation Specification
 title: FED and Font Editor generations reimplementation specification
 description: Release-specific contracts for raster editing, glyph metrics, input dispatch and live font updates in three System 46 editors, maintained LM-3 FED and the Genera 8.5 Font Editor.
 tags: [reimplementation, fonts, mit-cadr, lm-3, genera, dynamic-windows]
-timestamp: 2026-12-06T08:23:00-05:00
+timestamp: 2026-12-06T13:32:05-05:00
 ---
 
 # FED and Font Editor generations reimplementation specification
@@ -26,7 +26,7 @@ Compatibility here covers the source-defined editing model, command selection, a
 
 **Source and compiled evidence.** Public source hashes, release-relative licensed filenames, byte sizes and hashes are incorporated from the [artifact ledger](fed-and-font-editor-generations.md#artifact-identities). Rechecked on 2026-12-06 against the three System 46 files, the current file at the pinned Fossil check-in, and Genera's Font Editor 124 and Bitmap Editor 284 sources and both version-3 VBINs. The compiled files establish distributed artifacts. No method-body equivalence between a VBIN and readable source is assumed.
 
-**Manual and historical evidence.** The installed five-part Sage book describes Release 6.0. Its 1993 compilation date does not promote it to an 8.5 dispatch oracle. System 46's embedded Help omits commands including the old editor's break command. No paper or manual supplies an execution trace. The separately named Genera legacy FED has only naming evidence and no implementable profile here. [Dossier and primary source references](fed-and-font-editor-generations.md#sources)
+**Manual and historical evidence.** The installed five-part Sage book describes Release 6.0. Its 1993 compilation date does not promote it to an 8.5 dispatch oracle. System 46's embedded Help omits commands including the old editor's break command. No paper or manual supplies an execution trace. The legacy FED now has a bounded historical command witness. On Release 4.5, right Write File → AC reached pathname construction and failed on the reported TOPS-20 host. On Genera 7.0, left Read File with an AST pathname opened a six-format query that failed in READLINE. Apply these observations to their respective versions. Effective 8.5 legacy activity bindings remain open. [Earlier Symbolics reports](fed-and-font-editor-generations.md#what-users-actually-ran-on-earlier-symbolics-releases) [Dossier and primary source references](fed-and-font-editor-generations.md#sources)
 
 ## State model and editing contracts
 

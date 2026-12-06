@@ -3,7 +3,7 @@ type: Historical Article
 title: FED and the Font Editor generations
 description: A source-, help-, and runtime-grounded guide to the bitmap font editors preserved across MIT CADR, LM-3 System 303, and Symbolics Genera materials.
 tags: [lisp-machine, mit-cadr, lm-3, genera, fed, font-editor, bitmap-editor]
-timestamp: 2026-12-06T09:31:53-05:00
+timestamp: 2026-12-06T13:32:05-05:00
 ---
 
 # FED and the Font Editor generations
@@ -37,7 +37,7 @@ loaded extensions, or a different release.
 | New-window FED, historically listed as NFED | System 46 `src/lmwin/fed.73` | Full flavor-based source, generated source Help, menu and key tables, and KST/QFASL/AL paths. This is the FED named by the System 46 package declaration. | No compatible System 46 load band is currently wired to the harness. |
 | System 303 FED | LM-3 check-in `4df393c`, `l/sys/window/fed.lisp` | Full maintained source: frame, menus, gray plane, registers, file formats, unsaved-change tracking, and optional frame grabber. | The preserved System 303-0 band does not contain the optional FED system; loading it attempted to reach an unavailable configured file server. No editor UI was reached. |
 | Genera Font Editor | Licensed Genera 8.5 `sys.sct/bitmap-editor/` source and compiled files | Full distributed implementation of the Font Editor and inherited Bitmap Editor commands, plus a five-part installed Font Editor manual from an earlier documentation release. | The cold base world did not have the application loaded: the Select gesture had no visible effect and `Edit Font` was not a command name. The later Color CLIM session opened the frame from private media. |
-| Genera legacy `FED` | Installed Help/software-selector naming only | A separately named legacy program is present in the product's Help inventory. No matching legacy implementation was found in the distributed source tree inspected here. | Not reached. Its features and relationship to the five-part Font Editor book remain `TODO`. |
+| Genera legacy `FED` | Installed selector name, 8.5 FED package declaration and contemporary user reports | A separately named legacy program is present in the product's Help inventory. No matching legacy implementation was found in the distributed source tree inspected here. | Observed by users on Releases 4.1, 4.5 and Genera 7.0. A local 8.5 launch and its relationship to the five-part book remain open. |
 
 `FED` is consistently described by the sources as a font editor, but this audit
 did not find a primary-source declaration that it is an acronym with a longer
@@ -640,12 +640,20 @@ named legacy activity.
 Until a system declaration, implementation file, activity registration, or live
 launch establishes the relationship, the responsible catalog state is:
 
-- legacy `FED`: name and historical presence established; implementation,
-  features, bindings, and entry procedure `TODO`;
+- legacy `FED`: historical command, pane and format evidence below; 8.5 activity implementation, effective bindings and entry procedure remain open;
 - modern Font Editor: implementation and source-level command surface
   established as documented above; and
 - Release 6.0 Font Editor book: intended-use evidence with an explicit release
   boundary, not silently reassigned to either name.
+
+### What users actually ran on earlier Symbolics releases
+
+- **Release 4.1, System 222.186, March 1983.** A user who knew an earlier FED reported trying Stretch. Bernard Greenberg described its two-point interaction: choose two horizontal or two vertical positions, then extend the glyph cross-section at the first position to the second. He distinguished this operation from the FED the reporter remembered. The exchange establishes contemporary usage of both names and the intended gesture. It gives no version number for the earlier program. [March 16 exchange](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=doc/bug.lispm17&ln=5863-5895)
+- **Release 4.5, November 1983.** Right-clicking Write File and choosing AC reached the basic FED pane's write-any-file command. The backtrace identifies the exposed pane, command menu, FED command loop and FED top level. The TOPS-20 pathname host rejected the AC canonical type before writing. This is a direct contemporary observation of two pointer selections and their failure path. [November 15 report](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=doc/bug.lispm22&ln=926-985)
+- **3600 Release 6.0, March 1985.** A Show Font request for TALLY dispatched through FED:LOAD-FONT-FROM-SYM. The trace resolved a BFD pathname, then failed while setting a NIL default. This verifies the font-loading utility in a running 6.0 world independently of the editor window. [March 28 trace](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=doc/bug.lispm31&ln=12758-12792)
+- **Genera 7.0, January 1987.** Left-clicking Read File with an AST pathname reached an exposed basic FED pane. The file-type query offered BFD, KST, BIN, AC, AL and PXL. An assertion failed in the input prompt before a format was selected. The trace identifies the FED process, prompt pane and read-file methods. The 8.5 Bitmap Editor format registry has different contents. [January 28 report and prompt](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=doc/bug.lispm40&ln=19451-19478) · [Format alternatives and read methods](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=doc/bug.lispm40&ln=19489-19534)
+
+The licensed 8.5 package declaration, `sys/pkgdcl.lisp.~1343~` (SHA-256 `48a2dc4950a21bcfd99444883911875f13f2c16ee75e96beff88dd5111ee4709`), still exports LOAD-FONT-FROM-SYM and bitmap/font conversion operations from FED. A package can survive after an activity changes, so this does not identify an 8.5 launcher. An earlier June 1982 announcement also identifies a separate Symbolics Font Editor document due to be made available at MIT. Its contents and edition were not attached. [Documentation announcement](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=doc/info.lispm2&ln=268-291)
 
 ### Historical FED source generations
 
