@@ -711,3 +711,9 @@ Credit LMI, CADR and LM-3 contributors and respective rights holders. No endorse
 | 512 × 514 at (96,88) | `ba977c257bdbe227d2b6a1fab92c7448de5ee869a04efc2e44c51f49b1294556` | `1be8a9dea930b350318e721be0eaf15acc30865bc16e21ff7c5630f808c1a5be` |
 
 Credit the original CADR and LM-3 contributors and respective rights holders. No endorsement is implied. This PNG is excluded from repository licenses. [Image-specific review](../../screenshot-publication-rights-review.md#system-303-munch-at-octal-4021)
+
+## System 303 Lexiphage
+
+`system-303-lexiphage-crossing.png` accompanies the [native System 303 analysis](../../mit-cadr/lexiphage.md#system-303-runtime-verification). The December 6, 2026 run used generation 5 of `hacks-motion` and an untraced direct call with the word MUSEUM. Frame 78 of the 768 × 963 lossless recording captures the E crossing. The source PNG SHA-256 was `e5a92f9d5e1662d2fa209ee4e02f8ad77ff6e9c146ecf466aa02e63055d3a936` and its RGB SHA-256 was `a320028f0942fed3f9b1f85f63b9340ef7c1e98387a9a808323b6ef8dc4ff4aa`. The 305 × 81 crop at (230,102) has PNG SHA-256 `363c31e264ea32b07aaee2369a13fc82e7927249ee6a6a1d2b562c90ea358ec8` and RGB SHA-256 `691cab26d9a7cc2b63d8270434b64d997af6a09e5a992c1dc4bbffbdd72a2f1a`. The dossier identifies the programs, world, emulator, input and clean shutdown.
+
+Credit the historical Lisp Machine and LM-3 contributors and respective rights holders. No endorsement is implied. The PNG is excluded from the museum’s licenses. [Image-specific fair-use review](../../screenshot-publication-rights-review.md#system-303-lexiphage)

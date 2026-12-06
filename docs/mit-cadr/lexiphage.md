@@ -3,7 +3,7 @@ type: Historical Article
 title: LEXIPHAGE, the Lisp Machine word eater
 description: The purpose, animation mechanics, font use, attribution, and three preserved source forms of the LEXIPHAGE display demo.
 tags: [mit-cadr, lm-3, graphics, demos, fonts, preservation]
-timestamp: 2026-12-06T15:26:33-05:00
+timestamp: 2026-12-06T16:07:06-05:00
 ---
 
 # LEXIPHAGE, the Lisp Machine word eater
@@ -229,14 +229,9 @@ harness and checked against their sidecars.
 | `0221-lexiphage-museum-full-return.png` | Harness still of the returned string and true selection check. | `31eb5155a7d88e0fe7511a409f36227afedaaddeb8d21613af0256e6bf531522` | `41bcc72008273bd6db7a4b18c74fa055d43bc0b760c60c8ada15c46f03684093` |
 | `0222-lexiphage-key-verified.png` | Harness still showing the follow-up command and `37`. | `6aa9eb8d8ebc248e982e72892ab1e5e41e5c4a97d7aa758979f587031046feca` | `93f9b8fa18e7d89554adc0a6dfe3fb5665a716df9409290fd1f9ab04cc28efb1` |
 
-The recording, extracted frames, stills and sidecars remain private. The reviewed
-Open Genera 8.5 crop shows the corresponding E crossing in that release.
-[Published Genera observation](../lexiphage-reimplementation-specification.md#genera-85-runtime-observation-and-image-specific-reuse)
+![The outlined jaw overlaps E, with empty space to its left and UM still visible](../assets/mit-cadr-screenshots/system-303-lexiphage-crossing.png)
 
-**TODO-SCREENSHOT.** A future System 303 publication review can assess a crop of
-frame 78 limited to the erased footprint, jaws and remaining letters. The
-copyright basis for that raster lettering and jaw depiction has yet to be
-reviewed for this use.
+*Runtime observation.* In System 303 frame 78 the jaw has erased the first three letters of the researcher-supplied word. Its outline intersects the E while the U and M retain ink. The blank area in the crop preserves the position of the erased letters. A separate Genera run captured the corresponding crossing on its own display. [System 303 capture and rights record](../assets/mit-cadr-screenshots/index.md#system-303-lexiphage) · [Genera observation](../lexiphage-reimplementation-specification.md#genera-85-runtime-observation-and-image-specific-reuse)
 
 **Run identity and shutdown.** The 269,562,880-byte public distribution disk
 SHA-256 was `4e2ddb91e0f71b70fcc80aff1a8484594251f4765d7f94a5b429b64cca136a00`

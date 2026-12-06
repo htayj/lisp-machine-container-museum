@@ -3,7 +3,7 @@ type: Historical Article
 title: CADR HACKS, display, sound, and novelty programs
 description: A source- and runtime-bounded dossier on every active System 303 HACKS component, every extra canonical demo source, the menu framework, controls, assets, missing inputs, hardware dependencies, and System 46 lineage.
 tags: [mit-cadr, lm-3, hacks, demos, graphics, sound, games, runtime]
-timestamp: 2026-12-06T14:45:30-05:00
+timestamp: 2026-12-06T16:07:06-05:00
 ---
 
 # CADR HACKS, display, sound, and novelty programs
@@ -684,7 +684,7 @@ action-boundary frames from one interaction.
 | Munching Squares | Recorded privately | MUNCH, Space, digit 1, End, Listener. A separate chooser run also reached Quit. [Run evidence](#four-demos-on-system-303-0) |
 | Munching Tunes | Blocked | Requires the sound fixture; visual controls alone are not the complete behavior |
 | Live Bounce | Recorded privately | Changing lamp groups, Space. [Run evidence](#graphical-demos-on-system-303-0) |
-| Lexiphage | TODO | Launch, retain text consumption over researcher-owned text, stop |
+| Lexiphage | System 303 direct entry verified | The jaws erased MUSEUM and the original Listener regained selection. [Trace, reviewed frame and return](lexiphage.md#system-303-runtime-verification) |
 | Qix | **Recorded** | [`qix-full.gif`](../assets/mit-cadr-screenshots/qix-full.gif): action-recorded invocation, evolving XOR trail, Space, Listener return |
 | Rotate | TODO | Launch bitmap rotation with a public/source-owned input, retain a full visible cycle, stop |
 | Life | Recorded privately | RUN-LIFE, released horizontal-line seed, changing pattern and generation count, Space, Listener. [Run evidence](#four-demos-on-system-303-0) |

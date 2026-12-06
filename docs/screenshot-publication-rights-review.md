@@ -3,7 +3,7 @@ type: Rights Review
 title: Publishing runtime screenshots for museum documentation
 description: Capture-specific U.S. copyright review and publication policy for CADR and Genera runtime screenshots used as historical evidence.
 tags: [screenshots, copyright, fair-use, preservation, cadr, genera]
-timestamp: 2026-12-06T15:50:00-05:00
+timestamp: 2026-12-06T16:07:06-05:00
 ---
 
 # Publishing runtime screenshots for museum documentation
@@ -1171,3 +1171,7 @@ The [711 × 124 Listener crop](assets/ti-explorer-screenshots/release-6-compiled
 ## Explorer NLMenu query result
 
 The [single output-pane excerpt](assets/ti-explorer-screenshots/nlmenu-rtms-call.png) supports a scholarly comparison of two native Execute outcomes, the distributed SQL-string grammar and a researcher-authored grammar that calls RTMS. Its expressive content consists principally of the functional layout and lettering of published commercial software. The data, command word and call count come from the museum fixture. The crop retains the query, source relation, matching row and completion, omitting the rest of the screen. It supplies neither software functionality nor a substitute for a manual or historical media. This placement relies on U.S. fair use. Texas Instruments and respective rights holders retain their rights. No endorsement or repository license grant applies. [Capture record](assets/ti-explorer-screenshots/index.md#nlmenu-calls-rtms)
+
+## System 303 Lexiphage
+
+The museum publishes one 305 × 81 crop of frame 78 beside its analysis of the System 303 erasure algorithm. Its scholarly purpose is to connect the measured triangle calls to their visible effect where the moving jaw meets the E. The historic lettering and jaw design contain expressive elements. The input word comes from the researcher. The crop retains the erased footprint, part of the E, and the surviving U and M at one instant. It excludes the rest of the screen and animation. It supplies neither a usable font nor a substitute for the application or its display sequence. On these facts the museum relies on U.S. fair use for this placement. No contrary capture-specific term was identified in the materials examined. Credit the historical Lisp Machine and LM-3 contributors and respective rights holders. No endorsement or license grant is implied. [Capture provenance](assets/mit-cadr-screenshots/index.md#system-303-lexiphage)
