@@ -3,7 +3,7 @@ type: Rights Review
 title: Publishing runtime screenshots for museum documentation
 description: Capture-specific U.S. copyright review and publication policy for CADR and Genera runtime screenshots used as historical evidence.
 tags: [screenshots, copyright, fair-use, preservation, cadr, genera]
-timestamp: 2026-12-06T08:23:50-05:00
+timestamp: 2026-12-06T08:25:28-05:00
 ---
 
 # Publishing runtime screenshots for museum documentation
@@ -979,3 +979,7 @@ These specifications reuse individually reviewed runtime stills for comparison w
 - [D58 — Genera HACKS 440.0 demonstration suite](genera-hacks-demonstration-suite-reimplementation-specification.md) uses the [reviewed still](assets/genera-screenshots/abacus-value-42.png). Its observable evidence is described by the specification: Two rightmost Abacus columns encode four tens and two units with the lower beads.
 
 - [D23 — Compiled objects, QFASL, relocation, and UNFASL reimplementation specification](compiled-objects-qfasl-relocation-and-unfasl-reimplementation-specification.md) uses the [reviewed still](assets/mit-cadr-screenshots/spacewar-game.png). Its observable evidence is described by the specification: Two ship outlines and the central sun on the live System 303 Spacewar playfield after loading the maintained SHIP QFASL.
+
+- [D24 — System construction, patches, worlds, bands, and distribution](system-construction-patches-worlds-bands-and-distribution-reimplementation-specification.md) uses the [reviewed still](assets/genera-screenshots/distribute-systems-specify.png). Its observable evidence is described by the specification: Distribute Systems in Specify Systems mode showing an empty specification, Tape and separate Generate Plan and Write Distribution controls.
+
+- [D24 — System construction, patches, worlds, bands, and distribution](system-construction-patches-worlds-bands-and-distribution-reimplementation-specification.md) uses the [reviewed still](assets/genera-screenshots/restore-distribution-initial.png). Its observable evidence is described by the specification: Restore Distribution with Initialize Restoration and Perform Restoration controls and an empty Files to Restore area.

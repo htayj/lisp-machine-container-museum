@@ -1532,3 +1532,7 @@ The empty run history appears above the six command choices and first-run prompt
 - [D58 — Genera HACKS 440.0 demonstration suite](../../genera-hacks-demonstration-suite-reimplementation-specification.md) uses [Cut corner at the upper left of a simulated card with holes beneath the first six input columns](hollerith-card-input.png) as a runtime witness.
 
 - [D58 — Genera HACKS 440.0 demonstration suite](../../genera-hacks-demonstration-suite-reimplementation-specification.md) uses [Two rightmost Abacus columns encode four tens and two units with the lower beads](abacus-value-42.png) as a runtime witness.
+
+- [D24 — System construction, patches, worlds, bands, and distribution](../../system-construction-patches-worlds-bands-and-distribution-reimplementation-specification.md) uses [Distribute Systems in Specify Systems mode showing an empty specification, Tape and separate Generate Plan and Write Distribution controls](distribute-systems-specify.png) as a runtime witness.
+
+- [D24 — System construction, patches, worlds, bands, and distribution](../../system-construction-patches-worlds-bands-and-distribution-reimplementation-specification.md) uses [Restore Distribution with Initialize Restoration and Perform Restoration controls and an empty Files to Restore area](restore-distribution-initial.png) as a runtime witness.
