@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: Zmail and mail composition in Symbolics Genera
 description: Source-, manual-, help-, and runtime-grounded study of Genera 8.5 Zmail, its reader, composition editors, storage formats, transport boundary, and background work.
 tags: [genera, zmail, mail, zwei, application, source-code, runtime]
-timestamp: 2026-12-06T07:41:06-05:00
+timestamp: 2026-12-06T09:28:29-05:00
 ---
 
 # Zmail and mail composition in Symbolics Genera
@@ -250,8 +250,13 @@ exact menu and binding surfaces are in the
 - use templates, mailing-list expansion, address motion, file references,
   character styles, and optional text encryption;
 - compose and survey reminders in calendar mode;
-- invoke the source command family named `ECO`. The source examined here does
-  not establish a safe expansion of that acronym, so none is asserted.
+- encode, mail, or decode an Engineering Change Order (ECO). The installed
+  Command Processor reference expands ECO under Show ECOs. The Zmail command
+  dictionary describes mailing an encoded distribution and decoding the
+  received message. See installed-440 `cp/cp6.sab.~50~`, record 12 (76,382
+  bytes, SHA-256 `26e2b0a9a81295f7d3af4aab7c91a51c0bd04c9873dec96d646d873413297d51`),
+  and `zmailc/zmailc8.sab.~20~`, records 2–5 (27,116 bytes, SHA-256
+  `ff43b31d16d5bd67905bfa063eaa6e5db86c6189cdc378b5ed6d648a272cd11b`).
 
 ### Profiles, Help, and customization
 
@@ -424,8 +429,9 @@ client-side paths.
 This discovery code is in Zmail, but a store-and-forward service is supplied by
 the separate `Mailer` system. Its declaration names filesystem, log, counter,
 UID, queue, options, host, message, hardcopy, top-level, mailbox, and debugging
-modules. A full Mailer process/queue/delivery study belongs to the separate
-background-services dossier. It must not be inferred from Zmail's UI process.
+modules. The Mailer’s background schedule probes hosts for retransmission every ten
+minutes and checks the mailbox table every fifteen minutes.
+[Worker roles, persistent directories and queue schedule](../background-services-and-operations-dashboards.md#processes-queues-and-durable-state)
 
 ## Zmail's background process is not the Mailer
 
@@ -669,8 +675,9 @@ VLM processes were all absent after stop.
 - Calendar/reminder layouts, filter presentations, and
   conversation operations still need minimal-data runtime observations. Any
   future captures must avoid real or licensed message content.
-- A full process, queue, retry, and mailbox analysis of the separate Mailer
-  remains for its own dossier.
+- The private SMTP reply test used direct delivery. A queued Mailer run still
+  needs an operational store-and-forward service, a deferred synthetic message,
+  and observation of the retry and final mailbox delivery.
 
 ## Sources
 
