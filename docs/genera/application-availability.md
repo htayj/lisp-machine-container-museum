@@ -3,7 +3,7 @@ type: Preservation Note
 title: Genera application availability in the museum
 description: What runs in the museum's Open Genera 8.5 world, which products have loadable media, what the separate XL1200 disk adds, and which implementations remain unidentified.
 tags: [genera, open-genera, applications, preservation, xl1200]
-timestamp: 2026-12-06T13:46:17-05:00
+timestamp: 2026-12-06T15:34:43-05:00
 ---
 
 # Genera application availability in the museum
@@ -158,7 +158,7 @@ The University of Hamburg's Symbolics Lisp Machine Museum lists twelve entries i
 
 ## Third-party software located through other collections
 
-CMU preserves both the original and Goodwill distributions of **Express Windows**. The latter includes an SCT system registration and an archived Symbolics compilation transcript. It is a candidate for an 8.5 compatibility test. CMU also catalogs **SNePS 2.1** as a possible Symbolics Common Lisp port, with tests documented on other Lisps. Neither package has a museum guest run. [Archive identities and evidence](../lisp-machine-preservation-web.md#leads-for-the-genera-collection) · [SNePS platform record](https://www.cs.cmu.edu/afs/cs.cmu.edu/project/ai-repository/ai/areas/kr/systems/sneps/0.html)
+CMU preserves both the original and Goodwill distributions of **Express Windows**. The latter includes an SCT system registration and an archived Symbolics compilation transcript. It is a candidate for an 8.5 compatibility test. For **SNePS**, the maintainer identifies a 3620 running Genera 7.2 or 8.0 for earlier versions, records patch development on 7.2, and reports that SNePSLOG fails on 7.2. The 2.1 distribution includes Symbolics Ginseng code. Its successful current-release test list includes Explorer I/II 6.1. Genera 8.5 compatibility remains open. Neither package has a museum guest run. [Archive identities and evidence](../lisp-machine-preservation-web.md#leads-for-the-genera-collection) · [SNePS platform record](https://www.cs.cmu.edu/afs/cs.cmu.edu/project/ai-repository/ai/areas/kr/systems/sneps/0.html)
 
 ## Which implementations are still missing?
 

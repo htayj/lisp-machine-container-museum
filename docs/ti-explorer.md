@@ -3,7 +3,7 @@ type: Historical Article
 title: Texas Instruments Explorer machines, software and a working Explorer I boot
 description: An isolated Meroko boot of Explorer release 4.1+, a disk and application tape inventory, and separate evidence for the Explorer II and MicroExplorer.
 tags: [lisp-machine, ti-explorer, meroko, preservation, nlmenu]
-timestamp: 2026-12-06T15:28:16-05:00
+timestamp: 2026-12-06T15:34:43-05:00
 ---
 
 # Texas Instruments Explorer machines, software and a working Explorer I boot
@@ -208,6 +208,8 @@ The private run `nlexecute5` used Meroko SHA-256 `4b5058aa8cf292598bb8a6203e5ddc
 **Why Execute printed no rows.** In a fresh 4.1+ run, a session-local probe called the stock Execute method on the same selection, then inspected the sole selected parse. It passed the target through the guest’s `MAYBE-EVAL` and both `TRANSLATION-CONVERT` passes, in the order used by the 3.0 method. The result was the Lisp **string** `"(Select * from PART)"`. The guest returned T for both `STRINGP` and equality between the result of evaluating that string and the string itself. In the 3.0 source the Execute method evaluates the converted target, discards the resulting value and prints the completion message. That explains the observed result without needing an empty or missing PART relation. Running an interface whose grammar emits a callable RTMS operation is a separate test. The private run `nl-execute-type` used the same emulator and restored sample as above. Its 1,024 × 864 result PNG has SHA-256 `a6d38bb67bb53c4ad0153f9b0b740e5b88dbc561fdfb099850280b515545493a`. [NLMenu 3.0 distribution, NLMENU.LISP and Parts-and-Suppliers lexicon](https://bitsavers.trailing-edge.com/bits/TI/Explorer/cartridge_tapes/2537113-0001B_NLMenu_3.0_1987.zip)
 
 CMU also reported Garnet 1.2 running on Explorer Common Lisp. The release notes and six sets of source distinguish that historical report from the later Garnet 2.2 port and its CLX requirements. [Garnet on TI Explorer](lisp-machine-preservation-web.md#garnet-on-ti-explorer)
+
+**SNePS has a documented Explorer development and test history.** The SNePS 2.1 maintainer identifies Explorer 4.1 and 6 as the main development environments before the switch to SPARC systems in November 1990. The current-release test list names Explorer I and II running TI Common Lisp Release 6.1. In the 1,032,836-byte CMU archive (SHA-256 `25149170b54109017724c39232476fdd7a6adae1c12189b46c1e57663d4953c5`), the loader selects an Explorer pathname for the distribution and a separate Garnet directory. The compiler tool has Explorer-specific stack handling. The optional XGinseng graphics component was tested with Garnet 2.1. A local SNePS build on the recovered 4.1 or 6.0 world remains unverified. [Maintainer’s release README](https://www.cs.cmu.edu/afs/cs.cmu.edu/project/ai-repository/ai/areas/kr/systems/sneps/readme.txt) · [CMU source archive](https://www.cs.cmu.edu/afs/cs.cmu.edu/project/ai-repository/ai/areas/kr/systems/sneps/rel_1400.tgz)
 
 ## Which manuals shipped with Visidoc?
 
