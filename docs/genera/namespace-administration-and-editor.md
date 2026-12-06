@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: Namespace administration and the Namespace Editor in Genera
 description: Genera 8.5 namespace administration and runtime evidence distinguishing the supported and legacy TV editors on the Genera 8.3 XL1200.
 tags: [genera, namespace, site-administration, namespace-editor, login, source-code, preservation]
-timestamp: 2026-12-06T14:04:21-05:00
+timestamp: 2026-12-06T14:23:36-05:00
 ---
 
 # Namespace administration and the Namespace Editor in Genera
@@ -507,13 +507,40 @@ On A, C, E, Q, O or V from a modified Edit/Create draft, answering yes to the ch
 **Legacy guest probes.** The default new-window call stalled. Debug Process found the caller waiting for the deactivated frame's sheet lock and its editor process waiting for output on that frame. For the successful probes, the Listener made the legacy frame with saved bits and immediate exposure (`:save-bits t :expose-p t`), queued its own `:enter-editor` event with Create and Locally true, then selected the frame. These are probe settings. The shipped frame defaults to unsaved bits.
 
 - For class User with only a synthetic Project, the loaded row constructor produced 17 rows. Serializing them returned only the supplied Project. The required-value check returned Lispm Name, Personal Name, Home Host and Mail Address in order. In the frame, MUSEUM-OLD displayed Project LAB. Pressing S listed the same four fields and kept the draft open.
-- For class Network, MUSEUM-NET with Type CHAOS, pressing S immediately reported a save. An independent Listener lookup by class and name returned the STANDALONE name and the view property list `(:TYPE :CHAOS)`. This establishes same-boot local readback. Durability and secondary propagation require separate oracles.
+- For class Network, MUSEUM-NET with Type CHAOS, pressing S immediately reported a save. An independent Listener lookup by class and name returned the STANDALONE name and the view property list `(:TYPE :CHAOS)`. The Listener read the object in the save boot. On a cold boot of the same disk state the lookup returned NIL.
 
 **Reproduction and image handoff.** The parent export of the unsupported source contains 36,693 bytes after FEP text newline and tab normalization, SHA-256 `4fea78dd02bf8aa92bb3c00c2b5c10541bcf335be17c60c96325293fc266b9e2`. Lines 225–348 define the frame, menu and launcher, 349–418 the row conversion and requiredness check, and 448–901 dispatch, editing and value conversion. Session `xl-legacy-namespace-83` used one fresh overlay, 8 MW and the default fat-init world on the read-only disk. The guest confirmed Halt Machine and returned to the FEP. The emulator then exited 0 on TERM. Final overlay SHA-256 is `9b9179bbadb09e3b48838955889607758d142bf5ea10750b9d672db8c2b740ba`, ordered actions `2f2e2032b6de58d63dbad9e915efbdcece7aaf4f8b492470ea4fb858053a20fb`. [Disk, world, emulator and PROM provenance](preservation-media-cross-check.md#booting-the-default-world-and-exercising-its-listener)
 
 ![The legacy editor displays eleven menu choices and asks for Lispm Name, Personal Name, Home Host and Mail Address.](../assets/genera-screenshots/xl1200-namespace-validation.png)
 
 *Runtime observation.* Save left Create selected and listed four missing User fields together. The supported editor reported the empty Mail Address in its separate trial. [Capture record](../assets/genera-screenshots/index.md#xl1200-namespace-editor-validation)
+
+### Cold boot after a local Network save
+
+The legacy TV editor's local Save made MUSEUM-NET available to other code in the running world. A new emulator process booted the stock world from a byte-for-byte copy of the halted overlay. Before loading the unsupported editor or creating any objects, the Listener found the built-in CHAOS Network and returned NIL for MUSEUM-NET with the same non-signaling lookup. Enumerating the local STANDALONE namespace independently returned exactly two Network views, CHAOS and INTERNET. This tests the object visible to a freshly booted guest. The experiment did not inspect raw disk pages for remnants.
+
+To repeat the two checks, issue these forms in the cold Listener. Compare the names and types without assuming an enumeration order.
+
+```lisp
+(list (net:find-object-named :network "CHAOS" nil)
+      (net:find-object-named :network "MUSEUM-NET" nil))
+
+(let ((ns (first (send (net:find-object-named :network "CHAOS") :namespaces))))
+  (mapcar (lambda (object) (multiple-value-list (send object :namespace-view ns)))
+          (send ns :objects-of-class :network)))
+```
+
+Session `xl-legacy-namespace-cold-83` started with a separate copy of the 3,302,448-byte overlay identified above. Its initial SHA-256 matched the published original, which stayed outside the emulator sandbox. The FEP's Hello and Boot loaded the default 8.3 fat-init world with 8 MW on emulated XL1200 Ivory hardware. The cold check used the Dynamic Lisp Listener under Xvfb. The save used the unsupported TV frame. The supported Dynamic Windows editor, CLIM, physical XL1200 hardware and the Open Genera VLM were outside this probe.
+
+**Paired control on a fresh overlay.** Before the edit, STANDALONE contained only CHAOS and INTERNET. The guest wrote the line `PAIR-CONTROL-83` to a new FEP text file, loaded version 8 of the unsupported editor and saved a different Network, MUSEUM-PAIR, with Locally enabled. A separate Listener then enumerated three Networks. The new view was named STANDALONE|MUSEUM-PAIR and contained `(:TYPE :CHAOS)`. After halt, a fresh emulator booted a verified copy of that overlay. Enumeration again returned only CHAOS and INTERNET. A single Listener form looked up MUSEUM-PAIR with errors suppressed and read the first line of `FEP7:>museum-pair-token.text.1`. It returned `(NIL "PAIR-CONTROL-83")`, demonstrating that ordinary guest file data survived the same restart.
+
+All three follow-up guests confirmed Halt Machine and displayed the FEP Continue instruction. Each emulator exited 0 on TERM. Each boot loaded the stock world independently, without Save World or checkpoint restore. The result establishes loss of the local Network view for this standalone profile. Primary-server publication, secondary propagation and recovery from an interrupted save require separate tests. The private 1280 × 1024 captures await image-specific publication review.
+
+| Session | Final overlay SHA-256 | Ordered actions SHA-256 | Private capture and PNG SHA-256 |
+| --- | --- | --- | --- |
+| `xl-legacy-namespace-cold-83` | `01eb0a62de80441c328ac157872c6bab8c8767835f9f5b5eb945ba97c031f6f5` | `a84dee85ed63bae6749ef6b5c1238b80e2d59e46ce2565230dc7fe9eaf36fe45` | `networks.png` · `5bef5e5a394626fc23ebbf1844c167202194630598ab4cd6b0db4b0a18cdb141` |
+| `xl-legacy-namespace-pair-83` | `2f90c460a45df4bf2df2a1021dc683d17ab0db0968be98b1aeb77c32d5af81e0` | `2a850a033af5faf4bc2b16c40bb1b50f155ff783d9c4a41b398a0745a955840b` | `warm.png` · `b1107146236cfaa9c58fdd4055de3f7851ec2adc3c2cebf3b5c7b3ea747bfe54` |
+| `xl-legacy-namespace-pair-cold-83` | `02afa142403c5a0edfd31990087e2f0ef71c79b16e9f31ae8733a49fa0af0bd8` | `276656ad2602633e97b8c62d2ef660c2c3077ee257423349b8ec1ed5b8e33a6e` | `cold.png` · `34c277f4b1e7d7ebab83fb2f2bd8cdca1d6b3ee4702e6bffbaa474f0ab777528` |
 
 ## Open questions
 
