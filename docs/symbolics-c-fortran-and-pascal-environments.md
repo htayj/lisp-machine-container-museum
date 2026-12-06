@@ -3,7 +3,7 @@ type: Historical Article
 title: Symbolics C, FORTRAN, and Pascal environments
 description: An evidence-bounded guide to the three Genera language products, including their compiler architecture, Zmacs interfaces, commands, interoperation with Lisp, limits, and preservation status.
 tags: [genera, symbolics-c, fortran, pascal, compiler, zmacs, debugger, preservation]
-timestamp: 2026-12-06T07:41:06-05:00
+timestamp: 2026-12-06T09:27:36-05:00
 ---
 
 # Symbolics C, FORTRAN, and Pascal environments
@@ -891,17 +891,13 @@ The corresponding public-source witnesses were hashed separately:
 - TODO: exercise Electric mode templates, case/face defaults, Adjust Face and
   Case, indentation persistence, syntax-error navigation, and the questioned
   Control-Shift-A commands.
-- TODO: run one minimal mixed Lisp/language program per product, then repeat it
-  as development BIN, RTO BIN in a development world, and RTO BIN in a
-  run-time-only world.
+- Compare the verified development runs with RTO BIN execution in a development
+  world and a run-time-only world. The Listener captures above distinguish the C
+  and FORTRAN function return values from Pascal’s printed output and executor result.
 - TODO: test C breakpoints, FORTRAN/Pascal breakpoint and trap commands, and
   source-level statement stepping against the exact media versions.
 - TODO: enumerate FORTRAN intrinsics and libraries, and Pascal units/runtime
   library exports, from loaded systems rather than the mislabeled Help record.
-- TODO: capture one representative, minimally revealing editor/listener or
-  debugger state for each product, perform the specific four-factor review,
-  and publish it only if it materially supports the resulting analysis.
-
 ## Sources
 
 - Symbolics,
