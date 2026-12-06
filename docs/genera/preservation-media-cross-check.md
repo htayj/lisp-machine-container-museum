@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: "Genera preservation media: Open Genera worlds, XL1200 disk, and VLM lineage"
 description: Artifact identities, incremental-world ancestry, application media comparison, and the evidence each release adds to the museum.
 tags: [genera, open-genera, vlod, ivory, xl1200, preservation]
-timestamp: 2026-12-06T05:54:00-05:00
+timestamp: 2026-12-06T06:48:00-05:00
 ---
 
 # Genera preservation media
@@ -227,6 +227,42 @@ profile. The museum corroborated the disk and world files offline. Application
 operation and the presence of Scope, Plexi, ICAD, KEE, and the broader S-Utilities
 suite remain open in this investigation.
 [Maintainer's application inventory](https://github.com/MiSTer-devel/Symbolics-XL1200_MiSTer/blob/582b2993999f21af16b0eb14fa3104032c4f10ac/docs/applications.md)
+
+### Booting the default world and exercising its Listener
+
+A private local Xvfb run booted the verified `boot0.vhd` on unya's emulator
+at revision `e3c4a6209e1345d53ab776460cf6e58cf95ce8f4`. The emulator saw
+the disk read-only through Bubblewrap and wrote to a separate overlay. Build
+the emulator with SDL3 and the clean-room PROM with SBCL, then use the following
+options from the emulator checkout with a new private overlay pathname.
+
+```sh
+make -C emu
+make -C prom
+emu/build/ivory-xl1200 --rom prom/build/custom-rom.dump \
+  --core-so emu/build/libivory_core.so --ram-mw 8 \
+  --disk-overlay "$XL1200_DISK" --overlay-file "$XL1200_OVERLAY" \
+  --no-debug-sock --autostart
+```
+
+Click the console to capture keyboard input. At the FEP command prompt type
+`Hello`, press Return, wait for the prompt, then type `Boot` and press Return.
+The Genera 8.3 herald identified `FEP7:>Genera-8-3-fat-init.ilod.1`, 8.0M
+physical words and 29.3M swapping words. A 64 MW run on the same disk stopped
+with a page-table-area address-space error before the Listener.
+
+In the 8 MW run, `(list :grandparent (gramps::find-own-grandparent))`
+returned `(:GRANDPARENT GRAMPS:ME)` without loading additional software.
+The herald listed Joshua 237.3, Jericho 237.0, Symbolics Concordia 439.1,
+Statice 460.1, Statice Runtime 460.4 and Statice Browser 460.0. The private
+`xl-stock` Xvfb capture `boot-35.png` records the query and herald
+(PNG SHA-256 `d6300769c1b53e735594d4699b8b4453c4df3d2d294f55e8c8afcab873e88364`).
+It awaits individual publication review. The emulator, hardware core, and PROM
+SHA-256 values were respectively
+`076cfa15b765fd28d8d15e2366897f297f379b105a65804a569510feba9de82f`,
+`c90e80fac1f9dd271daade2a8040d8e81a31f04d48722e5a435baf7347a24a3a`, and
+`36321788fe8f6c6fbb72807c92ebd4c0c11cd1630725008a9fa690c0556ce197`.
+[Emulator source](https://github.com/unya/xl1200-emu/tree/e3c4a6209e1345d53ab776460cf6e58cf95ce8f4)
 
 ### Reading the disk with a second implementation
 

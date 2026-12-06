@@ -3,7 +3,7 @@ type: Preservation Roadmap
 title: Roadmap for running Genera applications and site services
 description: Sequenced work and acceptance tests for private release media access, optional products, CLIM examples, site services, and XL1200 application recovery.
 tags: [genera, open-genera, preservation, applications, networking, xl1200]
-timestamp: 2026-12-06T06:45:00-05:00
+timestamp: 2026-12-06T06:48:00-05:00
 ---
 
 # Roadmap for running Genera applications and site services
@@ -91,7 +91,7 @@ The existing cluster gateway could later support a Chaosnet interoperability exp
 | Symbolics C, FORTRAN, Pascal, compiler and conversion tools | Resolve each language's declared dependencies. Compile and run a small program with known output in each language. Exercise Conversion Tools against a private sample and inspect the resulting edits. |
 | Font Editor, Bitmap Editor, and Metering Interface | Resolve the required systems. Create and edit a synthetic glyph or bitmap in a private session. Meter a small known function and inspect the report. Track the separately named legacy FED as an implementation search. |
 | File System Maintenance and FEP-Tape | The usual Select-F entry is absent and the FEP-Tape activity failed selection on stock 8.5. Establish a compatible world and backing device or filesystem before testing maintenance on disposable media. The 8.5 VLM release excludes LMFS. |
-| XL1200 hardware profile | Boot the verified padded disk on a private overlay and establish local display and input. Start with the 8.3 Joshua examples and Statice bank tutorial. Reproduce the Illustrate frame stall. Boot the separate 8.1.1 animation chain for S-Graphics and S-Record, and test the recorded S-Utilities leads in their respective worlds. |
+| XL1200 hardware profile | Booted the verified padded disk with an 8 MW configuration and a private overlay. Verified display, keyboard input, and the resident 8.3 Joshua grandparent example. Exercise the Statice bank tutorial. Reproduce the Illustrate frame stall. Boot the separate 8.1.1 animation chain for S-Graphics and S-Record, and test the recorded S-Utilities leads in their respective worlds. |
 | Patched XLIB world and VLM shutdown | The patched world reaches the main X client but misses a modifier-map marker. Verify its guest-side behavior and define a profile-specific acceptance test before calling it interactive. Track the historical VLM's confirmed cleanup stall and forced termination independently of application success. |
 | Unidentified products | Keep a provenance and media search open for CLOE implementation media, Plexi, Scope, Gatekeeper, ART, ICAD, KEE, Knowledge Craft, Siemens Metal, and the other gaps in the availability guide. Require identifiable product files or world evidence before scheduling load tests. |
 
