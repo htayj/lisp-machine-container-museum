@@ -3,7 +3,7 @@ type: Architecture Note
 title: Ivory, FEP, and Open Genera VLM implementation layers
 description: A source-, manual-, and runtime-grounded account of the Ivory architecture, physical FEP and IFEP control planes, Open Genera Life Support and VLM, boot and debugger controls, architecture-specific compiler systems, and adjacent platform facilities, with a CADR comparison.
 tags: [genera, open-genera, ivory, i-machine, fep, ifep, vlm, life-support, compiler, linker, boot, debugger, mit-cadr, lm-3]
-timestamp: 2026-07-27T08:38:56-04:00
+timestamp: 2026-12-06T08:52:38-05:00
 ---
 
 # Ivory, FEP, and Open Genera VLM implementation layers
@@ -609,7 +609,7 @@ Four operations that sound similar have different persistence semantics.
 | --- | --- | --- |
 | `:Logout` | Yes/No | Yes; controls logout before halt |
 | `:Shutdown` | Yes/No | Yes; No pauses while retaining the live VLM process |
-| `:Query` | Yes/No/Confirm Only | Yes; controls queries, with `Confirm Only` retaining final confirmation behavior |
+| `:Query` | Yes/No/Confirm Only | The stock 8.5 Listener displayed `Confirm-Only` as the default. This setting retains the final confirmation |
 | `:Delay` | `None` or time interval | Five minutes when active servers warrant delay; otherwise none |
 | `:Reason` | String | Records an operator-supplied reason |
 | `:Simulate` | Yes/No | No; exercises/simulates the halt path without claiming the real terminal effect |
@@ -749,14 +749,14 @@ report or publish crash content merely to answer that question.
 | `:Show Status` | Show virtual-machine status | Read-only |
 | `:Clear Screen` | Erase the Cold Load display | Display-only |
 
-**Open question/TODO — exact runtime capture:** the computer-use harness can now
-target the mapped Cold Load client exactly and fail closed on zero or ambiguous
-matches. In a fresh private session, pause with the verified `Halt Genera` form,
-target `--window-kind cold-load`, capture `:Show Version` and `:Show Status`, then
-use `:Start` and verify the listener resumes. Record the ordered input ledger and
-review the specific image under the screenshot-publication policy before adding it.
-No tracked screenshot is substituted here because that VLM Debugger command run has
-not yet been performed.
+![The stock Listener shows Confirm-Only as the Query default and directs the operator to use the VLM Debugger Start command.](assets/genera-screenshots/vlm-halt-pause.png)
+
+**Runtime observation.** On December 6, 2026, generation 2 of
+`d52-control-20261206` displayed the pause instruction in the main Listener.
+The harness targeted the separate Cold Load client for `:Show Version`,
+`:Show Status` and `:Start`. Its captures stayed black, and a return to an
+interactive Listener remains unverified. The four lines above establish what
+the operator saw before switching windows. [Capture and run identities](assets/genera-screenshots/index.md#stock-open-genera-pause)
 
 ## Netboot, bus access, keyboard, and embedding
 

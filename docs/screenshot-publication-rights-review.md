@@ -3,7 +3,7 @@ type: Rights Review
 title: Publishing runtime screenshots for museum documentation
 description: Capture-specific U.S. copyright review and publication policy for CADR and Genera runtime screenshots used as historical evidence.
 tags: [screenshots, copyright, fair-use, preservation, cadr, genera]
-timestamp: 2026-12-06T08:51:39-05:00
+timestamp: 2026-12-06T08:52:38-05:00
 ---
 
 # Publishing runtime screenshots for museum documentation
@@ -903,6 +903,10 @@ These crops support historical analysis of how individual applications operate o
 | [Font Editor](assets/genera-screenshots/genera-font-editor-controls.png) | Font Editor displays its raster controls and character operations beside the empty grid. |
 | [Graphic Editor](assets/genera-screenshots/genera-graphic-editor-controls.png) | Graphic Editor opens with drawing, selection, transform and view controls beside the canvas. |
 | [Metering Interface](assets/genera-screenshots/genera-metering-empty-history.png) | The empty run history appears above the six command choices and first-run prompt. |
+
+## Listener pause command
+
+The [stock Open Genera pause crop](assets/genera-screenshots/vlm-halt-pause.png) supports a historical comparison of documented command behavior with the default the operator actually saw and the instruction leading to the separate Cold Load window. The image consists of functional command syntax and a brief status message. Four lines from the 1200 × 900 display suffice to establish that observation. The crop omits the rest of the session and contains no site data, extended Help, or artwork. This use supplies neither the software nor a substitute for its manual. The archive notice reserves rights and refers to a separate agreement. The inspected holdings supplied no contrary term for this use. On these four factors the museum relies on case-specific fair use. Attribution, no endorsement and repository license exclusions apply. [Capture provenance](assets/genera-screenshots/index.md#stock-open-genera-pause)
 
 ## Reimplementation specification uses
 

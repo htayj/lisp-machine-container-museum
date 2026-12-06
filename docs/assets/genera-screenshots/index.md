@@ -1479,6 +1479,30 @@ The empty run history appears above the six command choices and first-run prompt
 - Raw PNG `63176618067102eb1ca58aeb7dc9a22e8497e5508723087d78047e695983e9f7`, RGB `e2a5cbd98ace5a3d09a6374ced5960dc0150b6739c37ae580f858aa40d759612`.
 - Crop `1200x293+0+0`, PNG `afeba5ba2a0a95e774e7f49dbaf66a2edb517e0a5ea3e20ee92afcfc91c8d8ee`, RGB `f964296db9f60eda1e5aecc5c658c3593f597b4b088559405301b6a3d20e3600`.
 
+## Stock Open Genera pause
+
+[Listener pause command](vlm-halt-pause.png) documents the displayed keyword defaults and the direction to use the VLM Debugger in the [implementation-layer dossier](../../ivory-fep-and-open-genera-vlm-implementation-layers.md#vlm-only-top-level-commands). The main window of stock Open Genera 8.5 appeared as `Genera on DIS-LOCAL-HOST`, XID 4194310, at (72,55). Capture `0003-after-pause` in `d52-control-20261206`, generation 2, was taken at 2026-12-06T13:46:07Z after entering `Halt Genera :Logout No :Shutdown No :Query No :Delay None` and pressing Return.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| 1200 × 900 full PNG | `fb634fd2955c10ce9589bf01550ffb5cb35853acae0b74796e12c689619eae47` |
+| Full RGB | `2088539680c8aec89400fee5d9b499f8673aaa765a8ea5d1e1a004b5db245712` |
+| 944 × 63 PNG at (80,679) | `93c69b13b7306fab7782f684eafaf457a69a0f0d35fff783ebf56ac64b93195e` |
+| Cropped RGB | `27c27c0201bb0916c8f0820ec553559b08b71488979794b73d3b1dc20f7ccd82` |
+| Four ledger records at capture | `1dde5b6efa26c3b32c2715b0056577622e20cee0b8305b34d52b4fae2d01a20c` |
+| config | `5ce6509f5adf2cf2d054d34eb4ba777ce462285b8cd9b01bc071bf819139e086` |
+| debugger | `2db918cfe8f35f52c7ff4b7695b0ecd3bb85e41a3327ea5a94874edf05edb54a` |
+| ifconfig_preload | `f45f45461622975996ab41138f64bb84a4b17c51fba0dbb649208914898c26b7` |
+| sandbox_hosts | `645a9c7cd536cf84abe87ee5a2643fa82ba35e7f2dceaae59b82b9de0f44b36f` |
+| sandbox_nsswitch | `bfc6be87fadc435bad993523e78249bc43ed4c84f1ca6cb05b832d43087dc25b` |
+| time_server | `cc3a2274149c5593b52e6608d732d4048518c766134df5e0f018746ad5cf98bb` |
+| vlm | `9f5e18d5770f973879716182b6856ef5a8ee9d3b2bb907476ea0cf35986aa4c7` |
+| world | `a8ee5e86cc7e322f7385af3e0cd579d7650d4dcfc3ce328acbf8b25515dd0672` |
+| x_compatibility_preload | `acd71dbcb948f05b7fd2730b2b4706c08f16f46d792bd9aa6aa64370e855e4b1` |
+
+
+The isolated VLM received a shutdown confirmation response. The harness observed neither acceptance nor cleanup progress and forced termination. Private and base world hashes matched at shutdown. Guest save and checkpoint outcomes remain unknown. Symbolics and the respective rights holders retain their rights. This use carries no vendor endorsement and is excluded from the repository licenses. [Image-specific rights review](../../screenshot-publication-rights-review.md#listener-pause-command)
+
 ## Reimplementation specification uses
 
 - [D11 — Object Inspector and Presentation Inspector reimplementation specification](../../object-inspector-and-presentation-inspector-reimplementation-specification.md) uses [Genera Inspector with the synthetic nested list and vector in history and in the bottom pane, and Return visible in the standalone frame menu.](inspector-list.png) as a runtime witness.
