@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: Genera Graphic Editor and structured drawing
 description: An evidence-graded study of the Symbolics object drawing editor, its complete command and gesture surface, data model, file formats, integrations, and preservation boundary.
 tags: [genera, graphic-editor, concordia, dynamic-windows, structured-graphics, preservation]
-timestamp: 2026-12-06T13:00:34-05:00
+timestamp: 2026-12-06T13:11:45-05:00
 ---
 
 # Genera Graphic Editor and structured drawing
@@ -596,6 +596,52 @@ side of a preservation boundary. A portable extractor should parse the FASD/dump
 form grammar inertly and whitelist reconstruction forms; it should not “extract” a
 drawing by evaluating an untrusted file inside a museum world.
 
+### Native save and read on Color CLIM
+
+Graphic Editor 440 recovered two drawings from one file in their original order. Two successive reads returned distinct drawing and group objects. Appending to one recovered drawing left the other read's entity count at two. These observations exercise the native writer and reader directly from the Listener.
+
+| Fixture | Result in the running system |
+| --- | --- |
+| Empty drawing | Saving and reading `MUSEUM-LINE` returned its name, zero entities and a true sketch flag. |
+| Two drawings | The generic pathname reported version 3 and the names `FIRST`, `SECOND` in that order. Both recovered drawings pointed to the same file. `SECOND` was empty with sketch mode off. |
+| Nested entities | In `FIRST`, the first entity held a group containing the line `INNER`. Its endpoints were (4, 9) and (37, 58), with two handles and a NIL arrow option. The next top-level entity was `LAST`. The six view coefficients were (1 0 0 1 17 0), and sketch mode was on. |
+| Editing state | Before writing, `FIRST` was dirty and `LAST` selected. On read both slots were NIL. The recovered entity vector had capacity 100 and a fill pointer of 2. Appending returned index 2 and advanced the length to 3. |
+| Incomplete synthetic line | Constructing a line with endpoints alone succeeded. Writing it trapped on the unbound arrow-parameters slot. A zero-byte output was visible during the trap and disappeared after returning to top level. The successful fixture explicitly supplied NIL for this option. |
+
+**Text migration.** The same writer generated two files containing a group of seven text entities, binding the file version to 1 and 2 respectively for the write. Both were read with the ordinary version-3 reader. With endpoints (0, 0) and (24, 7), all seven legacy modes followed the conversion table in the specification. In particular, legacy `scaled` became `scaled-tilted-and-stretched` under version 1 and `scaled-stretched` under version 2. A third version-2 fixture placed the endpoint on the baseline at the measured width of the string TEST. This changed the latter result to `scaled-tilted`. The experiment establishes conversion dispatch on these synthetic records. Interchange with files produced by historical version-1 and version-2 writers remains open. [Version conversion contract](genera/genera-graphic-editor-and-structured-drawing-reimplementation-specification.md#history-file-operations-and-failure-semantics)
+
+**Offline inspection.** From the repository root, run `python3 scripts/inspect-genera-drawing-bin.py /path/to/pair.bin` to print JSON. The inert reader agreed with the guest on the empty and paired fixtures and recovered the outer line endpoints (−8, 7) and (23, −2). The tested wire profile covers BIN version 5, drawing version 3, empty vectors and the particular line, group, option and integer-transform records in these files. The text migration results above came from the guest. [Offline drawing inspector](../scripts/inspect-genera-drawing-bin.py)
+
+**Run provenance.** Session `graphic-format-roundtrip`, generation 2, selected Color CLIM with private application media. After login and SYS translation, the Listener loaded Graphic-Editing, Bitmap-Editor and Graphic-Editor, created and saved the empty sketch, attempted the incomplete line, then loaded the synthetic pair and migration probes from the private work export. The paired read and append preceded the migration tests. The generation's 40 input intent and outcome records have SHA-256 `0793fdaa48ce5248f6f762f4013a6ad645ec65b6644571c79019a4067056cad7`. The window was `Genera on DIS-LOCAL-HOST`, ID 4194310, 1200 × 900 at (72, 55). Bubblewrap isolated the filesystem, processes and network, with a private runtime, read-only store and no external route. The private NFS peer provided the release and work exports. Guix revision `230aa373f315f247852ee07dff34146e9b480aec` supplied Python 3.11.14, Xvfb 21.1.21 and ImageMagick 6.9.13-5.
+
+| Private artifact | SHA-256 |
+| --- | --- |
+| Base and private Color CLIM VLOD | `c3c1f6a697be88f6c754957de3fcb6eebc915a1447befa692d4aae0baec016c4` |
+| Color parent | `2204ba6444f5c6afd834c09b4d97ac03741d2ecb23088f81b05f0e1d6f32aa4a` |
+| Stock parent | `a8ee5e86cc7e322f7385af3e0cd579d7650d4dcfc3ce328acbf8b25515dd0672` |
+| VLM | `9f5e18d5770f973879716182b6856ef5a8ee9d3b2bb907476ea0cf35986aa4c7` |
+| Debugger | `2db918cfe8f35f52c7ff4b7695b0ecd3bb85e41a3327ea5a94874edf05edb54a` |
+| Configuration | `5ce6509f5adf2cf2d054d34eb4ba777ce462285b8cd9b01bc071bf819139e086` |
+| ifconfig preload | `f45f45461622975996ab41138f64bb84a4b17c51fba0dbb649208914898c26b7` |
+| X compatibility preload | `acd71dbcb948f05b7fd2730b2b4706c08f16f46d792bd9aa6aa64370e855e4b1` |
+| RFC 868 responder | `cc3a2274149c5593b52e6608d732d4048518c766134df5e0f018746ad5cf98bb` |
+| empty.bin (490 bytes) | `97bceaf569ce21f73136e03f571901cef98412654512ffd00da8e91b0db051c5` |
+| one.bin (1,568 bytes) | `d2ed6e019d7988c5c795f1c2cd482f30ae0039589fdb280534cedfba4bc5d71d` |
+| pair.bin (1,216 bytes) | `5cec64b76a743028d146f1b8e7bb16bbe79ce418bdba8b0ae78d3464c74431c8` |
+| two.bin (1,568 bytes) | `4912ba605cdb1d8c4fe5e10b7025aa465902bfbe3d337cb818eb2b92c5a5272d` |
+| width.bin (1,568 bytes) | `4d4d3461bb6b63665f19ba225dcc8efd3122de183e1376f0b3fb0293d63c6bb4` |
+
+| Private Listener capture | PNG SHA-256 | RGB pixel SHA-256 |
+| --- | --- | --- |
+| 0006-first-load | `f19bd1d98681d563e9cfcc172990ba55c3f9960b85172c6a8aa04d45ad720ab8` | `1f773101befa4fa13b5c6fe8e6520adcce8d9983e0b62643f08293c925e6d9ec` |
+| 0008-step-13 | `a595eb7a7aed1b2eced2c961af87293833cec0e2bb98bbda90be8c0950d8125f` | `975d51e5ff23073dd15f9a872d43c1c5bb13f5bd433df7f321173db4c4084f15` |
+| 0013-step-116 | `5692f6666d97da4de71783a2d601e2d868b1783c32c23a739845446ffbcec7ad` | `64907f1ddd923d8beb61f40c3245d2a636f44fa79782c27bd611077822a946e6` |
+| 0014-step-123 | `623611b02e575b875b91b36a9b0d9af3c715477c7cb18f9e590fe3cb52bf7cbd` | `72ff9f39f4cc51bea888946c2b7a77afa0198cac9f1ca94160ed7b4d39b8a3ce` |
+| 0015-step-141 | `26e52575a0378dc783abcde9a7bbbfcb919b5731078a166e16e47cbc034528c5` | `6bc864a195d01179950df4281694408f399bc73ae6276b7dca4102711a97b916` |
+| 0016-step-147 | `7b369bcf5ace43586cabc77af742365358ac8ba91f30e62db3c7a29e3cb1476c` | `a61273d6a977dc0c0fc5929d4f21fd8fc3a38a848d52ed79fea68b495ea190c7` |
+
+The responder exited successfully. At shutdown the harness saw the prompt, sent yes and observed cleanup progress. It recorded confirmation acceptance and confirmed stall as false. The supervisor exceeded the stop timeout and the harness used its forced fallback. The session ended with `state_may_be_incomplete` true, `vlm_forced_stop` false and `orderly_vlm_host_shutdown` false. The private world retained its starting hash. Guest Save World and checkpoint status remain unknown. The Listener captures and native files remain private.
+
 ### Other representations
 
 | Representation | What is retained and what it is for |
@@ -794,8 +840,7 @@ The public Concordia PDF inspected for the manual comparison is 3,121,750 bytes,
 - Draw synthetic geometry and verify menu order, right-click menus, Control-Middle
   versus Control-Meta-Middle, Control-Meta-Right translator precedence and
   non-miter line joints. Save and reopen the drawing to check persistence.
-- Build an inert native drawing-file inspector that recognizes the version-3 dumped
-  forms and whitelists `remake-drawing`/`remake-entity` data without evaluating Lisp.
+- Extend the inert reader with independently checked fixtures for text and other entity records.
 - Compare older system directories and release media to establish when the
   `graphic-editing` substrate, Sage picture type, and current entity registry first
   appeared. Copyright-year ranges alone are not sufficient lineage evidence.
@@ -803,7 +848,7 @@ The public Concordia PDF inspected for the manual comparison is 3,121,750 bytes,
 
 ### Graphic Editor on Open Genera 8.5
 
-On Color CLIM, the tested order was `Load System Graphic-Editing`, `Load System Bitmap-Editor`, `Load System Graphic-Editor`, then `Select Activity Graphic Editor`. Graphic Editor 440 opened Drawing-1. Its initial settings selected bounding boxes for selected objects, with the grid and rulers off. Drawing, saving and reopening an object remain unverified.
+On Color CLIM, the tested order was `Load System Graphic-Editing`, `Load System Bitmap-Editor`, `Load System Graphic-Editor`, then `Select Activity Graphic Editor`. Graphic Editor 440 opened Drawing-1. Its initial settings selected bounding boxes for selected objects, with the grid and rulers off. Pointer-driven creation and the interactive file commands remain open. The separate Listener experiment verified native persistence. [Native save and read on Color CLIM](#native-save-and-read-on-color-clim)
 
 ![Graphic Editor opens with drawing, selection, transform and view controls beside the canvas](assets/genera-screenshots/genera-graphic-editor-controls.png)
 
