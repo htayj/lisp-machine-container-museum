@@ -1,0 +1,109 @@
+--- a/meroko.c
++++ b/meroko.c
+@@ -106,7 +106,7 @@
+   }
+ 
+   scroll(msg_w);                      // Drop a line
+-  mvwprintw(msg_w,(LINES/2)-2,1,msg); // Print text
++  mvwprintw(msg_w,(LINES/2)-2,1,"%s",msg); // Print text
+   box(msg_w,0,0);                     // Redraw box
+   wmove(msg_w,0,(COLS/2)-4);          // Move cursor
+   wprintw(msg_w,"MESSAGES");          // Write title
+--- a/sdl.c
++++ b/sdl.c
+@@ -194,7 +194,7 @@
+ 	if (u_minh != 0x7fffffff && u_minv != 0x7fffffff &&
+ 	    u_maxh && u_maxv)
+ 	{
+-		SDL_UpdateRect(screen, u_minh, u_minv, hs, vs);
++		SDL_UpdateRect(screen, 0, 0, 0, 0);
+ 	}
+ 
+ 	u_minh = 0x7fffffff;
+@@ -210,7 +210,7 @@
+ 		unsigned char *ps = screen->pixels;
+ 		int i, h, v;
+ 
+-		if (offset > MAX_BITMAP_OFFSET) {
++		if (offset < 0 || offset >= MAX_BITMAP_OFFSET) {
+ #if 0
+ 		  fprintf(stderr, "sdl_video_write: "
+ 			  "offset too big (0x%x > 0x%x): 0x%x\n",
+@@ -251,7 +251,9 @@
+ sdl_video_write_byte(int offset, int bytenr, unsigned char bits)
+ {
+ 	if (screen) {
+-		unsigned int word = bitmap[offset];
++		unsigned int word;
++                if (offset < 0 || offset >= MAX_BITMAP_OFFSET) return;
++                word = bitmap[offset];
+ 		word &= ~(0xff << 8*bytenr);
+ 		word |= (bits << 8*bytenr);
+ 		sdl_video_write(offset, word);
+--- a/raven_cpu.c
++++ b/raven_cpu.c
+@@ -1887,50 +1887,50 @@
+ 
+     if(!(in=fopen("proms/2236480-03","r"))){ perror("in0"); exit(1); }
+     x=2047;
+-    while(!feof(in)){
+-      fread(&Irom[0][x],1,1,in); /* IR48-55 */
++    while(x >= 0){
++      if(fread(&Irom[0][x],1,1,in) != 1) exit(1); /* IR48-55 */
+       x--;
+     }
+     fclose(in);
+     if(!(in=fopen("proms/2236481-03","r"))){ perror("in1"); exit(1); }
+     x=2047;
+-    while(!feof(in)){
+-      fread(&Irom[1][x],1,1,in); /* IR40-47 */
++    while(x >= 0){
++      if(fread(&Irom[1][x],1,1,in) != 1) exit(1); /* IR40-47 */
+       x--;
+     }
+     fclose(in);
+     if(!(in=fopen("proms/2236482-03","r"))){ perror("in2"); exit(1); }
+     x=2047;
+-    while(!feof(in)){
+-      fread(&Irom[2][x],1,1,in); /* IR32-39 */
++    while(x >= 0){
++      if(fread(&Irom[2][x],1,1,in) != 1) exit(1); /* IR32-39 */
+       x--;
+     }
+     fclose(in);
+     if(!(in=fopen("proms/2236483-03","r"))){ perror("in3"); exit(1); }
+     x=2047;
+-    while(!feof(in)){
+-      fread(&Irom[3][x],1,1,in); /* IR24-31 */
++    while(x >= 0){
++      if(fread(&Irom[3][x],1,1,in) != 1) exit(1); /* IR24-31 */
+       x--;
+     }
+     fclose(in);
+     if(!(in=fopen("proms/2236484-03","r"))){ perror("in4"); exit(1); }
+     x=2047;
+-    while(!feof(in)){
+-      fread(&Irom[4][x],1,1,in); /* IR16-23 */
++    while(x >= 0){
++      if(fread(&Irom[4][x],1,1,in) != 1) exit(1); /* IR16-23 */
+       x--;
+     }
+     fclose(in);
+     if(!(in=fopen("proms/2236485-03","r"))){ perror("in5"); exit(1); }
+     x=2047;
+-    while(!feof(in)){
+-      fread(&Irom[5][x],1,1,in); /* IR08-15 */
++    while(x >= 0){
++      if(fread(&Irom[5][x],1,1,in) != 1) exit(1); /* IR08-15 */
+       x--;
+     }
+     fclose(in);
+     if(!(in=fopen("proms/2236486-03","r"))){ perror("in6"); exit(1); }
+     x=2047;
+-    while(!feof(in)){
+-      fread(&Irom[6][x],1,1,in); /* IR00-07 */
++    while(x >= 0){
++      if(fread(&Irom[6][x],1,1,in) != 1) exit(1); /* IR00-07 */
+       x--;
+     }
+     fclose(in);

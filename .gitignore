@@ -43,3 +43,4 @@
 /cadr-web/trace/*.o
 __pycache__/
 /_site/
+/build/workstation-containers/

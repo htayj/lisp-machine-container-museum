@@ -3,7 +3,7 @@ type: Historical Article
 title: Texas Instruments Explorer machines, software and a working Explorer I boot
 description: An isolated Meroko boot of Explorer release 4.1+, a disk and application tape inventory, and separate evidence for the Explorer II and MicroExplorer.
 tags: [lisp-machine, ti-explorer, meroko, preservation, nlmenu]
-timestamp: 2026-12-06T09:59:00-05:00
+timestamp: 2026-12-06T10:13:00-05:00
 ---
 
 # Texas Instruments Explorer machines, software and a working Explorer I boot
@@ -39,6 +39,20 @@ We read the little-endian partition table location at byte 84 of each LABL block
 **Host build.** We built the archive's SDL frontend with emulator Ethernet disabled on x86-64 Linux, with the SDL 1.2 compatibility library, ncurses and GCC. The archived Makefile needs its Pentium III target flags removed and its duplicate `nubus.o` linker entry reduced to one. The local build used GNU89, `-fcommon`, `DISPLAY_SDL` and 1024 × 864 framebuffer dimensions. We used a literal format in the curses logger, bounded each reversed CPU PROM read to its 2,048 bytes, checked framebuffer word offsets before indexing, and requested a whole-surface SDL refresh when an update was pending. The unmodified PROM loop stopped in the host's checked reader. With that corrected, the old partial-update path still stopped inside SDL 1.2 compatibility code. The whole-surface refresh reached the Listener. These observations apply to this host build. The private research executable had SHA-256 `4b5058aa8cf292598bb8a6203e5ddca7f33634102f02ea13117c2bff4d0862e6`.
 
 **Guest run.** Start `meroko -n` in its private working directory with the archive's PROMs and initial NVRAM (SHA-256 `9d44e408d3c492c2f08bf3634504e9a4a39d7b1b9b0cae90faed247e4c5d715c`). We used Bubblewrap with a private network, process and mount namespace, a private Xvfb, SDL X11 output, dummy audio, no emulator Ethernet, and no guest access to the cluster. The default boot completed without selecting a load band manually. A remote time-service lookup failed and a DECnet background process reported an error. The local Listener still accepted input. The 1024 × 864 raw capture after arithmetic had SHA-256 `16fe52349fbe468e871e9f86bc41c42e1ea451242fb409065b9997793aba1156`. We terminated the emulator process after the observations. Only the FIL1 disk's hash changed in that session. The result establishes interactive execution on a disposable disk set.
+
+## Container and cold-boot file test
+
+The repository now supplies an OCI launcher for **Explorer I**. Build context `containers/ti-explorer` contains the host-side recipe and Linux patch. First use verifies both archives, selects regular files by name, compiles Meroko privately and installs the writable disks together. TigerVNC serves the 1024 × 864 SDL screen over a private Unix socket. The launch procedure is in the repository README.
+
+On x86-64 Linux with rootless Podman 5.8.9, private networking and the June 2006 inputs, the Listener returned `57` for `(+ 21 36)` entered through the VNC connection. The container-built Meroko executable had SHA-256 `4675cf23d10b2c4430f8905c4cb028057e943d429b370e5dd6a80572401c3490`. A competing launcher exited with a state-lock diagnostic. A separate first boot given a bad source archive rejected the digest before installing a machine.
+
+**Guest file persistence was observed across container removal.** On a disposable disk set the synthetic login was `museum t`. FIL1 is a partition label. Submitting it as a pathname host led to a host lookup error. With the real host FAWLTY-TOWERS, the relative home directory was initially missing. The debugger offered Super-B to create it and retry. After that restart, WITH-OPEN-FILE wrote and closed a file containing the integer `7357`. We stopped and removed the running container, launched a new container with only the existing state mount, logged in and evaluated:
+
+```lisp
+(with-open-file (s "fawlty-towers:museum;museum-test.text") (read s))
+```
+
+The new Listener returned `7357`. The two full private VNC captures (binary PPM) for arithmetic and cold readback have SHA-256 `c5665eff128698511592e814d711c108e00f0d72c8d9b2ecb8606baf5e4c51eb` and `319e9764006e90763caa8ca03e286b5c2f07458c50cf6555f31e0ac4199cc146`. Shutdown terminated the emulator process. Persistence here covers the closed file and its directory.
 
 ## Three application tapes inspected
 
