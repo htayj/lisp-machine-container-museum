@@ -83,6 +83,26 @@ EXPECTED_BASE_SHA256 = {
     "vlm": "9f5e18d5770f973879716182b6856ef5a8ee9d3b2bb907476ea0cf35986aa4c7",
 }
 
+# Released increment identity and its observed RFC 868 request fingerprint.
+WORLD_PROFILES = {
+    "clim": (
+        "1aa7f16c3a3573b8dc4c49b16cf70e99f8884740dcc63def1b7d74175fc9f829",
+        "1af8d65a98aae0c27c6e80e123ed645f150db6d08efdf1d44c69bd952cbe245b",
+    ),
+    "color": (
+        "2204ba6444f5c6afd834c09b4d97ac03741d2ecb23088f81b05f0e1d6f32aa4a",
+        "3151dc7422f9719be69db0f90ea5762e49426f0b1057359ce6caa33da4afddd8",
+    ),
+    "color-clim": (
+        "c3c1f6a697be88f6c754957de3fcb6eebc915a1447befa692d4aae0baec016c4",
+        "a6d1b6f47adee5ec67e8f8a2b87c03f3ff5b7a38275890d457b51094d52bc535",
+    ),
+    "who-calls": (
+        "40e86b3029c4d098c7e97e3c16af16c0da5223d0356357312b7c4ca75043262c",
+        "5945691edbf1c866625ebfb140bc03ecf441731692636e1e027dedf41be25a78",
+    ),
+}
+
 KEY_ALIASES = {
     "select": "F1",
     "function": "F3",
@@ -861,6 +881,7 @@ def prepare_session(
     archive_sha256: str,
     *,
     fresh: bool,
+    profile: str = "stock",
 ) -> dict[str, Any]:
     previous = read_state(session_dir, required=False)
     if previous:
@@ -875,6 +896,23 @@ def prepare_session(
         if marker_contents(marker, "private-runtime marker") != RUNTIME_MARKER_CONTENT:
             raise HarnessError(f"unrecognized private-runtime marker: {marker}")
 
+    if runtime.is_dir() and not fresh and previous.get("world_profile", "stock") != profile:
+        raise HarnessError("switching world profiles requires --fresh or a new session")
+
+    selected_base = dict(base)
+    parent_sources = {}
+    expected_request = EXPECTED_TIME_REQUEST_SHA256
+    if profile != "stock":
+        expected_world, expected_request = WORLD_PROFILES[profile]
+        release = base["world"].parent.parent / "official/VLMBASE200/usr/opt/VLM200/lib/symbolics"
+        selected_base["world"] = release / f"inc-{profile}-from-Genera-8-5.vlod"
+        parent_sources["Genera-8-5-stock-parent.vlod"] = (base["world"], EXPECTED_BASE_SHA256["world"])
+        if profile == "color-clim":
+            color = "inc-color-from-Genera-8-5.vlod"
+            parent_sources[color] = (release / color, WORLD_PROFILES["color"][0])
+        if sha256_file(selected_base["world"]) != expected_world:
+            raise HarnessError(f"unexpected {profile} release world")
+    base = selected_base
     base_hashes_before = {
         name: sha256_file(base[name]) for name in ("world", "debugger", "vlm")
     }
@@ -886,6 +924,10 @@ def prepare_session(
         try:
             destinations = private_artifact_paths(staged)
             copy_reflink(base["world"], destinations["world"])
+            for filename, (source, digest) in parent_sources.items():
+                copy_reflink(source, staged / filename)
+                if sha256_file(staged / filename) != digest:
+                    raise HarnessError(f"unexpected parent world: {filename}")
             copy_reflink(base["debugger"], destinations["debugger"])
             copy_reflink(base["vlm"], destinations["vlm"])
             destinations["vlm"].chmod(0o700)
@@ -924,6 +966,18 @@ def prepare_session(
     if marker_contents(marker, "private-runtime marker") != RUNTIME_MARKER_CONTENT:
         raise HarnessError(f"unrecognized private-runtime marker: {marker}")
     artifacts = private_artifact_paths(runtime)
+    if parent_sources:
+        expected_files = {artifacts["world"].name, *parent_sources}
+        if {p.name for p in runtime.glob("*.vlod")} != expected_files:
+            raise HarnessError("unexpected private world chain; use --fresh")
+        if sha256_file(artifacts["world"]) != expected_world:
+            raise HarnessError("unexpected private incremental world; use --fresh")
+        for filename, (_, digest) in parent_sources.items():
+            parent = runtime / filename
+            refuse_symlink(parent, "private parent world")
+            if sha256_file(parent) != digest:
+                raise HarnessError(f"unexpected private parent world: {filename}")
+            artifacts[filename] = parent
     for name, path in artifacts.items():
         refuse_symlink(path, f"private {name}")
         if name != "config" and not path.is_file():
@@ -986,6 +1040,7 @@ def prepare_session(
         "session": session_dir.name,
         "session_dir": str(session_dir),
         "status": "prepared",
+        "world_profile": profile,
         "generation": generation,
         "action_log": {
             "path": str(actions),
@@ -1002,7 +1057,7 @@ def prepare_session(
             "delivery": "af-packet-raw-ethernet",
             "udp_guard_bind": "0.0.0.0",
             "vlm_tap_io_interposed": False,
-            "expected_request_frame_sha256": EXPECTED_TIME_REQUEST_SHA256,
+            "expected_request_frame_sha256": expected_request,
             "ready_path": str(time_ready),
             "evidence_path": str(time_evidence),
             "completion_path": str(time_complete),
@@ -2811,6 +2866,7 @@ def command_start(args: argparse.Namespace, state_root: Path) -> int:
                     archive,
                     archive_sha256,
                     fresh=args.fresh,
+                    profile=args.world_profile,
                 )
             metadata["state_root"] = str(state_root)
             metadata["status"] = "starting"
@@ -3434,6 +3490,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     start = subparsers.add_parser("start", help="cold boot a detached private Genera session")
     add_session_argument(start)
+    start.add_argument("--world-profile", choices=["stock", *WORLD_PROFILES], default="stock",
+                       help="select a shipped Genera 8.5 world (default: stock)")
     start.add_argument("--archive", help="path to a legitimately acquired Open Genera archive")
     start.add_argument(
         "--fresh",

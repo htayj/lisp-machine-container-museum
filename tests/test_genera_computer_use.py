@@ -181,6 +181,16 @@ class NamePathAndMarkerTests(unittest.TestCase):
 
             self.assertEqual(target.read_bytes(), b"preserve")
 
+    def test_profile_change_preserves_existing_runtime(self) -> None:
+        with repository_temporary_directory() as temporary:
+            session = Path(temporary)
+            runtime = session / "runtime"
+            runtime.mkdir()
+            (runtime / genera.RUNTIME_MARKER).write_text(genera.RUNTIME_MARKER_CONTENT)
+            with self.assertRaisesRegex(genera.HarnessError, "switching world profiles"):
+                genera.prepare_session(session, {}, session / "archive", "", fresh=False, profile="clim")
+            self.assertTrue(runtime.is_dir())
+
     def test_prepare_refuses_unmarked_existing_runtime_before_deletion(self) -> None:
         with repository_temporary_directory() as temporary:
             session = Path(temporary) / "session"

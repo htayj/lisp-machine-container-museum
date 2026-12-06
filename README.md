@@ -370,6 +370,8 @@ That warning by itself is not a failed boot.
 
 ### Genera headless computer-use harness
 
+Select a shipped increment with `./scripts/genera-computer-use.sh start --session my-clim --world-profile clim`. Choices are `stock` (default), `clim`, `color`, `color-clim`, and `who-calls`. Use a new session name to keep a separate private world for each profile.
+
 The Genera computer-use harness runs the real VLM client on an authenticated private
 Xvfb display and sends keyboard and mouse events through XTEST. Unlike the ordinary
 launcher above, it runs the native VLM in a Bubblewrap sandbox with separate user,

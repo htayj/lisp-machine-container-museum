@@ -3,7 +3,7 @@ type: Preservation Note
 title: Genera application availability in the museum
 description: What runs in the museum's Open Genera 8.5 world, which products have loadable media, what the separate XL1200 disk adds, and which implementations remain unidentified.
 tags: [genera, open-genera, applications, preservation, xl1200]
-timestamp: 2026-12-06T06:08:08-05:00
+timestamp: 2026-12-06T06:14:08-05:00
 ---
 
 # Genera application availability in the museum
@@ -31,7 +31,7 @@ The [application enablement roadmap](application-enablement-roadmap.md) gives th
 | Color and Color CLIM increments | Observed the Color and Images systems loaded. Color CLIM also has CLIM 72 loaded. | A color-screen session and an Images workflow remain untested locally. Color Demo was unloaded. |
 | Who Calls increment | Observed all-callers mode and an initialized callers database. | The database is specific to this saved profile. |
 
-The stock world is the normal harness entry point. The four increments booted in
+The launcher defaults to stock and accepts `--world-profile` for the four increments. The four increments booted in
 private research sessions with verified parent images and per-world startup
 checks. Their run records identify which result can be reproduced in which
 profile. [Stock harness operation](../../README.md#genera-headless-computer-use-harness)

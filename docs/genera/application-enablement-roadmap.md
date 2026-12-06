@@ -3,7 +3,7 @@ type: Preservation Roadmap
 title: Roadmap for running Genera applications and site services
 description: Sequenced work and acceptance tests for private release media access, optional products, CLIM examples, site services, and XL1200 application recovery.
 tags: [genera, open-genera, preservation, applications, networking, xl1200]
-timestamp: 2026-12-06T06:08:08-05:00
+timestamp: 2026-12-06T06:14:08-05:00
 ---
 
 # Roadmap for running Genera applications and site services
@@ -23,7 +23,7 @@ The milestones below are proposed work. The [availability guide](application-ava
 
 ## 2. Make the shipped increments and graphical examples usable
 
-The CLIM, Color, Color CLIM, and Who Calls increments passed private research boots. Expose repeatable profile selection through the museum launcher. Verify the world hash, parent chain, and profile-specific time-request fingerprint on each run. Color CLIM requires both the Color parent and stock 8.5. Test Who Calls with a known function and check the returned caller. The previous probe established that its database was initialized. [Increment identities and boot results](preservation-media-cross-check.md#what-booted-in-the-museum)
+The CLIM, Color, Color CLIM, and Who Calls increments passed private research boots. The launcher now selects these worlds with `start --world-profile`, checks increment and parent hashes, and validates the profile-specific time request. The CLI boot of Color CLIM in session `roadmap-color-clim`, generation 1, passed both X gates and confirmed time-service completion. Shutdown required forced cleanup after the known stall. Color CLIM requires both the Color parent and stock 8.5. Test Who Calls with a known function and check the returned caller. The previous probe established that its database was initialized. [Increment identities and boot results](preservation-media-cross-check.md#what-booted-in-the-museum)
 
 | Target | Dependency and acceptance test |
 | --- | --- |
