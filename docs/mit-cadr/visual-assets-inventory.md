@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: Visual assets in the MIT CADR and LM-3 software
 description: An evidence-graded inventory of stored pictures, graphical fonts, paint patterns, hardware drawings, and procedural imagery in public CADR and LM-3 sources.
 tags: [mit-cadr, lm-3, graphics, visual-assets, preservation]
-timestamp: 2026-12-06T13:08:40-05:00
+timestamp: 2026-12-06T13:22:40-05:00
 ---
 
 # Visual assets in the MIT CADR and LM-3 software
@@ -293,6 +293,14 @@ All but one begin with drawing format 27 octal. The older `cadr1/busses.drw` use
 
 The maintained System 303 files need a separate input profile. For example, projecting each System 46 FIG5 word to its five seven-bit characters discards 205 set low bits. The resulting 6,750 bytes match the maintained FIG5 file except for twelve octal 15 characters represented there as uppercase M. FIG3 has the same pattern at seventeen positions. Recovering the original 36-bit drawings from the maintained bytes alone is ambiguous. [Maintained FIG5 artifact](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9&name=doc%2Ffig5.drw)
 
+### The missing tail of AMEM0 and the printed sheet
+
+Page 6 of the 97-page CADR4 schematic is the complete printed **A Memory Left** sheet. Its title block identifies AI:CADR;AMEM0 and gives January 31, 1978 at 23:41. The System 46 directory lists CADR AMEM0 DRW at 23:41:38 on that date. The sheet has nine 93425A one-bit memory chips across its upper row and eight across its lower row. The upper row connects parity and bits 31 down to 24. The lower row connects bits 23 down to 16. For example, 3B06 connects LPARITY to AMEMPARITY, and 3A10 connects L16 to AMEM16. [Schematic, page 6](https://www.unlambda.com/download/cadr/CADR4_schematic.pdf#page=6) · [Contemporary file list](https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/moon/wall.1#L9)
+
+The damaged DRW contains all 17 body records and 85 complete point records before the reader encounters EOF. Every body is type 93425A. The surviving labels include all sixteen L and AMEM data pairs, the parity pair, the ten active-low address lines, both write enables and ground. Parker's SUDS-derived Verilog independently retains seventeen AMEM0 instances, including the same input and output at each of the seventeen chip locations on page 6. Inspect module instances named `i_AMEM0_` in `cadr.v`, keeping the DO and DI pins distinct. The schematic supplies the printed geometry and the Verilog supplies the wiring for comparison. Neither preserves the missing DRW point identities, set memberships or trailer. [Generated Verilog archive](https://www.unlambda.com/download/cadr/cadr_orig_verilog.tar.gz)
+
+Verified December 6, 2026. The schematic PDF is 5,375,774 bytes, SHA-256 `71cd8d8c86ba7cc39528b966f56bae7109a269f410bab9039ca0e4979bfccf13`. The compressed Verilog archive has SHA-256 `737230a65bf3d015c509bb8c112669efa010efeaf7f784c67952ae4aaadceee4`.
+
 ### Reading the fabrication decks
 
 The original board instructions give the card layout in one-based columns. Raytheon uses 15–22 and 23–30 for the endpoints, 31–67 for the signal comment, 68 for the wrap level and 72–80 for sequence. Augat uses 20–28 and 40–48 for endpoints, 2–13 for the comment, 55 for the level and the same sequence field. Right-pad short archived lines with spaces to column 80. A row describes one physical wire. Preserve the given order and level. The shop instructions say signal names may repeat and must not be used to regroup wires. The SUDS router selects a distinct formatter for each deck after computing the endpoints. [Board instructions](https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/cadrm/mem.wwinfo#L78-L125) · [Historical from–to writer](https://github.com/PDP-10/its/blob/f036013539366d98db22723a50315aff58d1a166/src/wl/wlrout.523#L1574-L1741)
@@ -353,7 +361,7 @@ substitute for the program.
 - Establish the photographer and publication rights of `10LEAF`.
 - Find a consumer or documentation for `figs.texsq1` and determine what its two
   coordinate fields represent.
-- Find a complete counterpart for the truncated AMEM0 drawing and compare geometry and transforms against the matching editor or rendered plots. The structural reader and text comparison above supply the baseline.
+- Locate a complete native AMEM0 DRW to recover the missing point and set identities. Page 6 of the printed schematic and the Verilog establish the visible chip layout and its data connections. Other drawings still need a geometry and transform comparison with rendered plots.
 - Find an executable consumer for the LM-3 `PANES` font and establish whether the
   full `ICONS` atlas had a standard system role.
 - Locate authoritative license or provenance metadata for the maintained LM-3
