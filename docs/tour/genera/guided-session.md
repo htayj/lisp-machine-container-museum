@@ -3,7 +3,7 @@ type: Guided Tour
 title: A working session in Symbolics Genera
 description: A linear, screenshot-rich first-person tour through Genera activities, Dynamic Lisp Listener, Command Processor, Zmacs, Help, presentations, Document Examiner, Inspector, Frame-Up, debugging, forms, compiler tools, communications, and administration.
 tags: [genera, tour, manual, applications, animation, user-story, presentations, dynamic-windows]
-timestamp: 2026-07-26T14:30:00-04:00
+timestamp: 2026-12-06T09:30:42-05:00
 ---
 
 # A working session in Symbolics Genera
@@ -250,7 +250,7 @@ provides no external route or guest-visible file service.
 
 `Select T`, `Select M`, `Select C`, and `Select N` demonstrate the application
 frames and local interaction language. They do not establish a successful remote
-connection, mail store, peer conversation, or configured notification service.
+connection, mail store, peer conversation, or configured notification service. For a separate hands-on mail session, the private SMTP profile demonstrates delivery, mailbox reopening and a threaded reply. [Private SMTP workflow](../../genera/zmail.md#private-smtp-delivery-and-reply)
 
 ## 16. Look at administration as data, not magic
 
@@ -264,7 +264,7 @@ The network-service registry likewise distinguishes declarations from operation:
 
 Menu entries, system declarations, and installed documentation are evidence that a
 facility exists in some form. They are not evidence that this world is configured
-to provide it.
+to provide it. The separate private MUSEUM site provides the persistence comparison. A synthetic user edited on its primary was read back after a cold boot. [Private namespace setup and observation](../../genera/namespace-administration-and-editor.md#running-the-private-museum-site)
 
 ## What the story has taught you
 

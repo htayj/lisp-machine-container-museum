@@ -3,7 +3,7 @@ type: Guided Tour
 title: Finding your way around Genera 8.5
 description: Beginner orientation to Genera activities, Dynamic Windows, presentations, mouse gestures, Select keys, the System Menu, Command Processor, and first core workflows.
 tags: [genera, tour, manual, navigation, activities, presentations, system-menu]
-timestamp: 2026-07-26T14:31:35-04:00
+timestamp: 2026-12-06T09:30:42-05:00
 ---
 
 # Finding your way around Genera 8.5
@@ -139,9 +139,9 @@ states and a reviewed example.
 
 ## Safe exploration boundaries
 
-This world is not a configured site. Terminal, mail, namespace, printer, file-server,
+The stock world used in this tour opens without a configured site. Terminal, mail, namespace, printer, file-server,
 tape, and network entries may open a local frame while their external operation
-remains unavailable. Never convert “the menu offered it” into “the service worked.”
+remains unavailable. Separate private profiles supply a MUSEUM namespace primary and local mail delivery. [Application availability by profile](../../genera/application-availability.md) Never convert “the menu offered it” into “the service worked.”
 Disk repair, world saving, distribution, and administration commands deserve a
 private disposable world and their dossier's failure-ordering guidance.
 
