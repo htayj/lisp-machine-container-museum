@@ -3,7 +3,7 @@ type: Rights Review
 title: Publishing runtime screenshots for museum documentation
 description: Capture-specific U.S. copyright review and publication policy for CADR and Genera runtime screenshots used as historical evidence.
 tags: [screenshots, copyright, fair-use, preservation, cadr, genera]
-timestamp: 2026-12-06T10:40:00-05:00
+timestamp: 2026-12-06T11:11:44-05:00
 ---
 
 # Publishing runtime screenshots for museum documentation
@@ -1053,6 +1053,17 @@ These specifications reuse individually reviewed runtime stills for comparison w
 - [D52 — Ivory, the FEP, and Open Genera VLM implementation layers](genera/ivory-fep-and-open-genera-vlm-implementation-layers-reimplementation-specification.md) uses the [reviewed still](assets/genera-screenshots/vlm-halt-pause.png). Its observable evidence is described by the specification: Listener echoes Logout No, Shutdown No, Query No and Delay None, then directs the operator to the VLM Debugger Start command.
 
 - [D54 — LEXIPHAGE word-eater reimplementation specification](lexiphage-reimplementation-specification.md) uses the [reviewed still](assets/genera-screenshots/lexiphage-eating-museum.png). Its observable evidence is described by the specification: Open triangular jaw crossing the E of MUSEUM, with the first three letters erased and UM still visible.
+
+## Genera Converse private reply order
+
+The museum may publish the 430 × 125 pixel crop beside its account of the private TCP exchange under U.S. fair use, 17 U.S.C. § 107. The four factors apply to this image and placement.
+
+1. **Purpose.** The article compares the order on the wire with the order CURATOR saw in Converse. The labels on the two outgoing entries and FELLOW's intervening reply let a reader check that interpretation.
+2. **Nature.** The screen comes from proprietary Symbolics software. Its letterforms and line layout reflect the original interface. The visible content consists of functional status lines, timestamps and three researcher-written messages exchanged by synthetic identities.
+3. **Amount.** The crop keeps just the three entries in their original order, about 5% of the 1200 × 900 capture. All three are needed to place the incoming reply between the two outgoing messages. The surrounding editor, Listener and other session captures are excluded.
+4. **Market effect.** The crop supports one observation about ordering. Its few lines cannot replace the software, a licensed world, the manuals or a font product.
+
+The existing Open Genera media review identifies a proprietary notice referring to a separate written agreement. The inspected material disclosed no screenshot-specific restriction on this use. Credit Symbolics and the respective rights holders. No endorsement is implied. The image is excluded from the repository licenses. [Capture and crop provenance](assets/genera-screenshots/index.md#converse-private-reply-order) · [Documented use](converse-direct-messages-and-notifications.md#a-private-conversation-and-reply-on-stock-85)
 
 ## Explorer I release and application versions
 

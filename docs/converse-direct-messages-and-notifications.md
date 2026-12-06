@@ -3,7 +3,7 @@ type: Historical Article
 title: Converse, direct messages, and notifications on CADR and Genera
 description: A source, manual, help, and bounded runtime study of QSend, Converse, SHOUT, NOTIFY, saved sends, notification delivery, and their complete local command surfaces.
 tags: [mit-cadr, lm-3, genera, converse, qsend, notifications, chaosnet, zwei]
-timestamp: 2026-12-06T11:06:20-05:00
+timestamp: 2026-12-06T11:11:44-05:00
 ---
 
 # Converse, direct messages, and notifications on CADR and Genera
@@ -965,6 +965,13 @@ outgoing message first, the incoming reply second and the original outgoing
 message third. FELLOW was a Python fixture with a transcript, while CURATOR
 used the running Genera application.
 
+![Converse lists d09-private-last above FELLOW’s d09-private-answer, followed by d09-private-first.](assets/genera-screenshots/converse-private-reply.png)
+
+*Runtime observation. Read upward from the bottom to follow the exchange.
+The two outgoing entries carry delivery labels, and the middle entry names
+the sender. The peer transcript establishes the shared message identifier.*
+[Crop provenance](assets/genera-screenshots/index.md#converse-private-reply-order) · [Image-specific review](screenshot-publication-rights-review.md#genera-converse-private-reply-order)
+
 To repeat the exchange, prepare the [private MUSEUM site](genera/namespace-administration-and-editor.md#running-the-private-museum-site)
 in a fresh stock session. In its **private** host records add
 `SERVICE SEND TCP CONVERSE` to both EXHIBIT and DIS-EMB-HOST. Give FELLOW
@@ -1014,7 +1021,8 @@ nsenter --preserve-credentials --no-fork --user="/proc/$vlm_pid/ns/user" \
 The repeated exchange and controls transcripts have SHA-256
 `be0aaed12e139ac854039da19210b40d785923c8792d6a9a1d56f31880b26724` and
 `c0bf43166d27b45a870c2c845b514fee12eba2f7f027a6bed15975767e111e61`.
-The private screenshots await image-specific review. Both use the main window
+The published crop comes from the first capture. The notification-state
+capture remains private pending separate review. Both use the main window
 `Genera on EXHIBIT`, X ID 4194310 at (72,55), 1200 × 900.
 
 | Capture | Input intent/outcome records and SHA-256 | PNG SHA-256 | Pixel SHA-256 |

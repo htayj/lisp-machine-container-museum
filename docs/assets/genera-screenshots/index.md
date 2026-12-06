@@ -1479,6 +1479,20 @@ The empty run history appears above the six command choices and first-run prompt
 - Raw PNG `63176618067102eb1ca58aeb7dc9a22e8497e5508723087d78047e695983e9f7`, RGB `e2a5cbd98ace5a3d09a6374ced5960dc0150b6739c37ae580f858aa40d759612`.
 - Crop `1200x293+0+0`, PNG `afeba5ba2a0a95e774e7f49dbaf66a2edb517e0a5ea3e20ee92afcfc91c8d8ee`, RGB `f964296db9f60eda1e5aecc5c658c3593f597b4b088559405301b6a3d20e3600`.
 
+## Converse private reply order
+
+[Reviewed crop](converse-private-reply.png) from stock Genera 8.5 System 452.22, session `d09-private-converse-20261206`, generation 1. CURATOR sent a QSend to synthetic FELLOW, received the peer reply, issued QReply, then opened Converse. Capture `0006-conversation` at 2026-12-06T16:07:14Z shows main X window 4194310, `Genera on EXHIBIT`, 1200 × 900 at (72,55). The crop preserves the original pixels at (19,96), measured from the capture's upper left. Its only edit is the rectangular crop.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| Source PNG | `ecda00fdafc84a876d903765c58fbc4a2c1151a7963a3a52749b1367967cc496` |
+| Source RGB | `471da4fc1d505f7d179e927436e0262cfeef852585b96b4a75f9b913186fb5f6` |
+| 430 × 125 crop PNG | `a31bf208400cf27d538057d22b718a9abc4277fb45f095f7963cc69c578fc615` |
+| Crop RGB | `481eb84155f47bd51434cdd82bd3362216412afe244820d27ccdec8164006b76` |
+| Input log through capture (24 intent/outcome records) | `1df4610271a837f0ecf762173b6921ce42275f38c88383d6099e6efe4019ff0a` |
+
+The dossier records the stock world and runtime identities, isolation, inputs and shutdown. Confirmation was accepted and cleanup began before forced termination. Base and private world bytes remained unchanged. The publication basis is image-specific U.S. fair use. Attribution belongs to Symbolics and the respective rights holders. No endorsement is implied. The PNG is excluded from repository-wide software and content licenses. [Runtime evidence](../../converse-direct-messages-and-notifications.md#a-private-conversation-and-reply-on-stock-85) · [Four-factor review](../../screenshot-publication-rights-review.md#genera-converse-private-reply-order)
+
 ## Stock Open Genera pause
 
 [Listener pause command](vlm-halt-pause.png) documents the displayed keyword defaults and the direction to use the VLM Debugger in the [implementation-layer dossier](../../ivory-fep-and-open-genera-vlm-implementation-layers.md#vlm-only-top-level-commands). The main window of stock Open Genera 8.5 appeared as `Genera on DIS-LOCAL-HOST`, XID 4194310, at (72,55). Capture `0003-after-pause` in `d52-control-20261206`, generation 2, was taken at 2026-12-06T13:46:07Z after entering `Halt Genera :Logout No :Shutdown No :Query No :Delay None` and pressing Return.
