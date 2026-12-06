@@ -3,7 +3,7 @@ type: Museum Guide
 title: Dynamic Windows and presentation-based interaction
 description: A source-, manual-, paper-, and runtime-grounded study of Genera's typed presentations, input contexts, handlers, command tables, output history, redisplay, program frameworks, and their CADR antecedents.
 tags: [genera, dynamic-windows, presentations, user-interface, command-processor, mit-cadr]
-timestamp: 2026-07-26T20:15:00-04:00
+timestamp: 2026-12-06T13:54:47-05:00
 ---
 
 # Dynamic Windows and presentation-based interaction
@@ -597,6 +597,25 @@ their own dossiers. A dedicated standalone `menu-program`, `reorder-sequence`,
 `alter-sequences`, and branching-undo exercise remains deferred because these are
 internal or optional facilities whose safe invocation should use entirely synthetic
 data and an explicitly verified loaded definition.
+
+## What the stock 8.5 Listener measured
+
+A completion candidate can carry an application object while the input is still
+ambiguous. With `Alpha-Beta` and `Alpine-Beta` as suggestions, passing `A` to
+the underlying completer returned `Alp` for ordinary completion and `Alp-Beta`
+for maximal completion. Both reported two matches and returned the first
+candidate’s object with a false success flag. The stock logical mouse table
+also contains registrations from its clients. Middle has a command-menu Help
+meaning alongside its usual Describe and Select-and-Edit meanings.
+
+A synthetic display with two independently cached children showed how an
+application can run twice while doing little drawing. The outer displayer ran
+twice on every update. Reordering two unchanged children ran neither child
+body. Changing one cache value ran just that child on both passes. A separate
+layout query placed all seven registered pane types in one default column. Its
+size plan combined fixed line counts, requests to individual panes, and even
+shares of the remaining space. The measured returns, callback traces, and
+private-session provenance are in the [Dynamic Windows specification](genera/dynamic-windows-reimplementation-specification.md#stock-oracle-session-of-2026-12-06).
 
 ## Preservation and reproduction notes
 

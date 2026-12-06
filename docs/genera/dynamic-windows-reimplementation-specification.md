@@ -3,7 +3,7 @@ type: Reimplementation Specification
 title: Symbolics Genera Dynamic Windows reimplementation specification
 description: A reconstruction-grade D0-D4 semantic and behavioral specification of Genera's presentation substrate, typed input and output, handlers, commands, formatted output, redisplay, graphics, program frameworks, and reusable clients, with D5 reserved for exact historical source compatibility.
 tags: [genera, dynamic-windows, presentations, command-processor, reimplementation, specification, preservation]
-timestamp: 2026-07-26T20:15:00-04:00
+timestamp: 2026-12-06T13:54:47-05:00
 ---
 
 # Symbolics Genera Dynamic Windows reimplementation specification
@@ -145,12 +145,12 @@ into the running world.
 | Type and data model | `dynamic-windows/substrate-definitions.lisp.~44~:148-481`; `type-descriptor.lisp.~12~:81-316`; `type-walk.lisp.~17~:58-887`; standard types in `core-types.lisp.~34~:137-1957`, `number-types.lisp.~5~:148-781`, `sequence-types.lisp.~28~:55-1893`, `presentation-types.lisp.~722~:58-1775`, and `sys2/character-style-presentations.lisp.~64~:371-671` | Presentation Inspector displayed live integer/symbol types and methods, but lattice edge cases and conditional live-name population remain `TODO-RUNTIME` | `G8-MAN`; `UIST89` type-lattice model |
 | Typed output/history | `accept-substrate.lisp.~19~:217-249`; `displayed-presentation.lisp.~47~:64-720`; `dynamic-window.lisp.~625~:225-848,1214-3844` | Live Inspector and Presentation Inspector outputs retain sensitive objects | `G8-MAN` presentations and Dynamic Windows chapters; `UIST89` |
 | Typed input/editor/completion | `accept-substrate.lisp.~19~:397-1339`; `io/input-editor.lisp.~332~:120-2309`; `io/readers.lisp.~251~:62-71`; `completion.lisp.~206~:743-1923` | GC Boolean correction and pointer Abort are `G85-RUN`; the complete source map is specified below, while exhaustive loaded-world execution remains `TODO-RUNTIME` | `G8-MAN` input-editor, Accept, and completion chapters |
-| Handlers/gestures | `define-handler.lisp.~12~:65-587`; `mouse-handler-lookup.lisp.~33~:1452-2220`; `dynamic-input.lisp.~498~:57-1313`; `dynamic-window-mixins.lisp.~204~:708-743`; `basic-handlers.lisp.~30~:127-1381`; `handler-debug.lisp.~33~:96-307`; `presentation-inspector.lisp.~4053~:588-1079`; `io/format.lisp.~369~:1006-1036`; `window/mouse.lisp.~472~:631-700,1153-1163,1862-1867` | Presentation Inspector handler report is `G85-RUN`; synthetic tie tests, physical click matrix, selected-window routing, and the mutable 96-cell live map are `TODO-RUNTIME` | `G8-MAN`; `UIST89` translator-selection section |
+| Handlers/gestures | `define-handler.lisp.~12~:65-587`; `mouse-handler-lookup.lisp.~33~:1452-2220`; `dynamic-input.lisp.~498~:57-1313`; `dynamic-window-mixins.lisp.~204~:708-743`; `basic-handlers.lisp.~30~:127-1381`; `handler-debug.lisp.~33~:96-307`; `presentation-inspector.lisp.~4053~:588-1079`; `io/format.lisp.~369~:1006-1036`; `window/mouse.lisp.~472~:631-700,1153-1163,1862-1867` | Presentation Inspector handler report is `G85-RUN`; the 96-cell logical map was read in both directions. Synthetic ties, physical clicks and selected-window routing are `TODO-RUNTIME` | `G8-MAN`; `UIST89` translator-selection section |
 | Commands | `cp/comtab.lisp.~103~:55-423`; `cp/command-processor.lisp.~318~:532-2596`; `cp/read-accelerated-command.lisp.~142~:55-831`; `cp/substrate-commands.lisp.~6~:99-299` | Resident listeners/frameworks exercise commands; the selected prefix and argument grammar is source-grounded, while loaded-table conflicts and prefix-Help presentation remain `TODO-RUNTIME` | `G8-MAN` Command Processor chapters; `UIST89` application construction |
-| Formatted output/redisplay | `formatted-output.lisp.~397~:76-2681`; `redisplay.lisp.~185~:57-2590` | Visible framework redisplay is `G85-RUN`; two-pass counters and pixel-copy ordering are `TODO-RUNTIME` | `G8-MAN` output, replay, and incremental-redisplay chapters |
+| Formatted output/redisplay | `formatted-output.lisp.~397~:76-2681`; `redisplay.lisp.~185~:57-2590` | Visible framework redisplay is `G85-RUN`; two-pass counters are measured below. Pixel-copy ordering is `TODO-RUNTIME` | `G8-MAN` output, replay, and incremental-redisplay chapters |
 | Graphics | `graphics-flavors.lisp.~21~:59-192`; `graphics-generics.lisp.~246~:123-4005`; `raster-graphics-mixin.lisp.~157~:57-2393`; `define-viewport-graphics-operation.lisp.~62~:57-1459` | Live clients draw and highlight; primitive edge/raster cases are `TODO-RUNTIME` | `G8-MAN` graphics overview/dictionary; the later source exceeds `UIST89`'s paper-era account |
 | Viewport-aware ragged margins | `dynamic-window-mixins.lisp.~204~:1260-1405,2808-2852`; `dynamic-window.lisp.~625~:3082-3089`; `dynamic-window-flavors.lisp.~29~:157-171` | A top ragged edge and straight sides are visible in `debugger-dynamic-choices.png`; active left/right states remain `TODO-RUNTIME` | Source-profile rule; see the [ragged-border analysis](ragged-window-borders.md) |
-| Frameworks/panes/activities | `program-framework-panes.lisp.~32~:58-459`; `define-program-framework.lisp.~332~:55-340,1106-1233,1343-1426,1726-1789`; `window/activities.lisp.~35~:65-554` | Frame-Up split-pane session is `G85-RUN`; exhaustive pane/lifecycle behavior is `TODO-RUNTIME` | `G8-MAN` framework and pane chapters |
+| Frameworks/panes/activities | `program-framework-panes.lisp.~32~:58-459`; `define-program-framework.lisp.~332~:55-340,1106-1233,1343-1426,1726-1789`; `window/activities.lisp.~35~:65-554` | Frame-Up split-pane operation, the seven-type registry and generated column options are `G85-RUN`. Lifecycle and actual geometry of the seven-pane case are `TODO-RUNTIME` | `G8-MAN` framework and pane chapters |
 | Accepting Values/FQUERY/clients | `accept-values.lisp.~244~:105-1797`; `io1/fquery.lisp.~104~:55-327`; selected client modules | GC options is `G85-RUN`; the complete standalone and optional pane binding maps are source-grounded, while their exhaustive loaded-world exercise and generic menu/reorder/alter clients are `TODO-RUNTIME` | `G8-MAN` Accepting Values and query facilities |
 
 The manual corroborates the public model but omits several source-visible rules: the
@@ -937,9 +937,24 @@ Ambiguity provides nondestructive feedback. Replacing text MUST preserve quoting
 put point after the inserted material. Closed enumerated types cannot be bypassed by
 `C-Return`. An alist-backed completion returns the associated object, not the display
 name. Ellipsis choices expand only in the matching completion context. This is the
-complete selected completion-gesture inventory; maximal-completion and
-left-substring edge results still require `TODO-RUNTIME` oracle comparison, not an
-invented extra chord.
+complete selected completion-gesture inventory. Interactive left-substring
+termination and forced return remain open.
+
+**Stock suggestion completer (G85-RUN).** Supply the suggestions
+`Alpha-Beta` → 11 and `Alpine-Beta` → 22 in that order with hyphen as
+delimiter. The five returned values are text, success, candidate object,
+first interesting index, and match count.
+
+| Input | Limited text | Ordinary text | Maximal text | Other returned values |
+| --- | --- | --- | --- | --- |
+| `A` | `Alp-` | `Alp` | `Alp-Beta` | All three return NIL, 11, 3, 2 |
+| `Alph` or `Alpha` | `Alpha-` | `Alpha-Beta` | `Alpha-Beta` | Limited returns NIL, 11, NIL, 1. Ordinary and maximal return T, 11, NIL, 1 |
+
+With `Albatross` → 33 appended, all three modes returned `("Q" NIL NIL NIL 0)`
+for `Q`, `("Al" NIL 33 2 3)` for `Al`, and `("Alp-Beta" NIL 11 3 2)` for
+`Al-Be`. For `Alb` all returned `("Albatross" T 33 NIL 1)`. A caller must
+inspect the success value even when it receives a candidate object or exactly
+one match. These are calls to the completer below the interactive input loop.
 
 **Evidence:** `G85-SRC` at `io/input-editor.lisp.~332~:120-2309`,
 `io/readers.lisp.~251~:62-71`, and
@@ -967,7 +982,7 @@ the user/environment profile and can vary without redefining every translator.
 The selected initialization first creates one unique primary gesture for every one
 of 32 Shift/Control/Meta/Super/Hyper bit states on each of three buttons: 96 raw
 characters in all. The table lists the **additional aliases** installed on named
-states. Every unlisted state, including Hyper-only and other multi-modifier
+states. In this initializer every unlisted state, including Hyper-only and other multi-modifier
 combinations, retains only its unique primary gesture. A physical chord can therefore
 name more than one logical gesture so different handlers can bind the same chord in
 different semantic contexts.
@@ -1026,6 +1041,17 @@ prefix. This is an exhaustive 96-cell map, not a representative subset.
 | Control-Meta-Right | Modify; Set-Complex-Breakpoint |
 | Control-Meta-Shift-Left | Monitor-Location |
 | Control-Meta-Shift-Middle | Unmonitor-Location |
+
+**Stock 8.5 logical map (G85-RUN).** For each bit state 0–31 and button
+0–2, construct a mouse character with `SI:MAKE-MOUSE-CHAR`, enumerate
+`DW:MOUSE-CHAR-GESTURES` in order, and reverse each name with
+`DW:MOUSE-CHAR-FOR-GESTURE`. All 96 primaries and the initializer aliases
+above appeared in order. The loaded world appends exactly three more names.
+Middle adds `:COMMAND-MENU-HELP`, Meta-Middle adds `ZWEI:EDITOR-DESCRIBE`,
+and Meta-Right adds `ZWEI:EDITOR-PRESENTATION-MENU`. All 129 names round-tripped.
+The extra registrations are visible in `dynamic-windows/help-program.lisp.~4013~:61`
+and `zwei/com-dw.lisp.~20~:73-74`. A handler eligible to run on a particular
+presentation still depends on the input context and its tester.
 
 The physical encoder chooses the highest newly-down button bit, so Left+Middle is
 Middle and every simultaneous newly-down set containing Right is Right. It waits a
@@ -1594,9 +1620,32 @@ flow MUST escalate to the nearest safe ancestor rather than update in isolation.
 
 **Evidence:** `G85-SRC`, `redisplay.lisp.~185~:57-2590`; `G8-MAN` corroborates
 unique IDs, cache values, independent output, and pane-level incremental redisplay.
-The exact collection/layout/promotion/copy/display machinery is source-established;
-pixel-copy ordering, execution counts, mismatch recovery, and duplicate-ID behavior
-remain `TODO-RUNTIME` oracle tests.
+The source establishes collection, layout, promotion, copying and display.
+The stock trace below measures displayer execution. Pixel-copy ordering and
+mismatch recovery remain open.
+
+**Stock redisplay counters (G85-RUN).** Create one `DW:REDISPLAYER` on the
+Listener output stream. At root entry log one event. For each ordered (ID, integer)
+pair emit one `WITH-REDISPLAYABLE-OUTPUT` child with that unique ID and integer
+cache value. Log its pair inside the body before printing it. Reuse the root
+for each `DO-REDISPLAY`. Every invocation entered the root twice. Between root
+entries and again after the second entry, the following child bodies ran in order.
+
+| New siblings | Child bodies in each pass |
+| --- | --- |
+| A1 B2, first display | A1 B2 |
+| A1 B2, repeat | None |
+| A3 B2, changed value | A3 |
+| B2 A3, reordered | None |
+| B2 C4 A3, inserted | C4 |
+| C4 A3, deleted B | None |
+
+With a fresh root and duplicate sibling ID A, the sequence of cache values
+`[1,2] → [1,2] → [2,1] → [2] → [2,1]` completed without a diagnostic.
+The respective child executions **per pass** were `[1,2], [], [2,1], [], [1]`.
+This distinguishes occurrence-sensitive reuse in this case from matching
+duplicates by cache value across the swap. Pixel movement, retained record
+identity, and stale hit regions require independent observations.
 
 ## Dynamic Window stream
 
@@ -1971,8 +2020,25 @@ initialization merely to expose the old frame.
 `define-program-framework.lisp.~332~:55-340,1106-1233,1343-1426,1726-1789`, and
 `window/activities.lisp.~35~:65-554`; `G8-MAN` documents frameworks, the original six
 overview pane families, configuration, and redisplay options. The Frame-Up split is
-`G85-RUN`; default-column creation, every pane type, role inference, measured sizing,
-reuse, and failure restarts remain `TODO-RUNTIME`.
+`G85-RUN`; the stock layout parser also produced the following frame options
+with a supplied pretty name and omitted configuration. The calling layer matters:
+calling the parser directly with NIL options entered the debugger because the
+inferred label required a pretty name.
+
+| Declared panes in order | Query / selected / label | Terminal I/O option |
+| --- | --- | --- |
+| Omitted | MAIN for all three | MAIN |
+| A Display, B Interactor, C Listener | C for all three | C |
+| A Display, B Interactor | B for all three | A |
+| A Display with typeout enabled, B Listener | B for all three | Double-quoted A in the generated Lisp form (`''A`); the other cases returned singly quoted names |
+
+All seven standard types were resident. Parsing A Display, B Interactor, C
+Listener, D Accept Values, E Command Menu, F Title and G Tree Browser yielded
+one column A through G in declaration order. Its sizing plan assigned B four
+lines, D and E individual size queries, and F one line, then shared the rest
+evenly among A, C and G. These are generated options from `PARSE-PROGRAM-LAYOUT`.
+Instantiating this column, resolving the double-quoted role, measuring final
+geometry, activity reuse and failure restarts remain `TODO-RUNTIME`.
 
 ## Accepting Values
 
@@ -2502,7 +2568,7 @@ base profile; the remaining public surface needs a subprofile or D5 closure.
 | `SUBSTRATE-DEFINITIONS`, `TYPE-DESCRIPTOR`, `TYPE-METHODS`, `TYPE-WALK`, `TYPE-KEYS`, `DEFINE-TYPE`, `DEFINE-HANDLER`, `TYPE-PRIMITIVES`, `ACCEPT-SUBSTRATE` | **Normative:** semantic records, types, methods, lattice, definitions, typed I/O, and invalidation | Exact public operators and representation-facing auxiliary values are D5-pending |
 | `GOOD-TABLES`, `MOUSE-HANDLER-TEST`, `HISTORY-INNER`, `HISTORY-SUBSTRATE`, `RESTRUCTURE-ARGLIST` | **Infrastructure/partial:** table lookup, testing, history, and argument normalization effects are consumed by normative protocols | No independent public contract is claimed; audit exports and callers before assigning a D5 surface |
 | `CORE-TYPES`, `NUMBER-TYPES`, `SEQUENCE-TYPES`, `PRESENTATION-TYPES`, `CHARACTER-STYLE-PRESENTATIONS` | **Partial:** source-form name inventory and family invariants are specified | Exact per-type signatures/methods and live conditional population are D5-pending and `TODO-RUNTIME` |
-| `COMPLETION`, `DYNAMIC-INPUT` | **Normative:** complete selected completion gestures, editor/blip integration, 96-state raw gesture mapping, pointer documentation, and input-context behavior | Loaded-world ambiguity, maximal/left-substring completion, modifier, and cache oracles remain `TODO-RUNTIME`; exact APIs are D5-pending |
+| `COMPLETION`, `DYNAMIC-INPUT` | **Normative:** complete selected completion gestures, editor/blip integration, 96-state raw gesture mapping, pointer documentation, and input-context behavior | Stock completer results and the logical gesture map are measured. Interactive termination, physical modifier, and cache oracles remain `TODO-RUNTIME`; exact APIs are D5-pending |
 | `BASIC-HANDLERS`, `HANDLER-DEBUG`, selected Presentation Inspector handlers | **Normative:** complete selected-source catalogs contain 42/50, 4/7, and 8/9 definitions/records respectively; ordinary Zmacs inherits the stated 47/59 subset | Exact public definition APIs remain D5-pending; installed-world identity, patches, same-score order, remaps, and site/user additions remain `TODO-RUNTIME` |
 | CP `DEFS`, `COMTAB`, `COMMAND-PROCESSOR`, `READ-ACCELERATED-COMMAND`, `SUBSTRATE-COMMANDS` | **Normative** for command-table, typed reader, accelerator, and loop semantics; `DEFS` supplies shared declarations | Exact public API, standard substrate commands, and conditions are D5-pending |
 | CP `OLD-SYMBOL-LINKS` | **Compatibility support** | Historical aliases are required only for D5 and remain pending |
@@ -2719,6 +2785,50 @@ created in unsaved memory. Do not publish licensed output payloads or source. A
 reviewed screenshot may document only the visible state needed by a substantive
 claim.
 
+### Stock oracle session of 2026-12-06
+
+Session `dw-stock-oracles-20261206`, generation 1, used the stock VLOD identified
+above, a fresh matching private world and the private application-media peer.
+Bubblewrap isolated the filesystem, processes and network. The peer served the
+synthetic fixtures and results over the private link with no external route.
+The main window was `Genera on DIS-LOCAL-HOST`, ID 4194310, 1200 × 900 at (72,55).
+
+After login without an init file and disabling More, the Listener loaded the
+researcher-written probe from the private work directory. The first layout call
+lacked a pretty name and entered the debugger. Redisplay ran there first, then
+again with the corrected layout probe after return to the Listener. An input
+correction and Clear Input preceded the successful completion call. The final
+two calls sampled the two-choice completer, parsed all seven panes, and ran the
+duplicate-ID sequence. The two independent six-step redisplay logs agree byte
+for byte. Exact ordered input and its delivery outcomes are identified below.
+
+| Local evidence or execution input | SHA-256 |
+| --- | --- |
+| Final generation record | `08d71cc0fc126d1102dcab0a60ace22b8eb9b1c4b7b74c7c72cca4e6e641d876` |
+| Ordered action log | `9bdab3f66fb0b737678ce1dab51c8d63719d4be01ae79ee96160ce541d6b1704` |
+| Guix manifest (Python 3.11.14, Guix channel `230aa373f315f247852ee07dff34146e9b480aec`) | `3adae999bbe420182f22adc2499fcc82449a46eaf580a362de9c0e718fa6b37d` |
+| Private debugger | `2db918cfe8f35f52c7ff4b7695b0ecd3bb85e41a3327ea5a94874edf05edb54a` |
+| VLM | `9f5e18d5770f973879716182b6856ef5a8ee9d3b2bb907476ea0cf35986aa4c7` |
+| ifconfig preload | `f45f45461622975996ab41138f64bb84a4b17c51fba0dbb649208914898c26b7` |
+| X compatibility preload | `acd71dbcb948f05b7fd2730b2b4706c08f16f46d792bd9aa6aa64370e855e4b1` |
+| RFC 868 responder | `cc3a2274149c5593b52e6608d732d4048518c766134df5e0f018746ad5cf98bb` |
+| Configuration | `5ce6509f5adf2cf2d054d34eb4ba777ce462285b8cd9b01bc071bf819139e086` |
+| Gesture round trips | `6e67732f9254b387afd42630c6f153debcca4be8be43db942ceb7c7ca1ec9e9e` |
+| Pane roles | `41740ae8d6168332c227646b668bdab419f03247373e2f01cece38c050389100` |
+| Three-choice completion | `910afba57c14bb6174e48599469f70a7d058acbcc9528a64aad7b4aee86c8904` |
+| Qualified gestures, two-choice completion and seven-pane layout | `afd8814f4862488776af0809f88cab590809bab6b477dc50a5cb6c61096ad590` |
+| Distinct-ID redisplay | `c4f51d1648e8264c4b07d4efe73cd4f71d74f95698e341bfee37a1d47a68cc21` |
+| Duplicate-ID redisplay | `67175dcc97e5fcc781bcd42f48f3827c8b1abbf562e54e63518de741dc5e2dcc` |
+
+The final Listener capture was `0015-duplicate.png`, PNG SHA-256
+`e64bfe372c47a01ea62342360e44468a8c577c73414a37c8a418ba525dd3c873`, RGB SHA-256
+`2c5347b2b107215e92eedc4ceab4b1e1e914b4812cf706e492edb7ebbc49276e`. The capture stays private. Its transcript adds no visual evidence for the
+return values and callback counts measured in the guest files. The harness
+observed the shutdown prompt, sent confirmation, recorded acceptance and cleanup
+progress, and forced termination after the confirmed stall. The launcher returned
+137, Xvfb returned 0, and the RFC 868 responder had exited successfully. The
+record flags possible incomplete state. The private VLOD retained its initial hash. Guest save and checkpoint status remain unknown.
+
 ## Known unknowns and required follow-up
 
 - `TODO-RUNTIME`: dump resident/redefined identity for the complete 54/66
@@ -2728,13 +2838,11 @@ claim.
   additions remain overlays rather than omissions from the source catalog.
 - `TODO-RUNTIME`: exercise handler add/remove/redefinition and observe cache
   invalidation in the preserved 8.5 world.
-- `TODO-RUNTIME`: compare all logical gesture/modifier mappings and mouse
-  documentation for a synthetic handler set.
+- `TODO-RUNTIME`: exercise physical modifier encoding, remapping and pointer documentation for a synthetic handler set against the measured stock logical map.
 - `TODO-RUNTIME`: execute the now-complete source-defined Input Editor map over text,
   styles, presentation blips, context shadowing, site mutation, failed register reads,
   kill/history/search/selection, and rescan boundaries in the preserved world.
-- `TODO-RUNTIME`: measure every completion state, maximal completion,
-  left-substring termination, quoting, and forced-invalid policy.
+- `TODO-RUNTIME`: exercise edited input through the interactive completion loop, including left-substring termination, quoting and forced-invalid policy. Compare its completer calls with the stock return values above.
 - `TODO-RUNTIME`: test command-table parent conflicts, accelerator prefix Help,
   numeric arguments, unread conditional arguments, and command/form fallback.
 - `TODO-RUNTIME`: exhaust the standalone and optional-pane Accepting Values binding
@@ -2743,12 +2851,10 @@ claim.
   zero-count choice call path.
 - `TODO-RUNTIME`: run a synthetic formatted table/item list through width changes and
   record exact rounding and conditional-break results.
-- `TODO-RUNTIME`: exercise redisplay insert, delete, move, reorder, duplicate ID,
-  abort, and mutable lexical capture in one harmless framework.
+- `TODO-RUNTIME`: compare final pixels and hit regions after insert, delete and reorder against a full redraw. Exercise abort and mutable lexical capture. Child execution counts and one duplicate-ID swap are measured above.
 - `TODO-RUNTIME`: exercise standalone `menu-program`, `reorder-sequence`,
   `alter-sequences`, `FQUERY`, and the branching undo framework with synthetic data.
-- `TODO-RUNTIME`: exercise all seven standard pane types, default-column role
-  inference, measured pane sizing, activity reuse, and redisplayer error restarts.
+- `TODO-RUNTIME`: instantiate and operate all seven pane types. Compare effective role streams and measured sizes to the generated stock column, including the typeout case. Test activity reuse and redisplayer error restarts.
 - `TODO-RUNTIME`: exercise serial/plain/background/remote stream degradation without
   assuming spatial Dynamic Window operations.
 - `TODO-RUNTIME`: compare graphics transforms, raster edge rules, clipping,
