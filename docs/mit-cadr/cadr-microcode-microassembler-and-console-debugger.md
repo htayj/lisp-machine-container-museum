@@ -3,7 +3,7 @@ type: Architecture Note
 title: CADR microcode, microassembler, and console debugger
 description: A source-grounded guide to the CADR microcode build pipeline, incremental microassembly, microload artifacts, and the complete release-bounded console-debugger interface.
 tags: [mit-cadr, lm-3, microcode, microassembler, console-debugger, preservation]
-timestamp: 2026-12-06T14:34:31-05:00
+timestamp: 2026-12-06T14:42:12-05:00
 ---
 
 # CADR microcode, microassembler, and console debugger
@@ -35,12 +35,12 @@ safe runtime demonstration.
 
 ## Evidence boundary
 
-The public System 46 snapshot and maintained LM-3 System 303 tree represent different
-points in this toolchain's development:
+The following sources preserve different stages of the toolchain’s development.
 
 | Evidence | What it establishes | Important limit |
 | --- | --- | --- |
 | MIT CADR System 46 source at revision `8e978d7` | The monolithic `UCADR` microprogram, two-pass assembler, MCR/ULOAD writers, incremental image machinery, and an earlier `CC` command loop | The public snapshot is a historical file collection, not a reconstructed running System 46 band. Its `cc.516` file does not contain every later crash-analysis command. |
+| Unlambda System 99 FILE partition | Directory-linked CC source, the ordered UCODE inputs, a version-322 error table and dated CADR patches | This 2006 filesystem copy preserves historical source and artifacts. No System 99 debugger or microload was run for this comparison. |
 | LM-3 System 303 source at Fossil check-in `4df393c` | The split 23-module `UCODE` system, released component declarations, later console transport and crash-analysis layers, and the complete source-installed command surface audited below | Source presence does not prove that a configured second debuggee or its physical interfaces exist in the runnable museum environment. |
 | Local System 303 load band | A runnable ordinary Lisp Machine environment under the CADR harness | It is the would-be *debugger host*, not an isolated second debuggee. No debug cable, synthetic peer, or reversible target-memory fixture has yet been established. |
 
@@ -307,6 +307,39 @@ They should not be silently restored on the authority of the comments alone.
 
 The System 78.48 source installs all three letter modes together. In `tree/lmcons/cc.lisp`, the table at line 477 pairs `I` with the instruction descriptor, `T` with the ASCII byte descriptor and `N` with the signed word descriptor. Line 1855 still installs the remote console on literal Control-T (byte 20 decimal). A source-compatible 78.48 debugger therefore needs all four choices. The 105,878-byte member has SHA-256 `383dac2a331099cf471e3c70600067a74029e3663801268348d0852dd56f6890`. All four numbered LM-3 copies, `cc.lisp.48` through `.51`, omit the instruction descriptor from this table and comment out the relay binding. Those copies bound the observed change but give no reason for it. [System 78.48 source archive](https://www.unlambda.com/download/cadr/src-tree-78.48.tar.gz) · [LM-3 generation 48](https://tumbleweed.nu/r/lm-3/file/l/sys/cc/cc.lisp.48?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91)
 
+### The System 99 FILE partition
+
+Unlambda’s System 99 source partition places the successor of 78.48’s `tree/lmcons/cc.lisp` at **`>CC>cc.lisp.1`**. The active root has 25 directory entries, including `CC`, `UCADR`, and `UBIN`. It has no `LMCONS` entry. The `CC` directory has 51 live entries. Slots 4, 5 and 6 distinguish `cc.help.1`, `cc.lisp.1` and `cc.qfasl.1`. The source has 121,337 eight-bit bytes. The compiled sibling has 85,190 sixteen-bit units. The partition also contains System 99 patch sources through 99.32. Their presence establishes what this collection carries. It cannot identify the patches installed on a running machine. [Unlambda disk README](https://www.unlambda.com/download/cadr/disks/README) · [FILE partition archive](https://www.unlambda.com/download/cadr/disks/FILE.sys99.tar.gz)
+
+Verified on 2026-12-06, the downloaded archive and local copy are both 20,590,672 bytes, SHA-256 `656ec29ebdd5de6de86472a03a1f32a70956a819eb2640261b113573b714cd1d`. Its sole tar member, `FILE.sys99`, has owner/group `brad/brad` and mtime 2006-07-07 10:36:45 UTC. Streaming that member yields the same SHA-256 as the loose 134,217,728-byte partition, `867caaa1abc8cc84c40b956cd471380eae4eb218b3ac461349bf18867935064d`. The CC source entry records author `brad`, creation 1984-09-11 22:22:33 UTC and modification 2006-07-06 20:46:45 UTC. These are filesystem metadata from the distributed copy. Attribution or dating of a particular source edit requires separate evidence.
+
+**Read-only extraction.** The 78.48 archive supplies the disk declarations in `tree/lmfs/fs-dcls.lisp`, the directory slot calculation in `dirs.lisp`, the record mapper in `files.lisp` and the block check-word logic in `buffers.lisp`. The following procedure was checked with Python 3.14.8 and a read-only mapping of the loose partition. Numbers here are decimal unless marked otherwise. [78.48 archive](https://www.unlambda.com/download/cadr/src-tree-78.48.tar.gz)
+
+1. Read the little-endian 32-bit primary root record at partition byte 44. Record 32748 identifies `root`, UID `0xc857f525`. Each record contains four 1,024-byte blocks. In the first block of record zero of each file, read the named header parts, whose offsets are measured in four-byte words from block byte 8. The root’s file map continues at record 14530.
+2. For these directories, slot indices start at 1, the index offset is 0, and each block holds seven 140-byte directory entries. For index *i*, use directory data block `i // 7` and payload byte `140 * (i % 7)`. Root slot 1 points to directory record 32749, UID `0xc857f52a`. Its continuation records are 211 and 357. Its slot 5 points to source record 32763, UID `0xc857f530`. The child header’s `dire` agrees on name, type, generation, UID and record address. Its `info` points back to the parent UID, record and slot.
+3. Follow the source header and its `fmap` in logical order. The 31 records run **32763–32767, then 11–36**, inclusive. Skip the first block of record 32763, which contains the header. For each required data block, check the first and last eight bytes against each other. They contain the file UID and the logical word offset, starting at zero and advancing by 252 per block. Append block bytes 8 through 1015 inclusive, then trim to the entry length. The raw source SHA-256 is `7ad2ec19714714aa32061f3351697a56716c4dfae7ebfb8319af68249f74d291`.
+4. For host text comparison only, translate hex `8d`, `89`, `8c` to LF, Tab and Form Feed respectively, preserving all other bytes. The result matches the entire pinned LM-3 `cc.lisp.50`, SHA-256 `b6809d2183a7579c5b699745de1ffaf491d3c286b15b089f2975d6a4c149c146`. Removing the 15 apostrophes immediately before colons gives the exact bytes of generation 51, the selected 303 source. The LMFS generation 1 and Fossil filename suffix 50 identify the same text in different collections. [LM-3 generation 50](https://tumbleweed.nu/r/lm-3/file/l/sys/cc/cc.lisp.50?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91) · [Generation 51](https://tumbleweed.nu/r/lm-3/file/l/sys/cc/cc.lisp.51?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91)
+
+**What changed after 78.48.** Partition offset 134215503 is the `D` of `DEFCONST CC-MODE-DESC-TABLE`, source byte 16967, line 511. The opening parenthesis is one byte earlier. The table retains `T` and `N` and omits `I`. In 78.48, `CC-CODE-INSN` used the same `CC-INST-DESC` as the underscore command. In the recovered source, `CC-DISASSEMBLE-INSTRUCTION` asks for the instruction length at a particular FEF and PC and fetches a second word when required. The older introductory comment still advertises `_I`.
+
+The semicolon disabling the Control-T property installation is at partition byte 90348, source byte 63732, line 1895. Byte 90370 is inside that same line. The relay itself remains reachable from the proceed path when `CC-REMOTE-CONSOLE-MODE` is true (lines 2391–2392). The partition thus places both binding changes before the maintained 303 edits. A case-insensitive search of all 123 Lisp source entries directly under `>PATCH` found no mention of `CC-INST-DESC`, `CC-MODE-DESC-TABLE` or `CC-REMOTE-CONSOLE`. The reason for either binding change and the first revision to make it remain unknown.
+
+### System 99 evidence for the microcode build
+
+The recovered `>UCADR>ucode.lisp.1` has the same 23-component declaration as 303, including the commented-out `UC-PUP`. Under the text conversion above, 19 component files match the current pinned 303 files byte for byte. The other four match numbered copies in the same Fossil tree, namely `uc-arith.lisp.34`, `uc-macrocode.lisp.29`, `uc-stack-closure.lisp.12` and `uc-storage-allocation.lisp.16`. For example, the older macrocode puts `POPJ-AFTER-NEXT` on the transport dispatch. The maintained file moves it to a separate no-op after the locative push and adds a trailing no-op. This supplies a source-level instruction change alongside the address comparisons below. [Numbered and current UCADR sources](https://tumbleweed.nu/r/lm-3/dir?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=l/sys/ucadr)
+
+The error table in `>UBIN>ucadr.tbl.1` identifies microcode **322** (octal 502). Its 24,932 raw bytes have SHA-256 `a3594be5286369bb78b8881fbddc9c1b2efbbf76d0ca5aa35a1eca90efb48c0d`. Pair each of its 704 error records in file order with the corresponding 323 record, reading the leading address in octal. All 704 remaining error names and operands agree. The address differences fall into three contiguous ranges. [Microcode 323 error table](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=ubin/ucadr.tbl.323)
+
+| Record positions (one-based) | Count | 323 address minus 322 address | First address pair (octal) |
+| --- | ---: | ---: | --- |
+| 1–12 | 12 | 0 | 33 → 33 |
+| 13–644 | 632 | +2 | 273 → 275 |
+| 645–704 | 60 | +1 | 21225 → 21226 |
+
+The partition’s SYM and the 323 SYM both place `QMLP` at I:164, `OPDTB` at D:2300 and `A-MAIN-DISPATCH` at A:533 (octal). The partition also preserves two different I-memory usage figures. Its `ucadr.loc.1` and SYM state give 30240, while `ucadr.locs.1` gives 30206. The 323 LOCS gives 30241. The partition entry `ucadr.mcr.1` has 69,924 eight-bit bytes and opens with a Lisp mode line. Comparing executable control words still requires establishing its binary representation. [303 release artifacts](https://tumbleweed.nu/r/sys/dir?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=ubin)
+
+Patch source supplies a separate dated observation. `>PATCH>cadr-4-3.lisp.1`, dated 22 October 1985, records System 99.27, CADR 4.2 and microcode 320 as its authoring environment. Its image definition allocates octal 2000 entries (1,024 decimal) for microcode entry points, and the patch updates the SYM reader. The patch header and the version-322 table therefore answer different provenance questions. Neither establishes which microload a particular System 99 host booted.
+
 ### Direct command keys
 
 These are all direct operations installed by the System 303 command loop, plus the
@@ -465,7 +498,7 @@ The selected MCR1 disk payload matches the published version 323 MCR after halfw
   then test deposit, stepping, and breakpoint behavior on known synthetic words.
 - Determine from change history why the maintained System 303 descriptor table dropped
   `_I` while its introductory comment retained it, and why Control-T was disabled.
-- Match individual assembled control words across relocated routines to separate address changes from instruction changes. The line comparison above identifies exact source runs and the independently added ratio constructor.
+- Match individual assembled control words across relocated routines to separate address changes from instruction changes. The System 99 comparison above supplies corresponding 322 and 323 error locations and identifies four differing source modules. The 46 comparison identifies exact source runs and the independently added ratio constructor.
 
 
 ## Local artifact records
