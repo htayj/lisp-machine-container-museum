@@ -3,7 +3,7 @@ type: Preservation Note
 title: Genera application availability in the museum
 description: What runs in the museum's Open Genera 8.5 world, which products have loadable media, what the separate XL1200 disk adds, and which implementations remain unidentified.
 tags: [genera, open-genera, applications, preservation, xl1200]
-timestamp: 2026-12-06T06:48:00-05:00
+timestamp: 2026-12-06T06:53:00-05:00
 ---
 
 # Genera application availability in the museum
@@ -50,7 +50,7 @@ The cluster Chaosnet gateway supplies transport and has no FILE server.
 
 | Product on 8.5 media | Evidence we hold | What would establish a working application |
 | --- | --- | --- |
-| [Concordia](../concordia-document-and-book-design.md) | 95 files, including 27 Lisp sources and 24 compiled modules. Stock already uses NSage for documentation. | Load the authoring system, open a document for editing, and preview a page. Reading Help in Document Examiner exercises a different workflow. |
+| [Concordia](../concordia-document-and-book-design.md) | 95 files, including 27 Lisp sources and 24 compiled modules. Stock already uses NSage for documentation. | Loaded Concordia 444 and opened its authoring frame. Editing a document, previewing a page, and saving it remain open. Reading Help in Document Examiner exercises a different workflow. |
 | [Statice](../statice-persistent-object-and-database-environment.md) | 172 files, including 59 Lisp sources and 77 compiled modules. The stock probe found no loaded Statice system. | Load Statice and exercise a transaction against a disposable database with writable storage. |
 | [Joshua and Jericho](../joshua-rule-and-inference-environment.md) | 115 files under Joshua, including 46 Lisp sources and 39 compiled modules. | Loaded Joshua 237.3 and Jericho 237 on stock 8.5. The supplied family-rule query returned the expected `GRAMPS:ME`. |
 | [Macsyma 421](../macsyma-421-symbolic-mathematics-environment.md) and [NS electronic-design tools](../ns-electronic-design-family.md) | The release includes 211 compiled Macsyma modules and 176 compiled NS modules. | Load each on 8.5, establish applicable authorization, and evaluate an algebra problem or open a design. Password prompts were reported on the separate XL1200 profile. |

@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: Concordia, structured documentation, and book design
 description: An evidence-graded study of Symbolics Concordia authoring, NSage records and formatting, the Page Previewer, Book Design Browser, complete application-specific command surfaces, file formats, and the CADR and LM-3 boundary.
 tags: [genera, concordia, nsage, writer-tools, book-design, page-previewer, documentation, preservation]
-timestamp: 2026-07-18T09:48:00-04:00
+timestamp: 2026-12-06T06:53:00-05:00
 ---
 
 # Concordia, structured documentation, and book design
@@ -28,6 +28,21 @@ the documentation system has no corresponding `.bin` or `.ibin` object for each
 module. The tracked inert extractor demonstrates that useful structure can be
 recovered without running licensed code, but every decoded Genera payload remains
 ignored licensed output.
+
+**Starting Concordia on stock Open Genera 8.5.** Boot with
+`--application-media` and set up SYS using the
+[private media instructions](genera/application-enablement-roadmap.md#1-give-one-private-85-guest-access-to-the-release).
+Enter `Load System Concordia`, wait for the Listener prompt, then enter
+`Select Activity Symbolics Concordia`. The short system name works for loading;
+activity selection requires the full name. SCT initialized Symbolics Concordia
+444. The initial frame had an empty Zmacs buffer, an Editor commands pane
+and a Collected Record Names pane. The initial buffer was in Fundamental mode.
+Authoring, preview, locking and persistence still need separate workflow tests.
+
+Session `roadmap-apps`, generation 10, capture `0033-product` records the frame
+(PNG SHA-256 `9a11de55d6075ecab5dd4271ada336557d42037c2951902d26802c462b244215`).
+The raw image awaits publication review. The session ended with the confirmed
+VLM cleanup stall and bounded force-stop.
 
 At the inspected media boundary, Concordia 444 combines four configurations inside
 one Dynamic Windows program frame:
@@ -1147,11 +1162,7 @@ hash before assuming pagination or wording is identical.
 
 ## Limitations and open questions
 
-- **TODO — exercise the loaded application:** the licensed source establishes the
-  frame, panes, command tables, formats, and callbacks, but the optional Concordia
-  system could not be resolved from the isolated base world. A future controlled run
-  should load it from an explicitly mounted, read-only licensed system definition,
-  open a disposable copied `.sab`, and verify visible pane geometry, icon labels,
+- **TODO — exercise the loaded application:** open a disposable copied `.sab` and verify visible pane geometry, icon labels,
   configuration switching, menu expansion, presentation gestures, and Page
   Previewer navigation.
 - **TODO — curate one evidentiary screenshot:** after that run, review a minimal

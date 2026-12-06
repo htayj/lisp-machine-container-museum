@@ -3,7 +3,7 @@ type: Preservation Roadmap
 title: Roadmap for running Genera applications and site services
 description: Sequenced work and acceptance tests for private release media access, optional products, CLIM examples, site services, and XL1200 application recovery.
 tags: [genera, open-genera, preservation, applications, networking, xl1200]
-timestamp: 2026-12-06T06:48:00-05:00
+timestamp: 2026-12-06T06:53:00-05:00
 ---
 
 # Roadmap for running Genera applications and site services
@@ -63,7 +63,7 @@ These tests can proceed independently after guest media access works. Give each 
 
 | Product | Additional dependency or open question | First user-visible result |
 | --- | --- | --- |
-| Concordia | Load the authoring system. Provide a workspace and establish the locking service or configuration required for saving. | Author and preview a short document, save it, close it, and reopen it. Record preview and persistence separately if locking blocks the save. |
+| Concordia | Verified Concordia 444 loads and its authoring frame opens on stock 8.5. Use the private workspace and establish the locking service or configuration required for saving. | Author and preview a short document, save it, close it, and reopen it. Record preview and persistence separately if locking blocks the save. |
 | Statice | Load development, runtime, and the server or Browser components needed by the test. Establish supported database storage and its page service. Ordinary writable NFS access alone has yet to establish that capability. | Define a small schema, commit a record, reopen the database, and query the persisted value. Test the Browser against that database. |
 | Macsyma 421 | Load the contributed system and determine the 8.5 authorization requirement. Upstream observed a password prompt on XL1200. | Open the Macsyma Listener and factor a polynomial. If activation intervenes, record the version and prompt with credentials omitted. |
 | NS design tools | Resolve authorization for Basic-NS, then load Schematic-NS. Gate-Array-NS, PCB-NS, and VLSI-NS each depend on Schematic. | Create and reopen a small schematic using a private library. Verify one edit in each additional tool before marking that tool usable. |
