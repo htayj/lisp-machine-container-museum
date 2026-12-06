@@ -1566,3 +1566,7 @@ The empty run history appears above the six command choices and first-run prompt
 - [D35 — Hardcopy, Press, printing, and plot output reimplementation specification](../../hardcopy-press-printing-and-plot-output-reimplementation-specification.md) uses [Screen hardcopy form with source, cursor inclusion, destination, announcement and shutter choices](screen-hardcopy-options.png) as a runtime witness.
 
 - [D40 — Joshua rule and inference environment reimplementation specification](../../joshua-rule-and-inference-environment-reimplementation-specification.md) uses [Listener evaluation of the Jericho grandparent function, its printed match and the returned list (:ANSWER GRAMPS:ME)](jericho-grandparent-answer.png) as a runtime witness.
+
+- [D41 — Statice persistent object system reimplementation specification](../../statice-persistent-object-system-reimplementation-specification.md) uses [Statice Browser command pane below an empty viewer, Current Candidates and Queries on Open Genera 8.5](statice-browser-unopened.png) as a runtime witness.
+
+- [D41 — Statice persistent object system reimplementation specification](../../statice-persistent-object-system-reimplementation-specification.md) uses [XL1200 second-boot bank query lists Museum with balance 10 alongside the original accounts](statice-xl1200-reopen.png) as a runtime witness.

@@ -3,7 +3,7 @@ type: Rights Review
 title: Publishing runtime screenshots for museum documentation
 description: Capture-specific U.S. copyright review and publication policy for CADR and Genera runtime screenshots used as historical evidence.
 tags: [screenshots, copyright, fair-use, preservation, cadr, genera]
-timestamp: 2026-12-06T08:37:18-05:00
+timestamp: 2026-12-06T08:38:18-05:00
 ---
 
 # Publishing runtime screenshots for museum documentation
@@ -1015,3 +1015,7 @@ These specifications reuse individually reviewed runtime stills for comparison w
 - [D35 — Hardcopy, Press, printing, and plot output reimplementation specification](hardcopy-press-printing-and-plot-output-reimplementation-specification.md) uses the [reviewed still](assets/genera-screenshots/screen-hardcopy-options.png). Its observable evidence is described by the specification: Screen hardcopy form with source, cursor inclusion, destination, announcement and shutter choices.
 
 - [D40 — Joshua rule and inference environment reimplementation specification](joshua-rule-and-inference-environment-reimplementation-specification.md) uses the [reviewed still](assets/genera-screenshots/jericho-grandparent-answer.png). Its observable evidence is described by the specification: Listener evaluation of the Jericho grandparent function, its printed match and the returned list (:ANSWER GRAMPS:ME).
+
+- [D41 — Statice persistent object system reimplementation specification](statice-persistent-object-system-reimplementation-specification.md) uses the [reviewed still](assets/genera-screenshots/statice-browser-unopened.png). Its observable evidence is described by the specification: Statice Browser command pane below an empty viewer, Current Candidates and Queries on Open Genera 8.5.
+
+- [D41 — Statice persistent object system reimplementation specification](statice-persistent-object-system-reimplementation-specification.md) uses the [reviewed still](assets/genera-screenshots/statice-xl1200-reopen.png). Its observable evidence is described by the specification: XL1200 second-boot bank query lists Museum with balance 10 alongside the original accounts.
