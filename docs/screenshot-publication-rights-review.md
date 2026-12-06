@@ -3,7 +3,7 @@ type: Rights Review
 title: Publishing runtime screenshots for museum documentation
 description: Capture-specific U.S. copyright review and publication policy for CADR and Genera runtime screenshots used as historical evidence.
 tags: [screenshots, copyright, fair-use, preservation, cadr, genera]
-timestamp: 2026-12-06T10:24:00-05:00
+timestamp: 2026-12-06T10:35:00-05:00
 ---
 
 # Publishing runtime screenshots for museum documentation
@@ -1061,3 +1061,7 @@ The [herald crop](assets/ti-explorer-screenshots/release-and-applications.png) a
 ## Explorer NLMenu chooser
 
 The [chooser crop](assets/ti-explorer-screenshots/nlmenu-chooser.png) documents the functional distinction between system commands and the Parts-and-Suppliers entry after repairing local host resolution. Its placement beside a reproducible comparison of two startup outcomes serves historical research. The proprietary application includes expressive type and layout. The single 286 × 232 selection retains just the title, command names, sample and section labels needed to identify that interaction. It omits the desktop, account, application data, menu footer and remaining interaction. The image cannot serve in place of the software, grammar, manual or machine. The guest displays TI's rights notice. We identified no contrary screenshot term in the inspected material. This use relies on US fair use. Credit Texas Instruments and respective rights holders. No endorsement or repository license grant applies. [Provenance](assets/ti-explorer-screenshots/index.md)
+
+## Explorer Parts-and-Suppliers vocabulary
+
+The [frame detail](assets/ti-explorer-screenshots/nlmenu-parts-frame.png) provides direct evidence of the relationship between the restored grammar, its vocabulary and the displayed command groups. The research use compares a working sample frame with the preceding chooser and the failed stock-cache run. TI's commercial UI has expressive layout and typography. The crop shows only three functional groups and the title. It excludes the larger expert and modifier vocabularies, example grammar text, data, desktop and other panes. These labels cannot reproduce the example or substitute for the software or manuals. The inspected guest rights notice reserves rights. We identified no separate term prohibiting this limited use and rely on US fair use. Credit Texas Instruments and respective rights holders. The image is outside the museum's licenses and carries no endorsement. [Provenance](assets/ti-explorer-screenshots/index.md#parts-and-suppliers-frame)

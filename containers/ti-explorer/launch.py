@@ -95,7 +95,7 @@ def launch():
         else:
             sys.exit("Timed out waiting for the private display")
         print("Explorer I display is available on /state/display.sock", flush=True)
-        children.append(subprocess.Popen(["./meroko", "-n"], cwd=MACHINE))
+        children.append(subprocess.Popen(["stdbuf", "-oL", "./meroko", "-n"], cwd=MACHINE))
         while all(p.poll() is None for p in children):
             time.sleep(0.5)
         return next(p.returncode for p in children if p.returncode is not None)

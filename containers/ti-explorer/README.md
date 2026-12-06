@@ -27,3 +27,48 @@ Wait for **Lisp Listener 1** and the prompt. Enter `(+ 21 36)` and press Return 
 Close open guest files before running `podman stop museum-explorer`. This terminates the emulator process. Start it again with the same state mount to cold-boot from the existing disks. The second boot needs only the state mount. Use a new state directory for a fresh machine, including after a change to the Meroko build or patch. Make backups while the emulator is stopped. A second launcher targeting an active state directory exits immediately.
 
 The Linux adjustments in `meroko.patch` apply to Daniel Seagraves' Meroko source in the June 2006 archive, which includes its GNU GPL COPYING file. The build context contains the launcher and patch. The executable built at first use contains ROM data and belongs with the private state. The guest ROM and disk files have separate provenance.
+
+## Restore the Parts-and-Suppliers example
+
+The recovered world's default NLMenu installation points to a historical remote host. For the chooser alone, use the translation in the [Explorer study](../../docs/ti-explorer.md#what-to-investigate-on-the-recovered-machine). To load the example's actual grammar and lexicon, obtain TI's [NLMenu 3.0 distribution ZIP](https://bitsavers.trailing-edge.com/bits/TI/Explorer/cartridge_tapes/2537113-0001B_NLMenu_3.0_1987.zip). This procedure was tested with Python 3.11 or later and the 4.1+ Explorer state above.
+
+1. Boot a disposable Explorer state and log in as `museum`. At a login prompt enter `museum t` to skip the init file.
+2. Enter the following three forms in the Lisp Listener. They allocate two closed, identifiable files in the guest file system. If the guest reports a missing MUSEUM directory, its **Super-B** restart creates the directory and retries. Wait for the two numbers `8447` and `7353` before stopping the emulator.
+3. With the prepared machine stopped, run the host command below. The destination must be new. The helper makes a private copy, verifies the distribution, decodes the two LMFL files and matches the complete contents of each guest-created placeholder before restoring the corresponding bytes. It exits if either sequence is fragmented or ambiguous. The original disks stay available for another attempt.
+
+```lisp
+(defun stamp (p n k)
+  (with-open-file (s p :direction :output)
+    (dotimes (i n)
+      (setq k (mod (* k 17) 32749))
+      (write-char (code-char (+ 65 (mod k 26))) s)))
+  n)
+(stamp "fawlty-towers:museum;parts-and-suppliers.grammar" 8447 7)
+(stamp "fawlty-towers:museum;parts-and-suppliers.lexicon" 7353 11)
+```
+
+```sh
+sample="$HOME/.local/share/museum-explorer-sample"
+python3 containers/ti-explorer/restore-nlmenu-example.py \
+  "$HOME/Downloads/2537113-0001B_NLMenu_3.0_1987.zip" "$state" "$sample"
+podman run --rm --name museum-explorer --network none \
+  -v "$sample:/state" localhost/museum/ti-explorer
+```
+
+Connect the viewer to `"$sample/display.sock"`. At the Listener set the physical directory to **MUSEUM**:
+
+```lisp
+(fs:set-logical-pathname-host "NLMENU"
+  :physical-host (fs:get-pathname-host "FAWLTY-TOWERS")
+  :translations '(("NLMENU" "MUSEUM;")))
+```
+
+The stock sample startup read both restored files and compiled the lexicon, then stopped advancing during compiled-grammar output. For an in-memory test, the original grammar loader accepts a fourth argument controlling the optional disk-cache write. At a fresh Listener, after the mapping and before starting NLMenu, enter these forms once. At the redefinition prompt answer Y.
+
+```lisp
+(setf (symbol-function 'museum-load) (symbol-function 'nlm::load-cfg))
+(defun nlm::load-cfg (a b c &optional w) (museum-load a b c nil))
+(nlm::sessioner)
+```
+
+Supply `museum t` if prompted. Choose **Parts-and-Suppliers**. The temporary definition still calls the original parser and compiler. The application took several seconds to compile and construct its panes. The study records the observed run limit. To restore the original definition in a responsive Listener, evaluate `(setf (symbol-function 'nlm::load-cfg) (symbol-function 'museum-load))`, or cold-boot the disk again.
