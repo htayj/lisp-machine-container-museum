@@ -3,7 +3,7 @@ type: Historical Article
 title: CLIM 2 demonstrations and tutorial programs on Genera
 description: A manual-, source-, media-, and runtime-bounded guide to every CLIM Demo, CLIM Tutorial frame, and CLIM test-suite program shipped with the inspected Genera 8.5 media.
 tags: [genera, clim, clim-2, demonstrations, tutorial, applications, preservation]
-timestamp: 2026-12-06T10:58:08-05:00
+timestamp: 2026-12-06T11:07:57-05:00
 ---
 
 # CLIM 2 demonstrations and tutorial programs on Genera
@@ -951,7 +951,9 @@ defects.
 
 Dependencies are CLIM Tutorial, accepting-values, presentations, transformations,
 incremental redisplay, formatted tables, and numeric linear algebra. Safety impact
-is volatile computation only. **Screenshot/runtime TODO:** verify the displayed fit, tabular editing, and failure handling in each Genera frame. Separate [host executions of the released LSQ kernels and fit methods](genera/clim-demonstrations-and-tutorial-reimplementation-specification.md#least-squares-coefficients-and-failure-state) established coefficient order, chooser order, and how each stage retains old state after a failed fit.
+is volatile computation only. Both compiled stages returned the same coefficients for a line and a quadratic on separate CLIM-increment boots. For a constant dependent coordinate the guest returned NaN correlation. With three coincident X values it returned NaNs for both coefficients and the correlation. These results come from direct calls to the regression routine. [Inputs, native results and binary identities](genera/clim-demonstrations-and-tutorial-reimplementation-specification.md#native-genera-least-squares-results)
+
+**Screenshot/runtime TODO:** verify the displayed fit, tabular editing, and failure handling in each Genera frame. Separate [host executions of the released LSQ kernels and fit methods](genera/clim-demonstrations-and-tutorial-reimplementation-specification.md#least-squares-coefficients-and-failure-state) established coefficient order, chooser order, and how each stage retains old state after a failed fit.
 
 ## Tic-Tac-Toe
 
