@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: FSEdit and File System Maintenance in Symbolics Genera
 description: A rights-conscious, manual- and artifact-grounded dossier on Genera FSEdit, the four File System Maintenance menu levels, LMFS salvage, partitions, and destructive-operation boundaries.
 tags: [genera, fsedit, fsmaint, lmfs, salvage, file-system, preservation]
-timestamp: 2026-12-06T11:13:00-05:00
+timestamp: 2026-12-06T13:04:30-05:00
 ---
 
 # FSEdit and File System Maintenance in Symbolics Genera
@@ -11,7 +11,7 @@ timestamp: 2026-12-06T11:13:00-05:00
 Genera's File System Maintenance program is two interfaces in one
 frame. FSEdit is the ordinary, mouse-oriented tree editor for viewing and
 changing directories, files, links, and properties. Behind it are three
-progressively more privileged maintenance menus for backup media,
+progressively more hazardous maintenance menus for backup media,
 free-record management, server shutdown, LMFS salvage, partition changes,
 initialization, and finally direct editing of active file-system
 structures.
@@ -56,7 +56,7 @@ The inspected source subset does not contain the implementation of the
 FSEdit frame, its object menus, the File System Maintenance command
 levels, or the LMFS Salvager. Consequently, the user interface and
 maintenance behavior below are installed-Help and public-manual
-findings unless explicitly marked as a limited source finding. A
+findings unless labeled as source evidence or an XL1200 runtime observation. A
 future complete licensed-source recovery is required for the same
 code-level completeness achieved for the MIT tools.
 
@@ -74,8 +74,7 @@ code-level completeness achieved for the MIT tools.
 The frame starts with a command menu above a Lisp Interaction pane. A
 Tree Edit command changes the large pane into FSEdit. Lisp Window
 changes it back, where Command Processor commands or Lisp forms can be
-entered. The menu has four nested levels; moving deeper increases both
-authority and potential damage.
+entered. The menu has four nested levels; deeper levels expose operations with greater potential for damage.
 
 ## Entry points and a version discrepancy
 
@@ -101,10 +100,7 @@ The workbook assigns three gestures to Tree Edit Home Dir:
 | Middle | Use the user's directory on the current machine, or notify if none exists |
 | Right | Prompt for a host, then use the user's directory there |
 
-The Site Operations Help record only says that Tree Edit Home Dir uses
-the home directory. Because the exact three-way behavior has not yet
-been exercised in the 8.5 runtime, it remains a version-sensitive
-manual finding.
+Site Operations Help describes only the home-directory result. The XL1200 8.3 runtime corroborates the three gestures for the tested local host. The stock 8.5 world lacks this activity.
 
 ## FSEdit's tree model
 
@@ -478,12 +474,57 @@ On the XL1200 fat-init Genera 8.3 world, Select F opened the maintenance frame f
 
 *Runtime observation on Genera 8.3. The first row offers three tree-entry commands and Lisp Window. The second offers Refresh Display, Help, Exit and Local LMFS Operations.* [Capture and rights record](../assets/genera-screenshots/index.md#xl1200-file-system-maintenance)
 
-On a disposable hierarchy, capture one FSEdit tree, an object-sensitive Right menu,
-and the four menu levels without invoking maintenance actions. Verify
-Left/Middle/Right behavior only on disposable objects. Record all
-harness hashes and shutdown flags, then select only the minimum
-scholarly images for image-specific review under
-[the screenshot publication policy](../screenshot-publication-rights-review.md).
+### Tree entry and contextual menus on the XL1200
+
+On the 8.3 fat-init world, Tree Edit Root advertised Left for the local root, Middle for the home-directory host's root and Right for a host choice. Selecting Left before login prompted for a user in the interaction pane. After a local login as the synthetic Museum user, the pending operation resumed. The pane label changed to File System Editor and the base row read `XL1200:>*.*.*`. Two directories preceded five files. Opening the first directory changed its short name to a host-qualified wildcard pathname and inserted its two children before the next sibling.
+
+Tree Edit Home Dir advertised the user's home on Left, the local home on Middle and a host prompt on Right. With Museum logged in on XL1200 and its directory absent, Left and Middle both reported a failed listing for `XL1200:>Museum>*.*.*`. Right requested a host name and produced the same failure when given XL1200. Space dismissed the typeout and restored the previous expanded tree. After creating the synthetic home and a four-byte text file there, Left opened the home and displayed that file. The two home hosts coincided in this experiment. Lisp Window restored the frame's interaction transcript and command prompt. Select L switched activities to Dynamic Lisp Listener 1.
+
+The following Right menus are the observed top-to-bottom order on local LMFS. The closed and open directory observations concern the same live directory. The file list matched for a Lisp file and a synthetic text file.
+
+| Selected row | Choices in display order |
+| --- | --- |
+| Closed directory | Delete, Open, Selective open, Expunge, Create Inferior Directory, Show Properties, Edit Properties, New Property, Create link, Rename, Wildcard Delete, Link Transparencies, Dump |
+| Open directory | Same order, with Close and Decache replacing Open and Selective open at positions 2 and 3 |
+| File | Delete, Show, Rename, Show Properties, Edit Properties, New Property, Edit File, Dump, Load |
+| Link to the text file | Same file list with Edit Link Transparencies inserted immediately after Delete |
+
+![Open directory menu showing Close and Decache near the top and Dump last](../assets/genera-screenshots/xl1200-fsedit-directory-menu.png)
+
+*Runtime observation, Genera 8.3. Opening this directory changed two choices in place. Dump appeared in both states and extends the installed Help inventory.* [Capture and rights record](../assets/genera-screenshots/index.md#xl1200-fsedit-directory-menu)
+
+The synthetic file's Left gesture displayed its contents and waited for a character to clear the typeout. Create link accepted a link name followed by a target pathname. A bare name inherited wildcard type and version and failed at creation, after the target prompt. Supplying an explicit type and version created an arrow row. Its transparency dialog presented Abort and Do It above Read, Write, Create, Delete and Rename, with Read and Write initially selected. Turning off Read, choosing Do It and reopening the dialog showed only Write selected. Show still appeared on the link menu. Selecting it reported that the link was opaque to the operation and requested a character to flush the error. On this profile the menu exposed Show in both states and checked read transparency when the operator invoked it.
+
+In Lisp Window, walking from `tv:selected-window` through `:superior` and collecting `type-of` returned `LMFS:FSMAINT-INTERACTION-PANE`, `LMFS:FSMAINT-FRAME` and `TV:MAIN-SCREEN`. The frame's immediate inferiors in this state were `TV:COMMAND-MENU-PANE` and `LMFS:FSMAINT-INTERACTION-PANE`. Show Flavor Components placed the frame under `TV:BORDERED-CONSTRAINT-FRAME-WITH-SHARED-IO-BUFFER`. The interaction pane included `DW:DYNAMIC-WINDOW-PANE`, `DW:DYNAMIC-WINDOW` and `DW::DYNAMIC-MOUSE-MIXIN`. With the editor tree displayed, a query from the separate Listener found the maintenance frame among the inferiors of `tv:main-screen`. Its immediate children were then `TV:COMMAND-MENU-PANE` and `LMFS:FSMAINT-HIERED-PANE`. The latter's components included `TV:MOUSABLE-TREE-SCROLL-MIXIN`, `TV:BASIC-TREE-SCROLL` and `TV:SCROLL-WINDOW-WITH-DYNAMIC-TYPEOUT`. Thus the TV constraint frame hosts either a Dynamic Windows interaction pane or a TV mouse-driven tree pane with dynamic typeout. None of the three displayed flavor trees showed CLIM inheritance. Calls into other libraries require separate evidence.
+
+### Tree Edit Any, cached listings and legacy gestures
+
+On a third private overlay, Tree Edit Any prompted for a pathname and offered the logged-in user's local home wildcard. Return accepted it. Both the modern command-set and quick-soft-delete confirmation variables initially evaluated to T. After setting the command-set variable to NIL, Left on an empty child directory reported that it could not be opened and waited for a character. Once the separate Listener created a file in the child, Left opened it. Middle on that file collapsed its containing directory, hiding both descendants present by the end of the test. The legacy pointer legend identified the containing object as the target of Close. Shift-Right over the closed directory opened the global System Menu, whose Programs column included File System Operations.
+
+With the child open and one file visible, the Listener created a second file there. Returning with Select F and choosing Refresh Display still showed only the first. Choosing Decache on the open child immediately showed both files in name order. The private captures `xl-fs-d18-cache/refresh-stale.png` and `decache.png` have respective PNG SHA-256 hashes `e96040e0743c24ce9da93c0d19a07613d5465f6c69d52fa52746b8bffd18755c` and `7a2168354d5956802e38521740cbfc808fcd8ab7272960c91c0d7bccc7a42a18`.
+
+### Nested maintenance panels on the XL1200
+
+Starting on a second fresh overlay, Left on Local LMFS Operations, LMFS Maintenance Operations and LMFS Internal Tools successively appended panels below the earlier controls and reduced the available interaction area. All four levels were visible together. Entry required no login on this boot. Levels 3 and 4 each printed a warning in the interaction pane after opening. The warning described the risk and left a command prompt. The operator could leave immediately. Each numbered Exit removed its panel on the reverse traversal. Level 1 Exit then returned to the launching Dynamic Lisp Listener 1.
+
+| Added panel | Rows in screen order, left to right |
+| --- | --- |
+| 1 | Tree Edit Root, Tree Edit Any, Tree Edit home dir, Lisp Window |
+| | Refresh Display, Help, Exit, Local LMFS Operations |
+| 2 | Incremental Dump, Complete Dump, Consolidated Dump, Read Backup Tape |
+| | Find Backup Copies, Display Tape Map, List Backup Tape, Compare Backup Tape |
+| | List FEP FS Root, Free Records, Flush Free Buffer, Close All Files |
+| | Expunge local LMFS, Server Shutdown, Server Errors, Exit Level 2 |
+| | LMFS Maintenance Operations |
+| 3 | Salvage, Initialize, Check Records, Grow Partition |
+| | Remove Partition, Exit Level 3, LMFS Internal Tools |
+| 4 | Active Structure Edit, Exit Level 4 |
+
+At Level 3, Initialize advertised Right for an options menu. Right displayed a partition FEP pathname field initially containing `FEP7:>xyzzy.file.newest`, followed by New File System and Auxiliary Partition, then Do It and Abort. Abort returned to Level 3. The probe ended the dialog there.
+
+At Level 2, Free Records advertised totals, a directory-by-directory report and a partition report on Left, Middle and Right respectively. A pre-login Left followed by Right during the login interaction led to a debugger reporting an LMFS lock already held by the current process during init-file opening. The causal role of the second click is unknown. Abort returned to the frame's Lisp Listener. Right then reported one open partition, `FEP7:>lmfs.file.2`, for the DEFAULT hierarchy. Left reported 128,883 free records and 63,607 used out of 192,490. These are observations of the mounted fixture.
+
+All three sessions used the same read-only disk, PROM, emulator and core. The [capture catalog](../assets/genera-screenshots/index.md#xl1200-fsedit-directory-menu) identifies the tree session and its overlay. For the second session, `xl-fs-d18-levels`, SHA-256 was `88eb140254a310486e9e68fc19101d299036748271f223291d4ca439b7604a08` for the full four-level capture, `d3242e18815de9fe100cc9722a360ae507a49eb233025b1eae1c61c5df5ce9e8` for its action log and `8632d676dd0fcce9591c3703e13ac88a15bdbaf86d3b22a632e5ad00d2ccc496` for its final overlay. For the cache session the action log and final overlay hashes were `6ff7dd4c23dfe5a73d9c310587ab881260d97049fc8681ea7237aaee8e3a753d` and `a17d4f87cb79df67b328605cc403a017a4bf70be4d06f81dfef5bc844e06ac22`. All three guests accepted Halt Machine, displayed the FEP prompt and ended with host SIGTERM and emulator exit 0. The full captures remain private.
 
 Destructive runtime tests of Initialize, Remove Partition, salvage
 repair, or Active Structure Edit require a separately hash-identified

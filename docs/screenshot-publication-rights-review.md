@@ -3,7 +3,7 @@ type: Rights Review
 title: Publishing runtime screenshots for museum documentation
 description: Capture-specific U.S. copyright review and publication policy for CADR and Genera runtime screenshots used as historical evidence.
 tags: [screenshots, copyright, fair-use, preservation, cadr, genera]
-timestamp: 2026-12-06T11:13:00-05:00
+timestamp: 2026-12-06T13:00:22-05:00
 ---
 
 # Publishing runtime screenshots for museum documentation
@@ -882,6 +882,10 @@ The December 6 review considered each crop below for the specific educational us
 ## XL1200 maintenance menu
 
 The [maintenance dossier](genera/fsedit-and-file-system-maintenance.md#runtime-and-screenshot-status) uses one [menu crop](assets/genera-screenshots/xl1200-file-system-maintenance.png) to document the 8.3 launch route and compare its controls with the manual and the stock 8.5 registry. Its purpose is historical analysis. The work is a distributed proprietary interface, and the visible content consists of short functional control labels. Two rows from the initial frame suffice to establish membership, grouping and order. The crop excludes the desktop, file listings and user data. Those two rows cannot substitute for the program, its documentation or the disk. This use supports a U.S. fair-use conclusion under section 107. No contrary term was identified for this use. Symbolics and the respective rights holders retain their rights. No endorsement or project license applies. [Provenance](assets/genera-screenshots/index.md#xl1200-file-system-maintenance)
+
+## XL1200 FSEdit directory menu
+
+On December 6, 2026 the [application analysis](genera/fsedit-and-file-system-maintenance.md#tree-entry-and-contextual-menus-on-the-xl1200) compared the installed documentation with the menu actually offered after opening a directory. The specific scholarly purpose is to establish the state-sensitive Close and Decache choices and the additional Dump leaf. The original is a distributed proprietary software interface. This [235 × 232 crop](assets/genera-screenshots/xl1200-fsedit-directory-menu.png) reproduces one functional list of short labels and its identifying title. The order from first to last is evidence for that comparison. The crop excludes the rest of the filesystem listing, file contents, Help and desktop. It supplies neither the functionality nor a substitute for the software, manual or disk. These four factors support U.S. fair use under section 107 for this specific placement. No contrary contract term was identified for this use. Symbolics and the respective rights holders retain their rights. No endorsement is implied and the repository licenses exclude the image. [Capture provenance](assets/genera-screenshots/index.md#xl1200-fsedit-directory-menu)
 
 ## Additional Genera applications
 

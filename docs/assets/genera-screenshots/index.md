@@ -1235,6 +1235,18 @@ Private Xvfb root `xl-fs-inventory/boot-157.png`, 1280 × 1024, December 6, 2026
 
 Credit Symbolics and the respective rights holders. No endorsement is implied. The image is excluded from the project licenses. [Specific publication review](../../screenshot-publication-rights-review.md#xl1200-maintenance-menu)
 
+### XL1200 FSEdit directory menu
+
+The [directory-menu crop](xl1200-fsedit-directory-menu.png) records the thirteen choices for an open local LMFS directory. [Application analysis](../../genera/fsedit-and-file-system-maintenance.md#tree-entry-and-contextual-menus-on-the-xl1200) · [Image-specific review](../../screenshot-publication-rights-review.md#xl1200-fsedit-directory-menu)
+
+Private Xvfb root `xl-fs-d18-tree/open-dir.png`, 1280 × 1024, 2026-12-06 17:52:17 UTC. One boot of the [8.3 fat-init profile](../../genera/preservation-media-cross-check.md#booting-the-default-world-and-exercising-its-listener) used the read-only disk and PROM, 8 MW, Bubblewrap private namespaces, SDL X11, Xvfb with TCP and MIT-SHM disabled, and a new writable overlay. FEP Hello, Boot, Select F, Tree Edit Root Left, local login, Right on the closed lispm directory, Open, then Right on a file, leave its menu and Right on the expanded lispm row. The unscaled crop retains the menu border and omits the surrounding listing. At session end Select L returned to the Listener. Halt Machine with Yes reached the FEP prompt. Host SIGTERM then ended the emulator with exit status 0.
+
+| Crop | Raw PNG / RGB SHA-256 | Published PNG / RGB SHA-256 |
+| --- | --- | --- |
+| `235x232+528+146` | `b380c86f7a78b6235574ec81fb43c10089fd800232fa4138cc0deedcce9e4165` / `dd835bf5415e4ec0d618bb181b07c498e3e6cac55fbfde4aa030cfaca393cd14` | `91d886a83f025dbb1d067d4dce46c06cf38ec67e4f1e6272c49d55468314a95c` / `f29fac49b22d4e8d51e5d0fa7bbfaef204e2e5c00876ec15497a98270a8ae157` |
+
+Session SHA-256 identities are `008d794401f6a8638a61753f2643a30648b79c079aff94595223be47e34881a0` for the full action log and `9f1a23899579b285c78f430ee67a91623c6c36391a0bf9aa02ef76ef32591b44` for the final overlay. The emulator executable, core shared library and clean-room PROM have respective hashes `076cfa15b765fd28d8d15e2366897f297f379b105a65804a569510feba9de82f`, `c90e80fac1f9dd271daade2a8040d8e81a31f04d48722e5a435baf7347a24a3a` and `36321788fe8f6c6fbb72807c92ebd4c0c11cd1630725008a9fa690c0556ce197`. Credit Symbolics and the respective rights holders. No endorsement is implied. This image is excluded from the repository licenses.
+
 ### Runtime identities for these crops
 
 Each VLM capture used the private Xvfb main window. The per-capture action digests above identify the input history. The run and sidecar retain window selection, toolchain versions, private mount and network configuration, and observed X and time-service checks. Base and private world hashes below are their start-of-run identities.
