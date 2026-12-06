@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: Genera 8.5 resident font catalog
 description: Evidence-graded inventory of all 89 distinct fonts resident in the inspected Genera 8.5 base world, with unknown application uses left as TODO.
 tags: [genera, open-genera, fonts, catalog, preservation]
-timestamp: 2026-12-06T10:49:44-05:00
+timestamp: 2026-12-06T14:06:00-05:00
 ---
 
 # Genera 8.5 resident font catalog
@@ -79,7 +79,7 @@ use of EINY8 by name remains open.
 | `DUTCH14` | DUTCH/ROMAN/LARGE | `A` | Concordia measures record header line height in this style. | `A+B` |
 | `DUTCH14B` | DUTCH/BOLD/LARGE | `A` | The Joshua Queens demo requests this style for its title pane. | `A+B` |
 | `DUTCH14BI` | DUTCH/BOLD-ITALIC/LARGE | `A` | TODO | `TODO` |
-| `DUTCH14I` | DUTCH/ITALIC/LARGE | `A` | TODO | `TODO` |
+| `DUTCH14I` | DUTCH/ITALIC/LARGE | `A` | NSage selects this screen style for large italic Century Schoolbook body text. | `A+B` |
 | `DUTCH20` | DUTCH/ROMAN/VERY-LARGE | `A` | Zmail backtranslates DUTCH20 to supply missing character-type mapping 0 when decoding the old Japanese header (48 or the default 24 branch). | `B` |
 | `DUTCH20B` | DUTCH/BOLD/VERY-LARGE | `A` | Zmail backtranslates DUTCH20B to supply missing character-type mapping 1 when decoding the old Japanese header (48 or the default 24 branch). | `B` |
 | `DUTCH20BI` | DUTCH/BOLD-ITALIC/VERY-LARGE | `A` | TODO | `TODO` |
@@ -128,14 +128,14 @@ use of EINY8 by name remains open.
 | `SWISS12B-CCAPS` | SWISS/BOLD-CONDENSED-CAPS/NORMAL | `A` | TV initializes its mouse documentation area style to this triple. | `A+B` |
 | `SWISS20` | SWISS/ROMAN/VERY-LARGE | `A` | TODO | `TODO` |
 | `SWISS20B` | SWISS/BOLD/VERY-LARGE | `A` | The Joshua planning demo requests this style for the label of a drawn block. | `A+B` |
-| `SWISS20BI` | SWISS/BOLD-ITALIC/VERY-LARGE | `A` | TODO | `TODO` |
+| `SWISS20BI` | SWISS/BOLD-ITALIC/VERY-LARGE | `A` | NSage selects this screen style for italic and bold-italic level-five titles. | `A+B` |
 | `SWISS20I` | SWISS/ITALIC/VERY-LARGE | `A` | TODO | `TODO` |
 | `SYMBOL10` | SYMBOL/SMALLBODY for FIX, CENTURYSCHOOLBOOK-BODY, and SANS-SERIF-BODY. | `A` | NSage selects SYMBOL10 for symbols in its sans-serif small-body screen mapping. | `B` |
 | `SYMBOL12` | Symbol character set and SYMBOL faces at normal, small, large, and title sizes across FIX and body families; also SWISS/ROMAN/NORMAL. | `A+B` | NSage’s window output device selects SYMBOL12 for its paragraph and limited-paragraph signs. | `B` |
 | `TINY` | FIX/ROMAN, ITALIC, BOLD, and BOLD-ITALIC at TINY. | `A` | The Hollerith Editor draws its small card numbers with TINY. | `B` |
 | `TR10` | DUTCH/ROMAN/SMALL | `A` | The small Distribution frame requests this style for its top-level and recast command menus. | `A+B` |
-| `TR10B` | DUTCH/BOLD/SMALL | `A` | TODO | `TODO` |
-| `TR10BI` | DUTCH/BOLD-ITALIC/SMALL | `A` | TODO | `TODO` |
+| `TR10B` | DUTCH/BOLD/SMALL | `A` | NSage selects this screen style for small bold Century Schoolbook body text. | `A+B` |
+| `TR10BI` | DUTCH/BOLD-ITALIC/SMALL | `A` | NSage selects this screen style for small bold-italic Century Schoolbook body text. | `A+B` |
 | `TR10I` | DUTCH/ITALIC/SMALL | `A` | TV supplies this style when a margin scroll region omits its message style. | `A+B` |
 | `TR12` | DUTCH/ROMAN/NORMAL | `A` | Zmail backtranslates TR12 to supply missing character-type mapping 2 when decoding the old Japanese header (16, 48 or the default 24 branch). | `B` |
 | `TR12B` | DUTCH/BOLD/NORMAL | `A` | Zmail backtranslates TR12B to supply missing character-type mapping 3 when decoding the old Japanese header (16, 48 or the default 24 branch). | `B` |
@@ -171,11 +171,13 @@ visual/font reproduction.
 
 ## Limits and next research steps
 
-Dedicated uses are identified for 57 of the 89 fonts. For the other 32, the
+Dedicated uses are identified for 61 of the 89 fonts. For the other 28, the
 Toolkit chooser provides a general use but a dedicated application use remains open. Raising
 confidence requires a broader cross-reference of compiled functions and source call
 sites, or tracing style selection in a running world. Appearance, naming conventions,
 and analogous CADR uses are not sufficient evidence for a Genera application claim.
+
+In the NSage monochrome screen definitions, lines 705 and 719–720 of `defs-io.lisp.~51~` select the three Dutch styles by body size and face. Lines 573–575 and 774–776 select the Swiss style by title level and face. The resident mappings identify the corresponding four font objects. Actual document display on a particular device requires a separate observation.
 
 The system declaration and the resident property scan agree on three exceptions:
 
@@ -232,7 +234,7 @@ uses above. Paths are relative to `sys.sct/`.
 | Application entries | Source | Bytes | SHA-256 |
 | --- | --- | ---: | --- |
 | DUTCH20, DUTCH20B, TR12, TR12B, TR12I | `zmail/fat-strings.lisp.~1524~` | 42622 | `f108a30547a5a74705ad6e1465920de40bad369ced4a1e6b12155d892d17edc7` |
-| EDSYMBOL12, HIPPO10, MATH10, MATH12, SYMBOL10 | `nsage/defs-io.lisp.~51~` | 41282 | `8f46dddbf78127dcf240b08db9acea8a913659281dc95afe5253c5c5f03326ec` |
+| DUTCH14I, EDSYMBOL12, HIPPO10, MATH10, MATH12, SWISS20BI, SYMBOL10, TR10B, TR10BI | `nsage/defs-io.lisp.~51~` | 41282 | `8f46dddbf78127dcf240b08db9acea8a913659281dc95afe5253c5c5f03326ec` |
 | CPTFONTCC | `color/graphics-toolkit/menu-items.lisp.~225~` | 143924 | `077dca8895731f6ea2e04a27df97d9efc69e7c014b17b19b5e7c02cdc7327265` |
 | JESS13, JESS14B, MEDFNTB | `window/sysmen.lisp.~250~` | 52798 | `2f54fdb15335fc7f9f9f5c47a03f1ad2a5803d86787267949825f23853363f4c` |
 | EUREX24I, HL12, HL12BI, SWISS12-CCAPS | `flavor/examine-window.lisp.~4012~` | 11939 | `dad4ec739d436bff81d46f0bb435092bb954647c8c3d7cd0a7220ad2a47b58eb` |
