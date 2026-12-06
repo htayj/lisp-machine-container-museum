@@ -3,7 +3,7 @@ type: Historical Article
 title: CLIM 2 demonstrations and tutorial programs on Genera
 description: A manual-, source-, media-, and runtime-bounded guide to every CLIM Demo, CLIM Tutorial frame, and CLIM test-suite program shipped with the inspected Genera 8.5 media.
 tags: [genera, clim, clim-2, demonstrations, tutorial, applications, preservation]
-timestamp: 2026-12-06T05:38:00-05:00
+timestamp: 2026-12-06T06:42:00-05:00
 ---
 
 # CLIM 2 demonstrations and tutorial programs on Genera
@@ -25,9 +25,8 @@ does not copy the licensed source or installed tutorial prose.
 The implementations could not be launched in the preserved base world. The
 December audit verified that the CLIM and Color CLIM increments boot with
 CLIM 72 and the native Genera port. Both Listener queries returned `NIL` for
-loaded CLIM Demo and CLIM Tutorial. The descriptions below remain manual and
-source findings. Their screenshot TODOs now depend on loading the examples
-into a private CLIM increment session. [Incremental-world runtime
+loaded CLIM Demo and CLIM Tutorial. The private media profile subsequently loaded CLIM Demo 72 and
+ran its 15 Puzzle. The puzzle section records the observed move. [Incremental-world runtime
 results](genera/preservation-media-cross-check.md#what-booted-in-the-museum)
 
 ## Scope, evidence, and interaction conventions
@@ -614,9 +613,20 @@ there is no puzzle file, undo, move counter, or saved game.
 The manual identifies direct manipulation, table formatting, and incremental
 redisplay, while the exact multi-cell rule, solvability repair, keyboard exit,
 and no-persistence boundary come from source. Dependencies are CLIM Demo,
-presentations, formatted tables, and incremental redisplay. **Screenshot/runtime
-TODO:** capture a scrambled board with one legal highlighted move after CLIM can
-be loaded; currently blocked.
+presentations, formatted tables, and incremental redisplay.
+
+**Runtime.** Start the CLIM increment with private media and set SYS as in the
+[application roadmap](genera/application-enablement-roadmap.md). Enter
+`Load System CLIM-Demo`, including the hyphen. After SCT finishes, evaluate
+`(clim-demo::do-puzzle)`. In `roadmap-clim-apps` generation 1 the first
+click selected the frame. Clicking tile 15 at (295, 213) moved it one place
+right into the gap. The bottom row changed from `13 14 15 _` to `13 14 _ 15`.
+Private captures `0010-step` and `0012-step` preserve the two boards. The latter
+has PNG SHA-256 `918ddeaa3b948b5a1c810f35b2dc506013c46464479413467540008626232ed4`. The images await individual publication
+review. The general `Demonstrate CLIM` chooser trapped in
+`CLIM:POSITION-SHEET-CAREFULLY` with NIL coordinates on this run. The direct
+entry above opened the frame from the debugger. The session required forced
+shutdown after the confirmed VLM cleanup stall.
 
 ## scigraph
 

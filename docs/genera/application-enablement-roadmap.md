@@ -3,7 +3,7 @@ type: Preservation Roadmap
 title: Roadmap for running Genera applications and site services
 description: Sequenced work and acceptance tests for private release media access, optional products, CLIM examples, site services, and XL1200 application recovery.
 tags: [genera, open-genera, preservation, applications, networking, xl1200]
-timestamp: 2026-12-06T06:39:00-05:00
+timestamp: 2026-12-06T06:42:00-05:00
 ---
 
 # Roadmap for running Genera applications and site services
@@ -51,7 +51,7 @@ The CLIM, Color, Color CLIM, and Who Calls increments passed private research bo
 
 | Target | Dependency and acceptance test |
 | --- | --- |
-| CLIM Demo 72 | Boot the CLIM increment with release access. Load the compiled Demo system, open its launcher, start 15 Puzzle, and make a legal move. Record the resulting board change. The separately supplied test body must be loaded before the launcher's Test Suite entry can exercise it. |
+| CLIM Demo 72 | Verified the compiled load and one legal 15 Puzzle move via its direct entry. The general chooser stopped on NIL sheet-position coordinates. The separately supplied test body must be loaded before the launcher's Test Suite entry can exercise it. |
 | CLIM Tutorial | Use the CLIM increment and a writable build area. The tutorial ships as source. Enable its declared `Compile-Tutorial` feature when compiling the examples. Load the compiled result, open a later Fifteen Puzzle tutorial frame, and exercise a legal move and clean exit. Track the two successive least-squares versions separately because both define the same frame name. |
 | Color Demo and Images | On Color or Color CLIM, establish a working color screen, load Color Demo, draw a known test pattern, and display a known sample through Images. Record the selected display and output. Residency of Color and Images on the ordinary display was already verified. |
 
