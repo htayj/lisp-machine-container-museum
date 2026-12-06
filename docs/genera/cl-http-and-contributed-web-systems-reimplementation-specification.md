@@ -3,7 +3,7 @@ type: Reimplementation Specification
 title: CL-HTTP and contributed Web systems reimplementation specification
 description: Open Genera contribution contracts for static HTTP service, client commands, configuration, cache variants, and the Web presentation, traversal, indexing, and editor libraries.
 tags: [genera, cl-http, http, reimplementation, w3p, w4]
-timestamp: 2026-12-06T08:43:22-05:00
+timestamp: 2026-12-06T11:06:00-05:00
 ---
 
 # CL-HTTP and contributed Web systems reimplementation specification
@@ -23,7 +23,7 @@ Compatibility here means the semantic behavior below for the identified source r
 | S · contribution source | Highest numbered readable module revisions identified below, under `sys.sct/contributed/cl-http/`. Recomputed inventory of 531 files and 35,112,284 bytes. Sort relative names bytewise, hash each file, and hash the UTF-8 rows of path, size and lowercase SHA-256 separated by tabs and terminated by LF. Result `7d6ec65adfaf4cd42773bbd7816856633ecd3ed94608f0e836ad8276781790f0`. |
 | P · patch history | Server 67.91, HTTP Base Client 48.11, HTTP Client Substrate 1.17, Proxy 3.0, W3P 7.1, W4 39.3, Lambda IR 21.0, Showable Procedures 36.3 and Btree 34.0 are separate series on the medium. A loaded-patch comparison must record each system version and the selected body. The nested 60.57 and 67.87a-pre source distributions are distinct inputs. |
 | C · compiled artifact | `server/web-configuration.vbin.~6~`, 20,946 bytes, SHA-256 `10c4eb8bb0fdf4d0091cfc4f8d49d28fe53da77c204dc480f023e420507b5a06`. Presence establishes a deliverable. The relationship of its executable method to readable revision 39 is unverified. |
-| R · stock world | Isolated Genera 8.5, `Genera-8-5.vlod`, 54,804,480 bytes, SHA-256 `a8ee5e86cc7e322f7385af3e0cd579d7650d4dcfc3ce328acbf8b25515dd0672`. The named observation below is a separate profile from S. |
+| R · stock world | Isolated Genera 8.5, `Genera-8-5.vlod`, 54,804,480 bytes, SHA-256 `a8ee5e86cc7e322f7385af3e0cd579d7650d4dcfc3ce328acbf8b25515dd0672`. Session `d49-cl-http-readonly-20260718` measured startup availability. Session `d49-private-http-20261206` generation 1 subsequently loaded the server through 67.91 from private release media. |
 | M · release notes and protocol references | Open Genera Beta II release notes establish shipment. RFC 1945 and RFC 2068 supply contemporary vocabulary for versions and entities. |
 | H · paper | Mallery's WWW94 paper explains the dynamic Lisp server design. Its date precedes these individually patched systems. |
 | I · inference | The in-process stream, registry spy, fixed clock and authored fixture graph below are comparison devices. They need no historical peer or configured site. |
@@ -117,7 +117,9 @@ For S use an in-process stream pair, disposable export table, recording service 
 
 **Completed R comparison.** The Listener in `d49-cl-http-readonly-20260718`, generation 1, performed non-loading package and system lookups. Ten principal packages and all nine systems were absent. The dossier records the two delivered actions, 1200 × 900 window, after-capture PNG SHA-256 `6f62b07d929313defd33bb76059528ec2e6b504a853710d4d8678b334a967167`, world/debugger/VLM/preload/responder/configuration hashes, toolchain, namespace isolation and shutdown. Confirmation was accepted and cleanup progressed before forced termination after the confirmed stall. World bytes were unchanged. Guest checkpoint and Save World remain unknown. [Execution record](../cl-http-and-contributed-web-systems.md#what-is-loaded-in-the-base-world) · [Capture hashes](../cl-http-and-contributed-web-systems.md#runtime-screenshot-status-and-exact-todo)
 
-- **TODO-RUNTIME-LOAD.** In a disposable world record the actual module and patch vector after loading only the dependencies for a selected benign fixture. Compare the memory-stream GET and HEAD traces with S. Until then the stock observation closes availability only.
+**Completed loaded-server comparison.** Two HTTP/1.1 GET requests returned status 200 and the same 34 authored bytes. The first access-log entry persisted. Logging the second request signalled an NFS write error. Disabling the service caused the next connection to be refused. The run ended in forced termination after confirmed cleanup stalled. [Inputs, receipts and final state](../cl-http-and-contributed-web-systems.md#serving-a-text-file-to-a-private-http-client)
+
+- **TODO-RUNTIME-LOAD.** In a disposable world record the actual module and patch vector after loading only the dependencies for a selected benign fixture. Compare the memory-stream GET and HEAD traces with S. The loaded-server comparison below establishes the network GET and disable cases.
 - **TODO-RUNTIME-CONFIG.** Compare a successful preference update against the ordered recording callbacks. Test rejection independently on one standalone W3P integer field with its typed acceptance method.
 - **TODO-RUNTIME-BINDINGS.** Run the full enumeration above in the loaded world. Identify shadowed keys, Help exposure and the two graph translators' effective chooser order. A real loaded-state screenshot requires a separate image-specific review.
 - **TODO-RUNTIME-LIBRARIES.** Compare cache hit/miss values, W4 queue traces, IR query results and Btree callbacks on the authored fixtures. Preserve differences between readable, compiled and patched implementations as separate profiles. Exact browser visuals, historical plug-ins, external CLIM integration and persistent-format interchange remain unverified.

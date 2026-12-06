@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: CL-HTTP and the Contributed Web Systems in Open Genera
 description: Source-, release-note-, and runtime-grounded study of the CL-HTTP server, clients, proxy, W3P, W4, Lambda IR, Showable Procedures, B-tree substrate, and bundled web examples.
 tags: [genera, cl-http, http, web, proxy, w3p, w4, lambda-ir, preservation]
-timestamp: 2026-07-18T11:59:28-04:00
+timestamp: 2026-12-06T11:02:24-05:00
 ---
 
 # CL-HTTP and the Contributed Web Systems in Open Genera
@@ -33,13 +33,11 @@ server:
   obsolete plug-in formats, VRML, and browser features current in the
   mid-1990s.
 
-The source establishes this architecture and the callable controls. A
-network-isolated Genera 8.5 probe establishes a different but equally important
-fact: none of these nine systems or their principal packages is loaded in the
-base world used by this repository. Therefore this page does not promote
-source-defined examples into claims about a currently configured Symbolics Web
-site, and it does not pretend that a source audit is a runtime interaction
-test.
+Stock Open Genera 8.5 starts with all nine contributed systems absent. Loaded
+from the purchased release, CL-HTTP 67.91 served a synthetic text file twice
+to a private HTTP client. Both response bodies matched the original byte for
+byte. The other Web applications and their browser interfaces have separate
+runtime evidence requirements.
 
 ## Evidence, rights boundary, and inventory grain
 
@@ -224,6 +222,69 @@ meaning of those fields. The harness did not invoke Save World or create a
 host-process checkpoint; `save_world_performed` and
 `guest_checkpoint_created` remain unknown. Unsaved Lisp state was discarded.
 
+## Serving a text file to a private HTTP client
+
+On December 6, 2026, session `d49-private-http-20261206`, generation 1,
+cold-booted stock 8.5 with private application media. A Python 3.11.14
+`http.client` peer bound to 10.0.0.1 requested `/d49.text` from the guest at
+10.0.0.2 on TCP port 80. The harness recorded no default or external route.
+The guest read the release over the harness's private NFSv2 service and used
+a separate writable `/work`. The experiment loaded the server and its SCT
+dependencies and registered one researcher-authored export.
+
+1. Place the 34 ASCII bytes `museum-d49-private-static-20261206` in
+   `/work/d49.text` without a trailing newline. Log in as `LISP-MACHINE`
+   and set `SYS` to the private release using the
+   [guest media setup](genera/application-enablement-roadmap.md#1-give-one-private-85-guest-access-to-the-release).
+2. Evaluate `(load "SYS:SITE;HTTP.TRANSLATIONS.NEWEST")`, then issue
+   `Load System CL-HTTP`. SCT loaded the compiled server through patch 67.91.
+3. Evaluate the export and enable forms below. The stock Listener rejected
+   the examples' `#u` reader notation. Clear Input and an absolute URL string
+   produced a `URL:HTTP-OBJECT`. Enabling returned `(80)`.
+4. Set the log directory and host name, then run server initializations as
+   below. Before these settings the Listener showed a 500 for the request and
+   an NFS mount denial for `/var`; the peer saw a connection reset. The guest
+   could already open the fixture. The successful run changed the settings
+   together, so the contribution of each change remains unmeasured.
+
+```lisp
+(http:export-url "http://10.0.0.2/d49.text" :text-file
+                 :pathname "DIS-EMB-HOST:/work/d49.text" :public t)
+(http:enable-http-service)
+(setq http::*standard-log-directory* "DIS-EMB-HOST:/work/"
+      http::*http-host-name* "10.0.0.2")
+(http::run-server-initializations t)
+```
+
+Both HTTP/1.1 GETs returned 200, `Server: CL-HTTP/67.91 (Symbolics Common Lisp)`,
+`Content-Length: 34` and `text/plain; charset=ISO-8859-1`. Each response body,
+the input file and the guest-created `d49.text-crlf` had SHA-256
+`6b67310243f2c8da69a46464d46e6b29a353db207840ae15e9dcd5e9d49f987b`.
+The Listener read back the first 200 entry from `/work/Common-Log-80.text`,
+identifying the client as 10.0.0.1. A write-protection condition on that file
+accompanied the second successful response. Durable logging of successive
+requests remains open. After `(http:disable-http-service)` the same endpoint
+refused the connection.
+
+**Capture and provenance.** The private capture `0014-guest-access-log` shows
+the log entry and write-protection notification in the main Listener, X window
+4194310 at (72,55), 1200 × 900. Its PNG SHA-256 is
+`da0473fec06ab0028174f6785d69f16e39237ce4c9a805b926d215990d9d2ed6` and
+pixel SHA-256 is `a489c0eb532d7c0a56a5c564da212f9a484f357fdb4facdf6ab0e1acd1ac57e1`.
+The sidecar binds 38 ordered input intent/outcome records to digest
+`6576db807dcc972d75fb71883cce5a875f830d8a53e175c7eff71f4fde9ae035`.
+The client receipts and the capture are retained with the generation record.
+Its stock world, debugger, VLM, preloads, time responder and
+configuration match the artifact hashes in the base-world table above.
+The private media run used the same Guix channel and Python version with
+harness Python SHA-256
+`bd6540604ef65d745c229ac6dbee36a336316c1f9a76dc42f96c99774a75e21c`.
+The Bubblewrap namespaces, X compatibility gates, time-service completion and
+shutdown stages are retained in the private run record. Shutdown prompted,
+accepted confirmation and began cleanup. The harness then forced termination
+after the confirmed stall (launcher status 137). Base and private world bytes
+were unchanged. Guest Save World and checkpoint status remain unknown.
+
 ## CL-HTTP server architecture
 
 ### Transport and request lifecycle
@@ -248,11 +309,11 @@ to at most 999 requests, and use an idle timeout of 60 seconds. Client retry
 defaults are two retries separated by three seconds. A client timeout expressed
 as `30*60` 60-Hz ticks is 30 seconds, not 30 minutes.
 
-The nominal maximum number of simultaneous server connections is 20. A literal
-initial rejection threshold of 25 appears in the variables, but normal
-`set-maximum-number-of-connections` initialization recomputes the threshold as
-the configured number plus 20 percent rounded down; the default therefore
-becomes 24. Server lifetime and idle-timeout defaults are five minutes, though
+The nominal maximum number of simultaneous server connections is 20. The
+loaded 67.91 guest reported a rejection threshold of 25 before explicit
+server initialization, matching the literal in the source. Calling the
+source-defined `set-maximum-number-of-connections` with 20 recomputes the
+threshold as 24. The private test sampled the threshold only before initialization. Server lifetime and idle-timeout defaults are five minutes, though
 the two variables use different historical time units.
 
 The broader transport setting, namespace assumptions, and relationship to
@@ -344,8 +405,8 @@ variable `*accept-write-methods*` defaults to the single keyword
 keyword. The Web preference instead defaults to a sequence containing
 `:local-host` and presents a member sequence. That representation does not
 match the enforcement dispatch. This looks like a source-level defect or
-unfinished transition, but the contribution was not loaded and the form was
-not exercised, so the runtime consequence is a **TODO**, not a repaired fact.
+unfinished transition. The runtime consequence remains a **TODO** because
+the private HTTP test exercised only the file export.
 
 ## Complete direct Genera command, menu, and gesture inventory
 
@@ -828,9 +889,10 @@ The principal differences that must remain visible are:
 | --- | --- | --- |
 | Product availability | release notes describe the contribution | shipped in the Open Genera materials |
 | Base-world presence | read-only runtime probe found all nine systems and ten principal packages absent | not preloaded in this repository's base world |
+| Loaded server | private client received two HTTP 200 responses with matching bodies | server identified itself as CL-HTTP/67.91 |
 | Version | 67.87a-pre source archive plus later independent patch directories | no single version number represents the whole family |
 | HTTP service ports | operator signature accepts ports; Genera implementation uses global service registration | optional port arguments do not create independent instances |
-| Connection rejection | literal threshold 25; setter recomputes 20 percent headroom | normal default threshold is 24 |
+| Connection rejection | literal threshold 25; setter recomputes 20 percent headroom | private 67.91 guest reported 25 before explicit server initialization; the setter yields 24 at the documented limit |
 | Write-method preference | preference supplies a sequence; enforcement expects one keyword | likely defect; runtime result unverified |
 | Web configuration | source warns about wide-area interception | Digest does not supply confidentiality |
 | Proxy allow list | empty allowed lists fall through to allow except denials | explicit subnets are required to avoid an open proxy |
@@ -861,15 +923,11 @@ Publishing one here would add decorative licensed-world pixels without
 supporting the application's visible behavior, so this page deliberately has
 no screenshot.
 
-**TODO — runtime UI and screenshot:** make a disposable copy of the licensed
-world; explicitly load only the required contribution systems; configure a
-loopback-only client/server path with no external route, file service, aggregate
-exports, real credentials, real mail, or proxy exposure; exercise one harmless
-static export and one non-mutating client request; then capture the relevant
-browser or configuration state. Review that specific image under the repository
-policy before curating it. If the Web page must be viewed in a period external
-browser rather than on the Genera display, document that additional software
-and keep the Genera server and browser-network evidence joined.
+The private file export and client retrieval are verified above. The guest
+access-log capture remains private pending image-specific review. **TODO:**
+capture the relevant browser or configuration screen in a private session and
+review that image before publication. The HTTP client used here recorded
+status, headers and body without rendering a page.
 
 Separate TODOs remain for the W3P write-method mismatch, LambdaVista plus-term
 parsing, the missing VRML parameter page, and visual confirmation of Java,
@@ -893,8 +951,8 @@ recorded the session, generation, base and private VLOD identities, debugger,
 VLM, compatibility preloads, RFC 868 responder, configuration, namespace and
 Bubblewrap mode, selected window, action intents and outcomes, captures,
 private-world change status, shutdown stages, and forced-stop result in the
-ignored run record. The inspection was intentionally non-loading and
-non-networking.
+ignored run record. The July baseline used non-loading lookups. The December run exercised
+the server through the private TAP endpoint.
 
 Public references were live-checked on 2026-07-18:
 
@@ -906,5 +964,5 @@ Public references were live-checked on 2026-07-18:
 
 The public references establish historical intent and release context. The
 licensed local source establishes the exact interfaces and defaults analyzed
-here. The runtime probe establishes only base-world absence. None silently
-stands in for another.
+here. The two runtime probes establish base-world absence and private static-file
+delivery after loading CL-HTTP 67.91.

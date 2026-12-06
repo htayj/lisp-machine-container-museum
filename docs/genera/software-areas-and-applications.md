@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: Software areas, applications, and programs in the inspected Genera 8.5 environment
 description: Evidence-bounded catalog of interactive programs, command areas, release systems, optional products, services, and demonstrations present in the inspected Open Genera media and world.
 tags: [genera, open-genera, applications, software-catalog, preservation]
-timestamp: 2026-12-06T10:51:17-05:00
+timestamp: 2026-12-06T11:06:00-05:00
 ---
 
 # Software areas, applications, and programs in the inspected Genera 8.5 environment
@@ -608,7 +608,7 @@ they are not promoted into the inspected-media catalog.
 | [Tape](../tape-systems-and-tape-utility-frame.md#symbolics-genera-85-tape-system) | Record streams, local/remote selection, RTAPE and Unix `rmt`, Carry, TAR, TAPEX, distribution media, FEP-Tape, and 15 Tape Administration commands. | Tape is in the VLM release roster and the live command table was audited; no local drive, remote server, or FEP-Tape frame was established, and no media operation was attempted. |
 | [RPC and embedding](../rpc-embedding-ux-and-macintosh-integration.md) | RPC, RPC Development, Embedding Support, UX Support/Development, MacIvory Support/Development, Keyboard Control, HyperCard-MacIvory, and Mac-Dex; DBFS Utilities is cross-linked to Statice. | Complete 192-symbol RPC and 161-symbol Mac Toolbox package inventories, direct UX/Mac/keyboard commands and defaults, host-family conditions, and source/manual discrepancies. The VLM release retains RPC, Embedding, and UX while excluding separate MacIvory systems; a fresh isolated probe found the console keyboard layout type `NIL`, so Keyboard Control rejected the activity exactly as its source predicate specifies. |
 | [X integration](../clx-remote-x-screens-and-x-server-facilities.md) | CLX clients, X remote screens, documentation, fonts, XDMCP, CLX-CLIM, and the separate historical server. | Guest client/server roles and VLM transport are explicitly distinct from the host Xvfb used by the preservation harness. |
-| [HTTP/web](../cl-http-and-contributed-web-systems.md) | Contributed CL-HTTP server, base client and substrate, proxy, W3P, W4, Lambda IR, Showable Procedures, Btree substrate, and bundled examples. | Complete system, command, gesture, W3P, W4, Lambda IR, and example inventories are linked. A network-isolated probe found all nine systems absent from the base world; meaningful execution requires deliberate loading and a loopback-only fixture. |
+| [HTTP/web](../cl-http-and-contributed-web-systems.md) | Contributed CL-HTTP server, base client and substrate, proxy, W3P, W4, Lambda IR, Showable Procedures, Btree substrate, and bundled examples. | Complete system, command, gesture, W3P, W4, Lambda IR, and example inventories are linked. A network-isolated probe found all nine systems absent from the base world; after loading from private media, CL-HTTP 67.91 served two matching GET responses on the isolated guest network. |
 | World and distribution operations | Distribute Systems, Restore Distribution, patches, world building, system maintenance, delivery-world guidance. | Core source/help and runtime menu. No Save World was performed by the harness. |
 | Site and server administration | Site configuration, users/hosts, processes, file/mailer/printer/domain logs, garbage collection, scheduler, and storage tools. | Core command/source areas; observed world says site configuration is incomplete and servers disabled. |
 
