@@ -3,7 +3,7 @@ type: Historical Article
 title: Texas Instruments Explorer machines, software and a working Explorer I boot
 description: An isolated Meroko boot of Explorer release 4.1+, a disk and application tape inventory, and separate evidence for the Explorer II and MicroExplorer.
 tags: [lisp-machine, ti-explorer, meroko, preservation, nlmenu]
-timestamp: 2026-12-06T15:01:22-05:00
+timestamp: 2026-12-06T15:10:25-05:00
 ---
 
 # Texas Instruments Explorer machines, software and a working Explorer I boot
@@ -118,6 +118,17 @@ In a fresh 4.1+ boot we created the GSP and FASD packages defined by the 3.0 sys
 (send museum-graph :cun "Explorer" "Collection")
 (send museum-graph :sun "Collection")
 ```
+
+**One node can belong to two spaces while its edge belongs to only one.** We created spaces L and G, inserted A in L, repeated that insertion, and inserted A in G. Both returned nodes were `EQ` to the first. We inserted B in L, created edge type P with `:CUG`, and linked A to B using `(send mg :cop "A" "P" "B" "L")`. The results below come from native Grasper, with `mg` passed as the universe. SONG asks for nodes reached along outgoing edges of that type. SING follows incoming edges.
+
+| Query and space | Guest result | Private run and result PNG SHA-256 |
+| --- | --- | --- |
+| `SONG A, P, L` | `("B")` | `grasper-stepped`, `c7d38c86636cd2388280a36b0469a6f0ce9da4a7feceee815e1e262649f61474` |
+| `SONG B, P, L` | `NIL` | `grasper-single-rev`, `3e6b319360789bc18379ebd9a959329dc577148f53de840b5db4a56a341195b8` |
+| `SING B, P, L` | `("A")` | `grasper-single-in`, `987b27ac1aacdede46baa7fb4ad4bc64454fa76b847b89e38a5dc5a628f5d478` |
+| `SONG A, P, G` | `NIL` | `grasper-single-space`, `3ef58555b526679ae60311d9fa7bd9d313777c44ce564ac5de6f7bb6bcf1947f` |
+
+The forward run displayed B and subsequently reached Meroko’s master-clock stop during a combined trial. Each of the three control runs loaded all 17 modules in a fresh emulator process, issued its own query and returned to the Listener. This separates edge direction and space membership from the later interruption. All displays were 1024 × 864. The host ended the processes after recording the results.
 
 The [offline restoration walkthrough](../containers/ti-explorer/README.md#restore-grasper-30-and-try-a-graph) gives the 17 file sizes, how to create the placeholders, the load order and the example forms.
 
