@@ -3,7 +3,7 @@ type: Guided Tour
 title: MIT CADR and LM-3 application atlas
 description: Beginner-facing, D01-D60-complete tour map for opening, safely trying, or understanding the runtime boundary of every CADR and LM-3 software area.
 tags: [mit-cadr, lm-3, tour, manual, applications, catalog]
-timestamp: 2026-12-06T13:54:04-05:00
+timestamp: 2026-12-06T14:18:28-05:00
 ---
 
 # MIT CADR and LM-3 application atlas
@@ -76,7 +76,7 @@ every Inspector release.*
 | --- | --- | --- | --- |
 | D17 file systems | Work with pathnames, local stores, QFILE, LMFILE, and file servers. | Learn pathname syntax in the Listener, then tour Dired with disposable files. [Dossier](../../file-systems-and-file-service.md) | Local and network backends differ; external service is not configured. |
 | D18 disk repair | Inspect labels, packs, checkout state, salvage, and repair. | Read the [disk dossier](../../mit-cadr/disk-labels-packs-and-file-system-repair.md); identify read-only versus mutating commands. | Do not hands-on-tour destructive commands against the preservation disk. |
-| D19 tape | Archive, restore, inspect, and administer later LMI tape formats/devices. | Study TFrame's seven modes in the [tape dossier](../../tape-systems-and-tape-utility-frame.md). | No System 46 subsystem; maintained System 303 hardware/remote-device runtime is blocked. |
+| D19 tape | Archive, restore, inspect, and administer later LMI tape formats/devices. | Compare all seven direct mode transitions and the Tape Info click failure in the [System 303-0 guest study](../../tape-systems-and-tape-utility-frame.md#compiling-tframe-on-system-303-0). | System-B opened the optional compiled frame. Physical and remote media operations remain untested. |
 | D20 site/login data | Define hosts, users, sites, and login behavior. | Compare the site tables and Site Editor model in the [dossier](../../mit-cadr/site-data-login-and-site-editor.md). | Site mutation is administrative and not exercised. |
 | D21 services dashboards | Observe operator processes and background facilities. | Use Peek Processes as the safe dashboard, then read the [services dossier](../../background-services-and-operations-dashboards.md). | Later mailer/printer/domain frames are primarily Genera; CADR service mutation is deferred. |
 | D22 runtime/compiler | Read, evaluate, compile, disassemble, schedule, and collect Lisp. | Compile a tiny researcher-defined function and disassemble it. [Dossier](../../lisp-runtime-compiler-and-development-environment.md) | Hands-on compiler path reviewed. |
