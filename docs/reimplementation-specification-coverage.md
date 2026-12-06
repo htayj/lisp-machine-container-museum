@@ -3,7 +3,7 @@ type: Coverage Index
 title: Reimplementation specification coverage
 description: The finite D01-D60 worklist for release-bounded, implementation-ready specifications of the CADR, LM-3, and Genera software areas documented by this museum.
 tags: [lisp-machine, mit-cadr, lm-3, genera, reimplementation, specification, coverage]
-timestamp: 2026-12-06T08:51:39-05:00
+timestamp: 2026-12-06T08:55:49-05:00
 ---
 
 # Reimplementation specification coverage
@@ -111,7 +111,7 @@ profiles without treating those implementation milestones as application dossier
 | D49 | CL-HTTP and contributed Web systems | Partial | [CL-HTTP and contributed Web systems](cl-http-and-contributed-web-systems-reimplementation-specification.md) |
 | D50 | CADR microcode, microassembler, and console debugger | Specified | [CADR microcode, microassembler, and console debugger](cadr-microcode-microassembler-and-console-debugger-reimplementation-specification.md) · Partial processor contract: [CADR System 303 macroinstruction and microarchitecture](mit-cadr/cadr-macroinstruction-and-microarchitecture-reimplementation-specification.md) |
 | D51 | CADR diagnostics, checkout, and hardware tools | Partial | [CADR diagnostics, checkout, and hardware tools](cadr-diagnostics-checkout-and-hardware-tools-reimplementation-specification.md) |
-| D52 | Ivory, FEP, and Open Genera/VLM implementation layers | Planned | Partial processor/VLM contract: [Ivory I-machine and Open Genera VLM](genera/ivory-i-machine-and-vlm-reimplementation-specification.md) |
+| D52 | Ivory, FEP, and Open Genera/VLM implementation layers | Partial | [Ivory, FEP, and Open Genera/VLM implementation layers](ivory-fep-and-open-genera-vlm-implementation-layers-reimplementation-specification.md) · Partial processor/VLM contract: [Ivory I-machine and Open Genera VLM](genera/ivory-i-machine-and-vlm-reimplementation-specification.md) |
 | D53 | MUNCH and Munching Squares | Specified | [MUNCH and Munching Squares](munch-and-munching-squares-reimplementation-specification.md) |
 | D54 | LEXIPHAGE | Planned | — |
 | D55 | Spacewar | Specified | [Spacewar](spacewar-reimplementation-specification.md) |

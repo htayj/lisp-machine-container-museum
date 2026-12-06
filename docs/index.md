@@ -391,6 +391,7 @@ machine-readable metadata layer while retaining ordinary Markdown as the source.
 - [D49 — CL-HTTP and contributed Web systems reimplementation specification](cl-http-and-contributed-web-systems-reimplementation-specification.md)
 - [D50 — CADR microcode, microassembler, and console debugger reimplementation specification](cadr-microcode-microassembler-and-console-debugger-reimplementation-specification.md)
 - [D51 — CADR diagnostics, checkout, and hardware tools reimplementation specification](cadr-diagnostics-checkout-and-hardware-tools-reimplementation-specification.md)
+- [D52 — Ivory, the FEP, and Open Genera VLM implementation layers](ivory-fep-and-open-genera-vlm-implementation-layers-reimplementation-specification.md)
 - [D53 — MUNCH and Munching Squares](munch-and-munching-squares-reimplementation-specification.md)
 - [D55 — Spacewar reimplementation specification](spacewar-reimplementation-specification.md)
 - [D56 — Doctor conversational program reimplementation specification](doctor-conversational-program-reimplementation-specification.md)

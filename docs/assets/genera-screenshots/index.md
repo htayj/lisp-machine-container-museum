@@ -1602,3 +1602,5 @@ The isolated VLM received a shutdown confirmation response. The harness observed
 - [D45 — Network transports and protocol architecture on System 46, System 303 and Genera 8.5](../../network-transports-and-protocol-architecture-reimplementation-specification.md) uses [Genera Listener reporting 47 service registrations and the enablement state of selected services](network-service-registry-disabled.png) as a runtime witness.
 
 - [D47 — RPC, embedding, UX, and Macintosh integration reimplementation specification](../../rpc-embedding-ux-and-macintosh-integration-reimplementation-specification.md) uses [The Open Genera Listener rejects Keyboard Control because the console keyboard is unrecognized](keyboard-control-console-check.png) as a runtime witness.
+
+- [D52 — Ivory, the FEP, and Open Genera VLM implementation layers](../../ivory-fep-and-open-genera-vlm-implementation-layers-reimplementation-specification.md) uses [Listener echoes Logout No, Shutdown No, Query No and Delay None, then directs the operator to the VLM Debugger Start command](vlm-halt-pause.png) as a runtime witness.
