@@ -1478,3 +1478,11 @@ The empty run history appears above the six command choices and first-run prompt
 - roadmap-color-clim, generation 3, `0011-survey-metering`, 2026-12-06T12:57:36+00:00. Action log through record 10, SHA-256 `0609ccde9a901e5dec219ebb70a1dbf07dfc2bd341acc2c42d256a08f8a3abb4`.
 - Raw PNG `63176618067102eb1ca58aeb7dc9a22e8497e5508723087d78047e695983e9f7`, RGB `e2a5cbd98ace5a3d09a6374ced5960dc0150b6739c37ae580f858aa40d759612`.
 - Crop `1200x293+0+0`, PNG `afeba5ba2a0a95e774e7f49dbaf66a2edb517e0a5ea3e20ee92afcfc91c8d8ee`, RGB `f964296db9f60eda1e5aecc5c658c3593f597b4b088559405301b6a3d20e3600`.
+
+## Reimplementation specification uses
+
+- [D11 — Object Inspector and Presentation Inspector reimplementation specification](../../object-inspector-and-presentation-inspector-reimplementation-specification.md) uses [Genera Inspector with the synthetic nested list and vector in history and in the bottom pane, and Return visible in the standalone frame menu.](inspector-list.png) as a runtime witness.
+
+- [D11 — Object Inspector and Presentation Inspector reimplementation specification](../../object-inspector-and-presentation-inspector-reimplementation-specification.md) uses [Presentation Inspector opened on 42 with its title and contexts above the command listener and three columns of menu commands below.](presentation-inspector-integer.png) as a runtime witness.
+
+- [D11 — Object Inspector and Presentation Inspector reimplementation specification](../../object-inspector-and-presentation-inspector-reimplementation-specification.md) uses [First page of the handler report on 42 showing priorities, button assignments, named menu membership and no-gesture entries.](presentation-inspector-handler-report.png) as a runtime witness.

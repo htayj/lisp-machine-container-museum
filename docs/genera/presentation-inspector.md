@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: Presentation Inspector in Symbolics Genera
 description: Source-, manual-, and runtime-grounded study of Genera 8.5's presentation-handler debugger, including invocation, frame architecture, commands, gestures, matching reports, implementation behavior, and lifecycle.
 tags: [genera, dynamic-windows, presentations, presentation-inspector, debugging, command-processor]
-timestamp: 2026-07-18T06:28:21-04:00
+timestamp: 2026-12-06T08:07:00-05:00
 ---
 
 # Presentation Inspector in Symbolics Genera
@@ -134,8 +134,7 @@ the bindings that would make a nested `accept` recursive, borrows a reusable
 The frame has no separate process. It is positioned near the selected presentation,
 shadows the original window for selection, and runs its top level synchronously by
 `window-call` in the invoking program's process. `Exit` throws back to the invocation
-site, deactivates the borrowed frame, clears its references, and restores the original
-program.
+site and restores the original program. Before deactivation the handler clears the original and current presentations, original window and context, then clears the display. The frame retains its original-program slot until a later initialization assigns it.
 
 That implementation explains a warning in the manual: switching back to the
 original program without exiting the inspector does not make that program accept

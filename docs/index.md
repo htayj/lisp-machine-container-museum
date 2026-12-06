@@ -351,6 +351,7 @@ machine-readable metadata layer while retaining ordinary Markdown as the source.
   traces the network-terminal architecture from CADR NVT windows to Genera's
   protocol/filter/simulator stack and inventories every local command and option.
 - [Network terminal applications reimplementation specification](network-terminal-applications-reimplementation-specification.md)
+- [D11 — Object Inspector and Presentation Inspector reimplementation specification](object-inspector-and-presentation-inspector-reimplementation-specification.md)
   defines separately selectable System 46, maintained System 303, Genera selected-
   source/manual, and Genera 8.5 runtime profiles, with complete effective input trees
   through its normative [CADR](mit-cadr/supdup-telnet-bindings-and-protocol-semantics.md)

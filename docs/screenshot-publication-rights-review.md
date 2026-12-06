@@ -3,7 +3,7 @@ type: Rights Review
 title: Publishing runtime screenshots for museum documentation
 description: Capture-specific U.S. copyright review and publication policy for CADR and Genera runtime screenshots used as historical evidence.
 tags: [screenshots, copyright, fair-use, preservation, cadr, genera]
-timestamp: 2026-12-06T07:58:21-05:00
+timestamp: 2026-12-06T08:07:26-05:00
 ---
 
 # Publishing runtime screenshots for museum documentation
@@ -903,3 +903,15 @@ These crops support historical analysis of how individual applications operate o
 | [Font Editor](assets/genera-screenshots/genera-font-editor-controls.png) | Font Editor displays its raster controls and character operations beside the empty grid. |
 | [Graphic Editor](assets/genera-screenshots/genera-graphic-editor-controls.png) | Graphic Editor opens with drawing, selection, transform and view controls beside the canvas. |
 | [Metering Interface](assets/genera-screenshots/genera-metering-empty-history.png) | The empty run history appears above the six command choices and first-run prompt. |
+
+## Reimplementation specification uses
+
+These specifications reuse individually reviewed runtime stills for comparison with implemented behavior. Each entry identifies the observable state under study. The functional interface, extent of the previously reviewed still, and attribution stay as recorded in its curated catalog. Readers need the running program to reproduce the interaction. These uses retain the original per-image license exclusion and no-endorsement notice.
+
+- [D11 — Object Inspector and Presentation Inspector reimplementation specification](object-inspector-and-presentation-inspector-reimplementation-specification.md) uses the [reviewed still](assets/mit-cadr-screenshots/inspector-list.png). Its observable evidence is described by the specification: System 303 Inspector with interaction and history beside each other, a six-item menu below, and the synthetic list in the bottom pane.
+
+- [D11 — Object Inspector and Presentation Inspector reimplementation specification](object-inspector-and-presentation-inspector-reimplementation-specification.md) uses the [reviewed still](assets/genera-screenshots/inspector-list.png). Its observable evidence is described by the specification: Genera Inspector with the synthetic nested list and vector in history and in the bottom pane, and Return visible in the standalone frame menu.
+
+- [D11 — Object Inspector and Presentation Inspector reimplementation specification](object-inspector-and-presentation-inspector-reimplementation-specification.md) uses the [reviewed still](assets/genera-screenshots/presentation-inspector-integer.png). Its observable evidence is described by the specification: Presentation Inspector opened on 42 with its title and contexts above the command listener and three columns of menu commands below.
+
+- [D11 — Object Inspector and Presentation Inspector reimplementation specification](object-inspector-and-presentation-inspector-reimplementation-specification.md) uses the [reviewed still](assets/genera-screenshots/presentation-inspector-handler-report.png). Its observable evidence is described by the specification: First page of the handler report on 42 showing priorities, button assignments, named menu membership and no-gesture entries.

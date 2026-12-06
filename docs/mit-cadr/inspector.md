@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: The MIT Lisp Machine Inspector
 description: Source- and runtime-grounded study of the Inspector's object browsers, history, live modification commands, keyboard and mouse interactions, and differences between System 46 and LM-3 System 303.
 tags: [mit-cadr, lm-3, inspector, debugging, window-system, source-code]
-timestamp: 2026-07-18T04:36:00-04:00
+timestamp: 2026-12-06T08:07:00-05:00
 ---
 
 # The MIT Lisp Machine Inspector
@@ -168,7 +168,7 @@ claim that typed Lisp can never be corrected.
 | `Break` | enter a Lisp break loop |
 | `Clear-Screen` | clear the display cache and fully redisplay |
 | `End` | return the current `*` object from the processless Inspector loop |
-| `Help` | display the Inspector's in-program help and wait for acknowledgment |
+| `Help` | display Help and read one event. Space is consumed. Another character is pushed back for the next command |
 | `Delete` | clear history, cache, and all three object panes |
 | `Control-\\` | prompt for a value and set the Inspector-local `\\` variable to it |
 | `Rubout` | ignored by the outer command loop |

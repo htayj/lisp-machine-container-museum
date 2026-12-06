@@ -660,3 +660,7 @@ the [D02 program-selection specification](../../program-selection-activities-and
 
 The Screen Editor capture supports [Screen Editor and Frame-Up](../../screen-editor-and-frame-up.md)
 and [the D03 Screen Editor and Frame-Up specification](../../screen-editor-and-frame-up-layout-design-reimplementation-specification.md).
+
+## Reimplementation specification uses
+
+- [D11 — Object Inspector and Presentation Inspector reimplementation specification](../../object-inspector-and-presentation-inspector-reimplementation-specification.md) uses [System 303 Inspector with interaction and history beside each other, a six-item menu below, and the synthetic list in the bottom pane.](inspector-list.png) as a runtime witness.
