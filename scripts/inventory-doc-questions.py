@@ -14,6 +14,10 @@ ROOT = Path(__file__).resolve().parents[1]
 REGISTER = "docs/open-research-questions.md"
 MARKER = re.compile(r"\bTODO(?:[-_][\w-]+)?s?\b|\bFIXME\b", re.I)
 QUESTION = re.compile(r"\bopen questions?\b|^\s*[-*+]\s+\[ \]", re.I | re.M)
+OPEN_STATE = re.compile(
+    r"\b(?:remains?|still) (?:unverified|unknown|untested|unresolved|unobserved|unclear|open|outstanding)\b",
+    re.I,
+)
 SECTION = re.compile(
     r"\b(?:open questions?|unknowns?|unresolved|outstanding|blockers?|gaps?|"
     r"follow[- ]up|next (?:evidence|research|probes?)|closure probes?|"
@@ -89,6 +93,8 @@ def records(revision):
                 basis = "explicit marker"
             elif QUESTION.search(passage) and kind != "heading":
                 basis = "question marker"
+            elif OPEN_STATE.search(passage) and kind != "heading":
+                basis = "stated uncertainty"
             elif in_section and kind != "heading":
                 basis = "section context"
             elif in_section and kind == "heading" and SECTION.search(passage):
