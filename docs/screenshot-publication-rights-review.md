@@ -3,7 +3,7 @@ type: Rights Review
 title: Publishing runtime screenshots for museum documentation
 description: Capture-specific U.S. copyright review and publication policy for CADR and Genera runtime screenshots used as historical evidence.
 tags: [screenshots, copyright, fair-use, preservation, cadr, genera]
-timestamp: 2026-12-06T08:11:15-05:00
+timestamp: 2026-12-06T08:15:43-05:00
 ---
 
 # Publishing runtime screenshots for museum documentation
@@ -941,3 +941,7 @@ These specifications reuse individually reviewed runtime stills for comparison w
 - [D14 — Peek and live system observation](peek-and-live-system-observation-reimplementation-specification.md) uses the [reviewed still](assets/mit-cadr-screenshots/peek-processes.png). Its observable evidence is described by the specification: System 303 Active Processes with quantum and idle columns above its Clock Function List.
 
 - [D14 — Peek and live system observation](peek-and-live-system-observation-reimplementation-specification.md) uses the [reviewed still](assets/genera-screenshots/peek-processes.png). Its observable evidence is described by the specification: Genera Processes with priority, idle time and utilization above separate Timers, Old Timers and Clock function list headings.
+
+- [D17 — File systems, Dired-facing operations, and file service](file-systems-dired-facing-operations-and-file-service-reimplementation-specification.md) uses the [reviewed still](assets/genera-screenshots/genera-dired-directory.png). Its observable evidence is described by the specification: Genera Dired header followed by catalog.txt and observations.txt rows with file metadata.
+
+- [D17 — File systems, Dired-facing operations, and file service](file-systems-dired-facing-operations-and-file-service-reimplementation-specification.md) uses the [reviewed still](assets/genera-screenshots/file-server-idle-status.png). Its observable evidence is described by the specification: File Server command menu beside idle shutdown status and empty error area.

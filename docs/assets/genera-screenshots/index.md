@@ -1502,3 +1502,7 @@ The empty run history appears above the six command choices and first-run prompt
 - [D16 — Flavors, CLOS, and the Flavor Examiner reimplementation specification](../../flavors-clos-and-flavor-examiner-reimplementation-specification.md) uses [The Dynamic Lisp Listener shows the three-class superclass result for CLOS:STANDARD-OBJECT.](clos-standard-object-superclasses.png) as a runtime witness.
 
 - [D14 — Peek and live system observation](../../peek-and-live-system-observation-reimplementation-specification.md) uses [Genera Processes with priority, idle time and utilization above separate Timers, Old Timers and Clock function list headings](peek-processes.png) as a runtime witness.
+
+- [D17 — File systems, Dired-facing operations, and file service](../../file-systems-dired-facing-operations-and-file-service-reimplementation-specification.md) uses [Genera Dired header followed by catalog.txt and observations.txt rows with file metadata](genera-dired-directory.png) as a runtime witness.
+
+- [D17 — File systems, Dired-facing operations, and file service](../../file-systems-dired-facing-operations-and-file-service-reimplementation-specification.md) uses [File Server command menu beside idle shutdown status and empty error area](file-server-idle-status.png) as a runtime witness.
