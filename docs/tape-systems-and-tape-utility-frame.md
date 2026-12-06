@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: Tape systems and the Tape Utility Frame
 description: A release-bounded, source- and runtime-grounded dossier on MIT System 46 tape evidence, the restored LMI Tape and TFrame systems in LM-3 System 303, and Symbolics Genera 8.5 tape facilities.
 tags: [mit-cadr, lm-3, lmi, genera, tape, tframe, rtape, tar, carry-tape, preservation]
-timestamp: 2026-12-06T13:50:21-05:00
+timestamp: 2026-12-06T14:13:48-05:00
 ---
 
 # Tape systems and the Tape Utility Frame
@@ -350,10 +350,7 @@ The interface is menu-first and depends on mouse-button distinctions:
 - `QUIT` selects the previously selected window. It does not kill the frame and does
   not by itself unlock a tape device.
 
-Killing the frame runs an unlock operation on the selected device. The startup code
-can leave the selected device as `NIL` when no registered device is detected, yet
-the kill path calls unlock without first testing that value. This is a source-visible
-no-device hazard, especially relevant to `usim`.
+The empty-device branch of `tframe-frame-process` has a one-form `cond` clause, `((null *available-devices*))`. It binds the frame's selected device to the successful test value, T. The before-kill method sends `:unlock-device` unconditionally to the selection visible in its caller's dynamic environment. This makes the recipient and condition on kill a separate lifecycle test.
 
 Two options are global in every mode: **Global numeric argument**, default `1`, and
 **Global pathname argument**, default `NIL`. Their effect is command-specific.
@@ -412,10 +409,10 @@ option does not manufacture multi-reel behavior in a format that lacks it.
 
 | Option | Values and default |
 | --- | --- |
+| Verify Files | Boolean; `T` |
 | Backup Host | local host; the UI does not offer a supported remote backup-host path |
 | Backup Mode | Incremental or Full; Incremental |
 | Record Files as Backed Up | Boolean; `T` |
-| Verify Files | Boolean; `T` |
 
 | Command | Left | Middle or other behavior |
 | --- | --- | --- |
@@ -432,12 +429,12 @@ implemented.
 
 | Option | Values and default |
 | --- | --- |
+| Verify Files | Boolean; `T` |
 | File Match | filespec; `*;*.*#*` |
 | Transform | `NIL`, pathname, or function; `NIL` |
 | Query | Boolean; `NIL` |
 | Overwrite | Never, Always, or Query; Never |
 | Create Directory | Always, Query, Never, or Error; Always |
-| Verify Files | Boolean; `T` |
 
 | Command | Left | Middle or other behavior |
 | --- | --- | --- |
@@ -481,7 +478,7 @@ record of runtime hardware support.
   actually appends `[R: Document self]`. Right still enters the documentation path,
   but the implementation's displayed phrase differs from its own macro commentary.
 - `*comment-output*` looks up a `drawing-pane`, which is not among the frame's
-  declared panes. The variable is not the documented interaction pane.
+  declared panes. TV's `:get-pane` takes the cdr of the matching association and returns NIL on a miss. The compiled frame reached the interaction reader with this definition in place. [TV pane lookup](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=window/frame.lisp&ln=356-358)
 - The saved compiler-warning file records likely undefined tape calls and free
   variables, including `*HOST-TO-USE*`. Some warnings can be load/compile-order
   artifacts, so this is evidence of unresolved build hygiene, not proof that every
@@ -496,12 +493,44 @@ record of runtime hardware support.
 - `QUIT` leaves a live frame, whereas killing it attempts to unlock the selected
   device. These are materially different lifecycle actions.
 
-No maintained System 303 runtime screenshot is published here. The tested public
-CADR band used elsewhere in this repository is a System 303 environment, but
-`TFrame` needs the later LMI tape code loaded and a viable device selection. A
-reproducible runtime test remains blocked on producing a disposable, hash-identified
-band with the pinned LMI system loaded plus a controlled `RTAPE` server. The frame's
-no-device kill path should be patched or isolated before such a run.
+### Compiling TFrame on System 303-0
+
+Session `tframe-compiled`, generation 1, cold-booted a fresh private distribution disk. The Listener loaded an operator-written build file from the scratch directory `tfbuild` in the isolated FILE export. It loaded the pinned `tree/tape/sysdef.lisp` and answered Yes to replacing the band’s existing Tape system declaration. To reproduce the compile, use raw lowercase directory, name and type components on `LOCAL-BRIDGE`. Bind `si:inhibit-fdefine-warnings` and `compiler::qc-file-rel-format-override` to T and `compiler::qc-file-rel-format` to NIL. For each basename below, call `compiler:qc-file` with input `tree/tape/<name>.lisp` and output `tfbuild/<name>.qfasl`, then load that binary before compiling the next file. The `test` module defines device diagnostics. The build never invokes them. [FILE bridge login and pathname construction](mit-cadr/cadr-computer-use-harness.md#loading-public-source-through-the-isolated-file-bridge)
+
+| Stage | Basenames in compile and load order |
+| --- | --- |
+| CADR support and device | `lmi-disk`, `string-matchp`, `lmi-dma`, `tape`, `error`, `test`, `rtape-device` |
+| Formats and user operations | `dumpit`, `lmfl-format`, `raw-format`, `tanalyz-format`, `tar-format`, `backup`, `user`, `initializations` |
+| Frame | `lmi-frame-constraint-patch`, `tframe-macros`, `tframe-defs`, `tframe-process`, `tframe-window`, `tframe-coms` |
+
+The 21 QFASLs totaled 430,254 bytes. The SHA-256 of their basename-sorted `sha256sum` manifest is `1925b54b659179e01fe0e96fab43eaa09b37acbb2762d472f0cb0d22ee15f146`. A second cold Listener, `tframe-reload` generation 1, ensured the DUMPIT and TFRAME packages existed as in the system declaration and loaded those binaries in the same order. It returned the scratch loader pathname. Both routes used the existing distribution band without saving a new one.
+
+**Runtime observation.** System-B on the first run opened `LMI Tape Utility Frame (V. 0)` with Control highlighted. The portrait layout showed LMFL-FORMAT, RTAPE-DEVICE, the seven Control commands above, global numeric argument 1 and pathname NIL. The interaction pane announced a base-10 reader in package TAPE. RTAPE's detection function is always true on this build. Constructing its device object precedes connecting to a tape host. No RTAPE server or medium participated.
+
+A left click at (94, 76) on Tape Info was followed by trap 1203, with no pending catch for tag 253. Control remained highlighted. The debugger named the interaction pane and BLINK. Abort, a dummy arithmetic form and System-L produced no verified return to the frame reader before shutdown. The capture fixes the visible outcome and event order. It does not identify a faulting Lisp form. A preliminary attempt to inspect warnings had already put the original Listener in its debugger after a pagination prompt consumed input.
+
+A cold binary reload in `tframe-empty` generation 1 enumerated the compiled command and option registrations before clearing `tape:*available-devices*` for the empty-registry trial. In the seven mode tables above, command order matched the live registry. The respective command counts were 7, 5, 5, 3, 5, 3 and 1. Options in Backup and Retrieve began with Verify Files. The two global options followed each mode's local options. The private registry transcript hashes to `4a8813e0d62527f089e4053a777b7470578da2f9514286dde876b1936aebd318`.
+
+With the registry empty, System-B displayed SYMBOL under Selected Device. The interaction reader evaluated `(list tape:*selected-device* tframe::*comment-output* (+ 20 22))` and returned `(T NIL 42)`. This identifies both the selected value and the result of looking up the missing drawing pane. From that reader a scratch helper sent `:set-mode` to the live mode pane for each registered mode. After each transition it read the command pane's `:item-list` and the variable pane's `:items` array, then restored Control. The resulting rows matched the registry in every mode (transcript SHA-256 `6c112bc90bf451599d3a49bf4e74a1b2268113201ab9bfe0c94d76ba1ab4a356`). Moving the pointer to (94, 76) and left-clicking Tape Info again produced trap 1203. This time the debugger also reported an argument-type error while printing its backtrace. Direct mode selection and ordinary typed evaluation worked. Physical menu dispatch failed in both trials.
+
+**Compiler evidence.** The first build warned about a lexically closed-over TV:SCREEN-ARRAY reference in TFrame's combined :DEEXPOSE method. A second compilation of `tframe-window` reproduced it. In the empty-registry fixture the compiler reprocessed `tframe-process` and `tframe-coms` with their dependencies loaded. The warning-database lookup on each raw bridge source's generic pathname returned NIL. Those two files carry the warnings in the saved 1986 TFrame report. The maintained command source also lacks the old `*HOST-TO-USE*` reference. This comparison covers those files and that build order. It does not establish the behavior of their tape operations.
+
+**Run provenance.** The three generation-1 sessions used 768 × 963 captures, System 303-0 and the same fresh base/private start disk SHA-256 `4e2ddb91e0f71b70fcc80aff1a8484594251f4765d7f94a5b429b64cca136a00`. The source archive pins, copy-time and start tree hashes, machine-file hashes and Nix tool versions match the D23 fixture. The archive revision fields were null at copy and start. In each run record, `usim_sha256_at_start` and `usim_sha256_at_exec` were `c1fbc3d7fe0122a9cd76988897f01703030354701db67be360aebd23ad9b946f`. The execution hash comes from the run record. [D23 fixture identities and toolchain](compiled-objects-qfasl-relocation-and-unfasl.md#a-complete-ship-inspection-through-the-local-file-bridge)
+
+The compile session supplied `12/6/80 12:00` and Y at the date prompt (interpreted as 12 June). The reloads supplied `6 Dec 1980 12:00` and Y. Each used the bridge's dummy FILE login followed by `lispm@local-bridge t`. The compile run confirmed redefinition of Tape and sent Control-G during the wait for sysdef. Compilation proceeded. The stopped private disk hashed to `8cf17b53bb4cae6dfd6d164a71f088306d3958347ac26e1cea352db19b099181` for the compile session and `bb16e46ad81decfe1efe691d36b6aa4ce3fd4ffb82474365de3520989d397cb5` for both reload sessions. In all three cold runs the base retained its digest, USIM and Xvfb exited zero, and both `forced_stop` and `state_may_be_incomplete` were false. The intermediate reload job ended during an optional recompile. Its generation-2 resume attempt exited unexpectedly at microcode ILLOP before reaching a Listener. The empty-registry trial started on a new private disk.
+
+| Session and private capture | PNG SHA-256 | RGB SHA-256 |
+| --- | --- | --- |
+| `tframe-compiled` / `0085-initial-frame` | `58ea0531a782342a01eb8403a853cfba1ef45aab2f0ab56a578142f95c873ec7` | `7680b572c3ab515012d23ca17789c60bd4c0652f4ec85eb3dbdd46b67e683b71` |
+| `tframe-compiled` / `0086-mode-tape-info` | `b90371d1f4b40cdbb95bcf907f7c5ebdbeb2b66f017ed5cb3f48a38467422d4c` | `39a9851b8691120b5d5fb55657f730a7403a81145df560962a83e34dbcd8c5a9` |
+| `tframe-reload` / `0013-replay` | `dedae559dbc1612f4e2decf98c2b3340bd8484d0eb5734ff17c8c604e636a9d1` | `63185be2a9067fd0d8681aeaee7f23e8ef5dd371b700a74e06f43d8af45d9f4d` |
+| `tframe-empty` / `0016-first-input` | `9ecc91379ff3693439992615e6456723da7152600753bb8ed299b670f10d145d` | `4910e65f2b2993e678a6bb47e8e9e867cc3b5efcc9bc7de2c79833ea4b4725a0` |
+| `tframe-empty` / `0019-mode-restored` | `19235e80f1d60c65e62021c99ff7b6ab95de4b460f10a1c555a41f6cde048437` | `a07f9f64a3e8e2179485995e4c19f7806162e96d8c82adfbe8c1bbd2495cee69` |
+| `tframe-empty` / `0021-tape-info-click` | `a8baad818ccff55452da21788a63e1edce2407329c06f1fb0f361569493bc4b4` | `94a20798f0a9ad9cee20c7dc43adef5d3414d14ebb3f9ab47faeda766a85230f` |
+
+![LMI Tape Utility Frame V. 0 with Control selected, seven commands, LMFL-FORMAT and RTAPE-DEVICE.](assets/mit-cadr-screenshots/system-303-tframe-control.png)
+
+*Runtime observation on System 303-0.* System-B opened Control before a remote server connection or tape operation. The global numeric argument was 1 and the pathname was NIL. [Capture and rights record](assets/mit-cadr-screenshots/index.md#system-303-tape-utility-frame)
 
 ## Symbolics Genera 8.5 Tape system
 
@@ -966,7 +995,7 @@ the default Open Genera image is configured with one.
 | Was TFrame an MIT System 46 application? | Later LM-3 documentation describes a CADR port | System 46 has none of the subsystem's exact files or system declarations; maintained System 303 identifies LMI Lambda ancestry | Do not retroject the LMI application into System 46 |
 | Does every TFrame command enforce advertised execution constraints? | Macro documentation names `:EXECUTION-CONSTRAINTS` and `:TAPE-ALLOCATED` | no command field or enforcement expansion exists | Treat this as unimplemented design documentation |
 | Does TFrame's Verify Files option govern Dump and Retrieve? | option documentation says written or retrieved files will be verified | only Backup Filesystem reads the option; Dump and Retrieve command bodies do not | Use the explicit Verify Tape command; do not claim automatic verification in those modes |
-| Is TFrame finished in the maintained restoration? | `newtape.info` describes a complete-looking UI | read-me still says “Fix TFrame”; saved warnings and no-device lifecycle hazard remain | Source inventory is complete, runtime readiness is not established |
+| Is TFrame finished in the maintained restoration? | `newtape.info` describes a complete-looking UI | read-me still says “Fix TFrame”; saved warnings and no-device lifecycle hazard remain | Compiled startup, typed input and direct mode changes worked. A Tape Info click raised trap 1203 in two cold trials |
 | Can Carry span volumes? | Site Operations says No | source TODO says multiple-tape handling; an end-of-tape loop exists but has suspicious unchanged tape count | Supported answer remains No; continuation requires a focused synthetic-media test |
 | Can a distribution be verified? | Site Operations summary table says No | source and live command table contain `Verify Distribution`; implementation compares decoded file content and length | Yes for Genera 7-style distributions, but not properties or pre-Genera-7 media; runtime remains unexercised |
 | Are long distribution cartridges the default? | Site Operations describes Full Length Tapes with an actual default of No and a mentioned default of Yes | the inspected 8.5 command definition sets its default to Yes | Treat this default as release/source-version sensitive and specify it explicitly |
@@ -1053,9 +1082,7 @@ screenshot can in principle be published on a documented fair-use basis.
 Generation 31 displayed the Distribute Systems and Restore Distribution frames. [Observed operator frames and controls](tape-systems-and-tape-utility-frame-reimplementation-specification.md#genera-operator-bindings-and-observed-states)
 
 The [XL1200 capture](#fep-tape-on-the-xl1200) documents the empty FEP-Tape frame’s command menu.
-For public LM-3 `TFrame`, first prepare a disposable System 303 band with the pinned
-source and a controlled no-data `RTAPE` endpoint. Until then, the absent screenshot
-is an explicit runtime blocker, not a gap filled from the manual illustration.
+The LM-3 Control-frame capture shows the idle commands and selected objects. [Compiled TFrame run](#compiling-tframe-on-system-303-0)
 
 ## Preservation and emulation implications
 
@@ -1084,13 +1111,7 @@ is an explicit runtime blocker, not a gap filled from the manual illustration.
 
 ## Open questions and bounded follow-up work
 
-- **TODO — LM-3 runtime:** build a disposable System 303 band containing the pinned
-  `TAPE` and `TFRAME` sources; provide a synthetic, no-private-data Chaos `RTAPE`
-  service; verify startup, no-device behavior, every mode transition, option gesture,
-  lifecycle unlock, and format rejection paths through the CADR harness.
-- **TODO — TFrame build health:** determine which saved compiler warnings reproduce
-  under the pinned maintained build and which are only compile-order residue. Test the
-  missing `drawing-pane`, no-device kill, and advertised execution constraint paths.
+- **TODO — TFrame pointer dispatch.** Trace the first Tape Info blip from TV's shared input buffer through the preemptable reader. Locate trap 1203 before assigning the failure to a particular handler. Once pointer selection works, exercise option gestures, device reset, canceled prompts, QUIT and kill with a trace-only device. Actual RTAPE record and format rejection tests need a synthetic endpoint.
 - **TODO — format vectors:** construct freely redistributable synthetic LMFL, RAW,
   TANALYZ, Version 7 TAR, Carry, and TAPEX fixtures. Analyze `TAPETEST` only against
   an explicitly disposable virtual scratch medium. Record file marks and record
@@ -1106,8 +1127,6 @@ is an explicit runtime blocker, not a gap filled from the manual illustration.
 - **TODO — Genera local-device stubs:** document how the VLM reports no local tape
   drive at the namespace and stream layers and whether a controlled RTAPE server is
   sufficient for all non-FEP tools.
-- **TODO — LM-3 TFrame screenshot:** publish only a minimal initial application frame after the
-  runtime blockers above are resolved and the specific image passes rights review.
 
 ## Sources
 
