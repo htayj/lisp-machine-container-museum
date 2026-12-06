@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: Software areas, applications, and programs in the inspected Genera 8.5 environment
 description: Evidence-bounded catalog of interactive programs, command areas, release systems, optional products, services, and demonstrations present in the inspected Open Genera media and world.
 tags: [genera, open-genera, applications, software-catalog, preservation]
-timestamp: 2026-12-06T16:02:38-05:00
+timestamp: 2026-12-06T16:16:49-05:00
 ---
 
 # Software areas, applications, and programs in the inspected Genera 8.5 environment
@@ -753,8 +753,8 @@ separate implementation, control, option, lineage, and runtime-boundary study.
 | `QIX` | Animated line drawing. |
 | `ROTATE` | Bitmap rotation demonstration. |
 | `SPLINES` | Draws open or closed curves through mouse-selected points. |
-| `TV-BUG` | A walking creature moves upward until it reaches the top or input arrives. [Source controls](genera-hacks-demonstration-suite.md#tv-bug). Runtime motion and erasure remain to verify. |
-| `WORM` | Cooperative drawing routines trace a fractal path. [Source controls](genera-hacks-demonstration-suite.md#worm) include base-nine counts and continuous drawing. Runtime command effects remain to verify. |
+| `TV-BUG` | The stock X console drew an outline and trapped in CLX at depth 24. At depth 8 the demo advanced and returned after character input or on its own, leaving a multicolored strip. Clean sprite motion and XOR erasure remain open. [Depth-specific runs](genera-hacks-demonstration-suite.md#tv-bug-on-the-stock-x-console) |
+| `WORM` | At depth 24 the descriptor drew a fractal path and responded to base-nine relative, absolute and recursion-boundary counts. `p` started free run, `x` paused it, and physical End at the prompt closed the window. The keypad End alias left it open. [Observed controls](genera-hacks-demonstration-suite.md#worm-on-the-stock-x-console) |
 | `ZOWIE` | Short sound effect demonstration. |
 
 The adjacent `demo/` implementation directory also contains historical source

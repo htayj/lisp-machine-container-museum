@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: Login, site data, host tables, and the later Site Data Editor
 description: A release-bounded study of MIT Lisp Machine login and site configuration from hand-maintained System 46 tables through the maintained LM-3 SITE system and later LMI Site Data Editor.
 tags: [mit-cadr, lm-3, login, site-data, host-table, site-editor, preservation]
-timestamp: 2026-12-06T16:14:09-05:00
+timestamp: 2026-12-06T16:16:49-05:00
 ---
 
 # Login, site data, host tables, and the later Site Data Editor
@@ -192,7 +192,7 @@ The Bitsavers Lambda system tape contains the editor source and its compiled cou
 
 The Release 5.0 prototype contains byte-identical copies of all three source members. On both tapes the native payload SHA-256 values in the order MAIN, RDDEFS, COLD are `e80ec39a90f38d302cd477c42c4198b34876caa312d030fe2d28187cfb1e5e47`, `2a687150193b88e684cb3b159f41b091b920c238a66c6e4369b65241e9a962c5`, and `34580a6b952743528a8cba70db0fbf2cb30cde519bd075a96f5f6560752bff2a`. To reproduce, decode the paired little-endian record lengths, collect records between tape marks, read the first record as an LMFL header and hash the following payload through its declared byte length. The Bitsavers tape SHA-256 is `d06b4887fc3781ca483dd6d9d0897f6d22d8f41288dd18c523c8a6c96648ca60`. [Prototype release archive](https://s3.us-east-2.amazonaws.com/ds.storage.0000/Lambda-Release5.tar.gz)
 
-Bogodyne System 500's Release 1 distribution carries MAIN 42, RDDEFS 67 and COLD 191. The Epsilon registration persists. COLD's explicit LMI table spells out Epsilon in the Greek column for E. The Dvorak table moves the E row one position, but the mode-setting function documents that System and Terminal keep the QWERTY mappings. The TI-style tables also put code 6 in the Greek column of the E row. The distributed LambdaDelta SDL2 map assigns host E to scan 162 octal and right Control to Left Greek. The actual System-key sequence and frame selection on physical keyboards await observation. [Bogodyne distribution and terms](https://www.bogodyne.com/download/download-zetalisp/) · [LambdaDelta SDL2 map](https://github.com/dseagrav/ld/blob/9f2c4bcd4e010f0226ff601496acff2f5521233a/src/kernel.c#L541)
+Bogodyne System 500's Release 1 distribution carries MAIN 42, RDDEFS 67 and COLD 191. The Epsilon registration persists. COLD's explicit LMI table spells out Epsilon in the Greek column for E. The Dvorak table moves the E row one position, but the mode-setting function documents that System and Terminal keep the QWERTY mappings. The TI-style tables also put code 6 in the Greek column of the E row. The distributed LambdaDelta SDL2 map assigns host E to scan 162 octal and right Control to Left Greek. The System-key selector was exercised through LambdaDelta’s host keyboard mapping. Direct verification on a physical Lambda keyboard remains open. [Selector trace](#runtime-probes) [Bogodyne distribution and terms](https://www.bogodyne.com/download/download-zetalisp/) · [LambdaDelta SDL2 map](https://github.com/dseagrav/ld/blob/9f2c4bcd4e010f0226ff601496acff2f5521233a/src/kernel.c#L541)
 
 The frame has an object editor, a `Site Editor Interaction Pane`, and a command
 menu. It chooses `expert` automatically on an 800-pixel-wide main screen and
@@ -315,10 +315,10 @@ not an assumption that the program was text-only:
 - Running later editor code in the System 303 world would manufacture a mixed
   configuration and would not verify historical LMI System 110/123 behavior.
 
-TODO: run a matching historical LMI System 110 or Gigamos System 123 load band
-in isolation and verify the selector, layouts, chooser, gestures, and prompts
-for that release. The Bogodyne run below supplies runtime observations for
-System 500.0. [LambdaDelta runtime observation](#lambdadelta-runtime-observation-on-bogodyne-system-5000)
+System 500.0 has runtime captures of selection, layouts, chooser, edit and file
+operations. These captures remain private pending image-specific review. The
+System 110 and 123 selector, layouts, chooser, gestures and prompts still need
+verification on their own load bands. [LambdaDelta runtime observation](#lambdadelta-runtime-observation-on-bogodyne-system-5000)
 
 ## Safety notes for preservation work
 
@@ -342,10 +342,11 @@ System 500.0. [LambdaDelta runtime observation](#lambdadelta-runtime-observation
   source. The 1985 Release 2.0 manual documents a command-prompt workflow.
   [The earlier Release 2.0 SITED prompt](../site-data-and-namespace-administration-reimplementation-specification.md#the-earlier-release-20-sited-prompt)
 - TODO: determine whether any shipped configuration exposed the defined
-  `longmenu` layout.
-- TODO: check the historical releases for the `n-tuple` predicate results and
-  trace whether the editor uses the flavor in a visible field. The later
-  Bogodyne profile has a direct dispatch result. [Tuple method dispatch](#tuple-method-dispatch)
+  `longmenu` layout. Bogodyne 500.0 offered Normal and Expert at 1024 pixels.
+  The source-defined automatic choice at 800 pixels remains untested. [Layout probe](#runtime-probes)
+- TODO: trace whether a visible editor field uses the `n-tuple` predicates and
+  how their returns affect validation. Direct dispatch is verified for Bogodyne
+  500.0. Earlier editor releases still need their own comparison. [Tuple method dispatch](#tuple-method-dispatch)
 
 ## Sources
 

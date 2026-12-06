@@ -304,8 +304,8 @@ as its Virtual Lisp Machine implementation hosted on Unix.
     verified unloaded base-world boundary.
 - [The Genera HACKS demonstration suite](genera-hacks-demonstration-suite.md)
   - All 18 registered HACKS descriptors, their individual purposes,
-    implementations, controls, lineage, HACKS 440 provenance, and the exact
-    unloaded-world and descriptor-path runtime boundary.
+    implementations, controls, lineage, HACKS 440 provenance, verified WORM
+    descriptor controls, and TV-BUG’s two stock X depth results.
 - [Product and programming examples in Genera](../product-and-programming-examples.md)
   - Every bounded Core, Joshua/Jericho, Statice, Color, and CL-HTTP example file;
     all fourteen concrete example program frameworks; their complete direct
@@ -354,7 +354,7 @@ For launch and host-integration instructions, see the root
 - [D17 — File systems, Dired-facing operations, and file service](../file-systems-dired-facing-operations-and-file-service-reimplementation-specification.md) — Release-specific contracts for directory records, store mutations, file stream lifetimes, service selection, and operator controls in System 46, maintained LM-3 and Open Genera 8.5.
 - [D18 — Disk labels, packs, salvage, and file-system maintenance](../disk-labels-packs-salvage-and-file-system-maintenance-reimplementation-specification.md) (partial coverage) — Release-specific contracts for CADR disk-label editing, partition copying, LMFILE mount and recovery, and the documented Genera FSEdit and LMFS maintenance interfaces.
 - [D19 — Tape systems and Tape Utility Frame](../tape-systems-and-tape-utility-frame-reimplementation-specification.md) — Release-specific contracts for LM-3 tape formats, TFrame dispatch, and Open Genera tape streams and administration, with synthetic-media tests.
-- [D20 — Site data and Namespace administration](../site-data-and-namespace-administration-reimplementation-specification.md) — Release-specific contracts for CADR login and site tables, the later LMI Site Data Editor, and Genera 8.5 Namespace editing and persistence.
+- [D20 — Site data and Namespace administration](../site-data-and-namespace-administration-reimplementation-specification.md) — Release-specific contracts for CADR login and site tables, the LMI Site Data Editor, the observed Bogodyne 500.0 subset, and Genera Namespace editing and persistence.
 - [D21 — Background services and operations dashboards](../background-services-and-operations-dashboards-reimplementation-specification.md) — Release-specific contracts for CADR background work and file-service control, and for four Open Genera operations programs, their workers, input tables and logs.
 - [D22 — Lisp runtime, compiler, and development environment](../lisp-runtime-compiler-and-development-environment-reimplementation-specification.md) — Release-specific contracts for reading, evaluating, compiling and inspecting Lisp on System 46, maintained System 303 and Genera 8.5, with executable comparison fixtures.
 - [D23 — Compiled objects, QFASL, relocation, and UNFASL](../compiled-objects-qfasl-relocation-and-unfasl-reimplementation-specification.md) (partial coverage) — Release-specific contracts for decoding CADR loader groups, fixing up LM-3 REL sections, inspecting compiled functions, and interpreting Genera L-BIN commands.

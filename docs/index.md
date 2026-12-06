@@ -157,8 +157,8 @@ machine-readable metadata layer while retaining ordinary Markdown as the source.
   findings, and verified unloaded-world boundary.
 - [The Genera HACKS demonstration suite](genera/genera-hacks-demonstration-suite.md)
   gives all 18 registered demonstrations separate implementation and control
-  studies, with lineage, provenance, source-only findings, and an exact runtime
-  blocker instead of inferred screenshots.
+  studies with lineage and provenance, including verified WORM controls and
+  TV-BUG’s two stock X depth results.
 - [CADR HACKS, display, sound, and novelty programs](mit-cadr/cadr-hacks-display-sound-and-novelty-suite.md)
   gives every active HACKS component, omitted canonical demo, and compiled support
   object a separate source-grounded treatment, with complete controls and a reviewed
@@ -244,7 +244,8 @@ machine-readable metadata layer while retaining ordinary Markdown as the source.
 - [CADR site data, login, and Site Editor](mit-cadr/site-data-login-and-site-editor.md)
   and [Genera Namespace administration and editor](genera/namespace-administration-and-editor.md)
   document identity, site/host tables, namespace objects, complete editor controls,
-  persistence boundaries, and the verified empty Genera frame.
+  persistence boundaries, the Bogodyne System 500.0 partial site update, and the
+  Genera primary save verified across cold boot.
 - [Background services and operations dashboards](background-services-and-operations-dashboards.md)
   compares CADR process/operator surfaces with the Genera Mailer, Printer Spooler,
   Domain Server, and File Server programs and their shared logging substrate.

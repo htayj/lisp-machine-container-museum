@@ -3,7 +3,7 @@ type: Guided Tour
 title: Symbolics Genera application atlas
 description: Beginner-facing, D01-D60-complete tour map for opening, safely trying, or understanding the availability boundary of every Genera 8.5 software area.
 tags: [genera, tour, manual, applications, catalog]
-timestamp: 2026-12-06T13:52:03-05:00
+timestamp: 2026-12-06T16:16:49-05:00
 ---
 
 # Symbolics Genera application atlas
@@ -141,7 +141,7 @@ not documented defaults.*
 | D55 Spacewar | Play the CADR two-ship game. | Use the [Spacewar dossier](../../mit-cadr/spacewar-on-the-lisp-machine.md) as historical comparison. | No Genera application claimed. |
 | D56 Doctor | Converse with the CADR ELIZA-style program. | Use the [Doctor dossier](../../mit-cadr/doctor.md) as historical comparison. | No Genera base-world application claimed. |
 | D57 CADR HACKS | Run the earlier display/sound/novelty suite. | Compare its members with the [CADR suite](../../mit-cadr/cadr-hacks-display-sound-and-novelty-suite.md). | Distinct from Genera HACKS. |
-| D58 Genera HACKS | Run 18 registered demonstration names. | Choose one member by its audited purpose and controls in the [suite dossier](../../genera/genera-hacks-demonstration-suite.md). | With private release media, Hacks 440 ran the Abacus and Multiple Hollerith Editor. |
+| D58 Genera HACKS | Run 18 registered demonstration names. | Choose one member by its audited purpose and controls in the [suite dossier](../../genera/genera-hacks-demonstration-suite.md). | With private release media, Hacks 440 ran the Abacus, Multiple Hollerith Editor and [WORM](../../genera/genera-hacks-demonstration-suite.md#worm-on-the-stock-x-console). [TV-BUG](../../genera/genera-hacks-demonstration-suite.md#tv-bug-on-the-stock-x-console) reached depth-specific drawing failures. |
 | D59 CLIM demos | Learn CLIM frames, presentations, formatting, and gadgets through examples. | Follow the [CLIM demonstrations dossier](../../clim-demonstrations-and-tutorial.md). | On the media-enabled CLIM increment, the direct 15 Puzzle entry accepted a move. The general chooser trapped on NIL coordinates. Both tutorial least-squares frames plotted points. |
 | D60 product/examples | Study small Dynamic Windows, CLIM, graphics, networking, and product examples. | Use the [examples dossier](../../product-and-programming-examples.md) to choose one with satisfied prerequisites. | Examples are not automatically loaded, safe, or standalone applications. |
 

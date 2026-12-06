@@ -3,7 +3,7 @@ type: Preservation Roadmap
 title: Roadmap for running Genera applications and site services
 description: Sequenced work and acceptance tests for private release media access, optional products, CLIM examples, site services, and XL1200 application recovery.
 tags: [genera, open-genera, preservation, applications, networking, xl1200]
-timestamp: 2026-12-06T13:46:17-05:00
+timestamp: 2026-12-06T16:16:49-05:00
 ---
 
 # Roadmap for running Genera applications and site services
@@ -57,6 +57,7 @@ The CLIM, Color, Color CLIM, and Who Calls increments passed private research bo
 | --- | --- |
 | CLIM Demo 72 | Verified the compiled load and one legal 15 Puzzle move via its direct entry. The general chooser stopped on NIL sheet-position coordinates. The separately supplied test body must be loaded before the launcher's Test Suite entry can exercise it. |
 | CLIM Tutorial | Compiled and loaded five puzzle stages on the CLIM increment with workspace output and `Compile-Tutorial`. Stage one moved tile 15 in both directions. Stages two through four slid two tiles, highlighted a diagonal selection without moving it, reset and exited. Stage five slid two tiles and exited. [Cold boots and reviewed stage-one frame](clim-demonstrations-and-tutorial-reimplementation-specification.md#comparing-the-first-four-tutorial-stages-on-the-clim-increment) Both least-squares versions opened and accepted three plotted points on separate cold boots. Both source stages produced the same [host-tested fit coefficients and failure states](clim-demonstrations-and-tutorial-reimplementation-specification.md#least-squares-coefficients-and-failure-state). Both compiled stages also produced [guest coefficients and NaNs for degenerate inputs](clim-demonstrations-and-tutorial-reimplementation-specification.md#native-genera-least-squares-results). Fit Curve menu dispatch and equation display still need a Genera run. |
+| Hacks 440 | Private release media enabled WORM on stock 8.5 at depth 24, including counted drawing, free run, pause and prompt exit. TV-BUG hit a CLX upload error there. At depth 8 it returned on input or automatic completion and left raster damage. The remaining display test is clean motion and XOR restoration on a compatible display. [Stock X results](genera-hacks-demonstration-suite.md#tv-bug-and-worm-runtime-provenance) |
 | Color Demo and Images | On Color or Color CLIM, establish a working color screen, load Color Demo, draw a known test pattern, and display a known sample through Images. Record the selected display and output. Residency of Color and Images on the ordinary display was already verified. |
 
 [CLIM Demo and Tutorial inventory](../clim-demonstrations-and-tutorial.md) · [Images and display evidence](../images-drawing-and-visual-asset-substrates.md)

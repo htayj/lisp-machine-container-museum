@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: Software areas and applications on the MIT CADR and LM-3
 description: A release-bounded census of user applications, programming tools, services, subsystems, engineering utilities, games, and demos in public System 46 and maintained System 303 materials.
 tags: [mit-cadr, lm-3, applications, software-catalog, preservation]
-timestamp: 2026-12-06T15:21:25-05:00
+timestamp: 2026-12-06T16:16:49-05:00
 ---
 
 # Software areas and applications on the MIT CADR and LM-3
@@ -195,7 +195,7 @@ not claim the execution-time `usim` hash. All raw session files remain ignored.
 | [Converse](../converse-direct-messages-and-notifications.md) | Interactive person-to-person message application with a ZWEI-based frame and saved sends. | `303-declared` and part of `OUTER-SYSTEM`; 303-only source in the compared snapshots; tested System 303-0 band did not have it loaded |
 | [SUPDUP](../network-terminal-applications.md) | Network virtual terminal window for SUPDUP sessions. | `303-declared`; `46-source`; complete architecture/control/protocol audit |
 | [Telnet](../network-terminal-applications.md) | Telnet/NVT window and connection routines included in the current SUPDUP source module. A second `telnet-front-hack.lisp` copy is source-present but is not a separate declared system. | `303-declared` through `SUPDUP`; 303-only source in the compared snapshots; complete static audit, connected runtime pending an isolated peer |
-| [Site Data Editor](site-data-login-and-site-editor.md) | Later windowed editor for site/network configuration data, with 12 selectable commands plus direct key and mouse surfaces. | Declared in the maintained tree, but dated LMI/Gigamos 1986–1988 source; not claimed as original System 303 load-band content |
+| [Site Data Editor](site-data-login-and-site-editor.md) | Later windowed editor for site/network configuration data, with 12 selectable commands plus direct key and mouse surfaces. | The maintained tree carries LMI/Gigamos 1986–1988 source. Separately, Bogodyne System 500.0 ran Editor 10.0 on LambdaDelta, including System–Epsilon, Normal/Expert layouts, compilation and a partial Load Site Files update. [Bogodyne runtime](site-data-login-and-site-editor.md#lambdadelta-runtime-observation-on-bogodyne-system-5000) |
 | [Tape Utility Frame (`TFrame`)](../tape-systems-and-tape-utility-frame.md#the-lmi-tape-utility-frame-tframe) | Windowed tape operations interface with seven modes, 23 commands, 16 options, direct gestures, a background execution process, and a system-key entry point. | `303-declared`, later LMI tape layer. After compiling the 21 components, System-B opened the Control frame without a remote server. A physical Tape Info click raised trap 1203. [Native guest run](../tape-systems-and-tape-utility-frame.md#compiling-tframe-on-system-303-0) |
 | [Spacewar](spacewar-on-the-lisp-machine.md) | Two-player graphical game with ship sprites, complete source-defined controls and physics, System-key `W`, and a reviewed live System 303 playfield. | `303-source`; `46-source`; `runtime-observed`; not a component of the System 303 `HACKS` declaration |
 | EINE | Historically important predecessor editor, but **not part of either bounded System 46 or System 303 software set in this census**. Its separate late-1977 corpus is covered in [the EINE article](eine.md). | Adjacent historical source corpus |
@@ -276,7 +276,7 @@ separates those public lineage facts from the later licensed Symbolics 421 media
 | SUPDUP and Telnet | Interactive network virtual-terminal clients. | `SUPDUP` is `303-declared` and occurs in the System 46 load inventory/source; current source also defines Telnet |
 | [Converse](../converse-direct-messages-and-notifications.md) | Interactive messages between users/machines. | `303-declared`; part of `OUTER-SYSTEM`; absent from System 46 snapshot; direct-load interval initialization blocker recorded |
 | ZMail and mail transports | Windowed mail application plus mail-file and network transport support, including RFC 733-era parsing and SMTP-related code. | `303-declared`; `RV-menu`; absent from System 46 snapshot |
-| [Site and host data](site-data-login-and-site-editor.md) | Site configuration, generated host tables, network utilities, and the separately declared later Site Data Editor. | `303-declared`; mixed MIT-era and later LMI/Gigamos source explicitly separated |
+| [Site and host data](site-data-login-and-site-editor.md) | Site configuration, generated host tables, network utilities, and the separately declared later Site Data Editor. | `303-declared`; for core site data. The separate Bogodyne runtime verified compilation and reached decache after executing the three site QFASLs. [Load Site Files probe](site-data-login-and-site-editor.md#runtime-probes) |
 | `MIT-SPECIFIC` | MIT XGP support plus local Chaosnet utilities. | `303-declared`; not a portable user application |
 | Generic server/service skeletons | `network/server.lisp` and `network/service.lisp` contain framework names and incomplete bodies. | `303-source`, `uncertain`; not counted as working services |
 | `UNIX` / Unix-Interface | Active declaration naming `LAMTTY`, `SHARE-CHAOS`, and `IOMSG` under `SYS:UNIX;`, but that implementation directory is absent from the pinned tree. | `303-declared`, `uncertain`; declaration-only/missing implementation |
