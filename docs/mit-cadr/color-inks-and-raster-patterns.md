@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: Color inks and raster patterns in the MIT CADR software
 description: What COLOR-INKS actually contains, how palette indexes become visible colors, where the mechanism was used, and how it differs from the CADR window system's named gray stipples.
 tags: [mit-cadr, lm-3, color, graphics, bitblt, stipples, preservation]
-timestamp: 2026-07-17T00:29:49-04:00
+timestamp: 2026-12-06T09:24:50-05:00
 ---
 
 # Color inks and raster patterns in the MIT CADR software
@@ -153,10 +153,7 @@ uses `COLOR-DRAW-LINE` for character-box geometry. These establish continued use
 the *solid indexed-color operation*, not continued use of the sixteen-array
 `COLOR-INKS` object.
 
-One preservation warning remains open in `CAFE`: revision 9 changes only the function
-name while still passing endpoint coordinates, but `RECTANGLE` expects width and
-height. Static inspection therefore does not establish that the edit preserved the
-old geometry.
+The migration changes the dimensions requested from `BITBLT`. For example, on a borderless sheet large enough to avoid clipping, decimal endpoints (3, 2) and (8, 6) request a 5-by-4 fill at (3, 2) in revision 8. Revision 9 requests an 8-by-6 fill at the same origin. Both calls agree for a rectangle starting at (0, 0), which can hide the error in an origin-only comparison. This follows from the two preserved callees. The final visible pattern also depends on clipping and subsequent fills. [Both rectangle implementations](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=window/color.lisp.70&ln=352-370)
 
 ## Named gray patterns are different objects
 
@@ -253,8 +250,7 @@ python3 scripts/render-cadr-color-inks.py --check
 - What physical color monitor, phosphors, and calibration correspond to the 1980
   program's nominal eight-bit RGB values?
 - What did `HES` mean in the sparse gray-pattern name?
-- Does `CAFE` revision 9 display incorrect geometry because of its argument-shape
-  migration from `COLOR-BITBLT` to `RECTANGLE`?
+- Which parts of the enlarged fills survive clipping and subsequent overdraw on a compatible color screen running `CAFE` revision 9?
 
 ## Sources
 
@@ -288,4 +284,4 @@ python3 scripts/render-cadr-color-inks.py --check
   and
   [`sdl3-video.c`](https://tumbleweed.nu/r/usim/file?ci=330d8248ec2e12af071e287920e681600f75df9f&ln=540-557&name=sdl3-video.c).
 
-Last verified: 2026-07-17.
+Original audit verified 2026-07-17. Rechecked the CAFE rectangle comparison on 2026-12-06.
