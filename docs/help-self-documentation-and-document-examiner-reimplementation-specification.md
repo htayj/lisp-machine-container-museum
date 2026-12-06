@@ -3,7 +3,7 @@ type: Reimplementation Specification
 title: Help, self-documentation, and Document Examiner reimplementation specification
 description: A release-bounded reconstruction contract for CADR and Genera editor Help, keyboard registries, Lisp documentation, the Genera Help Program and pop-up Help frame, and Document Examiner.
 tags: [lisp-machine, mit-cadr, lm-3, genera, zwei, zmacs, help, document-examiner, sage, reimplementation, specification]
-timestamp: 2026-07-19T16:48:57-04:00
+timestamp: 2026-12-06T09:33:55-05:00
 ---
 
 # Help, self-documentation, and Document Examiner reimplementation specification
@@ -45,7 +45,7 @@ Document Examiner paths. This specification does not claim:
   byte-for-byte;
 - that every inspected Genera source body is resident unchanged in the licensed
   world;
-- recovery of the missing System 46 Basic ZWEI tutorial;
+- recovery of a substantive Basic ZWEI tutorial from another dated witness;
 - redistribution of licensed Genera source, tutorial, Sage database, Help prose, or
   extracted documentation payloads;
 - exact historical package/API, callable-signature, condition/restart, module-load,
@@ -119,7 +119,7 @@ and preserved-runtime closure are independent axes:
 
 | Member/profile | Contract defined | Preserved runtime verified | Remaining oracle boundary |
 | --- | --- | --- | --- |
-| C46 ZWEI Help | Source `L2` | No matching band | Every visible path and missing Basic ZWEI target |
+| C46 ZWEI Help | Source `L2` | No matching band | Every visible path, including display of the preserved Basic ZWEI placeholder |
 | C46 System/Terminal Help | Source `L2` | No matching band | Live registries, generated displays, cancellation, mutation |
 | C46 Lisp/flavor documentation | Source `L2` | No matching band | Compiled FEF and live flavor reports |
 | C303 ZWEI Help | `L2` | Dispatcher, Dired description | Remaining branches and generated prefix listing |
@@ -2006,14 +2006,17 @@ runner hang.
 | `zmacs-research`, generation 1 | G85 Zmacs dispatcher visible in editor | physical Symbolics F12 identity, leaf effects, tutorial, predicates |
 | `d06-d07-genera-20260718`, generation 3 | Standard DEX entry/layout, computed Help, heuristic search, optional hardcopy names | Small/Help frame, full trees, gestures, file/hardcopy effects, orderly VLM stop |
 
+Stock generation 2 of `root-open-readonly` additionally resolved Edit Definition
+in the effective doc-ex table and returned NIL for Edit Documentation. Pointer
+translator priority after loading Concordia still requires the overlay test. [Stock command lookup and capture provenance](clx-remote-x-screens-and-x-server-facilities.md#stock-command-table-probe)
+
 Runtime comparison MUST report observed text, state, hashes, and uncertainty; it MUST
 NOT overwrite a source-profile result merely because the preserved band differs.
 
 ## Known unknowns and nonclaims
 
 - `TODO-HD-C46-BAND`: no matching runnable System 46 band has exercised D07.
-- `TODO-HD-C46-BASIC`: the intended Basic ZWEI tutorial remains missing; the public
-  placeholder is not recovery.
+- `HD-C46-BASIC`: DHD reported creating this file on August 19, 1979 to suppress a file-not-found error. The pinned file answers the System 46 target question. Testing display and missing-file behavior still requires a matching band. [Contemporary report](https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/lmdoc/bug.nlispm#L2348-L2352)
 - `TODO-HD-C303-DISPATCH-DEFECTS`: hidden L, unconditional U, dead `?`, and fresh
   Space remain source-only for the selected band.
 - `TODO-HD-C303-TERM`: live Terminal table, dismissal timing, numeric state,

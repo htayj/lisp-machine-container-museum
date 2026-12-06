@@ -3,7 +3,7 @@ type: Historical Article
 title: Help, self-documentation, and Document Examiner on CADR and Genera
 description: A source, manual, and runtime study of editor Help, keyboard Help, Lisp and flavor documentation, Genera Help frames, and the Document Examiner.
 tags: [mit-cadr, lm-3, genera, zwei, zmacs, help, document-examiner, sage]
-timestamp: 2026-07-19T16:48:57-04:00
+timestamp: 2026-12-06T09:33:55-05:00
 ---
 
 # Help, self-documentation, and Document Examiner on CADR and Genera
@@ -68,9 +68,11 @@ dispatches to a documentation operation. The complete System 46 dispatcher is:
 | `Space` | Repeat the preceding Help request |
 | `?` | Explain the Help dispatcher itself |
 
-The `B` path is a real runtime file consumer, but the public System 46 source tree's
-`basic.zwei` is only a short historical placeholder. It proves the intended entry
-point, not recovery of the missing tutorial.
+The `B` command opens a file. On August 19, 1979, DHD reported creating
+`BASIC ZWEI` to stop a file-not-found error and encourage someone to write
+documentation. The pinned tree preserves a 53-byte placeholder at the target.
+This explains what the user found there and why. A substantive tutorial for
+that pathname would need an independent, dated witness. [DHD’s contemporary report, item 6](https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/lmdoc/bug.nlispm#L2348-L2352)
 
 ### What “document this key” actually handles
 
@@ -639,14 +641,12 @@ or any other capture.
 
 - Enumerate the live Genera Help Program subclasses and compare their installed topic
   mappings with the 7,809 static help-bearing source candidates.
-- Determine whether the source-conditional Development Utilities `Edit Definition`
-  and the higher-priority Concordia `Edit Documentation` overlay are installed in the
-  exact Genera 8.5 world. The fresh computed summary confirms hardcopy names, but it
-  is not an exhaustive effective-table dump.
+- Compare record-presentation gestures after loading Concordia. On stock 8.5,
+  effective `doc-ex` lookup returned `DDEX::COM-SHOW-DOCUMENTATION` and
+  `SI:COM-EDIT-DEFINITION`; Edit Documentation returned NIL. Loading the
+  optional system and exercising a gesture are separate tests. [Stock command lookup and capture provenance](clx-remote-x-screens-and-x-server-facilities.md#stock-command-table-probe)
 - Audit compiled-only System 303 documentation records so `NIL` from a few probes is
   not mistaken for a census of the world.
-- Recover or identify the intended System 46 Basic ZWEI file without substituting the
-  53-byte placeholder or material from a later release.
 
 ## Sources
 
