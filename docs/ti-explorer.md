@@ -3,7 +3,7 @@ type: Historical Article
 title: Texas Instruments Explorer machines, software and a working Explorer I boot
 description: An isolated Meroko boot of Explorer release 4.1+, a disk and application tape inventory, and separate evidence for the Explorer II and MicroExplorer.
 tags: [lisp-machine, ti-explorer, meroko, preservation, nlmenu]
-timestamp: 2026-12-06T15:34:43-05:00
+timestamp: 2026-12-06T15:36:42-05:00
 ---
 
 # Texas Instruments Explorer machines, software and a working Explorer I boot
@@ -91,6 +91,10 @@ The new Listener returned `7357`. The two full private VNC captures (binary PPM)
 The museum also ran **E3 against N928.LOAD**. Unlambda provides two different source artifacts. The 103,536-byte working-tree tarball used here has SHA-256 `0da305eaa175cc7514eb71d464c2580b5e1418f2d53dd53e947042dd66d74f6b`. Its larger bzip2 download contains RCS histories and a different directory layout. N928 is 10,003,732 bytes compressed (SHA-256 `b596234521b9c1fe76d429922ae791cfd756cdf193274822be35351fba52a269`) and 32,972,800 bytes decompressed (SHA-256 `b72f7dbf7ea671d49ba31a2d570d3d22c8d3001df17e0c898c116e115e55db40`). [Working source](https://www.unlambda.com/lispm/e3.tar.gz) · [RCS archive](https://www.unlambda.com/download/e3/) · [N928 band](https://www.unlambda.com/lispm/explorer-bands/N928.LOAD.bz2)
 
 The `containers/explorer-ii-e3` diagnostic adapts historical C++ stream headers and template syntax and selects the little-endian host path. E3 loaded the band, resolved the initial function cell at word address `0xa0dac9` to a function at `0x66c000`, and reported current and initial stack groups pointing to `0x4405d`. The first compiled call, opcode 0104 octal, resolved its target to `0x3c2ec8`. The source's compiled-function branch dumps the target and calls `abort()`. An independent host debugger run stopped in specialization 68 decimal of the opcode execution template, called by the macroinstruction engine. The same addresses and terminal abort were observed from the OCI image. The remaining work for a boot includes implementing call-frame transfer and the many instructions still defined as aborting handlers. The last disassembled branch in the trace is not evidence that the guest executed it. [Project milestone and execution model](https://www.unlambda.com/index.php?n=Main.E3)
+
+**The later E3 archive changes which instruction executes first.** The 366,828-byte RCS distribution has SHA-256 `8d21c6daf82944995fb3d88f51ccf91b1f4e6c688d495b8927e233ea7b2a610d`. The working snapshot reads the high half of a function word at an even instruction index. In the RCS history, `memobj.cc` revisions 1.1–1.14 use that ordering. Revision 1.15 on March 5, 2002 changes even indices to bits 15–0 and odd indices to bits 31–16, citing TI’s System Software Design Notes. Revision 1.18 retains that change. In the OCI diagnostic the RCS-tip build resolves the same initial function on the same N928 band. It attempts octal **0155, SET-NIL PDL|77**, and stops in that instruction’s unimplemented handler. The compiled call appears second in the disassembly. The old snapshot instead attempts octal 0104 and stops after resolving its callee. Neither build returns from a guest instruction. [RCS archive](https://www.unlambda.com/download/e3/e3.tar.bz2) · [Reproduce both container traces](../containers/explorer-ii-e3/README.md#compare-the-later-rcs-source)
+
+The RCS tip helps quantify what a boot needs. Of the 128 entries in `mainops.cc`, 127 use `DEFNOP`: its execution routine reports the opcode and aborts. Only CALL-1 with an indicators destination has a handwritten dispatcher, and its compiled-function branch also aborts. Between working revision 1.10 and RCS revision 1.11 of `mainops.cc`, only the C library include spelling changed. A new compiler build alone cannot supply the instruction implementations.
 
 ## Three application tapes inspected
 
