@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: Activities, Select keys, and the System Menu in Symbolics Genera
 description: Code-, help-, manual-, and runtime-grounded study of Genera 8.5 activity registration, selection, window reuse, System Menu operations, layouts, and split-screen behavior.
 tags: [genera, activities, select-keys, system-menu, windows, runtime]
-timestamp: 2026-12-06T09:27:13-05:00
+timestamp: 2026-12-06T14:15:51-05:00
 ---
 
 # Activities, Select keys, and the System Menu in Symbolics Genera
@@ -315,7 +315,41 @@ only application names and dimensions.
 Source inspection did not establish a separate serialized layout-file format. A
 saved layout might survive as part of a saved Lisp world, but that possibility was
 not tested and should not be conflated with a user-facing persistent layout file.
-Runtime save/restore of a named layout remains a `TODO` for a future isolated session.
+On stock 8.5, restoring a named layout during the same boot returned five live
+Listeners to their saved rectangles and reselected the saved Listener.
+
+### Five Listeners, one move, and a named restore on stock 8.5
+
+1. From the initial Listener, evaluating `(tv::system-menu-split-screen-via-menus)`
+   opened the interactive Split Screen builder. Choosing **Lisp** five times
+   produced a preview with two pairs above a full-width fifth cell. **Do It**
+   created Dynamic Lisp Listeners 2 through 6 in that order, reading across rows.
+2. With Listener 4 selected, Shift–Right opened the System Menu. **Layouts → Save
+   This** prompted for a name. Entering `Museum Five` and pressing Return saved
+   the arrangement. Earlier Listener-side trials had produced empty-name entries.
+   The named trial used the System Menu's keyboard prompt.
+3. **Edit Screen → Move window** asked for a window. A left click at (200, 100)
+   picked Listener 2. Moving the pointer to (340, 185) positioned the upper-left
+   corner of a 600 × 284 outline there. A second left click placed the window.
+   **Exit** left Listener 2 at those edges. Only it and the full-width bottom
+   Listener were visible after the move.
+4. **Layouts → Museum Five** brought back all five Listeners. Listener 2 returned
+   to the upper left with its earlier transcript. A read-only query from Listener 4
+   found the named entry in the screen-layout menu's item list. It returned
+   `(5 T (T T T T T))` for the entry count of window records, identity of the
+   first saved window with the selected window, and equality of each saved
+   edge tuple with the current `:edges` of that same object.
+
+Edges below use guest pixels in the order left, top, right, bottom. The five
+restored windows occupied the first 852 rows of the 1200 × 900 main client.
+
+| Dynamic Lisp Listener | Saved and restored edges | Position |
+| --- | --- | --- |
+| 2 | (0, 0, 600, 284) | Upper left. After Move its edges were (340, 185, 940, 469). |
+| 3 | (600, 0, 1200, 284) | Upper right |
+| 4 | (0, 284, 600, 568) | Middle left, selected on restore |
+| 5 | (600, 284, 1200, 568) | Middle right |
+| 6 | (0, 568, 1200, 852) | Full-width bottom row |
 
 ## Findings not evident from a menu list
 
@@ -436,6 +470,54 @@ Run-record SHA-256:
 | Ordered input | 16 records forming eight linked intent/outcome pairs; a first combined input failed in the reader before evaluation; after aborting and clearing it, the exact read-only lookup was submitted once and evaluated; action-log SHA-256 above; Hardcopy was never invoked |
 | Persistence/shutdown | Harness Save World invocation false; harness-created process checkpoint false; guest Save World/checkpoint unknown; prompt, confirmation, and cleanup progress observed; `forced_stop`, `forced_after_confirmed_shutdown_stall`, `state_may_be_incomplete`, and `unsaved_lisp_state_discarded` true; orderly VLM host shutdown false |
 
+### Screen Editor and named layout evidence
+
+Session `screen-editor-stock-20261206`, generation 1, ran from 19:10:32 to
+19:15:07 UTC on 2026-12-06 using the exclusive harness VLM slot. The stock
+world booted without application media or a configured site. Bubblewrap isolated
+the user, mount, network, PID, IPC and hostname namespaces. The guest had a
+private runtime, a read-only Guix store and no external route or host file
+service. Xvfb ran at 1440 × 1100 × 24 with MIT-SHM disabled. Each capture below
+targets `Genera on DIS-LOCAL-HOST`, XID 4194310, at (72, 55), 1200 × 900.
+Raw captures, sidecars, ordered input and the full run record remain private.
+
+| Private capture | PNG SHA-256 | Decoded pixel SHA-256 |
+| --- | --- | --- |
+| `0008-five-preview` | `01e32a62a26fc807012d7d7edfea1de07166964868087fe6de62ae81dea8a9d9` | `2a5a5310d3eaf34d1dd062e5999bf59cd1ea47319fd82713cedeec63c3d2b3e2` |
+| `0009-five-applied` | `d946f2a22eace518235733c99c4dd8447dda2ad4d74f0a218a670dbec65e18d2` | `423d12266ad79388ea795497bc49d2d61b694593c450b9facd00fab30e92d7f6` |
+| `0021-named-input` | `de93aee0d34094abc11c1f195ee7d3f21bc096b04061bd795281a128d33d4c3d` | `a7fcf0a27aa16af3b0b6727b96dcbff0ee11a8e4ce38eb281b38c0f74adb8d35` |
+| `0028-moving` | `0deca520cf848c1f4313a0192aaad3443b1300e9d4eb98a707f6fae753f6776c` | `622eb4ef63dafa96247b6abe2e29d957199d26985c4cd9e34d62b6af08164f2b` |
+| `0030-after-exit` | `5fcffa3dd2cf2343a8be3a112263a38536df63dae9c6adca8e598d387390f5f1` | `c1b54e2121fb754a2cc909f0b156190ba7e81bb7cd90367f80c080bbc6f2c80c` |
+| `0033-named-menu` | `cfc16f4db41fe017b0055ef48671c28e059592bbd234f01ebd400075c7c18ddf` | `45b88877535a5e07b8877aaead104140bcb18a5140c180dded48e894e82f3522` |
+| `0034-restored` | `b360cbf316ea81a519c0a043a3d54515d488b496432613d9e7ec412d6cd9c1e1` | `6aad5aaea489dbe4f1095b0d088c84845f6f02b7ce298cd5ac2608b2783fbc99` |
+| `0035-object-check` | `4c6fb009cb61028153b4bc3e8782d043e5781fcb1efe6af6918c534e7724969e` | `198556aa046f71da4cf2dd424b97f6d796a8f50392c1b860a167ad2b541c90d5` |
+
+| Run evidence | SHA-256 |
+| --- | --- |
+| Purchased archive, 206,213,430 bytes | `89fb3e76b91d612834f565834dea950b603acf8f9dbacacdd0b1c3c284a2d36e` |
+| Genera-8-5.vlod, 54,804,480 bytes, base and private at start and stop | `a8ee5e86cc7e322f7385af3e0cd579d7650d4dcfc3ce328acbf8b25515dd0672` |
+| VLM at execution | `9f5e18d5770f973879716182b6856ef5a8ee9d3b2bb907476ea0cf35986aa4c7` |
+| Debugger | `2db918cfe8f35f52c7ff4b7695b0ecd3bb85e41a3327ea5a94874edf05edb54a` |
+| X preload | `acd71dbcb948f05b7fd2730b2b4706c08f16f46d792bd9aa6aa64370e855e4b1` |
+| ifconfig preload | `f45f45461622975996ab41138f64bb84a4b17c51fba0dbb649208914898c26b7` |
+| VLM configuration | `5ce6509f5adf2cf2d054d34eb4ba777ce462285b8cd9b01bc071bf819139e086` |
+| RFC 868 responder | `cc3a2274149c5593b52e6608d732d4048518c766134df5e0f018746ad5cf98bb` |
+| Validated time exchange, responder exit 0 | `f7c8d27e468fa7dbc144048336a753c76fe17c0f65e5e2fa563a87da15d41fa8` |
+| Python harness at execution | `bd6540604ef65d745c229ac6dbee36a336316c1f9a76dc42f96c99774a75e21c` |
+| Guix manifest | `3adae999bbe420182f22adc2499fcc82449a46eaf580a362de9c0e718fa6b37d` |
+| Action log, 68 intent/outcome pairs | `c14f57e2339360b567d6d2d07f9dceb7d10debe693ff0745f5e97b9a78639af8` |
+| Final generation record | `945c1bd28f52c0f67948e45cd9002be63f2c63a032242aa9889053b43072fe6c` |
+
+Guix channel `230aa373f315f247852ee07dff34146e9b480aec` supplied Python
+3.11.14, Xorg server 21.1.21 and Bubblewrap 0.11.0. At shutdown the harness
+observed the prompt, sent `yes`, recorded acceptance and saw cleanup begin.
+After the confirmed stall it forced termination. Final status was
+`forced-stopped` with `state_may_be_incomplete` true. The launcher, supervisor,
+VLM and Xvfb were all down and the exclusive slot was released. Base and private
+world hashes were unchanged. The harness invoked no Save World and created no
+host checkpoint. Guest save and checkpoint status remain unknown.
+[Harness and provenance conventions](genera-computer-use-harness.md)
+
 ## Scope limits and open questions
 
 - The exact activity and menu lists describe one inspected 8.5 world. Loading or
@@ -443,10 +525,10 @@ Run-record SHA-256:
   the documented registration interfaces.
 - The current runtime session opened the System Menu and used three Select gestures;
   it did not execute every potentially destructive or service-dependent menu item.
-- Edit Screen opened the fifteen-item operation menu, and Exit returned to the
-  Listener. Changing a window’s geometry, saving and restoring a named layout,
-  and applying Split Screen’s automatic layout to an odd number of windows
-  still need runtime observations. [Screen Editor run](../screen-editor-and-frame-up.md#genera-85-screen-editor)
+- The move and named restore exercised five live windows on one screen in one
+  boot. Restore after killing a saved window, persistence across a world save or
+  restart, and the other geometry operations remain untested here.
+  [Screen Editor menu and source analysis](../screen-editor-and-frame-up.md#genera-85-screen-editor)
 - The isolated world was deliberately not configured as a Symbolics site. Menu
   presence does not establish working mail, namespace, hardcopy, distribution, or
   network services.
