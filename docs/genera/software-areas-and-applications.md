@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: Software areas, applications, and programs in the inspected Genera 8.5 environment
 description: Evidence-bounded catalog of interactive programs, command areas, release systems, optional products, services, and demonstrations present in the inspected Open Genera media and world.
 tags: [genera, open-genera, applications, software-catalog, preservation]
-timestamp: 2026-12-06T11:12:00-05:00
+timestamp: 2026-12-06T13:55:08-05:00
 ---
 
 # Software areas, applications, and programs in the inspected Genera 8.5 environment
@@ -545,6 +545,19 @@ defines internal or reusable programs such as Accept Values, Help, Menu Program,
 Reorder Sequence, Alter Sequences, and Undo Program. Their program-framework status
 does not make each one a separately advertised application; the linked dossier gives
 their exact architecture and complete directly interactive controls.
+
+### Programs in the XL1200 unsupported directory
+
+The Genera 8.3 boot disk preserves several implementations whose filenames alone are easy to misinterpret. The cold guest exported these particular revisions as text to a disposable FEP overlay. The hashes below identify the copies after mapping native tabs and line terminators to ASCII. Reading a file this way establishes its presence and contents. Only the FED and FEP-Tape links below document running the corresponding application.
+
+| Member under `XL1200:>sys>unsupported>` | What it implements | Normalized text SHA-256 |
+| --- | --- | --- |
+| `window-debugger.lisp.2` | A TV bordered constraint frame with separate stack, arguments, locals, proceed choices, inspector history, command menu and Lisp interaction. The definition allocates a distinct inspector window. The command menu includes changing an argument, returning and retrying. | `c5a3a209a204fd3478d26805f4af93fb4aa42c3f570084828e79b75948493f8f` |
+| `namespace-editor.lisp.8` | TV editor with name, choice, menu and interaction panes. Its eleven menu rows deliver keystrokes. The final Locally and Quit rows map to L and Q. The supported namespace activity also has its own member under `>sys>network>`. | `4fea78dd02bf8aa92bb3c00c2b5c10541bcf335be17c60c96325293fc266b9e2` |
+| `convert-journals.lisp.2` | Converts SCT system-version directories into component-directory references, with a per-version decision. [System construction](../system-construction-patches-worlds-and-distribution.md#the-xl1200-system-journal-converter) | `eb67c8c6ab7c586c94b053553e6f1cdf61d9a81051d3316c93cc6aee2c6a9875` |
+| `read-tar-tape.lisp.1` | Reads a TAR stream from a tape or ordinary file. Requests 20 × 512 bytes per tape record. File contents consume rounded 512-byte extents while the destination receives the declared byte count. Character output translates Unix line feeds. The source also handles link targets. | `541d0fe026849d4b3e62b4944765c25d38db3352e9da1b23f20d8e949a0b6a03` |
+
+The directory also holds `fed-sysdcl.lisp.4`, `fed.lisp.1565`, binary FED, binary TAR reader and binary journal converter. The disk's FEP-Tape application lives in the separate `>sys>lmtape>` directory. The private disk listing has SHA-256 `9fbdf9f5fd8df8490178ae49b097e26be2b42c7df7f7c9974b2ef2dfe874654d`. [FED activation](application-availability.md) · [FEP-Tape on the same XL1200](../tape-systems-and-tape-utility-frame.md#fep-tape-on-the-xl1200)
 
 ### Source program-framework census
 

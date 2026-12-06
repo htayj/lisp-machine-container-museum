@@ -3,7 +3,7 @@ type: Historical Article
 title: Constructing systems, patches, worlds, and distributions
 description: A source-grounded comparison of MIT CADR and Symbolics Genera facilities for building software systems, applying patches, saving runnable worlds, and preparing distributions.
 tags: [lisp-machine, mit-cadr, lm-3, genera, make-system, sct, patches, world, distribution]
-timestamp: 2026-12-06T08:26:01-05:00
+timestamp: 2026-12-06T13:55:08-05:00
 ---
 
 # Constructing systems, patches, worlds, and distributions
@@ -614,6 +614,10 @@ its direct operations are loader or media writers.
 - Record contradictions instead of silently normalizing them. The exact source,
   manual edition, runtime world, and patch level determine which default a restorer
   actually encounters.
+
+### The XL1200 system journal converter
+
+On the Genera 8.3 XL1200 disk, `>sys>unsupported>convert-journals.lisp.2` implements `SCT:CONVERT-SYSTEM-DIRECTORY`. It reads the old directory, enumerates versions, splits each version's definition file from its inputs and outputs, and asks whether to convert it. Yes writes a component directory and records its filegroup. No skips that version. Quit exits the traversal with the components accumulated so far. The enclosing operation still reaches the system-directory writer. The conversion explicitly binds the machine type to 3600 when constructing the filegroup representation, even though this source copy was read on Ivory. The 8,191-byte normalized export was read as data. No system directory was converted in this probe. [Source identity and disk census](genera/software-areas-and-applications.md#programs-in-the-xl1200-unsupported-directory)
 
 ## Open questions
 
