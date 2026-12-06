@@ -419,6 +419,7 @@ machine-readable metadata layer while retaining ordinary Markdown as the source.
 - [Open Genera world loads and the VLOD format](genera/world-loads-and-vlod.md) explains
   what a `.vlod` contains, why it is closer to a cold heap snapshot than an archive,
   and what can currently be recovered from one.
+- [Roadmap for running Genera applications and site services](genera/application-enablement-roadmap.md) gives the dependencies and acceptance tests for optional systems, graphical demos, and a private configured site.
 - [Genera application availability in the museum](genera/application-availability.md) records what runs today, which products need loading, and which implementations are still missing.
 - [Genera preservation media](genera/preservation-media-cross-check.md) verifies the
   Open Genera increments, their live system versions, the XL1200 disk and animation

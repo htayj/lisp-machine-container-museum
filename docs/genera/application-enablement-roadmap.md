@@ -1,0 +1,78 @@
+---
+type: Preservation Roadmap
+title: Roadmap for running Genera applications and site services
+description: Sequenced work and acceptance tests for private release media access, optional products, CLIM examples, site services, and XL1200 application recovery.
+tags: [genera, open-genera, preservation, applications, networking, xl1200]
+timestamp: 2026-12-06T06:08:08-05:00
+---
+
+# Roadmap for running Genera applications and site services
+
+**First deliverable: boot stock Open Genera 8.5, read a known file from the purchased release inside the guest, load Joshua and Jericho, and get the expected answer to a supplied inference example.** That exercises the common dependency for most optional 8.5 products. CLIM Demo can then use the same media path on the CLIM increment. Mail, chat, and namespace administration need a configured site and peers of their own.
+
+The milestones below are proposed work. The [availability guide](application-availability.md) records what already works, including the stock development tools and the locally exercised CLIM 72 frame. The [historical list cross-check](preservation-media-cross-check.md#coverage-of-the-historical-application-list) identifies products whose implementation media we still need to find.
+
+## 1. Give one private 8.5 guest access to the release
+
+1. Create a separate opt-in research profile for application loading. Keep the documented stock harness as the isolated control, including its exact X and time-service checks. Stage the licensed release privately, preserve the versioned filenames and directory layout, and give the guest a separate writable workspace for generated files. Keep the release input read-only.
+2. Prototype a guest-visible file service within the research network. Start with NFSv2 and mount protocol v1, which the guest implements and the historical Linux setup used. Establish the guest's system host and logical pathname translations. A host bind mount alone provides no Genera file-access path. The cluster Chaosnet gateway offers no FILE service and is unnecessary for this milestone.
+3. From the Listener, resolve a versioned file through `SYS:`, read it, and compare its contents with the staged copy. Write and reopen a small test file in the workspace. Ask the System Construction Tool (SCT) to resolve the `Joshua` definition and its component pathnames. Record the first failing operation if any lookup fails.
+4. In a fresh session, run `Load System Joshua`, then load `Jericho`. Run a supplied example with a known answer, such as the grandparent query. Record the loaded versions, exact inputs, and answer. Repeat from a clean guest so the result is reproducible without a manually prepared saved world.
+
+[File-access implementation](../file-systems-and-file-service.md#genera-85-file-access-paths) · [Historical NFS setup](https://archives.loomcom.com/genera/genera-install.html) · [SCT loading](../system-construction-patches-worlds-and-distribution.md) · [Joshua and Jericho](../joshua-rule-and-inference-environment.md)
+
+## 2. Make the shipped increments and graphical examples usable
+
+The CLIM, Color, Color CLIM, and Who Calls increments passed private research boots. Expose repeatable profile selection through the museum launcher. Verify the world hash, parent chain, and profile-specific time-request fingerprint on each run. Color CLIM requires both the Color parent and stock 8.5. Test Who Calls with a known function and check the returned caller. The previous probe established that its database was initialized. [Increment identities and boot results](preservation-media-cross-check.md#what-booted-in-the-museum)
+
+| Target | Dependency and acceptance test |
+| --- | --- |
+| CLIM Demo 72 | Boot the CLIM increment with release access. Load the compiled Demo system, open its launcher, start 15 Puzzle, and make a legal move. Record the resulting board change. The separately supplied test body must be loaded before the launcher's Test Suite entry can exercise it. |
+| CLIM Tutorial | Use the CLIM increment and a writable build area. The tutorial ships as source. Enable its declared `Compile-Tutorial` feature when compiling the examples. Load the compiled result, open a later Fifteen Puzzle tutorial frame, and exercise a legal move and clean exit. Track the two successive least-squares versions separately because both define the same frame name. |
+| Color Demo and Images | On Color or Color CLIM, establish a working color screen, load Color Demo, draw a known test pattern, and display a known sample through Images. Record the selected display and output. Residency of Color and Images on the ordinary display was already verified. |
+
+[CLIM Demo and Tutorial inventory](../clim-demonstrations-and-tutorial.md) · [Images and display evidence](../images-drawing-and-visual-asset-substrates.md)
+
+## 3. Load the layered applications from private media
+
+These tests can proceed independently after guest media access works. Give each run its own inputs and writable output. A successful SCT load establishes residency. The last column defines the additional evidence for an application someone can use.
+
+| Product | Additional dependency or open question | First user-visible result |
+| --- | --- | --- |
+| Concordia | Load the authoring system. Provide a workspace and establish the locking service or configuration required for saving. | Author and preview a short document, save it, close it, and reopen it. Record preview and persistence separately if locking blocks the save. |
+| Statice | Load development, runtime, and the server or Browser components needed by the test. Establish supported database storage and its page service. Ordinary writable NFS access alone has yet to establish that capability. | Define a small schema, commit a record, reopen the database, and query the persisted value. Test the Browser against that database. |
+| Macsyma 421 | Load the contributed system and determine the 8.5 authorization requirement. Upstream observed a password prompt on XL1200. | Open the Macsyma Listener and factor a polynomial. If activation intervenes, record the version and prompt with credentials omitted. |
+| NS design tools | Resolve authorization for Basic-NS, then load Schematic-NS. Gate-Array-NS, PCB-NS, and VLSI-NS each depend on Schematic. | Create and reopen a small schematic using a private library. Verify one edit in each additional tool before marking that tool usable. |
+
+[Concordia](../concordia-document-and-book-design.md) · [Statice](../statice-persistent-object-and-database-environment.md) · [Macsyma](../macsyma-421-symbolic-mathematics-environment.md) · [NS dependencies and password machinery](../ns-electronic-design-family.md)
+
+## 4. Configure a disposable site for networked applications
+
+Begin with two private endpoints and synthetic identities. Give the guest a writable private namespace database, define the site, hosts, users, addresses and service mappings, and verify that the guest resolves the peer. Enable services individually. The stock world already opens Zmail, Converse, and Namespace Editor. Their empty frames are the baseline for these tests.
+
+| Workflow | What to configure | Evidence of completion |
+| --- | --- | --- |
+| Namespace administration | Populate the private site with a user and host. Use a copy of the database that survives a guest restart. | Look up both objects, change one harmless attribute in Namespace Editor, restart, and read back the change. Treat replication to a secondary as a subsequent test. |
+| Zmail delivery and retrieval | Configure a synthetic sender and recipient, a private SMTP endpoint, mailbox storage, and a compatible retrieval path. Introduce the optional Mailer when testing queued or store-and-forward delivery. | Send a uniquely tagged message from Zmail, observe SMTP acceptance, retrieve it in the recipient's Zmail, and reply. Record each stage so queueing, delivery, and retrieval failures can be distinguished. |
+| Converse peer chat | Provide two signed-in test users and peers implementing a compatible message service. Publish the relevant service and address in the test namespace. | Send a tagged message, observe it in the second user's conversation, reply, and verify both histories. |
+| Terminal and CL-HTTP | Provide a private compatible login endpoint for Terminal. Load CL-HTTP from the release tree and serve a synthetic page to a private client. | Complete a login and remote command in Terminal. For CL-HTTP, request the page and compare the returned body. |
+| Printing and distribution | Configure the relevant Print/PostScript systems and a private spool destination. Give Distribute Systems and Restore Distribution disposable source and destination storage. | Recover a print job at the sink. Separately distribute a tiny researcher-authored system, restore it, and compare its files. |
+
+The existing cluster gateway could later support a Chaosnet interoperability experiment. These local tests depend on actual application endpoints, user records, and storage. A route to the gateway supplies none of those by itself. [Namespace Editor](namespace-administration-and-editor.md) · [Zmail transports](zmail.md) · [Converse peer evidence](../converse-direct-messages-and-notifications.md) · [Network services](../network-services-and-site-utilities.md) · [Hardcopy](../hardcopy-press-printing-and-plot-output.md)
+
+## 5. Close remaining tool, platform, and media gaps
+
+| Work item | Next decision or test |
+| --- | --- |
+| Symbolics C, FORTRAN, Pascal, compiler and conversion tools | Resolve each language's declared dependencies. Compile and run a small program with known output in each language. Exercise Conversion Tools against a private sample and inspect the resulting edits. |
+| Font Editor, Bitmap Editor, and Metering Interface | Resolve the required systems. Create and edit a synthetic glyph or bitmap in a private session. Meter a small known function and inspect the report. Track the separately named legacy FED as an implementation search. |
+| File System Maintenance and FEP-Tape | The usual Select-F entry is absent and the FEP-Tape activity failed selection on stock 8.5. Establish a compatible world and backing device or filesystem before testing maintenance on disposable media. The 8.5 VLM release excludes LMFS. |
+| XL1200 hardware profile | Boot the verified padded disk on a private overlay and establish local display and input. Start with the 8.3 Joshua examples and Statice bank tutorial. Reproduce the Illustrate frame stall. Boot the separate 8.1.1 animation chain for S-Graphics and S-Record, and test the recorded S-Utilities leads in their respective worlds. |
+| Patched XLIB world and VLM shutdown | The patched world reaches the main X client but misses a modifier-map marker. Verify its guest-side behavior and define a profile-specific acceptance test before calling it interactive. Track the historical VLM's confirmed cleanup stall and forced termination independently of application success. |
+| Unidentified products | Keep a provenance and media search open for CLOE implementation media, Plexi, Scope, Gatekeeper, ART, ICAD, KEE, Knowledge Craft, Siemens Metal, and the other gaps in the availability guide. Require identifiable product files or world evidence before scheduling load tests. |
+
+[Application and utility inventory](software-areas-and-applications.md) · [XL1200 disk and VLM findings](preservation-media-cross-check.md) · [Harness behavior and shutdown](genera-computer-use-harness.md) · [Missing implementations](application-availability.md#which-implementations-are-still-missing)
+
+## Recording a completed milestone
+
+Update the availability guide and the relevant product dossier with the exact release, world and parents, loaded system versions, fixture configuration, ordered operation, observed result, and shutdown status. For visible Genera behavior use the museum harness and retain the session and capture provenance. Keep licensed media, generated objects, databases, and raw captures in ignored private storage. When a step stalls, record the last successful operation and the outstanding dependency so the next run can start from verified evidence. [Runtime evidence requirements](genera-computer-use-harness.md) · [Screenshot publication review](../screenshot-publication-rights-review.md)

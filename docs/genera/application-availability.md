@@ -3,7 +3,7 @@ type: Preservation Note
 title: Genera application availability in the museum
 description: What runs in the museum's Open Genera 8.5 world, which products have loadable media, what the separate XL1200 disk adds, and which implementations remain unidentified.
 tags: [genera, open-genera, applications, preservation, xl1200]
-timestamp: 2026-12-06T05:57:42-05:00
+timestamp: 2026-12-06T06:08:08-05:00
 ---
 
 # Genera application availability in the museum
@@ -16,6 +16,8 @@ separate application archive matched all 5,075 regular files in the purchased
 release's `sys.sct` tree. A world is a saved Lisp session. Files elsewhere on
 the installation media become useful to that session only when the guest can
 locate and load them. [Media comparison and boot results](preservation-media-cross-check.md)
+
+The [application enablement roadmap](application-enablement-roadmap.md) gives the loading sequence, site prerequisites, and acceptance tests for the remaining work.
 
 ## What can I use in Open Genera 8.5?
 

@@ -9,6 +9,7 @@ as its Virtual Lisp Machine implementation hosted on Unix.
   provides a source- and runtime-grounded Genera visual profile, contrasts it with
   CADR without averaging the systems, and links the public Genera 8.5 font
   reproduction and its publication boundary.
+- [Roadmap for running Genera applications and site services](application-enablement-roadmap.md) gives the dependencies and acceptance tests for optional systems, graphical demos, and a private configured site.
 - [Genera application availability in the museum](application-availability.md) records what runs today, which products need loading, and which implementations are still missing.
 - [Software areas, applications, and programs in the inspected Genera 8.5 environment](software-areas-and-applications.md)
   catalogs the live activity, Select-key, System Menu, and command-area registries;
