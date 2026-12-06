@@ -360,6 +360,7 @@ machine-readable metadata layer while retaining ordinary Markdown as the source.
 - [D17 — File systems, Dired-facing operations, and file service](file-systems-dired-facing-operations-and-file-service-reimplementation-specification.md)
 - [D18 — Disk labels, packs, salvage, and file-system maintenance](disk-labels-packs-salvage-and-file-system-maintenance-reimplementation-specification.md)
 - [D19 — Tape systems and the Tape Utility Frame reimplementation specification](tape-systems-and-tape-utility-frame-reimplementation-specification.md)
+- [D20 — Site data and Namespace administration](site-data-and-namespace-administration-reimplementation-specification.md)
 - [D21 — Background services and operations dashboards reimplementation specification](background-services-and-operations-dashboards-reimplementation-specification.md)
 - [D22 — Lisp runtime, compiler, and development environment reimplementation specification](lisp-runtime-compiler-and-development-environment-reimplementation-specification.md)
   defines separately selectable System 46, maintained System 303, Genera selected-

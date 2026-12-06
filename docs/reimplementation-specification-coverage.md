@@ -3,7 +3,7 @@ type: Coverage Index
 title: Reimplementation specification coverage
 description: The finite D01-D60 worklist for release-bounded, implementation-ready specifications of the CADR, LM-3, and Genera software areas documented by this museum.
 tags: [lisp-machine, mit-cadr, lm-3, genera, reimplementation, specification, coverage]
-timestamp: 2026-12-06T08:18:59-05:00
+timestamp: 2026-12-06T08:19:10-05:00
 ---
 
 # Reimplementation specification coverage
@@ -79,7 +79,7 @@ profiles without treating those implementation milestones as application dossier
 | D17 | File systems, Dired-facing operations, and file service | Specified | [File systems, Dired-facing operations, and file service](file-systems-dired-facing-operations-and-file-service-reimplementation-specification.md) |
 | D18 | Disk labels, packs, salvage, and file-system maintenance | Partial | [Disk labels, packs, salvage, and file-system maintenance](disk-labels-packs-salvage-and-file-system-maintenance-reimplementation-specification.md) |
 | D19 | Tape systems and Tape Utility Frame | Specified | [Tape systems and Tape Utility Frame](tape-systems-and-tape-utility-frame-reimplementation-specification.md) |
-| D20 | Site data and Namespace administration | Planned | — |
+| D20 | Site data and Namespace administration | Specified | [Site data and Namespace administration](site-data-and-namespace-administration-reimplementation-specification.md) |
 | D21 | Background services and operations dashboards | Specified | [Background services and operations dashboards](background-services-and-operations-dashboards-reimplementation-specification.md) |
 | D22 | Lisp runtime, compiler, and development environment | Specified | [Lisp runtime, compiler, and development environment](lisp-runtime-compiler-and-development-environment-reimplementation-specification.md) |
 | D23 | Compiled objects, QFASL, relocation, and UNFASL | Planned | — |

@@ -1516,3 +1516,7 @@ The empty run history appears above the six command choices and first-run prompt
 - [D22 — Lisp runtime, compiler, and development environment reimplementation specification](../../lisp-runtime-compiler-and-development-environment-reimplementation-specification.md) uses [Genera Listener shows 81, WHEN expanded to IF and an Ivory listing beginning with an argument-entry record.](compiler-macroexpand-disassembly.png) as a runtime witness.
 
 - [D22 — Lisp runtime, compiler, and development environment reimplementation specification](../../lisp-runtime-compiler-and-development-environment-reimplementation-specification.md) uses [Genera reports Common Lisp USER and decimal bases, ephemeral collection on and dynamic collection off in the same Listener.](lisp-context-gc-status.png) as a runtime witness.
+
+- [D20 — Site data and Namespace administration](../../site-data-and-namespace-administration-reimplementation-specification.md) uses [The empty Namespace Editor has a large object pane, a No Object title and thirteen menu labels beside the command prompt.](namespace-editor-empty.png) as a runtime witness.
+
+- [D20 — Site data and Namespace administration](../../site-data-and-namespace-administration-reimplementation-specification.md) uses [The Namespace Editor identifies CURATOR in MUSEUM and reports a primary save after the operator answered Yes.](namespace-curator-save.png) as a runtime witness.

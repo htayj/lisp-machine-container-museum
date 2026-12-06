@@ -3,7 +3,7 @@ type: Rights Review
 title: Publishing runtime screenshots for museum documentation
 description: Capture-specific U.S. copyright review and publication policy for CADR and Genera runtime screenshots used as historical evidence.
 tags: [screenshots, copyright, fair-use, preservation, cadr, genera]
-timestamp: 2026-12-06T08:18:26-05:00
+timestamp: 2026-12-06T08:19:10-05:00
 ---
 
 # Publishing runtime screenshots for museum documentation
@@ -959,3 +959,7 @@ These specifications reuse individually reviewed runtime stills for comparison w
 - [D22 — Lisp runtime, compiler, and development environment reimplementation specification](lisp-runtime-compiler-and-development-environment-reimplementation-specification.md) uses the [reviewed still](assets/genera-screenshots/compiler-macroexpand-disassembly.png). Its observable evidence is described by the specification: Genera Listener shows 81, WHEN expanded to IF and an Ivory listing beginning with an argument-entry record.
 
 - [D22 — Lisp runtime, compiler, and development environment reimplementation specification](lisp-runtime-compiler-and-development-environment-reimplementation-specification.md) uses the [reviewed still](assets/genera-screenshots/lisp-context-gc-status.png). Its observable evidence is described by the specification: Genera reports Common Lisp USER and decimal bases, ephemeral collection on and dynamic collection off in the same Listener.
+
+- [D20 — Site data and Namespace administration](site-data-and-namespace-administration-reimplementation-specification.md) uses the [reviewed still](assets/genera-screenshots/namespace-editor-empty.png). Its observable evidence is described by the specification: The empty Namespace Editor has a large object pane, a No Object title and thirteen menu labels beside the command prompt.
+
+- [D20 — Site data and Namespace administration](site-data-and-namespace-administration-reimplementation-specification.md) uses the [reviewed still](assets/genera-screenshots/namespace-curator-save.png). Its observable evidence is described by the specification: The Namespace Editor identifies CURATOR in MUSEUM and reports a primary save after the operator answered Yes.
