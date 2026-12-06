@@ -883,6 +883,7 @@ def prepare_session(
     *,
     fresh: bool,
     profile: str = "stock",
+    screen_depth: int = 24,
 ) -> dict[str, Any]:
     previous = read_state(session_dir, required=False)
     if previous:
@@ -1228,7 +1229,7 @@ def prepare_session(
             "unrelated_socket_io_modified": False,
         },
         "toolchain_provenance": toolchain_provenance(),
-        "xvfb_screen": {"width": XVFB_WIDTH, "height": XVFB_HEIGHT, "depth": 24},
+        "xvfb_screen": {"width": XVFB_WIDTH, "height": XVFB_HEIGHT, "depth": screen_depth},
         "requested_geometry": {
             "main": MAIN_GEOMETRY,
             "cold_load": COLD_LOAD_GEOMETRY,
@@ -1425,7 +1426,7 @@ def start_xvfb(
                     f":{number}",
                     "-screen",
                     "0",
-                    f"{XVFB_WIDTH}x{XVFB_HEIGHT}x24",
+                    f"{XVFB_WIDTH}x{XVFB_HEIGHT}x{state['xvfb_screen']['depth']}",
                     "-nolisten",
                     "tcp",
                     "-extension",
@@ -2939,6 +2940,7 @@ def command_start(args: argparse.Namespace, state_root: Path) -> int:
                     archive_sha256,
                     fresh=args.fresh,
                     profile=args.world_profile,
+                    screen_depth=args.screen_depth,
                 )
             if args.application_media and not (session_dir / "application-media/.media-identity.json").is_file():
                 raise HarnessError("run prepare-media for this session first")
@@ -3572,6 +3574,8 @@ def build_parser() -> argparse.ArgumentParser:
     add_session_argument(start)
     start.add_argument("--application-media", action="store_true",
                        help="serve this session's prepared release and writable /work over private NFSv2")
+    start.add_argument("--screen-depth", type=int, choices=(8, 24), default=24,
+                       help="Xvfb screen depth for the private display (default: 24)")
     start.add_argument("--world-profile", choices=["stock", *WORLD_PROFILES], default="stock",
                        help="select a shipped Genera 8.5 world (default: stock)")
     start.add_argument("--archive", help="path to a legitimately acquired Open Genera archive")

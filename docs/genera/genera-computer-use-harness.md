@@ -3,7 +3,7 @@ type: Preservation Note
 title: Operating Genera through the Xvfb computer-use harness
 description: Isolation, compatibility, provenance, input, screenshot, and persistence boundaries for private headless Open Genera sessions.
 tags: [genera, open-genera, vlm, computer-use, xvfb, preservation]
-timestamp: 2026-12-06T06:35:00-05:00
+timestamp: 2026-12-06T07:09:00-05:00
 ---
 
 # Operating Genera through the Xvfb computer-use harness
@@ -61,6 +61,11 @@ identified set. These hashes identify the investigation; they are not download l
 or grants of redistribution permission.
 
 ## Private-session architecture
+
+The private Xvfb screen defaults to 24-bit depth. For an 8-bit display use
+`start --screen-depth 8`. The supervisor passes the recorded depth to Xvfb
+and retains it under `xvfb_screen` in the generation record. This setting
+allows NS version 36 to draw its welcome screen. [NS runtime comparison](../ns-electronic-design-family.md#runtime-and-screenshot-status)
 
 Every named session is restricted to
 `build/genera-computer-use/<session>/`. A fresh run proceeds as follows:

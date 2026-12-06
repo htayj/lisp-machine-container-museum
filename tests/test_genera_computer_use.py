@@ -1882,7 +1882,7 @@ class XvfbAndLauncherTests(unittest.TestCase):
             runtime.mkdir(parents=True)
             genera.atomic_write_json(
                 genera.state_path(session),
-                {"schema": genera.STATE_SCHEMA, "generation": 7},
+                {"schema": genera.STATE_SCHEMA, "generation": 7, "xvfb_screen": {"depth": 8}},
             )
             display_number = next(
                 number
@@ -1960,6 +1960,7 @@ class XvfbAndLauncherTests(unittest.TestCase):
             self.assertEqual(stat.S_IMODE(xauthority.stat().st_mode), 0o600)
             command = popen_calls[0]
             self.assertEqual(command[0:2], ["Xvfb", f":{display_number}"])
+            self.assertIn(f"{genera.XVFB_WIDTH}x{genera.XVFB_HEIGHT}x8", command)
             self.assertIn("-auth", command)
             self.assertEqual(command[command.index("-auth") + 1], str(xauthority))
             self.assertIn("-nolisten", command)

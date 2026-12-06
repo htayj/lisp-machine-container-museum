@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: The NS electronic-design family
 description: An evidence-graded study of Basic-NS, Schematic-NS, Gate-Array-NS, PCB-NS, and VLSI-NS, including their shared editor, commands, gestures, workflows, simulators, formats, and preservation limits.
 tags: [genera, ns, electronic-design, schematic, simulation, pcb, vlsi, gate-array, preservation]
-timestamp: 2026-12-06T06:59:53-05:00
+timestamp: 2026-12-06T07:09:00-05:00
 ---
 
 # The NS electronic-design family
@@ -49,11 +49,10 @@ On stock Open Genera 8.5 with the private release available through SYS,
 `Load System Basic-NS` returned to the Listener after patch 36.35. Private
 harness session `roadmap-apps`, generation 9, capture `0030-product` records
 the result. Shutdown required forced cleanup after confirmation. This tests
-the shared system load. The release contains product password machinery and
-the separate XL1200 report describes an activation prompt. Activation,
-Schematic-NS startup and a saved design on 8.5 remain open. The capture
-contains the ordinary Listener and is retained privately. The menu inventory
-below comes from the release, with no observed NS editor frame.
+the shared system load. Schematic-NS subsequently loaded through 36.7. Its
+frame reached the welcome screen on an 8-bit display and stopped in the NS
+interaction pane. The private 8.5 guest has yet to create or reopen a design.
+The menu inventory below derives from the release.
 
 
 ## Scope and evidence notation
@@ -1037,19 +1036,24 @@ evidence.
 
 ## Runtime and screenshot status
 
-This is a visible application dossier without a runtime image for a documented
-reason:
+Use a prepared stock 8.5 session with `start --application-media --screen-depth 8`.
+After the [guest login and SYS setup](genera/application-enablement-roadmap.md#1-give-one-private-85-guest-access-to-the-release),
+enter `Load System Basic-NS`, then `Load System Schematic-NS`. Wait for the
+Listener prompt after each. Enter `Select Activity NS`.
 
-1. the five systems are present as licensed contributed media, not proved resident
-   in the clean base world;
-2. Basic-NS's declaration and compiled command surface contain password protection;
-3. loading would evaluate proprietary L-BIN programs and could request absent site,
-   documentation, technology, server, or router dependencies;
-4. the fresh read-only registration/package probe failed before the VLM executed, so
-   even package and SCT registration state remains an explicit `TODO`; loading or
-   bypassing protection was outside the bounded audit;
-5. a generic Listener capture would not show NS behavior and would be decorative,
-   so none is substituted.
+Session `roadmap-apps` compared two cold boots with the same media. Generation 15
+used the default 24-bit Xvfb screen. SCT loaded Basic-NS 36.35 and Schematic-NS
+36.7. Selecting NS then reached an `XLIB:PUT-IMAGE` case failure on 32 where the
+routine expected 8 (capture `0052-product`). Generation 16 at depth 8 displayed
+the NS Version 36 welcome screen and the Draw Instance, Edit Schematic, and Edit
+Schematic Icon controls. The interaction pane entered a debugger offering to
+replace a `CHAOS-ADDRESS` argument or retry a `LOGXOR` instruction. No design
+was open. This establishes the display workaround. It leaves the site's address
+configuration and subsequent product authorization to be tested. Capture
+`0056-product` has PNG SHA-256
+`519bf0ac68d65d63642f0ec9ad8e156e74f5eb5db22fcf51fc9f7ffb1b7d70a1`.
+It remains private pending publication review. Both runs required forced cleanup
+after the confirmed shutdown stall.
 
 The failed pre-runtime record is session `d43-ns-registration-20260718`, generation
 1. Bubblewrap could not execute its `/usr/bin/bash` sandbox helper. The action count
@@ -1060,7 +1064,7 @@ SHA-256 is `9f5e18d5770f973879716182b6856ef5a8ee9d3b2bb907476ea0cf35986aa4c7`.
 These are host preflight facts, not a Genera or NS runtime observation.
 
 **Screenshot TODO:** after establishing a licensed, authorized NS world and complete
-dependency inventory, use the Genera Xvfb harness to capture the NS frame itself.
+dependency inventory, capture the first usable design buffer in the Genera Xvfb harness.
 At minimum verify Select-`S`, the one- and two-view configurations, the live Bucky
 legend, mode menu, one Schematic state, one RSIM plot, and one physical-layout state.
 Review each selected screenshot under the repository's
