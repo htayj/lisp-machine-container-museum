@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: The NS electronic-design family
 description: An evidence-graded study of Basic-NS, Schematic-NS, Gate-Array-NS, PCB-NS, and VLSI-NS, including their shared editor, commands, gestures, workflows, simulators, formats, and preservation limits.
 tags: [genera, ns, electronic-design, schematic, simulation, pcb, vlsi, gate-array, preservation]
-timestamp: 2026-12-06T07:41:06-05:00
+timestamp: 2026-12-06T09:33:55-05:00
 ---
 
 # The NS electronic-design family
@@ -71,8 +71,9 @@ This page keeps five evidence classes separate:
 - **Public source** means the MIT System 46 Git snapshot or the maintained LM-3
   System 303 Fossil tree, pinned below. Those trees are comparison witnesses, not
   source for Symbolics NS.
-- **Runtime observation** is deliberately absent. Details that need a loaded NS
-  world are marked `TODO`.
+- **Runtime observation** covers the Basic and Schematic system loads, the
+  depth-dependent display result and the Chaos-address failure. Design editing
+  and effective bindings require a usable interaction pane. [Recorded runs](#runtime-and-screenshot-status)
 
 “Complete command inventory” below means every NS-specific command registered in the
 shared `NS` command table by the 104 inspected base VBins. It excludes inherited
@@ -1075,6 +1076,48 @@ Review each selected screenshot under the repository's
 [publication policy](screenshot-publication-rights-review.md); do not publish
 extracted icon or library artwork as though it were a runtime screenshot.
 
+### Stock NS registration before loading
+
+At the stock Listener, before login or media setup, `FIND-PACKAGE` returned
+NIL for `NS`. Loaded-only `SCT:FIND-SYSTEM-NAMED` (arguments `name NIL T`)
+returned NIL for Basic-NS, Schematic-NS, Gate-Array-NS, PCB-NS and VLSI-NS,
+in that order. The third input read four Dired variables. The earlier
+preflight failure had supplied no guest result. [Dired values](directory-difference-and-buffer-editors.md#genera-85-dired)
+
+Session `root-open-readonly`, generation 1, booted the private stock
+Genera 8.5 world on December 6, 2026. The main window was
+`Genera on DIS-LOCAL-HOST`, XID 4194310, 1200 × 900 at (72,55).
+Bubblewrap isolated the writable private runtime from the host filesystem and
+used private process and network namespaces, a read-only Guix store, and a
+private TAP with no external route or guest file service. Xvfb disabled
+MIT-SHM. The time responder returned zero. Guix channel
+`230aa373f315f247852ee07dff34146e9b480aec`
+supplied Python 3.11.14.
+
+| Runtime input | SHA-256 |
+| --- | --- |
+| Base and private VLOD | `a8ee5e86cc7e322f7385af3e0cd579d7650d4dcfc3ce328acbf8b25515dd0672` |
+| Debugger | `2db918cfe8f35f52c7ff4b7695b0ecd3bb85e41a3327ea5a94874edf05edb54a` |
+| VLM | `9f5e18d5770f973879716182b6856ef5a8ee9d3b2bb907476ea0cf35986aa4c7` |
+| ifconfig preload | `f45f45461622975996ab41138f64bb84a4b17c51fba0dbb649208914898c26b7` |
+| X compatibility preload | `acd71dbcb948f05b7fd2730b2b4706c08f16f46d792bd9aa6aa64370e855e4b1` |
+| RFC 868 responder | `cc3a2274149c5593b52e6608d732d4048518c766134df5e0f018746ad5cf98bb` |
+| Configuration | `5ce6509f5adf2cf2d054d34eb4ba777ce462285b8cd9b01bc071bf819139e086` |
+
+| Private capture | PNG SHA-256 | RGB SHA-256 |
+| --- | --- | --- |
+| `0001-ns-package` | `88922aa2e4393617de4fb723ff2b6558ced70f6ed412c75109f3d90149502d1a` | `d7dede808db5275e6087ac890f118a2794e36bf8a10133f481527d985081b670` |
+| `0002-ns-loaded` | `e63933ab8058b0aaaf0e996766cc6a2c64808c59e161b218153a6914f6b65aae` | `499595b13a8e00f24938c5fa1d8ee1d4f8485f8da224d317ff8260e028a4bb08` |
+| `0003-dired-defaults` | `e5544705d578544cceee347cb42b18439e31ea7e99d9f4363d242deed635cec6` | `78d4d39d9e91a190b1052790e0e38be21d774b5d27d77f754104ac083a2f4a16` |
+
+The ordered input ledger has 6 intent/outcome records, SHA-256
+`f7152db7266eb5b0cd519818f7599eabc68c9202a6dd5490e8f911a2d102a59e`.
+The shutdown prompt appeared, the harness sent confirmation and observed cleanup
+progress. Confirmation acceptance was unverified. The harness forced the stop
+and marked state potentially incomplete. The private world hash remained
+unchanged. Guest Save World and checkpoint status are unknown. Raw captures
+remain private. [Harness provenance model](genera/genera-computer-use-harness.md)
+
 ## Preservation and rights boundary
 
 - The five NS trees, decoded forms, strings, diagrams, recovered icons, libraries,
@@ -1095,8 +1138,6 @@ extracted icon or library artwork as though it were a runtime screenshot.
 
 - **TODO: expand NS.** Locate a contemporary NS manual title page, release note,
   author statement, or source comment that defines the initials.
-- **TODO: runtime registration.** In a fresh isolated world, query the package and
-  SCT registration state without loading the systems; record the exact result.
 - **TODO: authorized startup.** Determine the legitimate password/site procedure and
   required translation files. Do not bypass the protection module.
 - **TODO: missing systems.** Inventory lawful media for NS-DOC, NS-Tutorial,
