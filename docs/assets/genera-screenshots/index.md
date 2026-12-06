@@ -1769,3 +1769,14 @@ The [tape dossier](../../tape-systems-and-tape-utility-frame.md#fep-tape-on-the-
 | 175 × 192 crop at (125,117) | `046d0b69c9c224b21527aa01599002c6ca856fda84a11477fd3bfb2c9a990c50` | `74526e9837adc7527aacb025a1dabec4a7ba3ac8e13a4e4938f86f8e16683723` |
 
 Symbolics and the respective rights holders retain copyright. No endorsement is implied. Exclude this image from repository licenses. [Image-specific rights decision](../../screenshot-publication-rights-review.md#xl1200-fep-tape-menu)
+
+## XL1200 Namespace Editor validation
+
+Session `xl-legacy-namespace-83`, December 6, 2026, 19:00:23 UTC. The default Genera 8.3 world ran on a private 8 MW XL1200 overlay. After loading unsupported Namespace Editor generation 8, the Listener exposed the saved-bits frame and requested Create with local updates. Pressing S on a synthetic User with only a Project produced the four-field validation message. The guest later halted at the FEP and the emulator exited 0. [Input, overlay and boot provenance](../../genera/namespace-administration-and-editor.md#two-namespace-editors-on-the-xl1200)
+
+| Capture | PNG SHA-256 | Decoded RGB SHA-256 |
+| --- | --- | --- |
+| Private 1280 × 1024 root capture | `e16f7aa0f4fa5c7c594a651398f352eec42e29bcca58f12fe5faca4e733e0e94` | `fae04935d2ab4009067ab13f0e11dc6a919c7c9ad01e06357f4701e09a769f6f` |
+| `xl1200-namespace-validation.png`, 1024 × 150 at (125,635) | `0cfa483f5fb1f30083d12781cf62eb1515d1db84ec34772aaf1f2659b67814bb` | `63b0c14c2ca91d598c6700b023043831fbf49cba80d1ad7a2aea1c04d2e721e1` |
+
+Symbolics and the respective rights holders retain copyright. No endorsement is implied. The PNG is excluded from repository licenses. [Use review](../../screenshot-publication-rights-review.md#xl1200-namespace-editor-validation)

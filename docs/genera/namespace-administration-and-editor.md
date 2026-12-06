@@ -511,7 +511,9 @@ On A, C, E, Q, O or V from a modified Edit/Create draft, answering yes to the ch
 
 **Reproduction and image handoff.** The parent export of the unsupported source contains 36,693 bytes after FEP text newline and tab normalization, SHA-256 `4fea78dd02bf8aa92bb3c00c2b5c10541bcf335be17c60c96325293fc266b9e2`. Lines 225–348 define the frame, menu and launcher, 349–418 the row conversion and requiredness check, and 448–901 dispatch, editing and value conversion. Session `xl-legacy-namespace-83` used one fresh overlay, 8 MW and the default fat-init world on the read-only disk. The guest confirmed Halt Machine and returned to the FEP. The emulator then exited 0 on TERM. Final overlay SHA-256 is `9b9179bbadb09e3b48838955889607758d142bf5ea10750b9d672db8c2b740ba`, ordered actions `2f2e2032b6de58d63dbad9e915efbdcece7aaf4f8b492470ea4fb858053a20fb`. [Disk, world, emulator and PROM provenance](preservation-media-cross-check.md#booting-the-default-world-and-exercising-its-listener)
 
-The private capture `legacy-user-save.png` (1280 × 1024, SHA-256 `e16f7aa0f4fa5c7c594a651398f352eec42e29bcca58f12fe5faca4e733e0e94`) records the eleven menu entries beside the failed Save. The candidate crop `legacy-menu-and-validation.png` (1024 × 150 at +125,+635, PNG SHA-256 `0cfa483f5fb1f30083d12781cf62eb1515d1db84ec34772aaf1f2659b67814bb`, RGB8 SHA-256 `63b0c14c2ca91d598c6700b023043831fbf49cba80d1ad7a2aea1c04d2e721e1`) remains local pending image-specific publication review.
+![The legacy editor displays eleven menu choices and asks for Lispm Name, Personal Name, Home Host and Mail Address.](../assets/genera-screenshots/xl1200-namespace-validation.png)
+
+*Runtime observation.* Save left Create selected and listed four missing User fields together. The supported editor reported the empty Mail Address in its separate trial. [Capture record](../assets/genera-screenshots/index.md#xl1200-namespace-editor-validation)
 
 ## Open questions
 
