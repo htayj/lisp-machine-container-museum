@@ -620,9 +620,9 @@ For Genera `C-X D`:
 The System 303 source has the same three-way current-file entry shape. Entry through
 standalone Lisp Dired composes Dired mode directly over Standard rather than Zmacs.
 
-#The [July 1980 System 32.2 incident](directory-difference-and-buffer-editors.md#a-menu-invocation-on-system-322) independently establishes a menu entry and an attempted one-buffer kill on CADR4. Its locally redefined `KILL-BUFFER` produced an arity failure. The report adds a historical witness to the command name while leaving the System 46 implementation body and binding tree open.
+The [July 1980 System 32.2 incident](directory-difference-and-buffer-editors.md#a-menu-invocation-on-system-322) independently establishes a menu entry and an attempted one-buffer kill on CADR4. Its locally redefined `KILL-BUFFER` produced an arity failure. The report adds a historical witness to the command name while leaving the System 46 implementation body and binding tree open.
 
-## Complete System 46 Dired local table
+### Complete System 46 Dired local table
 
 The constructor has exactly 30 cells: 20 direct cells and ten lowercase aliases.
 
