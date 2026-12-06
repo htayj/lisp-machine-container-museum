@@ -3,7 +3,7 @@ type: Rights Review
 title: Publishing runtime screenshots for museum documentation
 description: Capture-specific U.S. copyright review and publication policy for CADR and Genera runtime screenshots used as historical evidence.
 tags: [screenshots, copyright, fair-use, preservation, cadr, genera]
-timestamp: 2026-12-06T08:09:12-05:00
+timestamp: 2026-12-06T08:11:15-05:00
 ---
 
 # Publishing runtime screenshots for museum documentation
@@ -937,3 +937,7 @@ These specifications reuse individually reviewed runtime stills for comparison w
 - [D16 — Flavors, CLOS, and the Flavor Examiner reimplementation specification](flavors-clos-and-flavor-examiner-reimplementation-specification.md) uses the [reviewed still](assets/genera-screenshots/flavor-examiner-three-result-history.png). Its observable evidence is described by the specification: The Flavor Examiner displays Components at top right, Instance Variables in the middle and Functions below.
 
 - [D16 — Flavors, CLOS, and the Flavor Examiner reimplementation specification](flavors-clos-and-flavor-examiner-reimplementation-specification.md) uses the [reviewed still](assets/genera-screenshots/clos-standard-object-superclasses.png). Its observable evidence is described by the specification: The Dynamic Lisp Listener shows the three-class superclass result for CLOS:STANDARD-OBJECT.
+
+- [D14 — Peek and live system observation](peek-and-live-system-observation-reimplementation-specification.md) uses the [reviewed still](assets/mit-cadr-screenshots/peek-processes.png). Its observable evidence is described by the specification: System 303 Active Processes with quantum and idle columns above its Clock Function List.
+
+- [D14 — Peek and live system observation](peek-and-live-system-observation-reimplementation-specification.md) uses the [reviewed still](assets/genera-screenshots/peek-processes.png). Its observable evidence is described by the specification: Genera Processes with priority, idle time and utilization above separate Timers, Old Timers and Clock function list headings.
