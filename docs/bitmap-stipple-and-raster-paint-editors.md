@@ -3,7 +3,7 @@ type: Historical Article
 title: Bitmap, stipple, and raster paint editors on CADR and Genera
 description: A source-, help-, and runtime-grounded guide to MIT PAINT and NPAINT and the Symbolics Genera Bitmap and Stipple editors, including their complete local controls, data models, workflows, formats, limitations, and preservation status.
 tags: [lisp-machine, mit-cadr, lm-3, genera, paint, bitmap-editor, stipple-editor, raster-graphics]
-timestamp: 2026-12-06T08:29:04-05:00
+timestamp: 2026-12-06T09:27:36-05:00
 ---
 
 # Bitmap, stipple, and raster paint editors on CADR and Genera
@@ -771,12 +771,10 @@ harness and separately exercise:
 - Stipple Save-then-Done and Done-without-Save; and
 - inherited register and gray commands in the pane-reduced Stipple frame.
 
-No Genera screenshot is included because no Bitmap or Stipple frame was reached
-in this audit. Source-derived pane descriptions are labeled as such and must not
-be silently promoted to runtime observations. When a frame is reached, review a
-specific, minimal screenshot under
-[the publication policy](screenshot-publication-rights-review.md) and place only
-the reviewed image in `docs/assets/genera-screenshots/`.
+The Color CLIM run reached Bitmap Editor’s initial grid and controls. Selecting
+Stipple Editor reached a debugger during SAMPLE redisplay. The latter blocks
+tests of stipple editing until a usable sample pane or recovery is verified.
+[Bitmap and Stipple observations](#bitmap-editor-on-open-genera-85)
 
 Related museum material includes the public
 [CADR visual-assets inventory](mit-cadr/visual-assets-inventory.md),
