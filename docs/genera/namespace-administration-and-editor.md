@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: Namespace administration and the Namespace Editor in Genera
 description: A source-, Help-, and runtime-grounded dossier on Genera 8.5 login identity, Namespace database files, object classes, editor commands, keybindings, CP administration commands, and safety boundaries.
 tags: [genera, namespace, site-administration, namespace-editor, login, source-code, preservation]
-timestamp: 2026-12-06T07:41:06-05:00
+timestamp: 2026-12-06T09:27:13-05:00
 ---
 
 # Namespace administration and the Namespace Editor in Genera
@@ -63,8 +63,13 @@ text products in the ignored help build tree.
 | `cp/cp5.sab.~74~` | 140,448 | `0b9508993f742a02158c356ac7da2570fcdd46f5f382556d7dc2105b2c53e25a` | Add Services to Hosts |
 | `cp/cp6.sab.~50~` | 76,382 | `26e2b0a9a81295f7d3af4aab7c91a51c0bd04c9873dec96d646d873413297d51` | Remove Services From Hosts and Define Site references |
 | `rn8-0/site.sab.~22~` | 27,595 | `1ffe437ef33b050fee52a14a1300db09cb75de35ce852fad4ebb9d1404144aef` | Genera 8.0 Namespace and Site Operations changes |
+| `statice-rt/statice3.sab.~4~` | 15,305 | `dd925e1d6853769f2ad3f4d18ddde3594c5ae19227bcb059c58773e77bd21e12` | File System object and attributes |
+| `netio/netio13.sab.~26~` | 66,866 | `1788c488eca6557dfaa255257c343173d1b53eeb6deb84ace1469967a65be082` | Network names in the Sync-Link gateway procedure |
+| `prot/prot4.sab.~31~` | 29,813 | `3c1471474c58ea6fb6b922a1fd5eef02ac9e57b0d61589c15e382b7b568bdbec` | Namespace linking function |
+| `rn8-0/net.sab.~40~` | 18,557 | `d3967cffc509d7b090fba3d2f966bdc46449f1e50ac9a63ace00790ae250c63a` | Genera 8.0 change to namespace linking |
 
-All licensed artifacts were verified locally on 2026-07-18.
+The File System and namespace-linking comparisons below use the installed-440
+SAB records decoded locally on 2026-12-06.
 
 ## Login identity is a Namespace object
 
@@ -139,10 +144,14 @@ class. Fields can be repeated where their template says element or set.
 | User | Name; Login Name; Lispm Name*; Personal Name*; Nickname; Work Address; Work Phone; Home Address; Home Phone; Home Host*; Mail Address*; Birthday; Project; Supervisor; Affiliation; Remarks; Type; User Property |
 | File System | Name; Host*; Type*; Root Directory*; Pretty Name*; Nickname; Short Name; User Property |
 
-`File System` is declared as introduced in Namespace protocol version 5. It is
-not described in the inspected `site10`–`site12` class chapters, which cover
-the other six classes. This is a source-only feature finding, not grounds to
-retrofit the older manual silently.
+The source dates the File System class to Namespace protocol 5. Its installed
+reference is in the Statice runtime documentation. Records 3–17 of `statice3`
+cover all eight fields in the source row above. They identify DBFS as the
+supported Type, Host as the machine holding the filesystem, and Root Directory
+as the FEP pathname of its directory file. Statice stores the partition file
+pathnames as User Property values. The Site Operations chapters cover the other
+six classes. Dating the first publication of the Statice description would
+require earlier editions.
 
 ## Running the private MUSEUM site
 
@@ -362,13 +371,20 @@ site-construction operation, not a harmless way to preview dialog defaults.
 
 The editor's confirmation flag can suppress routine Save/Delete questions, but
 the second confirmation for creating globally named Namespace or Site objects
-is deliberately not bypassed. `LINK-NAMESPACES` is a source-only Lisp function,
-not one of the eight CP commands: it runs only on the primary server, and its
-optional network merge is permanent and carries a strong confirmation. Use of
-the same global name is preferred where applicable, but the source comment
-calls it `GLOBAL-NAMESPACE-NAME` while the inspected Network class actually
-defines `GLOBAL-NETWORK-NAME`. This page does not silently choose which spelling
-the comment intended.
+is deliberately not bypassed.
+
+The documented Network attribute is `GLOBAL-NETWORK-NAME`. Site Operations
+(`site11`, record 60) and the 8.5 Network class agree on the spelling. The
+Sync-Link procedure (`netio13`, record 5) tells the administrator to assign the
+same token to the corresponding network objects at the two sites. This
+identifies a logical connection. The source comment’s `GLOBAL-NAMESPACE-NAME`
+spelling differs from both the attribute definition and that procedure.
+
+The gateway chapter still refers to `FIND-SITE`. The Genera 8.0 network
+release notes (record 7) and the installed function reference (`prot4`,
+record 16) identify `LINK-NAMESPACES` as its successor for namespace linking.
+This Lisp function runs on the primary server. Its optional permanent network
+merge is a separate operation with a confirmation in the source.
 
 Compatibility entry points retained by source include
 `TV:EDIT-NAMESPACE-OBJECT`, `SI:COM-SET-SITE`, and `NET:SET-SITE`. Their presence
@@ -455,7 +471,7 @@ nonprivate Namespace object.
   the same source command table; omitting them would understate the table's
   destructive end.
 - `File System`, introduced in Namespace protocol version 5, is present in the
-  8.5 source class list but absent from the inspected class chapters.
+  8.5 source class list and the installed Statice runtime reference.
 - Source establishes top-level no-op keys, Space's typeout dual role, the
   infinity behavior of scrolling, the global-object second confirmation, the
   dangling-peripheral rejection, and the embedded-host warning; these details
@@ -466,16 +482,11 @@ nonprivate Namespace object.
 
 ## Open questions
 
-- TODO: identify which installed manual volume first documents the protocol-5
-  File System class and compare its exact fields with the 8.5 source.
 - TODO: use a synthetic local-only object in an expendable private world to
   verify Accept Values field completion, validation errors, history selection,
   Revert, Not Modified, and Insert Defaults without contacting a server.
 - TODO: test a synthetic primary/secondary namespace laboratory before making
   timing claims about lazy cache propagation.
-- TODO: compare the source's `LINK-NAMESPACES` behavior with any administrator
-  manual that documents the preferred global-name workflow and resolves the
-  `GLOBAL-NAMESPACE-NAME` versus `GLOBAL-NETWORK-NAME` discrepancy.
 - TODO: do not exercise Set Site or Define Site in the purchased base world;
   construct a disposable synthetic file host and explicit rollback procedure
   first.
