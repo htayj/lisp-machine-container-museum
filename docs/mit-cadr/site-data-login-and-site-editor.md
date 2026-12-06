@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: Login, site data, host tables, and the later Site Data Editor
 description: A release-bounded study of MIT Lisp Machine login and site configuration from hand-maintained System 46 tables through the maintained LM-3 SITE system and later LMI Site Data Editor.
 tags: [mit-cadr, lm-3, login, site-data, host-table, site-editor, preservation]
-timestamp: 2026-12-06T14:28:17-05:00
+timestamp: 2026-12-06T15:53:14-05:00
 ---
 
 # Login, site data, host tables, and the later Site Data Editor
@@ -186,9 +186,13 @@ does not make all of them components of the tagged band.
 
 `SITED:SITED` takes optional `select-p`, default true, creates a singleton
 `SITE-EDITOR-FRAME`, and selects it. A system-key registration calls
-`(SITED:SITED NIL)` using raw character code 6. The inspected source does not
-establish the printed name of that key on every keyboard, so this page does not
-invent one.
+`(SITED:SITED NIL)` using raw character code 6. The LMI reader and keyboard tables identify this as **Epsilon**, entered with **Greek–E** on the ordinary Lambda layout. Use System followed by that character. The registration passes NIL so the system-key machinery can handle selection. This is a source-level binding.
+
+The Bitsavers Lambda system tape contains the editor source and its compiled counterpart, `NETWORK;EDIT;MAIN.LISP.41` and `MAIN.QFASL.41`. The source contains the literal byte 06 in the registration. The same tape's `IO;RDDEFS.LISP.65` gives the Epsilon character the value 6. In `WINDOW;COLD.LISP.187`, the ordinary table maps scan 162 octal to lowercase e, uppercase E, the Top character, and byte 06 in the Greek column. The editor's own patch directory names version 9. Its header records that the directory was written on System 123.204 with Site Data Editor 8.4 running. Those are two different version observations. [Tape and curator’s description](https://bitsavers.trailing-edge.com/bits/LMI/lambda/) · [System tape](https://bitsavers.trailing-edge.com/bits/LMI/lambda/02_system.tap)
+
+The Release 5.0 prototype contains byte-identical copies of all three source members. On both tapes the native payload SHA-256 values in the order MAIN, RDDEFS, COLD are `e80ec39a90f38d302cd477c42c4198b34876caa312d030fe2d28187cfb1e5e47`, `2a687150193b88e684cb3b159f41b091b920c238a66c6e4369b65241e9a962c5`, and `34580a6b952743528a8cba70db0fbf2cb30cde519bd075a96f5f6560752bff2a`. To reproduce, decode the paired little-endian record lengths, collect records between tape marks, read the first record as an LMFL header and hash the following payload through its declared byte length. The Bitsavers tape SHA-256 is `d06b4887fc3781ca483dd6d9d0897f6d22d8f41288dd18c523c8a6c96648ca60`. [Prototype release archive](https://s3.us-east-2.amazonaws.com/ds.storage.0000/Lambda-Release5.tar.gz)
+
+Bogodyne System 500's Release 1 distribution carries MAIN 42, RDDEFS 67 and COLD 191. The Epsilon registration persists. COLD's explicit LMI table spells out Epsilon in the Greek column for E. The Dvorak table moves the E row one position, but the mode-setting function documents that System and Terminal keep the QWERTY mappings. The TI-style tables also put code 6 in the Greek column of the E row. The distributed LambdaDelta SDL2 map assigns host E to scan 162 octal and right Control to Left Greek. The actual System-key sequence and frame selection on physical keyboards await observation. [Bogodyne distribution and terms](https://www.bogodyne.com/download/download-zetalisp/) · [LambdaDelta SDL2 map](https://github.com/dseagrav/ld/blob/9f2c4bcd4e010f0226ff601496acff2f5521233a/src/kernel.c#L541)
 
 The frame has an object editor, a `Site Editor Interaction Pane`, and a command
 menu. It chooses `expert` automatically on an 800-pixel-wide main screen and
@@ -312,8 +316,7 @@ not an assumption that the program was text-only:
   configuration and would not verify historical LMI System 110/123 behavior.
 
 TODO: acquire a rights-cleared LMI release/load band that actually includes the
-matching Site Editor version, run it through an isolated clone, verify the raw
-system-key name, layouts, chooser threshold, object gestures, and safety prompts,
+matching Site Editor version, run it through an isolated clone, verify dispatch of System Epsilon, layouts, chooser threshold, object gestures, and safety prompts,
 then conduct an image-specific screenshot review. Until then, all visible-frame
 claims above are source claims and the lack of a screenshot is explicit.
 
@@ -336,8 +339,6 @@ claims above are source claims and the lack of a screenshot is explicit.
 - TODO: identify the earliest passive DEFSITE shipped with the generated HSTTBL and LMLOCS. The two host files date to System 65.0 and the active declaration to the 78.20 transition.
 - TODO: locate the matching Site Data Editor manuals for LMI System 110 and
   Gigamos System 123, then compare their documented menu to this exact source.
-- TODO: establish the keyboard name represented by raw character code 6 on each
-  supported LMI keyboard rather than extrapolating from another Lisp Machine.
 - TODO: determine whether any shipped configuration exposed the defined
   `longmenu` layout.
 - TODO: audit the suspicious `n-tuple :void-p` implementation against a matching
