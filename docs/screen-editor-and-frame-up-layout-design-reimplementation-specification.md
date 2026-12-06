@@ -3,7 +3,7 @@ type: Reimplementation Specification
 title: Screen Editor and Frame-Up layout design reimplementation specification
 description: A release-bounded reconstruction contract for the CADR and Genera live Screen Editors and Genera Frame-Up, including geometry, transactions, complete effective staged input-binding trees, generated frameworks, visible states, failures, and conformance tests.
 tags: [lisp-machine, mit-cadr, lm-3, genera, screen-editor, frame-up, layout-designer, dynamic-windows, reimplementation, specification]
-timestamp: 2026-07-19T07:37:50-04:00
+timestamp: 2026-12-06T19:26:55+00:00
 ---
 
 # Screen Editor and Frame-Up layout design reimplementation specification
@@ -63,7 +63,7 @@ rule or an explicitly safer optional profile, not a historical representation.
 | `C303-RUN` | Isolated Experimental System 303.0, ZWEI 129.0, microcode 323 session | The exercised Edit Screen entry, complete visible menu, pointer documentation, exit, and clean shutdown | Untested geometry, attributes, destruction, and abort branches |
 | `G85-S452.22` | Licensed Genera 8.5 System 452.22 source inspected locally | Source-visible Screen Editor and Frame-Up models, commands, protocols, and order | Redistribution permission or proof that every body is loaded in the base world |
 | `G85-BASE-WORLD` | Exact unconfigured `Genera-8-5.vlod` base world | World identity and resident behavior queried in the preserved environment | Configured-site behavior or source-to-world build identity |
-| `G85-RUN` | Isolated Genera 8.5 VLM sessions | Exercised Screen Editor menu and exit; Frame-Up selection, typed split, display, Done, and return | Every translator hit-test, Preview, destructive operation, or orderly host shutdown |
+| `G85-RUN` | Isolated Genera 8.5 VLM sessions | Screen Editor menu, Move, exit, and same-boot named restore, plus the private fixture probes below. Frame-Up selection, typed split, display, Done, and return | Every translator hit-test, Preview, destructive operation, or orderly host shutdown |
 | `MIT-MAN` | Contemporary MIT operator-manual source | Intended System 46 Screen Editor operation | Maintained System 303 implementation detail |
 | `G8-MAN` | Public Genera 8 Workbook, User's Guide, and programming manual | Intended Genera operation and Frame-Up workflow | Exact 8.5 behavior where source or runtime differs |
 | `G85-HELP` | Licensed installed Genera Help records inspected locally | Intended operation in the exact record versions | Permission to reproduce the prose or proof of implementation behavior |
@@ -122,7 +122,7 @@ record overlays; they do not weaken this inventory by hiding an unspecified chor
 | --- | --- | --- | --- |
 | `SE-C46` | `L2` source contract | No | Compatible band, pixels, every pointer and failure branch |
 | `SE-C303` | `L2` | Entry, full menu, live item documentation, exit | All mutating operations and staged-button matrix |
-| `SE-G85` | `L2` | Entry, full menu, Undo documentation, exit | All mutating operations, attributes, reshape modifiers |
+| `SE-G85` | `L2` | Entry, full menu, Move and exit, named restore, Attributes Abort, NIL-corner Reshape, staged root Expand | Other mutating paths, attribute setters, reshape modifiers |
 | `FU-G85` | `L2` | Select Q, typed horizontal split, resulting model, Done and return | Direct translator hit-tests, all other commands, Preview and failures |
 
 ## Evidence ledger
@@ -648,6 +648,7 @@ SE-G85 Reshape
 ├─ choose target: any Left-containing mask selects; no Left -> abort sentinel
 └─ one-corner window-editor reshaper
    ├─ initial active corner -> saved global default, initially lower-right
+   ├─ NIL default -> corner type error before warp or placement
    ├─ pointer -> warped to active corner
    ├─ any mask containing Middle -> return original edges as a normal result;
    │  consume Undo
@@ -1498,8 +1499,9 @@ Accepting Values presentation
 Field entry transfers to the full context-shadowed Input Editor and completion tree
 specified in [Dynamic Windows](genera/dynamic-windows-reimplementation-specification.md#input-editor-dispatch-and-complete-base-command-map);
 the idle accelerator table does not remain in control of editing characters. Screen
-Editor does not catch the form's Abort locally; its eventual preserved-world
-destination remains `TODO-RUNTIME-SE-G85-ATTRIBUTES-ABORT`. The source-initialized
+Editor lets the form's Abort escape. Clicking the Abort cell unwound a Listener
+invocation to Lisp Top Level. The System Menu case is recorded under
+[Attributes](#se-g85-attributes). The source-initialized
 map is complete here, while live gesture, accelerator, and handler registries remain
 mandatory comparison dumps for patches and site remapping.
 
@@ -1692,7 +1694,8 @@ even if it is NIL, has identical rows, or encodes original edges. In particular:
   consume Undo;
 - C303 Attributes Abort is caught and returns an unchanged model, consuming Undo;
 - G85 Attributes completion with no changes returns an unchanged model and consumes
-  Undo; the form's Abort propagation remains an oracle; and
+  Undo. Clicking the form's Abort cell leaves the editor. Its Undo history
+  is local to that invocation.
 - a C303/G85 Right-start of Move Multiple with a truly NIL movement list is a
   successful no-op and consumes Undo. In C303, a non-NIL retained movement record
   whose four flags are false instead enters movement and can expose the 65,535
@@ -1775,6 +1778,12 @@ later edge operation; in C303/G85 that is a normal command result with skipped
 geometry and advanced history. The exact button and coordinate-sampling trees above
 are normative.
 
+In the same-boot **Museum Five** test, a Left click at (200, 100) chose
+Listener 2. Placement at (340, 185) and Exit retained the 600 × 284 size.
+Restoring the named layout reselected Listener 4 and all five saved objects
+again reported their saved edges. Named restore belongs to the System Menu.
+[Layout sequence and object checks](genera/activities-and-system-menu.md#five-listeners-one-move-and-a-named-restore-on-stock-85)
+
 ### Reshape
 
 C46 and C303 acquire two corners. A nonpositive rectangle becomes the entire inside
@@ -1801,10 +1810,15 @@ stateful verifier therefore makes helper-accept/central-reject observable.
 
 Genera's newer one-corner helper uses the configured active corner, live Shift state,
 superior bounding box, and optional smart target. Screen Editor requests calculation
-without immediate live movement; central application validates later. The documented
-NIL default-corner mode appears able to reach an invalid case because Screen Editor
-does not supply a click-derived corner; this is
-`TODO-RUNTIME-SE-G85-NIL-RESHAPE-CORNER`.
+without immediate live movement; central application validates later.
+
+With the default dynamically bound to NIL, a Left click at (105, 105) on a
+synthetic row spanning (100, 100, 420, 300) entered the debugger inside
+`TV:MOUSE-RESHAPE-RECTANGLE`. Its corner argument was NIL and the condition
+enumerated the four legal corner keywords. Even this click five pixels from the
+upper-left corner failed before placement. For this Screen Editor command, a
+strict clone MUST signal before returning proposed edges. The documented
+nearest-click preference does not supply a corner on this path.
 
 ### Edge movement legality and source defects
 
@@ -1841,9 +1855,17 @@ Expansion is calculated without live mutation:
 5. Return the resulting edges for central application.
 
 Touching half-open edges do not overlap. Horizontal-before-vertical order is
-normative and can differ from a globally maximal empty rectangle. The Genera helper
-can return NIL for a window without a superior; the exact Screen Editor downstream
-failure is `TODO-RUNTIME-SE-G85-EXPAND-ROOT`.
+normative and can differ from a globally maximal empty rectangle.
+
+On stock Genera, a private 320 × 200 `TV:BITMAP` with NIL superior yielded one
+value, NIL, from `TV:EXPAND-WINDOW`. Given an explicit exposed row for that
+object, `TV:SEC-EXPAND-WINDOW` accepted a Left click at (180, 150) and returned
+one row, `(bitmap T NIL)`. Applying the editor's verification send to that
+returned row supplied four NIL coordinates. The bitmap's
+`TV:ESSENTIAL-SET-EDGES` method trapped on subtraction of two nonnumbers
+before returning a verification result. Preserve that failure for this fixture.
+The command and verification send were exercised separately. Ordinary menu
+snapshots enumerate inferiors and do not include the edited root itself.
 
 ### Expand All
 
@@ -1935,6 +1957,15 @@ After Done, Screen Editor sends each message/value pair in returned order. An od
 list supplies NIL for the final missing value. An error in a later setter retains all
 earlier sends. No attribute send is represented in the geometry snapshot and Undo
 cannot reverse it.
+
+On stock 8.5, clicking the form's Abort cell after Move unwound a direct
+`TV:EDIT-SCREEN` call to the Listener's Lisp Top Level, skipping the caller's
+normal-return marker. The moved window kept its new edges. The first Undo in
+a fresh editor left those edges in place. Through **System Menu → Edit Screen**,
+a second Move followed by a pending Reverse video choice and Abort dismissed
+the form and operation menu. A Listener query found the second move intact
+and reverse video NIL. A later enumeration of 33 processes found no name
+containing “Edit Screen”. A separate keyboard Abort trial left the form visible at capture. [Fixture records](screen-editor-and-frame-up.md#stock-genera-screen-editor-fixtures)
 
 ## Frame-Up lifecycle and program contract
 
@@ -2606,9 +2637,9 @@ final model/live state, diagnostics, and pixels only where the visible claim app
 | --- | --- | --- |
 | `TODO-RUNTIME-SE-CREATE-KILL-UNDO` | Create/Undo and Kill/Undo disposable synthetic windows | Absent-created and dead-record restoration result |
 | `TODO-RUNTIME-SE-CLEANUP-DEAD-OBJECT` | Kill saved selection/pointer target, then normal and abnormal exit | Liveness failure and cleanup prefix |
-| `TODO-RUNTIME-SE-G85-ATTRIBUTES-ABORT` | Abort delegated Attributes with prior useful Undo | Abort destination and history effect |
-| `TODO-RUNTIME-SE-G85-NIL-RESHAPE-CORNER` | Bind NIL default corner, invoke Screen Editor Reshape | Error versus nearest-click behavior |
-| `TODO-RUNTIME-SE-G85-EXPAND-ROOT` | Call Expand on a controlled superiorless target | NIL/result downstream behavior |
+| `SE-G85-ATTRIBUTES-ABORT` (observed) | Move a window, open Attributes, click Abort, re-enter and try Undo | Invocation ends, moved edges persist, fresh Undo cannot recover the old position |
+| `SE-G85-NIL-RESHAPE-CORNER` (observed) | Bind NIL default corner and choose a window near its upper-left corner | Corner type error before placement |
+| `SE-G85-EXPAND-ROOT` (observed in two stages) | Pick the private bitmap row and verify the resulting coordinates on the same bitmap | Three-element row, then numeric trap in edge verification |
 | `TODO-RUNTIME-FU-HANDLER-MENU` | Right-click exact leaf presentation and dump menu handlers/order | Effective menu-only translator surface |
 | `TODO-RUNTIME-FU-LEAF-HITBOX` | Click label, interior, border, and blank regions under presentation trace | Exact nested hit-test regions |
 | `TODO-RUNTIME-FU-PREVIEW` | Preview safe mixed panes and press non-Space | Real layout, arbitrary-character exit, cleanup |
@@ -2621,11 +2652,11 @@ final model/live state, diagnostics, and pixels only where the visible claim app
 - The maintained System 303 tree and runnable band are not proven to be one exact
   build; only the visible menu agrees at the exercised boundary.
 - The Genera source media and base world are not proven to have identical bodies;
-  runtime agreement closes only the visible menus and one Frame-Up split.
+  runtime agreement covers the recorded menu, geometry and fixture probes and the exercised Frame-Up split.
 - Screen Editor owns no keyboard binding. Effective global-prefix and selected-owner
   fallthrough is closed at the application boundary above; mutable site additions
   must still be enumerated from the live registry for a site-specific profile.
-- Create/Kill Undo, dead saved-object cleanup, default-corner NIL, root expansion,
+- Create/Kill Undo, dead saved-object cleanup,
   live handler-menu contents/hit boxes, Preview, and Zmacs races retain named probes.
 - Effective site-added pane types, command tables, activities, presentation handlers,
   and key remappings are outside the base profile unless enumerated at test time.

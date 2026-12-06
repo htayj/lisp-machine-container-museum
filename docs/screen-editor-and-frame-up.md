@@ -3,7 +3,7 @@ type: Historical Article
 title: Screen Editor and Frame-Up on the MIT Lisp Machine and Genera
 description: Source-, manual-, and runtime-grounded study of the live Screen Editor lineage and Genera's separate Frame-Up program-interface layout designer.
 tags: [lisp-machine, mit-cadr, lm-3, genera, screen-editor, frame-up, windows, dynamic-windows]
-timestamp: 2026-07-19T07:37:50-04:00
+timestamp: 2026-12-06T19:26:55+00:00
 ---
 
 # Screen Editor and Frame-Up on the MIT Lisp Machine and Genera
@@ -23,7 +23,7 @@ and the licensed Genera 8.5 source contains a closely descended 15-command versi
 Genera adds Frame-Up alongside that inherited live-window tool; Frame-Up is not its
 replacement.
 
-Two fresh observations establish the distinction. System 303 displayed the complete
+Two early harness observations illustrate the distinction. System 303 displayed the complete
 15-item Screen Editor operation menu without changing any window geometry. In the
 Genera 8.5 world, Frame-Up started with one `:DISPLAY` pane, accepted **Split Pane
 PANE-1 Horizontally**, displayed the resulting two-pane model, and returned to the
@@ -596,6 +596,81 @@ the menu is session context, not an input to Screen Editor and contains no user 
 | Complete action log | 80 records; SHA-256 `c865f298f1710ffd67237ed52a6a7abd8fc72dba38e37a6b8387483e09b96386` |
 | Final record | 22,969 bytes; SHA-256 `e83a9a7896b44b028d115f0da452b35f38d841bfeead1b805439814984688e03` |
 | Shutdown | Prompt, confirmation acceptance, and cleanup progress observed; known Cold Load channel stall then required bounded host termination; no Save World or checkpoint, base world unchanged |
+
+### Stock Genera Screen Editor fixtures
+
+**Move window** placed Dynamic Lisp Listener 2 at (340, 185, 940, 469) in the
+five-Listener trial. Exit retained the move. Choosing **Layouts → Museum Five**
+restored all five saved rectangles and reselected Listener 4. A guest query
+compared the live objects' edges with their saved records and checked selection.
+This was a named, same-boot System Menu restore. [Activity companion with the five rectangles and run provenance](genera/activities-and-system-menu.md#five-listeners-one-move-and-a-named-restore-on-stock-85)
+
+**Attributes Abort.** In `screen-editor-attributes-20261206`, generation 1,
+a direct Listener invocation of Screen Editor moved a 320 × 200 window from
+(100, 100) to (510, 310). Clicking the Attributes form's Abort cell returned
+control to Lisp Top Level, bypassing the expression following the editor
+call. Selecting the Listener and querying the object returned edges
+(510, 310, 830, 510). The first Undo in a new System Menu invocation left
+the window there. In that invocation a second Move placed it at (210, 100).
+Selecting **Reverse video → Yes**, then clicking **Abort**, dismissed the
+form and editor menu. The object reported (210, 100, 530, 300) and reverse
+video NIL. The earlier keyboard Abort trial left the form visible at capture.
+
+**Reshape with a NIL default corner.** In `screen-editor-branches-20261206`,
+generation 1, a debugger evaluation called `TV:SEC-RESHAPE` on the main
+screen with a one-row list for the private window and a dynamic NIL binding
+for `TV:*DEFAULT-WINDOW-RESHAPE-CORNER*`. Selecting
+(105, 105), just inside the window's upper-left corner, signaled a corner
+type error before placement. The debugger identified NIL and listed the
+four allowed corners.
+
+**Expand on a root.** In the same generation, a private `TV:BITMAP` reported
+no superior and edges (0, 0, 320, 200). Expand returned a single NIL value.
+Choosing that bitmap in an explicit Screen Editor row produced `(bitmap T NIL)`.
+Passing the resulting coordinates to the stock edge verifier trapped on
+subtraction with two NIL operands. This staged test exercised a target outside
+the normal menu snapshot, which contains the edited sheet's inferiors.
+[Command and verification contract](screen-editor-and-frame-up-layout-design-reimplementation-specification.md#expand-window)
+
+Both generation-1 sessions used the stock VLOD, debugger, VLM, preloads,
+responder, configuration and Guix toolchain identified in the activity
+companion. Both ran in the harness's private Bubblewrap namespaces with no
+external route or host file service. The RFC 868 exchange completed with
+responder exit 0 in each run. The captured client was `Genera on DIS-LOCAL-HOST`,
+XID 4194310, at (72, 55), 1200 × 900, on a 1440 × 1100 × 24 Xvfb with
+MIT-SHM disabled. The following SHA-256 records identify the ordered inputs
+and private captures. The new images have no publication review.
+[Shared artifact hashes and toolchain](genera/activities-and-system-menu.md#screen-editor-and-named-layout-evidence)
+
+| Session above | Intent/outcome pairs | Action log SHA-256 | Final generation record SHA-256 |
+| --- | ---: | --- | --- |
+| Branches | 27 | `c5ee4ac29789f0bbf6d7db1925530a9c052a3b4af9cf1403f08ab2b34e10bf44` | `c6bb61ff4f6bb6b6d47c507bb28b6a5ddfdb54153ddcdf530762415845a9493a` |
+| Attributes | 51 | `046528428dfd3fffd71c432e3e45fa226f36c0ed0d6377e99bec514f6aa0593d` | `23fc0a3b0e18a37fa9bd7e3c442481f1672c9918fc4c02dd968dee33f92226ce` |
+
+| Session | Private capture | PNG SHA-256 | Decoded RGB SHA-256 |
+| --- | --- | --- | --- |
+| Branches | `0003-root-helper` | `dc063323de06f07e8b0915b41b8e7bcd74256a872bed7eca3fd491020def3f75` | `86753b5255238012adb290a254e17710cae3821d1252ea45081e0fa14fff12f2` |
+| Branches | `0013-root-result` | `8afd7760aacdb3ec54468f6d5c4f5c3b30e96c0123f8a711a06f2a5a6622f799` | `d583679a71230ab8f473ab1319291e9a3dbc239b25ab3289d395eadb9d8028ab` |
+| Branches | `0014-root-result-verify` | `e4b1087bfeb5dcfb3ad946b5ca6678993e5e203de1345d3e844fd45447fb87e2` | `10d373f3e3c2f6fd98ef3923910196238ef4cda207a6e48aa9527080f618abc4` |
+| Branches | `0016-reshape-condition` | `f1cb19eaaed255954a6efe55914ad7108c82ab3ea7155ef8264e52955168784c` | `1b369d7517cf4c25459b4407912ee6106d970c57e8186f0316897dd685eba9a9` |
+| Attributes | `0005-moved` | `bd9c64a17ccae639f765954a7bacf308c092b31d089dd874bd02d63cca206584` | `856d3396a23d784b53abc46f1c7ce4d2801962d645b77f353b707aeb4ceed9d2` |
+| Attributes | `0008-abort-click` | `4282a4fd1ae6e59f50dcb68f529d6001ee2af034063122912bcd74c1fef947ae` | `350aed835f2d7f68767f3a419a22713c06af370bbb22df1065a48d9f1e936042` |
+| Attributes | `0009-listener-after-abort` | `81ea3dc6fa6ebc59b72ca6603ef8cd9b77bc0a02acce2c3811b443c3ff4828da` | `38baf4d402ab0600aa243539b0fe403b2fa6f35612d6688e9a6c1f121102e334` |
+| Attributes | `0010-abort-edges` | `1c59aa2a052b7b4447ab66fc26c7cb5494600aa36b75e6fb0802f1931af925ee` | `ec7a525b34eab9bf3626fc4f3c96bf41c76a59519ea8ebf91a7752e6a661a7bf` |
+| Attributes | `0015-fresh-undo` | `34ae008683f402346cefb0dc25039ac3cee16ef0c45838e39721f207cc6d1c8b` | `4e4bacbe66831cbcdf7486c09dd1f5b6db75126e25c052372f721691df6eb281` |
+| Attributes | `0018-reverse-pending` | `7212c9436155f4f7a7d385078949042aabb4110d9d4615e9f89bbce5991d74ee` | `2eb2f9cf6e0194ba58c21a5606ca42119f7ea08161a4c86ea3f5f9c5e2fe782e` |
+| Attributes | `0019-sys-abort` | `c86cb05d40ccbea1fac3b27559d3a29187a5e307a47d46628dba3bd026809f81` | `cc8154179e7983701711a46c7e9c31db8a8f069c2c10289f934a75f2bd3ddbed` |
+| Attributes | `0020-sys-check` | `6be1ee1f6bc2e763cf4567e509ec24f4b0440a00029ea6f8d733ab12b4d81d08` | `314dd83bb1bf46c1647ab5abe7a6e3c26b858fdc409a8822dcf273da199b66ed` |
+| Attributes | `0024-edit-screen-process` | `dde2c26eb81b44f3a248b970a267465b124780ad2e9f59ce5cc72f2dc49b8134` | `44d857b089a0dcb7de51a3882cb9af273b554498bd091f920e5f543dcfc20186` |
+
+Both stops observed the prompt, sent `yes` and recorded cleanup progress.
+Neither recorded confirmation acceptance. The supervisor exceeded the stop
+timeout and the harness used its forced fallback. Both final records report
+`forced_stop` and `state_may_be_incomplete` true, orderly host shutdown false,
+and unchanged private and base VLODs. Subsequent status checks found the
+launcher, supervisor, VLM and Xvfb down, and the exclusive slot was available.
+The harness invoked no Save World and created no host checkpoint. In-guest
+save and checkpoint status remain unknown.
 
 ## Preservation and rights boundary
 
