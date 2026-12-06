@@ -3,7 +3,7 @@ type: Historical Article
 title: Constructing systems, patches, worlds, and distributions
 description: A source-grounded comparison of MIT CADR and Symbolics Genera facilities for building software systems, applying patches, saving runnable worlds, and preparing distributions.
 tags: [lisp-machine, mit-cadr, lm-3, genera, make-system, sct, patches, world, distribution]
-timestamp: 2026-12-06T07:45:15-05:00
+timestamp: 2026-12-06T08:26:01-05:00
 ---
 
 # Constructing systems, patches, worlds, and distributions
@@ -91,7 +91,7 @@ different operations, even when an operational recipe performs them in sequence.
 ### `QLD` constructs a running world
 
 System 46's `QLD` is a staged loader rather than the later declarative
-`MAKE-SYSTEM` interface. The source describes eight phases:
+`MAKE-SYSTEM` interface. The pinned loader runs the following stages.
 
 1. load a minimal nucleus including QFASL, string, and package support;
 2. load the inner system;
@@ -100,9 +100,9 @@ System 46's `QLD` is a staged loader rather than the later declarative
 5. load the file/QFASL layer;
 6. perform cold-boot-like file-system initialization;
 7. use package-driven loading for the remainder of the world;
-8. optionally compact property and method lists.
+8. load microcode symbols and print the disk label.
 
-The procedure ends with an instruction to invoke `DISK-SAVE`; it does not itself
+Both final property-list and method-list compaction loops are commented out in `lfl.192`. The procedure ends by prompting the operator to invoke `DISK-SAVE`. A separate save is required to
 turn the loaded files into a durable boot band. `RECOMPILE-WORLD` is a related
 recompilation entry point. This division is historically important: loading enough
 code to create a working Lisp environment and recording that environment on disk are
