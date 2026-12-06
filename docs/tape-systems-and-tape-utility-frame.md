@@ -1,14 +1,14 @@
 ---
 type: Artifact Analysis
 title: Tape systems and the Tape Utility Frame
-description: A release-bounded, source- and runtime-grounded dossier on MIT System 46 tape evidence, the restored LMI Tape and TFrame systems in LM-3 System 303, and Symbolics Genera 8.5 tape facilities.
+description: A release-bounded, source- and runtime-grounded dossier on MIT System 46 tape evidence, the restored LMI Tape and TFrame systems in LM-3 System 303, and the tape facilities of Symbolics Genera 8.3 and 8.5.
 tags: [mit-cadr, lm-3, lmi, genera, tape, tframe, rtape, tar, carry-tape, preservation]
-timestamp: 2026-12-06T14:13:48-05:00
+timestamp: 2026-12-06T14:35:14-05:00
 ---
 
 # Tape systems and the Tape Utility Frame
 
-The three releases inspected here do **not** contain one continuous tape
+The releases inspected here do **not** contain one continuous tape
 application. MIT CADR System 46 has no Lisp-machine tape system or Tape Utility
 Frame in its public source snapshot. The similarly named files that do occur there
 are PDP-10 or hardware material, not an ancestor that can safely be described as
@@ -24,7 +24,7 @@ releases use the same implementation or support modern `ustar`; a declared tape
 device does not imply that the Open Genera VLM has a physical drive; and a
 documented application does not imply that it is loaded in a particular world.
 The live Genera 8.5 world exposed all 15 Tape Administration commands but did not
-recognize `FEP-Tape` as an activity. No media-changing operation was attempted.
+recognize `FEP-Tape` as an activity. On the XL1200, two Genera 8.3 readers extracted the same synthetic TAR member under different LMFS file types. [XL1200 archive and output readback](#two-tar-readers-on-the-xl1200)
 
 ## Scope, evidence labels, and rights boundary
 
@@ -774,7 +774,7 @@ cryptographic signing of the medium.
 ### TAR tapes and TAR files
 
 Genera can operate either on a physical tape stream or on a TAR byte stream in a
-host file. The user-facing command surface is:
+host file. The following commands and options are from the supported Open Genera 8.5 Tape source.
 
 | Command | Required arguments and release-bounded options |
 | --- | --- |
@@ -801,6 +801,31 @@ comment says the inference only works for LMFS because an NFS server reports
 misleading information. That caveat is not apparent from the command's menu value.
 The lower-level compare functions default to verbose reporting, while both Compare
 TAR command wrappers default Verbose to No.
+
+### Two TAR readers on the XL1200
+
+The Genera 8.3 Listener listed and extracted a host-file archive using its installed Tape TAR reader. The unsupported reader extracted the same native text under a different file type. An existing output file in the installed reader produced the same end-of-input message as a successful extraction. Reopening the destination distinguished the two outcomes.
+
+| Reader | How to identify it | What selects the output |
+| --- | --- | --- |
+| Supported Tape, XL1200 8.3 | The cold world's compiled `CLI::READ-TAR-FILE` was present before any load. The disk contains `>sys>lmtape>tar-tapes.lisp.2508`. | Binary, Text or Query. The source skips an existing destination. For a fresh destination, Text writes native characters. Binary tries to open the proposed destination for input to learn its element type. |
+| Supported Tape, Open Genera 8.5 source | `sys.sct/lmtape/tar-tapes.lisp.~2519~`, SHA-256 `f6dd082f09865f0d9c6a25d6d85f07d11ab62cd5da528d7000ad782ad3f64b62`. The command table above describes this revision. | File input adds Function mode. Explicit Binary output selects eight-bit bytes directly. The existing-file branch probes the existing type before deciding whether to skip. The 8.3 execution does not establish 8.5 readback. |
+| Unsupported compatibility reader | `>sys>unsupported>read-tar-tape.lisp.1` identifies itself as the pre-8.0 reader retained for derivatives. The disk also supplies `read-tar-tape.ibin.1`. The private normalized export `museum-tar.lisp` in session `xl-unsupported-research` is 8,511 bytes, SHA-256 `541d0fe026849d4b3e62b4944765c25d38db3352e9da1b23f20d8e949a0b6a03`. | The destination's canonical file type selects text or eight-bit output. Existing names are controlled by an overwrite query, `:clobber` or `:never-clobber`. This module supplies a Lisp reader without its own command table, writer or frame. |
+
+**Fixture and independent check.** In session `xl-tar-readback-83` a Listener form wrote an uncompressed 10,240-byte V7-style archive on the private FEP volume. Its one relative regular member, `museum-tar.txt`, has mode 0644, zero IDs and timestamp, and 11 bytes spelling `MuSeUm`, tab, `TAR`, line feed. The remainder after the payload is zero padding. A host program independently constructed the archive. After resolving the last overlay page for each FEP block and following the file extents to the recorded byte length, it matched the whole guest file byte for byte. Python's `tarfile` then listed the name and read the payload. SHA-256 was `39fecfc39081ab93608d25ad2c6a782bf810d0eb89738ca39210af6bda8256a6` for the archive and `dad7e15e1b6911984688c22b872da20cd3dd9149016e5bfe9fa9fb69bfc28184` for the member.
+
+**Installed reader.** `Show TAR File FEP7:>museum-input.tar.1` listed file 1 and reached end of input. Reading with the bare LMFS root raised a list type error on `:ROOT`. In a named directory Binary raised file-not-found on the absent member's destination. After aborting, creating a character file containing the line `seed`, and repeating the binary read, the reader reported that the destination existed and finished. An octet copy of the reopened file contained exactly `73 65 65 64 8d` in hex. With a fresh named directory, Text reported loading the member. A guest byte copy from the reopened LMFS output to FEP, followed by host extent readback, yielded `4d 75 53 65 55 6d 89 54 41 52 8d`, SHA-256 `a275c36f09493378f884d87269747deaf1b3278ea9a72f8d85954667c4188413`. All eleven bytes agree with the source payload after native tab and newline conversion. The two file operations in the 2508 source explain both Binary results. Its guest octet export was 34,690 bytes, SHA-256 `5c42a39dab55b2563cb225b357fb278fa4ba27aa528527120e10afc4f1bd0187`.
+
+**Unsupported reader.** Session `xl-tar-legacy-readback-83` rebuilt the same archive on a second expendable overlay. In the cold Listener, save the current function object, load `XL1200:>sys>unsupported>read-tar-tape.ibin.1`, and accept the module's redefinitions. The loader identified the prior owner of `READ-TAR-FILE` as `SYS:LMTAPE; TAR-TAPES`. Object identity with the saved function was NIL after loading. With a fresh `XL1200:>museum-legacy>` directory name and `:clobber t`, the loaded reader created the directory and wrote `museum-tar.text.1`. The installed reader had preserved the Unix suffix as `.txt`. Reopening the legacy file, copying octets to FEP and decoding the private overlay produced the same eleven native bytes and digest as the supported Text trial. Repeating with `:never-clobber t` returned NIL and a listing across all versions still showed only version 1.
+
+**Run provenance.** Both sessions cold-booted `FEP7:>Genera-8-3-fat-init.ilod.1` with Hello and Boot, under the exclusive slot lock. Each had a new writable overlay, an 8 Miword guest and a 1280 × 1024 private Xvfb display with TCP and MIT-SHM disabled. Both used Bubblewrap private namespaces and read-only mounts for the base disk, emulator, core and PROM. The base SHA-256 was `75b2f2daf0a483092b18cfe73c275899c13338006ebea989cd3b0beb81117758`. The identical executable, core and PROM hashes and emulator revision are in the [XL1200 harness record](assets/genera-screenshots/index.md#xl1200-legacy-fed-control-panel). All TAR trial captures stay private.
+
+| Session | Ordered action log SHA-256 | Final overlay SHA-256 | Stop evidence |
+| --- | --- | --- | --- |
+| `xl-tar-readback-83` | `dfdabeafb99eb87d650fbe3708868e27b4f4f680c22c8cb5661eebfda6bd4ed8` | `a84a7b46a78284d8b7bd4eecb25ddb8dc4a2d84e8eb3ba3bd7044d126d16507b` | After the supported readbacks, the host job ended with status 143 during an attempted module load. No guest halt or emulator exit record was obtained for this session. |
+| `xl-tar-legacy-readback-83` | `03b9c9921222c08ded06329bd9460c4d6abd8b9bd0e3be0410f7f863b83eb342` | `3fb6ce1a04d2c5394d9faaeb0c2f7faef75ed688fa35c489ebb93b2591495d82` | Halt Machine, yes, then the Continue instruction. Host SIGTERM ended the emulator with status 0. |
+
+The private root captures `supported-text.png` and `readback.png` have PNG SHA-256 values `4f2b7b037731fb1aca9bf56d665b888b12fa85f55558068b587b3a4c6913da37` and `5ea143daa4a6d7d08af12ac052c45fa5369a29a06b4d22f4e1b102ae2f68432e` respectively. Their row-major RGB8 pixel hashes are `636e7d593a67b9f156ac1ae5ec65d40f32aa707d4592718ee2afcadda43fb8cb` and `13c07943243b1898452bff713fbb914942f28d4f865569afacf6b9973860b79f`. These observations cover a regular member on a file stream. Physical tape transport, link handling and the later 8.5 extraction path have separate evidence requirements.
 
 ### TAPEX compatibility
 
