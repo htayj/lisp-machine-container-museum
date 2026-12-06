@@ -3,7 +3,7 @@ type: Reimplementation Specification
 title: Doctor conversational program reimplementation specification
 description: Specifies the LM-3 System 303 Doctor engine, its versioned rule script and Listener interface, with a separate System 46 reader profile and a recorded three-turn comparison.
 tags: [mit-cadr, lm-3, doctor, eliza, reimplementation]
-timestamp: 2026-12-06T09:24:50-05:00
+timestamp: 2026-12-06T13:43:18-05:00
 ---
 
 # Doctor conversational program reimplementation specification
@@ -77,7 +77,7 @@ For every nonempty analyzed turn, even one answered by a keyword, update the fli
 | Atomic response naming a rule | Continue at the named rules with the same sentence and current keyword. The keyword's own memory eligibility survives an alias. |
 | NEWKEY response | Drop the head keyword and restart with the next. Exhausting a group's candidates is not an implicit NEWKEY operation. |
 | PRE response | Reconstruct the replacement sentence, then dispatch through the target named in PRE's remaining tail. Keep the existing keyword list. Do not tokenize or prioritize again. |
-| EVAL response | Print its optional reconstructed text, then execute the trusted script forms in sequence and return their result from ANALYZE. D supplies one such branch for the translated pattern `(YOU WANT 0 LISP)`: print the response, emit a newline, enter the DOCTOR break. User input is processed only as words. |
+| EVAL response | Print its optional reconstructed text, then execute the trusted script forms in sequence and return their result from ANALYZE. D supplies one such branch for the translated pattern `(YOU WANT 0 LISP)`: print the response, emit a newline, evaluate the break form. On the source-loaded System 303-0 guest, evaluating its DOCTOR argument signals the undeclared free-variable condition before BREAK is entered. User input is processed only as words. |
 
 MEMORY looks up MEMR on the current head, tests its first group against the current (possibly rewritten) sentence, advances that group's own cursor and reconstructs one response on success. Append the constructed response to the **current cursor list** of the anonymous MEM fallback group. Its next advance may reach a remembered response before wrapping to the permanent LASTRESORT redirect. This is neither a random sample nor permanent addition to LASTRESORT's four alternatives. A fresh run with `MY ARCHIVE` followed by `QUARTZ` should first print the ordinary YOUR reassembly and then the first MY memory reassembly containing ARCHIVE. Simply alternating on keywordless turns would miss the remembered answer here.
 
@@ -128,6 +128,6 @@ For source conformance use a fresh engine and D for each independent fixture unl
 ## Open questions and closure probes
 
 - **TODO-RUNTIME-BINDINGS.** In separate private runs with the standard and fallback handlers, compare every live editor association and modifier variant to the normative inventories with Doctor waiting in READLINE. Exercise numeric and quoted input, each global prefix leaf under the inherited dispatcher, unbound keys, Help, pointer contexts, and both activation delimiters. Compare dispatch with an ordinary call to READLINE on the same stream. Doctor should introduce zero additional bindings. R proves Return and ordinary text on the exercised path.
-- **TODO-RUNTIME-STATE.** Repeat the alias and memory fixtures in the guest. Abort and re-enter between the first and second turns, then repeat after reloading just D and after reloading S followed by D. Record cursor and flip-flop changes separately to discriminate re-entry, script replacement and engine initialization.
-- **TODO-RUNTIME-CONTROL.** Inspect the Multics property without dispatching through it. Record symbol identity and the final rule value. Separately use the stock `I WANT LISP` input in a private Listener, recording the printed text, debugger entry and effect of resume or abort. These close the reader-case and trusted-break branches.
+- **TODO-RUNTIME-STATE.** The loaded alias identity and the fresh engine-plus-script memory sequence have been observed. Compare state across re-entry and script-only reload. Abort and re-enter between the first and second turns, then repeat after reloading just D and after reloading S followed by D. Record cursor and flip-flop changes separately to discriminate re-entry, script replacement and engine initialization.
+- The [System 303-0 condition and memory checks](doctor.md#the-lisp-response-memory-and-abort-on-system-303-0) establish the self-alias, printed Lisp reply, debugger condition and successful abort. Resuming with either dynamic-binding recovery choice remains untested.
 - **Historical unknowns.** Identify an original script paired with E before extending the 46 profile to full conversations. Effective Call delivery needs a matching keyboard supervisor and runtime. A compiled compatibility claim would also require an identified HACKS binary and inspection of its actual Doctor body.

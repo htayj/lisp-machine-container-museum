@@ -686,3 +686,7 @@ and [the D03 Screen Editor and Frame-Up specification](../../screen-editor-and-f
 - [D56 — Doctor conversational program reimplementation specification](../../mit-cadr/doctor-conversational-program-reimplementation-specification.md) uses [Lisp Listener 1 showing three Doctor exchanges about preserving computers and remembering their history](doctor-conversation.png) as a runtime witness.
 
 - [D55 — Spacewar reimplementation specification](../../mit-cadr/spacewar-reimplementation-specification.md) uses [Two distinct ship silhouettes occupy opposite parts of the System 303 Spacewar window with the SHIP sun between them after the start gate](spacewar-game.png) as a runtime witness.
+
+## Doctor Lisp response condition
+
+`doctor-lisp-condition.png` accompanies the [System 303-0 Doctor analysis](../../mit-cadr/doctor.md#the-lisp-response-memory-and-abort-on-system-303-0). Capture `0033-action-115`, session `history-doctor` generation 1, December 6, 2026 at 13:33:12 EST, XID 2097204. The original 768 × 963 frame and the run record are identified in the article. Crop 600 × 46 at (0,139), PNG SHA-256 `2e9dc04742e5dcef9271082b4212d818e213610b508f7c3c59261086a8b0a181`, RGB SHA-256 `edc2bcf6f35760629fe62f7256d18f765063f893779a2f9e9e281f2c62cd7432`. The program and script authors and respective rights holders retain copyright. No endorsement is implied. The PNG is outside repository licenses. [Image-specific fair-use decision](../../screenshot-publication-rights-review.md#doctor-lisp-condition-on-system-303-0)

@@ -3,7 +3,7 @@ type: Rights Review
 title: Publishing runtime screenshots for museum documentation
 description: Capture-specific U.S. copyright review and publication policy for CADR and Genera runtime screenshots used as historical evidence.
 tags: [screenshots, copyright, fair-use, preservation, cadr, genera]
-timestamp: 2026-12-06T13:00:22-05:00
+timestamp: 2026-12-06T13:43:18-05:00
 ---
 
 # Publishing runtime screenshots for museum documentation
@@ -1112,3 +1112,12 @@ release tree. No reviewed term specific to this crop was identified. Reassess if
 contrary agreement evidence appears. Symbolics and the respective rightsholders
 retain their rights. No affiliation or endorsement is implied. Exclude the PNG
 from the repository's software and content licenses. Raw captures remain private.
+
+## Doctor Lisp condition on System 303-0
+
+1. The Doctor dossier uses this still to explain an observable difference between the script form and what the evaluator does with its argument.
+2. The region contains a short authored dialogue response and a functional condition message from the historical program.
+3. The 600 × 46 rectangle includes one researcher input, the selected response and the condition. Their adjacency establishes ordering. The remaining conversation and debugger display stay private.
+4. This excerpt supplies neither the scripted conversation corpus nor a working program or manual. Its use for this comparison presents little risk of substituting for them.
+
+These factors support U.S. fair use for the single comparison in the [Doctor dossier](mit-cadr/doctor.md#the-lisp-response-memory-and-abort-on-system-303-0). No contrary contractual term was identified. Credit the program and script authors and respective rights holders. No endorsement is implied. Exclude the image from repository-wide licenses.

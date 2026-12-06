@@ -3,7 +3,7 @@ type: Historical Article
 title: CADR HACKS, display, sound, and novelty programs
 description: A source- and runtime-bounded dossier on every active System 303 HACKS component, every extra canonical demo source, the menu framework, controls, assets, missing inputs, hardware dependencies, and System 46 lineage.
 tags: [mit-cadr, lm-3, hacks, demos, graphics, sound, games, runtime]
-timestamp: 2026-12-06T08:21:33-05:00
+timestamp: 2026-12-06T13:43:18-05:00
 ---
 
 # CADR HACKS, display, sound, and novelty programs
@@ -692,7 +692,7 @@ action-boundary frames from one interaction.
 | Rotating Circles | TODO | Launch, retain a representative cycle, stop |
 | Worm | TODO | Launch, retain motion and user control, stop |
 | Worm-Trails | TODO | Launch, retain trail evolution and user control, stop |
-| Doctor | TODO | Record one complete synthetic conversation and the actual exit; the existing published evidence is a still |
+| Doctor | Recorded privately | Six action-boundary frames cover entry through exit and Listener arithmetic. One reviewed still isolates the scripted response and condition. [System 303-0 run](doctor.md#the-lisp-response-memory-and-abort-on-system-303-0) |
 | CRAZE | TODO | Launch, retain its evolving raster behavior, stop |
 | FREDKIN | Blocked | Pinned source references missing `ELP-ARRAY` data |
 | LISS | TODO | Launch, retain a representative Lissajous cycle, stop |

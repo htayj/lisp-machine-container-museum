@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: DOCTOR, the ELIZA-style conversational program on MIT CADR and LM-3
 description: Source- and runtime-grounded study of the CADR DOCTOR engine, its DOCSCR property-list rule base, controls, lineage, state, and preservation limits.
 tags: [mit-cadr, lm-3, doctor, eliza, conversational-program, rule-system, hacks]
-timestamp: 2026-12-06T09:24:50-05:00
+timestamp: 2026-12-06T13:43:18-05:00
 ---
 
 # DOCTOR, the ELIZA-style conversational program on MIT CADR and LM-3
@@ -263,7 +263,7 @@ global window system.
 | `Return` | inherited `READLINE` | submit the current line through the standard Listener input editor |
 | submit an empty line | DOCTOR | ignore it and read another line |
 | enter the token `10-4` | `DOCSCR` | select the special `ZAP` rule; the 1977 engine calls `QUIT`, while the maintained `.14` engine was observed to emit no response and continue reading rather than exit |
-| submit a line translating to `YOU WANT ... LISP` | `DOCSCR` | select the script's sole `EVAL` response, print its fixed text, and execute the stored `(BREAK DOCTOR)` form |
+| submit a line translating to `YOU WANT ... LISP` | `DOCSCR` | select the script's sole `EVAL` response, print its fixed text, and evaluate the stored `(BREAK DOCTOR)` form. System 303-0 signals a free-variable condition while evaluating the argument |
 | `Abort` or `Control-Z` | global Listener/window system | abort the running computation back toward the Listener command level; not a DOCTOR binding |
 | `Break` | global Listener/window system | enter a Lisp break loop; additionally, the script's special Lisp response deliberately calls `BREAK` |
 | `Help`, `System`, `Terminal`, and right-click System Menu | global input/window system | retain their ordinary meanings; DOCTOR installs no help page, prefix, menu item, or mouse gesture |
@@ -339,7 +339,7 @@ This program predates modern isolation expectations.
   mutates those rule lists, and the memory path appends reconstructed material
   to a global fallback list.
 - The one `EVAL` response is trusted script code. In the inspected script it
-  prints a fixed phrase and calls `(BREAK DOCTOR)`; it does not evaluate the
+  prints a fixed phrase and evaluates `(BREAK DOCTOR)`; it does not evaluate the
   user's line as Lisp. A modified script can execute arbitrary Lisp with the
   process's authority.
 - The engine supplies no privacy, authentication, medical safeguards, or data
@@ -372,12 +372,9 @@ Several details would be missed by reading only a general ELIZA description:
 3. **A debug print briefly escaped.** Revision `.12` wrapped the exploded input
    list in `PRINT`, which would expose tokenizer state on every line. Revision
    `.13` removes it; `.14` retains the quiet path.
-4. **The Multics rules may collide under case folding.** The script installs
-   both `Multics` and `multics` forms, then places a full rule list and a
-   one-symbol alias on those spellings. The inert case-folded audit treats them
-   as one symbol, in which case the final alias can replace the full rule and
-   redirect to itself. Exact live reader/package behavior and the resulting
-   response path remain a runtime open question.
+4. **The loaded Multics alias points to itself.** Both spellings name the same
+   symbol and its final rule list contains that symbol alone. Dispatch through
+   the resulting property remains untested. The guest inspection follows below.
 5. **The source says input improvement was unfinished.** The maintained header
    labels its `READIN` improvement “in progress,” consistent with the retained
    obsolete character-to-symbol pipeline and the unrestricted interning side
@@ -503,14 +500,30 @@ The same session loaded public `HAKDEF` and `QIX` for the separate
 All raw captures and the private load-band copy remain under the ignored build
 tree.
 
+### The Lisp response, memory and abort on System 303-0
+
+On System 303-0 the scripted Lisp response reaches the debugger before it enters the intended break loop. In a source-loaded Listener, `I WANT TO USE LISP` selected the rule and printed its reply. Evaluation of the bare argument `DOCTOR` then signaled that it was a free variable with no special declaration. Two trials reached the condition. Control-Z at the debugger returned to Lisp Listener 1, where `(+ 17 25)` returned 42. In the same conversation `10-4` had produced silence and accepted the next line.
+
+![Doctor's Lisp reply followed by the free-variable condition](../assets/mit-cadr-screenshots/doctor-lisp-condition.png)
+
+Runtime observation. The two adjacent lines locate the failure between the script's output and entry to BREAK. The [capture record](../assets/mit-cadr-screenshots/index.md#doctor-lisp-response-condition) identifies the private session and selected rectangle.
+
+A read-only query compared the two spellings of Multics, read the loaded RULES property and compared its first element with the symbol. The guest returned `(T (HACKS::MULTICS) T)`. After reloading the engine and then the script, the input `MY ARCHIVE` elicited a response referring to the archive. The first of three identical `QUARTZ` inputs recalled it. The next two inputs advanced through different fallback responses. Control-Abort (host Control+Page Up on this SDL backend) exited the dialogue. The Listener then returned `(0 42)` for the flip-flop value and the arithmetic control.
+
+Session `history-doctor`, generation 1, used the [raw FILE bridge, pinned archives, machine files and toolchain](../compiled-objects-qfasl-relocation-and-unfasl.md#a-complete-ship-inspection-through-the-local-file-bridge). The base and initial private disk both hashed to `4e2ddb91e0f71b70fcc80aff1a8484594251f4765d7f94a5b429b64cca136a00`. The start and execution hashes for usim were both `c1fbc3d7fe0122a9cd76988897f01703030354701db67be360aebd23ad9b946f`. The revision fields for the archive copies were null. Both processes exited zero, both forced-stop and potentially-incomplete flags were false, and the base remained unchanged. Final generation record SHA-256 `28a7da75038488fe11e2b3b5d57ccf159316469abb01290c3c0675fbf5e2213e`. A private six-frame sequence covers entry, conversation, the condition and the return to the Listener (GIF SHA-256 `957033b33a832255198f7672c63991468ccd8dcc82f95b5f4bb97b9bb35c6196`).
+
+| Private checkpoint | PNG SHA-256 | RGB SHA-256 |
+| --- | --- | --- |
+| `0033-action-115` | `aa0e08a26afcbc5236d071235c2900d215b6d0dada28dae6d76b6d076075277e` | `d99a01058750d49d0c1950969130b85413a4c86e93b69bcc082b5f9d95773237` |
+| `0035-action-117` | `454e3f2bb054185f554846a89e0f6e617e0858d0902fd870ee6415a46e18d2c8` | `5e30f1390b4a21ea97a230790e46e7978efa717dfebb7a3fe734bff7ec16ae6c` |
+| `0036-action-130` | `597273b2adfde858dbf902a8fec140924b92ac868c874414a035b8d0ed0d8e83` | `eb8afba8cd8478abd28f91d6838c912fb8f6e3bf3aa2f7101736725fb9b760eb` |
+| `0043-action-137` | `37578fefc9d48b067a46e6db715ab4b281e09e99e23718530c6fd582783fa83d` | `96046cbc9525a8d205b6e22ac0f7bcc62eadf70ba2417f2ec43f9087767dca10` |
+| `0044-action-138` | `72997f558f605aaf947ebf1ec9b9f37c78f24df1821325f3ed13247927cd2d56` | `15a41f9f813cb87d942d09f911f6f1f56fa55d357997d54f4a6d878286551870` |
+| `0045-action-139` | `d7447a1e1a35d5c8d84ce0f081103a4dcc2a61c86cc910e8918e3023cd518eff` | `597679ce7ed8fda8b9136e50a99745845c4289f989dcbaa1c8f38802f3a307c5` |
+
 ## Open questions
 
-- How does live response rotation compare across a freshly reloaded script, and
-  when does the memory fallback become visible in a controlled transcript?
-- Does the scripted `YOU WANT ... LISP` response enter the same break loop in
-  this load band that static inspection predicts?
-- Does the live System 303 reader collapse `Multics` and `multics` in this file,
-  and if so, does the final alias make that keyword path self-referential?
+- How does response rotation change on re-entry versus reloading only the script?
 - Who performed the original Multics-to-Lisp-Machine port?
 - Where is the exact rule script paired with the inventoried 1977 System 46
   engine, and did it differ from `docscr.lisp.6` beyond readtable cleanup and
