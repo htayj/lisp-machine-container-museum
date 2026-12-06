@@ -3,7 +3,7 @@ type: Historical Article
 title: Texas Instruments Explorer machines, software and a working Explorer I boot
 description: An isolated Meroko boot of Explorer release 4.1+, a disk and application tape inventory, and separate evidence for the Explorer II and MicroExplorer.
 tags: [lisp-machine, ti-explorer, meroko, preservation, nlmenu]
-timestamp: 2026-12-06T14:02:07-05:00
+timestamp: 2026-12-06T14:20:26-05:00
 ---
 
 # Texas Instruments Explorer machines, software and a working Explorer I boot
@@ -66,11 +66,15 @@ The 1987 cartridge images contain implementation files as well as installation m
 
 | Cartridge | What the tape contains | ZIP SHA-256 |
 | --- | --- | --- |
-| NLMenu, 2537113-0001B | 38 files. Eighteen LISP, fifteen XLD, two SYSTEM, one TRANSLATIONS, one GRAMMAR and one LEXICON. Includes the NLMenu–RTMS interface definition, grammar compiler, linguist's workbench, lexicographer and Parts and Suppliers example. | `a8f9bf0c619a7a877b957775cba3d3391b58b2d4627b4431cdf635b50e0d12dd` |
+| NLMenu, 2537113-0001B | 38 files. Eighteen LISP, fifteen XLD, two SYSTEM, one TRANSLATIONS, one GRAMMAR and one LEXICON. Includes the site locator for the NLMenu–RTMS interface, grammar compiler, linguist's workbench, lexicographer and Parts and Suppliers example. | `a8f9bf0c619a7a877b957775cba3d3391b58b2d4627b4431cdf635b50e0d12dd` |
 | Relational Table Management System, 2537112-0001B | 66 files. Thirty-six LISP, twenty-eight XLD, one TRANSLATIONS and one SYSTEM. Named source/compiled pairs cover database and relation definition, attachment and detachment, and AVL trees. | `3917c3d8dc9be4384832d3240ebcd9adfd5ab3ad6cc94300595d20c5c9f1814a` |
 | Grasper, 2537115-0001B | 39 files. Twenty LISP, seventeen XLD, one TRANSLATIONS and one SYSTEM. The directory includes creation, binding, edge, access-macro and destruction modules. Boot and application dispatch on this release remain unverified. | `a241fd91946f5da86b7a4041b0b1bbee174450192ac61b14ed88d93c14916fda` |
 
 **What NLMenu did.** An application designer supplied a grammar, lexicon and screen description. A user built a sentence from menu choices, and translations mapped it into the application's language. TI describes grammar-testing tools, a lexicographer and generation of database interfaces. The release 2.0 installation guide distinguishes the object kit from the source/object kit. The 3.0 tape supplies independent evidence for the example grammar, lexicon and executable modules. The inspected June 1985 manual and 2.0 installation guide have SHA-256 `dd66737255ab743499bf62249f9345a8dbf709c356238eef065f71b8e5e2f86f` and `9149b0e743ac153884147dca97eb5ba862da43df86e1b02df3414c25fa42fc7f` respectively. [NLMenu user’s guide](https://bitsavers.org/pdf/ti/explorer/2243202-0001_NatLMenu_Jun85.pdf) · [NLMenu 2.0 installation guide](https://bitsavers.org/pdf/ti/explorer/2249971-9901A_NatLMenu2.0.pdf)
+
+**Where the NLMenu–RTMS interface was installed matters for reconstruction.** The 738-byte `SITE;NLMENU-RTMS-INTERFACE.SYSTEM` on the NLMenu 3.0 cartridge points the system loader to `SYS:NLMENU-RTMS-INTERFACE;DEFSYSTEM.LISP`. An independent walk of all LMFL file headers found 34 files under NLMENU-DIR, three under SITE and one under SW-MFG. The RTMS cartridge held 63 under RTMS-DIR, two under SITE and one under SW-MFG. Neither cartridge includes a member in the referenced interface directory. The site locator’s SHA-256 is `8982b6d80e4eca09dc8840904d3b5f475fe77bce3d403a0e2da096b4128dced4`. The Explorer 4.1+ herald separately reports a resident interface version 3.2. [Cartridge directory](https://bitsavers.trailing-edge.com/bits/TI/Explorer/cartridge_tapes/)
+
+The 3.0 Sessioner explicitly selects SQL for Parts-and-Suppliers. Its lexicon represents the start of a Find query as a string. Display Translation reports the parse count, formats a string result with a semicolon, and handles structured translations separately. Execute selects a parse, processes embedded expressions and evaluates the converted result as Lisp. There is no SQL-to-RTMS call in that Execute method. This explains why a displayed SQL sentence is an insufficient test of the database bridge. Compare `START-NLMENU.LISP` (18,070 bytes, SHA-256 `c7383901aff5767d65ad51ef7216c491e99f6eb68bd5d434cf81d4b9a138513e`) and `NLMENU.LISP` (95,533 bytes, SHA-256 `a7e8df1348ace01b51c79542487b6b87bc4e2c55555f17363c55b229b6fad686`). The hashes cover the file data up to each LMFL header’s byte count, before newline conversion. [NLMenu 3.0 cartridge](https://bitsavers.trailing-edge.com/bits/TI/Explorer/cartridge_tapes/2537113-0001B_NLMenu_3.0_1987.zip)
 
 ### A working RTMS database on the Explorer
 
