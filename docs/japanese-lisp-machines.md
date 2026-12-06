@@ -3,7 +3,7 @@ type: Historical Article
 title: Japanese Lisp machines, TAO and the surviving ELIS environment
 description: A guide to Japanese Lisp-machine lineages and surviving software evidence, the ZEN and KANZEN editing environment, the Celis emulator, and offline runs of UtiLisp and Prolog/KR on an emulated mainframe.
 tags: [lisp-machine, japan, elis, tao, preservation]
-timestamp: 2026-12-06T15:59:41-05:00
+timestamp: 2026-12-06T16:01:34-05:00
 ---
 
 # Japanese Lisp machines, TAO and the surviving ELIS environment
@@ -67,6 +67,8 @@ The 1986 parallel compiler paper reports **two installed EVAL II processors** in
 | Srev-6 | 14.3 ms | 10.7 ms |
 
 These are the authors’ timings for one choice of parallelization, with EVAL II at a 100 ns period and main memory at 61 ns. The paper says neither compiler applied microcode-level optimization. This table provides an execution target if a compiler and control store are recovered. The inspected PDFs have SHA-256 `3a574073d87a654d1677b5fa4307cecb56c41404630c5bc00f25b3669bd55fad` (processor) and `6e8bc6f1897539d8af32060be37365e34d1f72b0518010313a98dae4de8bf983` (compiler). [Original measurements, table 1](https://ipsj.ixsq.nii.ac.jp/record/114044/files/KJ00001330850.pdf#page=2)
+
+In 1988 the Osaka group described a replacement shared memory designed around an observation from the running EVLIS machine. Lisp workloads repeatedly followed pointers, and reads could outnumber writes by roughly ten to one, depending on the program. The proposed memory assigned each processor its own read bank. With *N* processors, two sets of *N* banks held replicas. A write went to every bank in one set, the sets exchanged roles, and the write went to the other set. Simultaneous writers required arbitration. Each processor had a write buffer so it could resume as soon as that buffer accepted a value. The team had tested the memory unit on its own and was preparing to replace part of the machine’s address space for measurement. The paper gives no whole-machine speedup for this design. The scan has SHA-256 `e7fbc87d477ed3a940283b1b3d4cb97a56afbd3fd21fdec17cef256c61bab354`. [Sakaguchi et al., shared memory design and implementation status, pp. 7–8](https://ipsj.ixsq.nii.ac.jp/record/31071/files/IPSJ-PRO88046003.pdf#page=7)
 
 ## NEC LIME and the compiled UtiLisp calling convention
 
