@@ -3,12 +3,12 @@ type: Preservation Roadmap
 title: Roadmap for running Genera applications and site services
 description: Sequenced work and acceptance tests for private release media access, optional products, CLIM examples, site services, and XL1200 application recovery.
 tags: [genera, open-genera, preservation, applications, networking, xl1200]
-timestamp: 2026-12-06T07:12:19-05:00
+timestamp: 2026-12-06T07:30:00-05:00
 ---
 
 # Roadmap for running Genera applications and site services
 
-**Stock Open Genera 8.5 can read the purchased release, load Joshua and Jericho, and return the expected answer to the supplied grandparent inference example.** That exercises the common dependency for most optional 8.5 products. CLIM Demo can then use the same media path on the CLIM increment. Mail, chat, and namespace administration need a configured site and peers of their own.
+**Stock Open Genera 8.5 can read the purchased release, load Joshua and Jericho, and return the expected answer to the supplied grandparent inference example.** That exercises the common dependency for most optional 8.5 products. CLIM Demo can then use the same media path on the CLIM increment. The private MUSEUM primary now supports persistent namespace edits. Mail and chat still need compatible peers.
 
 The milestones below are proposed work. The [availability guide](application-availability.md) records what already works, including the stock development tools and the locally exercised CLIM 72 frame. The [historical list cross-check](preservation-media-cross-check.md#coverage-of-the-historical-application-list) identifies products whose implementation media we still need to find.
 
@@ -76,7 +76,7 @@ Begin with two private endpoints and synthetic identities. Give the guest a writ
 
 | Workflow | What to configure | Evidence of completion |
 | --- | --- | --- |
-| Namespace administration | Populate the private site with a user and host. Use a copy of the database that survives a guest restart. | Look up both objects, change one harmless attribute in Namespace Editor, restart, and read back the change. Treat replication to a secondary as a subsequent test. |
+| Namespace administration | [Prepare MUSEUM and select EXHIBIT](namespace-administration-and-editor.md#running-the-private-museum-site). | Verified CURATOR and EXHIBIT lookup and a Project edit that survived a stock guest restart. Secondary replication remains open. |
 | Zmail delivery and retrieval | Configure a synthetic sender and recipient, a private SMTP endpoint, mailbox storage, and a compatible retrieval path. Introduce the optional Mailer when testing queued or store-and-forward delivery. | Send a uniquely tagged message from Zmail, observe SMTP acceptance, retrieve it in the recipient's Zmail, and reply. Record each stage so queueing, delivery, and retrieval failures can be distinguished. |
 | Converse peer chat | Provide two signed-in test users and peers implementing a compatible message service. Publish the relevant service and address in the test namespace. | Send a tagged message, observe it in the second user's conversation, reply, and verify both histories. |
 | Terminal and CL-HTTP | Provide a private compatible login endpoint for Terminal. Load CL-HTTP from the release tree and serve a synthetic page to a private client. | Complete a login and remote command in Terminal. For CL-HTTP, request the page and compare the returned body. |

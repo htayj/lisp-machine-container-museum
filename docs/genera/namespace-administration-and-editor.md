@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: Namespace administration and the Namespace Editor in Genera
 description: A source-, Help-, and runtime-grounded dossier on Genera 8.5 login identity, Namespace database files, object classes, editor commands, keybindings, CP administration commands, and safety boundaries.
 tags: [genera, namespace, site-administration, namespace-editor, login, source-code, preservation]
-timestamp: 2026-07-18T07:18:00-04:00
+timestamp: 2026-12-06T07:30:00-05:00
 ---
 
 # Namespace administration and the Namespace Editor in Genera
@@ -143,6 +143,43 @@ class. Fields can be repeated where their template says element or set.
 not described in the inspected `site10`–`site12` class chapters, which cover
 the other six classes. This is a source-only feature finding, not grounds to
 retrofit the older manual silently.
+
+## Running the private MUSEUM site
+
+After `prepare-media`, run `prepare-site --session NAME` with the guest stopped,
+then `start --session NAME --application-media`. Preparation requires an unused
+`/work/research` directory name. Reuse the same session to retain edits. On each
+cold boot, evaluate these forms separately in the Listener, before applying any
+distribution-site SYS override.
+
+```lisp
+(zl:login "LISP-MACHINE" :host "DIS-EMB-HOST" :load-init-file nil)
+(load "DIS-EMB-HOST:/work/research/start-site.lisp")
+(cl-user::start-museum-site)
+```
+
+Return accepts anonymous Unix login if prompted during the switch. Loading the
+function first lets Genera close the startup file while its original host is
+still current. MUSEUM selects EXHIBIT as its primary namespace server and keeps
+its database under `/work/research/sys.sct/site/`. The `sys.sct` pathname
+component enables versioned lookup on this NFS host.
+
+On stock 8.5, session `roadmap-apps` generation 24 used
+`Edit Namespace Object User CURATOR`, set Project to `Museum-Archive`, selected
+Save Object and confirmed with Y. Generation 25 cold-booted from the same
+private storage and returned the saved project, the EXHIBIT host and
+`:PRIMARY`. The final user record requires a blank line after its fields.
+In an earlier run without the blank line the editor reported a save, but the
+next file version omitted the user. The installed namespace writer emits the
+replacement record when it reads the terminating blank line.
+
+The distributed fixture was independently exercised on the CLIM increment in
+`roadmap-clim-apps` generation 6. Capture `0042-fixture-users` shows CURATOR's
+initial personal name `"Original"`, host EXHIBIT and `:PRIMARY` at the Listener.
+Stock captures `0112-step` and `0114-step` record the edit and restart lookup.
+These captures remain private pending image review. All three runs ended with
+forced host cleanup. Persistence here comes from the private NFS database.
+Secondary replication, mail delivery and peer chat require separate tests.
 
 ## Namespace Editor frame and entry points
 

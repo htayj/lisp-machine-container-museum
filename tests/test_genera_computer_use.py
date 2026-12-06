@@ -69,6 +69,26 @@ def completed(
 
 
 class NamePathAndMarkerTests(unittest.TestCase):
+    def test_prepare_site_preserves_the_last_record_and_existing_edits(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary) / "state"
+            genera.ensure_state_root(root)
+            session = root / "site-test"
+            genera.ensure_session_directory(session)
+            work = session / "application-media" / "work"
+            work.mkdir(parents=True)
+            args = genera.argparse.Namespace(session=session.name)
+            with contextlib.redirect_stdout(io.StringIO()):
+                genera.command_prepare_site(args, root)
+            site = work / "research" / "sys.sct" / "site"
+            objects = site / "museum-objects.text.~1~"
+            self.assertTrue(objects.read_bytes().endswith(b"\n\n"))
+            self.assertEqual(stat.S_IMODE(objects.stat().st_mode), 0o666)
+            objects.write_text("edited")
+            with self.assertRaisesRegex(genera.HarnessError, "already exists"):
+                genera.command_prepare_site(args, root)
+            self.assertEqual(objects.read_text(), "edited")
+
     def test_names_and_labels_accept_only_bounded_portable_components(self) -> None:
         for name in ("default", "museum-1", "Genera_8.5", "a" * 64):
             with self.subTest(name=name):

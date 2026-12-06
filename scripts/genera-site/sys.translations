@@ -1,0 +1,3 @@
+(fs:set-logical-pathname-host
+ "SYS" :physical-host "MUSEUM|DIS-EMB-HOST"
+ :translations '(("**;*.*.*" "MUSEUM|DIS-EMB-HOST:/var/lib/symbolics/sys.sct/**/*.*")))

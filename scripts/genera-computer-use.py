@@ -2907,6 +2907,47 @@ def command_doctor(args: argparse.Namespace, state_root: Path) -> int:
     return 0 if result["ok"] else 1
 
 
+def command_prepare_site(args: argparse.Namespace, state_root: Path) -> int:
+    session = session_dir_for(state_root, args.session)
+    with locked(state_root / ".lifecycle.lock", create_parent=False):
+        require_session_directory(session)
+        with locked(session / "control.lock", create_parent=False):
+            if any(live_processes(read_state(session, required=False)).values()):
+                raise HarnessError("stop the guest before preparing its site")
+            work = session / "application-media" / "work"
+            if work.resolve() != work or not work.is_dir():
+                raise HarnessError("prepare application media for this session first")
+            target = work / "research"
+            if target.exists() or target.is_symlink():
+                raise HarnessError("the research workspace already exists")
+            templates = ROOT / "scripts" / "genera-site"
+            with tempfile.TemporaryDirectory(dir=work, prefix=".prepare-site-") as tmp:
+                staged = Path(tmp) / "research"
+                site = staged / "sys.sct" / "site"
+                site.mkdir(parents=True)
+                files = {
+                    "museum-namespace-log.text": "MUSEUM fixture initialized\n",
+                    "museum-namespace-changes.text": "TIMESTAMP 1\n",
+                }
+                for name in ("museum-namespace.text", "museum-objects.text", "sys.translations"):
+                    files[name] = (templates / name).read_text()
+                # The namespace writer emits the edited final record at its blank terminator.
+                files["museum-objects.text"] = files["museum-objects.text"].rstrip() + "\n\n"
+                for name, contents in files.items():
+                    path = site / (name + ".~1~")
+                    path.write_text(contents)
+                    path.chmod(0o666)
+                staged.chmod(0o755)
+                site.parent.chmod(0o755)
+                site.chmod(0o777)
+                startup = staged / "start-site.lisp"
+                shutil.copyfile(templates / startup.name, startup)
+                startup.chmod(0o644)
+                staged.rename(target)
+    print("Prepared /work/research/start-site.lisp")
+    return 0
+
+
 def command_prepare_media(args: argparse.Namespace, state_root: Path) -> int:
     session = session_dir_for(state_root, args.session)
     with locked(state_root / ".lifecycle.lock", create_parent=False):
@@ -3569,6 +3610,10 @@ def build_parser() -> argparse.ArgumentParser:
     add_session_argument(media)
     media.add_argument("--archive", help="path to a legitimately acquired Open Genera archive")
     media.set_defaults(handler=command_prepare_media)
+
+    site = subparsers.add_parser("prepare-site", help="stage a writable synthetic MUSEUM namespace")
+    add_session_argument(site)
+    site.set_defaults(handler=command_prepare_site)
 
     start = subparsers.add_parser("start", help="cold boot a detached private Genera session")
     add_session_argument(start)

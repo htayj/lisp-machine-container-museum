@@ -379,6 +379,11 @@ The guest can read the release at `DIS-EMB-HOST:/var/lib/symbolics/sys.sct/` and
 save files under `DIS-EMB-HOST:/work/`. Use a new session name for a separate copy.
 [Guest login and SYS translation](docs/genera/application-enablement-roadmap.md#1-give-one-private-85-guest-access-to-the-release)
 
+To use Namespace Editor with a populated site, run
+`./scripts/genera-computer-use.sh prepare-site --session apps` after media preparation
+while the guest is stopped. On each boot, select the site from the Listener.
+[Site startup and persistence](docs/genera/namespace-administration-and-editor.md#running-the-private-museum-site)
+
 For NS electronic-design tools add `--screen-depth 8` to the start command. [NS startup and site dependency](docs/ns-electronic-design-family.md#runtime-and-screenshot-status)
 
 Select a shipped increment with `./scripts/genera-computer-use.sh start --session my-clim --world-profile clim`. Choices are `stock` (default), `clim`, `color`, `color-clim`, and `who-calls`. Use a new session name to keep a separate private world for each profile.
