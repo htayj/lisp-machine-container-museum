@@ -1536,3 +1536,5 @@ The empty run history appears above the six command choices and first-run prompt
 - [D24 — System construction, patches, worlds, bands, and distribution](../../system-construction-patches-worlds-bands-and-distribution-reimplementation-specification.md) uses [Distribute Systems in Specify Systems mode showing an empty specification, Tape and separate Generate Plan and Write Distribution controls](distribute-systems-specify.png) as a runtime witness.
 
 - [D24 — System construction, patches, worlds, bands, and distribution](../../system-construction-patches-worlds-bands-and-distribution-reimplementation-specification.md) uses [Restore Distribution with Initialize Restoration and Perform Restoration controls and an empty Files to Restore area](restore-distribution-initial.png) as a runtime witness.
+
+- [D29 — CLIM 2 on Genera reimplementation specification](../../clim-2-on-genera-reimplementation-specification.md) uses [A thin outlined rectangle encloses CLIM 72 in the application pane, above a separate interactor showing command prompts.](clim-native-frame.png) as a runtime witness.

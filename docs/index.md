@@ -366,6 +366,7 @@ machine-readable metadata layer while retaining ordinary Markdown as the source.
 - [D23 — Compiled objects, QFASL, relocation, and UNFASL reimplementation specification](compiled-objects-qfasl-relocation-and-unfasl-reimplementation-specification.md)
 - [D24 — System construction, patches, worlds, bands, and distribution](system-construction-patches-worlds-bands-and-distribution-reimplementation-specification.md)
 - [D27 — Mathematical and numeric facilities reimplementation specification](mathematical-and-numeric-facilities-reimplementation-specification.md)
+- [D29 — CLIM 2 on Genera reimplementation specification](clim-2-on-genera-reimplementation-specification.md)
 - [D57 — CADR HACKS, display, sound, and novelty suite reimplementation specification](cadr-hacks-display-sound-and-novelty-suite-reimplementation-specification.md)
 - [D58 — Genera HACKS 440.0 demonstration suite](genera-hacks-demonstration-suite-reimplementation-specification.md)
 - [D59 — CLIM demonstrations and tutorial reimplementation specification](clim-demonstrations-and-tutorial-reimplementation-specification.md)
