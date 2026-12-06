@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: Zmail and mail composition in Symbolics Genera
 description: Source-, manual-, help-, and runtime-grounded study of Genera 8.5 Zmail, its reader, composition editors, storage formats, transport boundary, and background work.
 tags: [genera, zmail, mail, zwei, application, source-code, runtime]
-timestamp: 2026-12-06T07:30:15-05:00
+timestamp: 2026-12-06T07:35:25-05:00
 ---
 
 # Zmail and mail composition in Symbolics Genera
@@ -363,8 +363,45 @@ Capture `0116-step` shows one summary row, the matching headers and body,
 and a status line identifying the Unix mail format. Its PNG SHA-256 is
 `cf4809abb95c4a6aa330e4d9d1affaac38664fff4565ac5a87b9a6dcd1dd0347`.
 The capture remains private pending image review. This exercises file access
-and mail parsing. Delivery into an inbox, automatic retrieval and SMTP reply
-remain open.
+and mail parsing. The separate SMTP test below covers delivery and reply.
+
+### Private SMTP delivery and reply
+
+On the prepared MUSEUM site, add `--smtp-peer /path/to/aiosmtpd` to
+`start --application-media`. The executable must come from a Guix or Nix
+store package. The runtime test used Nix's `python3Packages.aiosmtpd` 1.4.6.
+The harness starts the peer on 10.0.0.1 port 25 in the guest's private network
+and checks its SMTP greeting. The peer accepts CURATOR, LISPM and LISP-MACHINE
+on DIS-EMB-HOST and writes a separate Unix mailbox for each local part under
+`/work/mail/`. It has no outgoing transport. For an older private namespace,
+add the `MAIL-TO-USER TCP SMTP` service to the DIS-EMB-HOST object.
+
+After selecting MUSEUM, log in again with the current site's host. Otherwise
+Zmail can try to open the user's init file on the obsolete DISTRIBUTION host.
+Send a message from the Listener with Zmail's string interface:
+
+```lisp
+(zwei::send-message-string "curator@DIS-EMB-HOST" "Museum round trip 42019"
+                           :subject "Museum delivery 42019" :report-stream *standard-output*)
+```
+
+Stock `roadmap-apps` generation 28 delivered this message. Generation 29
+cold-booted, selected MUSEUM, then evaluated these forms separately:
+
+```lisp
+(zl:login "CURATOR" :host "DIS-EMB-HOST" :load-init-file nil)
+(zwei::zmail "DIS-EMB-HOST:/work/mail/curator.mbox")
+```
+
+Capture `0129-step` records the delivered message in the reader. CURATOR
+selected Reply, typed in the Mail pane, opened its right-button menu and
+selected Send Message. The sender's mailbox contained the reply body and
+an In-Reply-To header matching the original Message-ID. Zmail included the
+original recipient on the reply, and both mailboxes received it.
+A third cold boot (generation 30) delivered a separate tagged message to the LISPM mailbox with the final peer implementation.
+The private captures and action records remain under the session pending
+image review. Automatic Get Inbox collection and queued Mailer delivery are
+separate operations that still need testing.
 
 ## Sending, transport discovery, and the Mailer boundary
 
@@ -549,9 +586,8 @@ the source menu is active in this world, not merely left in a dormant file.
 Clicking Mail did not send anything. It immediately entered an error handler
 because the expected file host `DIS-SYS-HOST` was unavailable for file
 operations. Returning to Zmail restored the top-level frame. This establishes a
-site-configuration dependency in the preserved world; it does not establish a
-defect in a configured Genera site, and the museum harness must not supply or
-guess that missing service.
+site-configuration dependency in the distribution world. The private MUSEUM
+site test above records a successful composition and reply.
 
 ### Live Zwei Mail mode
 
@@ -627,7 +663,7 @@ VLM processes were all absent after stop.
   and file host are configured? The isolated museum session cannot answer this.
 - Does a hardware-faithful numeric prefix reselect the retained Mail buffer after
   `Control-]`, or did the XTEST sequence differ from the intended console input?
-- Calendar/reminder layouts, a populated summary, filter presentations, and
+- Calendar/reminder layouts, filter presentations, and
   conversation operations still need minimal-data runtime observations. Any
   future captures must avoid real or licensed message content.
 - A full process, queue, retry, and mailbox analysis of the separate Mailer

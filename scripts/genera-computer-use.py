@@ -2079,6 +2079,27 @@ def start_media_peer(session_dir, state, vlm, processes):
             ports[name] = int(subprocess.check_output(
                 [*enter, sys.executable, str(probe), str(program), str(version)],
                 pass_fds=descriptors, timeout=8))
+        smtp = state.get("smtp_peer")
+        if smtp:
+            store = Path(smtp).parents[2]
+            spool = root / "work" / "mail"
+            spool.mkdir(exist_ok=True)
+            if spool.resolve() != spool:
+                raise HarnessError("mail spool must be a private session directory")
+            spool.chmod(0o755)
+            handler = ROOT / "scripts" / "genera-smtp-mailbox.py"
+            command = [*enter, "bwrap", "--die-with-parent", "--unshare-pid", "--unshare-ipc",
+                       "--unshare-uts", "--cap-drop", "ALL", "--cap-add", "CAP_NET_BIND_SERVICE",
+                       "--ro-bind", str(store), str(store), "--dev", "/dev", "--tmpfs", "/tmp",
+                       "--ro-bind", str(handler), "/app/museum_mail.py", "--bind", str(spool), "/mail",
+                       "--clearenv", "--setenv", "PYTHONPATH", "/app", "--", smtp,
+                       "-n", "-l", "10.0.0.1:25", "-c", "museum_mail.MuseumMailbox"]
+            with open_private_append_log(session_dir / f"smtp-{state['generation']}.log") as log:
+                processes.append(subprocess.Popen(command, pass_fds=descriptors,
+                                                  stdin=subprocess.DEVNULL, stdout=log,
+                                                  stderr=subprocess.STDOUT))
+            subprocess.run([*enter, sys.executable, str(handler), "--check-greeting"],
+                           pass_fds=descriptors, timeout=8, check=True)
     return {**state["network_isolation"], "host_file_service": True,
             "media_peer": {"udp_ports": ports, "tap_mac": mac, "work_export": "/work",
                           "release_export": "/var/lib/symbolics", "identity":
@@ -2985,6 +3006,16 @@ def command_start(args: argparse.Namespace, state_root: Path) -> int:
                 )
             if args.application_media and not (session_dir / "application-media/.media-identity.json").is_file():
                 raise HarnessError("run prepare-media for this session first")
+            if args.smtp_peer:
+                peer = shutil.which(args.smtp_peer)
+                if not args.application_media or not peer:
+                    raise HarnessError("--smtp-peer requires --application-media and the aiosmtpd executable")
+                peer = Path(peer).resolve()
+                if peer.name != "aiosmtpd" or peer.parent.name != "bin" or peer.parents[2] not in (
+                    Path("/gnu/store"), Path("/nix/store")
+                ):
+                    raise HarnessError("provide aiosmtpd from a Guix or Nix store package")
+                metadata["smtp_peer"] = str(peer)
             metadata["application_media_requested"] = args.application_media
             metadata["state_root"] = str(state_root)
             metadata["status"] = "starting"
@@ -3619,6 +3650,8 @@ def build_parser() -> argparse.ArgumentParser:
     add_session_argument(start)
     start.add_argument("--application-media", action="store_true",
                        help="serve this session's prepared release and writable /work over private NFSv2")
+    start.add_argument("--smtp-peer", metavar="AIOSMTPD",
+                       help="serve synthetic recipient mailboxes with an isolated aiosmtpd executable")
     start.add_argument("--screen-depth", type=int, choices=(8, 24), default=24,
                        help="Xvfb screen depth for the private display (default: 24)")
     start.add_argument("--world-profile", choices=["stock", *WORLD_PROFILES], default="stock",

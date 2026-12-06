@@ -384,6 +384,9 @@ To use Namespace Editor with a populated site, run
 while the guest is stopped. On each boot, select the site from the Listener.
 [Site startup and persistence](docs/genera/namespace-administration-and-editor.md#running-the-private-museum-site)
 
+For private mail delivery, add `--smtp-peer /path/to/aiosmtpd` to the media-enabled
+start command. [Zmail delivery, mailbox retrieval and reply](docs/genera/zmail.md#private-smtp-delivery-and-reply)
+
 For NS electronic-design tools add `--screen-depth 8` to the start command. [NS startup and site dependency](docs/ns-electronic-design-family.md#runtime-and-screenshot-status)
 
 Select a shipped increment with `./scripts/genera-computer-use.sh start --session my-clim --world-profile clim`. Choices are `stock` (default), `clim`, `color`, `color-clim`, and `who-calls`. Use a new session name to keep a separate private world for each profile.
