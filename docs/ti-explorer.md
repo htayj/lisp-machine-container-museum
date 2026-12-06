@@ -3,7 +3,7 @@ type: Historical Article
 title: Texas Instruments Explorer machines, software and a working Explorer I boot
 description: An isolated Meroko boot of Explorer release 4.1+, a disk and application tape inventory, and separate evidence for the Explorer II and MicroExplorer.
 tags: [lisp-machine, ti-explorer, meroko, preservation, nlmenu]
-timestamp: 2026-12-06T14:39:35-05:00
+timestamp: 2026-12-06T14:47:43-05:00
 ---
 
 # Texas Instruments Explorer machines, software and a working Explorer I boot
@@ -162,7 +162,7 @@ The two Visidoc cartridges preserve the chapter files and a compiled name-servic
 | X | 0 | 25 |
 | Name-service server (XLD) | 1 | 1 |
 
-To reproduce the comparison, verify ZIP SHA-256 `9520da3763b4ed42dac6327c90de1344c195101fabd9fe4d4fe2a4685ba89fd8` for 4.1 and `9ad3e64f134ed90c73231d67642007ea6e490ca5ee88e924833b5ccedee8a947` for 6.0. Walk the length-framed records in each TAP member. Within each tape file read the LMFL header, skip its second metadata record, concatenate the data records and trim to the header’s length in bytes. Compare those bytes by directory, name and type. Both walks consumed all files and found one release-specific `VISIDOC-SERVER` binary under NAME-SERVICE.
+To reproduce the comparison, verify ZIP SHA-256 `9520da3763b4ed42dac6327c90de1344c195101fabd9fe4d4fe2a4685ba89fd8` for 4.1 and `9ad3e64f134ed90c73231d67642007ea6e490ca5ee88e924833b5ccedee8a947` for 6.0. Walk the length-framed records in each TAP member. Within each tape file read the LMFL header, skip its second metadata record, concatenate the data records and use both length fields. The LMFL length counts elements of the declared byte size. For the 8-bit chapters one element occupies one octet. A 16-bit XLD element occupies two octets. Compare the chapter bytes by directory, name and type. Both walks consumed all files and found one release-specific `VISIDOC-SERVER` binary under NAME-SERVICE.
 
 For a clean installation comparison, Bitsavers separately lists bootable 4.1 and 6.0 cartridges, system source for 3.0, 4.1 and 6.0, Visidoc and diagnostics. Unlambda exposes selected compiler, disk I/O, kernel, memory-management and microcode sources for lower-level questions. The release and model matter before comparing any of these results with the MIT CADR and Genera collections. [TI cartridges](https://bitsavers.org/bits/TI/Explorer/cartridge_tapes/) · [Selected Explorer system sources](https://www.unlambda.com/lispm/explorer-source/)
 
