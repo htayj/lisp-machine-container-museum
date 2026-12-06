@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: Software areas, applications, and programs in the inspected Genera 8.5 environment
 description: Evidence-bounded catalog of interactive programs, command areas, release systems, optional products, services, and demonstrations present in the inspected Open Genera media and world.
 tags: [genera, open-genera, applications, software-catalog, preservation]
-timestamp: 2026-12-06T13:55:08-05:00
+timestamp: 2026-12-06T16:02:38-05:00
 ---
 
 # Software areas, applications, and programs in the inspected Genera 8.5 environment
@@ -494,12 +494,12 @@ independent Select activities.
 | [Command Processor](dynamic-lisp-listener.md#command-processor-modes-and-dispatch) | Typed, presentation-aware command environment used by Listeners and many applications. | Runtime-opened command Help; source and installed manual. |
 | [Input Editor](dynamic-lisp-listener.md#complete-configured-base-input-editor-bindings) | Editable command/form input on interactive streams. | Core source/help; distinct from Zwei even though integrations exist. |
 | Zmacs / Zwei | General file/program editor and its reusable editing substrate. | Runtime opened, source audited, documented separately in [Zmacs](zmacs.md). |
-| [Dired](../directory-difference-and-buffer-editors.md) | Directory editor built on Zwei. | Source, installed help, and complete specialized command audit; not a separate Zmacs version. |
-| [Edit Buffers](../directory-difference-and-buffer-editors.md) | Read-only action editor for buffer operations inside Zmacs; distinct from the presentation-backed List Buffers report. | Complete source commands audited; the existing runtime capture is List Buffers, so true Edit Buffers remains a runtime screenshot TODO. |
+| [Dired](../directory-difference-and-buffer-editors.md) | Directory editor built on Zwei. | Stock Genera opened a private directory, preserved a declined deletion mark, and applied confirmed actions to disposable files. [Dired session](../directory-difference-and-buffer-editors.md#stock-genera-dired-on-a-disposable-file-set) |
+| [Edit Buffers](../directory-difference-and-buffer-editors.md) | Read-only action editor for buffer operations inside Zmacs; distinct from the presentation-backed List Buffers report. | Control-X Control-Shift-B opened the read-only editor in Genera 8.5. Lowercase `d` visibly marked one row. [Reviewed native capture](../directory-difference-and-buffer-editors.md#complete-genera-edit-buffers-local-controls) |
 | Teach Zmacs | Interactive editor tutorial assembled from a command and tutorial buffers. | Source consumer and local-only extracted text verified. |
 | [Mail mode](zmail.md#zwei-mail-mode-in-zmacs) | Zwei-based message-composition mode. | Source and complete bindings audited; distinct blank composition surface verified live. |
 | [Zmail](zmail.md) | Zwei-family mail application with message, summary, filter, collection, and composition surfaces. | Activity, source/help/commands, and reviewed empty-reader runtime evidence. |
-| [Converse](../converse-direct-messages-and-notifications.md) | Zwei-family interactive conversation application. | Activity/source/help/controls plus reviewed blank-buffer runtime evidence. |
+| [Converse](../converse-direct-messages-and-notifications.md) | Zwei-family interactive conversation application. | A private TCP peer exchanged a message and reply. The frame displayed all three entries newest first. [Connected session](../converse-direct-messages-and-notifications.md) |
 | [Debugger / Display Debugger](debugger-and-display-debugger.md) | Condition handling, stack navigation, restarts, breakpoints, source access, and a multi-pane graphical debugger. | Complete source/manual control audit plus fresh ordinary and pane-oriented runtime states; Display Debugger is context-invoked, not a selectable activity. |
 | [Inspector](inspector-and-peek.md#inspector) | General object examination and interaction. | Activity/source/help/runtime; documented separately. |
 | [Flavor Examiner](../flavors-clos-and-flavor-examiner.md) | Flavors, methods, and generic-function analysis. | Activity/source/help plus complete command, interface, and implementation audit. |
@@ -753,8 +753,8 @@ separate implementation, control, option, lineage, and runtime-boundary study.
 | `QIX` | Animated line drawing. |
 | `ROTATE` | Bitmap rotation demonstration. |
 | `SPLINES` | Draws open or closed curves through mouse-selected points. |
-| `TV-BUG` | Animated display creature/effect; exact controls remain a runtime **TODO**. |
-| `WORM` | Animated surface/worm display; exact interaction remains a runtime **TODO**. |
+| `TV-BUG` | A walking creature moves upward until it reaches the top or input arrives. [Source controls](genera-hacks-demonstration-suite.md#tv-bug). Runtime motion and erasure remain to verify. |
+| `WORM` | Cooperative drawing routines trace a fractal path. [Source controls](genera-hacks-demonstration-suite.md#worm) include base-nine counts and continuous drawing. Runtime command effects remain to verify. |
 | `ZOWIE` | Short sound effect demonstration. |
 
 The adjacent `demo/` implementation directory also contains historical source
