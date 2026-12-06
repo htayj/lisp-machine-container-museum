@@ -3,7 +3,7 @@ type: Reimplementation Specification
 title: Symbolics Genera Dynamic Windows reimplementation specification
 description: A reconstruction-grade D0-D4 semantic and behavioral specification of Genera's presentation substrate, typed input and output, handlers, commands, formatted output, redisplay, graphics, program frameworks, and reusable clients, with D5 reserved for exact historical source compatibility.
 tags: [genera, dynamic-windows, presentations, command-processor, reimplementation, specification, preservation]
-timestamp: 2026-12-06T13:54:47-05:00
+timestamp: 2026-12-06T15:25:23-05:00
 ---
 
 # Symbolics Genera Dynamic Windows reimplementation specification
@@ -126,7 +126,7 @@ exact Genera TV parity beyond that boundary remains out of scope and `TODO-RUNTI
 | Output and redisplay | Formatted-output, displayed-presentation, Dynamic Window, and redisplay modules | Base world retains presentation-sensitive output histories and redisplay machinery | Presentation Inspector, Display Debugger, Frame-Up, Inspector, and Accepting Values redraw semantic output | `G8-MAN`, `UIST89` |
 | Frameworks and panes | Framework generator, pane registry, Accepting Values, layout designer | Numerous resident applications are concrete program frameworks | Frame-Up split a pane and returned; standalone Set GC Options form accepted navigation and pointer abort | `G8-MAN` |
 | Graphics | Graphics generics, patterns, raster mixin, viewport operations, graphing, binary graphics | Resident drawing applications and display programs use the facilities | Graphic and raster applications, Frame-Up model, and presentation highlighting draw in the live world | `G8-MAN`; later source extends the paper-era account |
-| Viewport-aware margins | Ragged-border predicates, horizontal and vertical raster renderers, margin allocation, scroll-position invalidation, and standard pane compositions | The reviewed Debugger/Listener capture shows one active top edge; an active side edge remains `TODO-RUNTIME` | No manual claim is required for the source-profile contract |
+| Viewport-aware margins | Ragged-border predicates, horizontal and vertical raster renderers, margin allocation, scroll-position invalidation, and standard pane compositions | Stock synthetic panes show active side edges, fallback to straight rules, and both horizontal edges ragged with a secondary viewport | No manual claim is required for the source-profile contract |
 
 The world/compiled column is established by resident behavior and introspection of the
 preserved world, not by extracting proprietary machine code into the repository.
@@ -149,7 +149,7 @@ into the running world.
 | Commands | `cp/comtab.lisp.~103~:55-423`; `cp/command-processor.lisp.~318~:532-2596`; `cp/read-accelerated-command.lisp.~142~:55-831`; `cp/substrate-commands.lisp.~6~:99-299` | Resident listeners/frameworks exercise commands; the selected prefix and argument grammar is source-grounded, while loaded-table conflicts and prefix-Help presentation remain `TODO-RUNTIME` | `G8-MAN` Command Processor chapters; `UIST89` application construction |
 | Formatted output/redisplay | `formatted-output.lisp.~397~:76-2681`; `redisplay.lisp.~185~:57-2590` | Visible framework redisplay is `G85-RUN`; two-pass counters are measured below. Pixel-copy ordering is `TODO-RUNTIME` | `G8-MAN` output, replay, and incremental-redisplay chapters |
 | Graphics | `graphics-flavors.lisp.~21~:59-192`; `graphics-generics.lisp.~246~:123-4005`; `raster-graphics-mixin.lisp.~157~:57-2393`; `define-viewport-graphics-operation.lisp.~62~:57-1459` | Live clients draw and highlight; primitive edge/raster cases are `TODO-RUNTIME` | `G8-MAN` graphics overview/dictionary; the later source exceeds `UIST89`'s paper-era account |
-| Viewport-aware ragged margins | `dynamic-window-mixins.lisp.~204~:1260-1405,2808-2852`; `dynamic-window.lisp.~625~:3082-3089`; `dynamic-window-flavors.lisp.~29~:157-171` | A top ragged edge and straight sides are visible in `debugger-dynamic-choices.png`; active left/right states remain `TODO-RUNTIME` | Source-profile rule; see the [ragged-border analysis](ragged-window-borders.md) |
+| Viewport-aware ragged margins | `dynamic-window-mixins.lisp.~204~:1260-1405,2808-2852`; `dynamic-window.lisp.~625~:3082-3089`; `dynamic-window-flavors.lisp.~29~:157-171` | The Debugger/Listener shows one top-ragged state. The stock synthetic pane measurements below cover both side renderers, scroll transitions, corner overlap, and the side-disable option | Source-profile rule; see the [ragged-border analysis](ragged-window-borders.md) |
 | Frameworks/panes/activities | `program-framework-panes.lisp.~32~:58-459`; `define-program-framework.lisp.~332~:55-340,1106-1233,1343-1426,1726-1789`; `window/activities.lisp.~35~:65-554` | Frame-Up split-pane operation, the seven-type registry and generated column options are `G85-RUN`. Lifecycle and actual geometry of the seven-pane case are `TODO-RUNTIME` | `G8-MAN` framework and pane chapters |
 | Accepting Values/FQUERY/clients | `accept-values.lisp.~244~:105-1797`; `io1/fquery.lisp.~104~:55-327`; selected client modules | GC options is `G85-RUN`; the complete standalone and optional pane binding maps are source-grounded, while their exhaustive loaded-world exercise and generic menu/reorder/alter clients are `TODO-RUNTIME` | `G8-MAN` Accepting Values and query facilities |
 
@@ -1746,13 +1746,151 @@ a complete margin repaint rather than commit cached state that disagrees with th
 visible edge. The last sentence is `INFERRED` recovery policy; the source establishes
 the ordinary erase/draw order but not a portable host failure protocol.
 
-**Evidence:** `G85-SRC`,
+`G85-SRC` evidence comes from
 `dynamic-window-mixins.lisp.~204~:1260-1405,2808-2852`,
-`dynamic-window.lisp.~625~:3082-3089`, and
+`dynamic-window.lisp.~625~:2319-2382,3082-3089`, and
 `dynamic-window-flavors.lisp.~29~:157-171`. The reviewed
-`debugger-dynamic-choices.png` is `G85-RUN` for one top-ragged, side-straight state.
-The [ragged-border analysis](ragged-window-borders.md) records the broader caller
-inventory and exact screenshot boundary. Active side edges remain `TODO-RUNTIME`.
+`debugger-dynamic-choices.png` shows one top-ragged, side-straight Listener state.
+The stock synthetic fixture below isolates the margin component from labels and
+scrollbars. [Ragged-border analysis and reviewed capture](ragged-window-borders.md)
+
+#### Stock oversized-pane measurements
+
+`G85-RUN` on 2026-12-06. An ordinary `DW:DYNAMIC-WINDOW` with only
+`MARGIN-RAGGED-BORDERS` occupied main-client rectangle `[101,103,408,350)`.
+Coordinates are left, top, right, bottom, with exclusive right and bottom edges.
+The 307 × 247 pane reserved four pixels per side at default thickness two. Its
+pane-local inside rectangle was `[4,4,303,243)`. The cursor viewport was 299 × 238
+logical pixels without a secondary viewport. The inside height was 239 pixels.
+The measurement therefore distinguishes the viewport bottom from the inside bottom.
+
+The fixture drew a fitting 32 × 16 rectangle at logical `(0,55)`, then a
+650 × 8 bar at `(0,95)`, and finally a 24 × 20 marker at `(24,500)`. Each
+drawing stage notified the margin component with `:NEW-SCROLL-POSITION`.
+The scroll steps used `:SET-VIEWPORT-POSITION`. A mid-scroll origin of 113 caused
+both sides to become ragged. Origin 351 placed the right edge exactly at 650,
+turning the right side straight. The bar occupied all 299 inside columns at
+pane-local rows 99 through 106 in all three horizontal states. The fitting rectangle
+was visible at origin zero and absent after the horizontal pan.
+
+| Action | Cursor viewport | Maximum X, Y | Ragged edges |
+| --- | --- | --- | --- |
+| Expose empty pane | `(0,0,299,238)` | 0, 0 | None |
+| Draw fitting rectangle | `(0,0,299,238)` | 32, 71 | None |
+| Open secondary viewport at zero | `(0,0,299,14)` | 32, 71 | Top, bottom |
+| Close by returning to origin | `(0,0,299,238)` | 32, 71 | None |
+| Draw wide bar | `(0,0,299,238)` | 650, 103 | Right |
+| Scroll to `(113,0)` | `(113,0,412,238)` | 650, 103 | Left, right |
+| Scroll to `(351,0)` | `(351,0,650,238)` | 650, 103 | Left |
+| Return to origin | `(0,0,299,238)` | 650, 103 | Right |
+| Draw low marker | `(0,0,299,238)` | 650, 520 | Right, bottom |
+| Scroll to `(113,67)` | `(113,67,412,305)` | 650, 520 | All four |
+| Scroll to `(351,282)` | `(351,282,650,520)` | 650, 520 | Left, top |
+| Set `horizontal-too` false and scroll to `(113,67)` | `(113,67,420,305)` | 650, 520 | Top, bottom drawn. All four predicates true. |
+
+With `horizontal-too` false, margins were `(0,4,0,4)` and the inside rectangle
+was `[0,4,307,243)`. Recorded presentation and string counts stayed zero.
+The graphics count advanced on fixture drawing and stayed at three through the
+horizontal scrolls, then at five through the two-axis scrolls and margin change.
+The generation 3 fitting and post-split crops were pixel-identical.
+
+A second fresh fixture drew a 3 × 3 marker at logical `(22,5)`, so the retained
+maximum Y was 8. Opening the secondary viewport at zero left the cursor viewport
+at `(0,0,299,14)` and made both horizontal edges ragged even though the cursor
+viewport began at zero and extended past all recorded output in Y. The secondary
+box was `(0,0,299,0)`. Opening it again at 40 produced a nonempty secondary box
+`(0,16,299,40)` and cursor viewport `(0,40,299,54)`. The bottom stayed ragged
+even though the cursor viewport ended past the maximum Y. Closing the split by
+scrolling to `(0,0)` restored the original margin pixels.
+
+The raster below transcribes one full period of each active edge, away from the
+corners. A hash mark is black and a dot is white. Each string is a row read left
+to right for a horizontal edge, or a column read top to bottom for a vertical
+edge. All coordinates in this description are pane-local.
+
+```text
+Top or bottom, four rows in increasing y order:
+##........
+.###....##
+...######.
+.....##...
+
+Left, columns x=0 through 2:      ###......#  ..###..###  ....####..
+Right, columns x=304 through 306: ###......#  ..###..###  ....####..
+```
+
+Both horizontal motifs place their complete periods at `[5,305)`. The active
+top has a three-pixel prefix beginning at `x=2`. The active bottom has a five-pixel
+prefix beginning at `x=0`. The active left repeats over `y=[5,245)` after a
+five-pixel prefix. The active right repeats over `y=[6,246)` after a six-pixel
+prefix, one pixel short of the sheet bottom. The right ragged form starts at
+`x=304`, while the straight right fills `x=305,306`. Away from the corners,
+straight rules occupy rows `0,1` and `245,246` and columns `0,1` and `305,306`.
+In the measured all-four state, the margin raster matched the union of those
+four finite ragged masks except at `(304,245)`, which was white.
+
+The incremental return from right-only through both sides and left-only to
+right-only preserved the right-edge raster. Its only margin differences from the
+initial right-only crop were white pixels at `(2,0)` and `(2,1)`, which were
+black initially. The selected-source erase of the outgoing left ragged raster
+overlaps the first two top-rule pixels. The resulting corner is sequence-dependent
+in this stock path. A second fresh run reproduced the two white pixels and
+`:REFRESH-MARGINS` made precisely those two pixels black again. A strict
+`DW-G85` renderer MUST account for that overlap.
+
+#### Private runtime provenance
+
+The exclusive stock harness session was `dw-ragged-stock-20261206`, generations
+3 (scroll and option sweep) and 4 (split and repaint checks). Both generations
+logged a local login with init-file loading disabled, disabled More processing,
+parked the pointer at main-client `(750,450)`, and ran the named
+researcher fixture. The fixture paused after each reported stage until the host
+made the crop and acknowledged the stage through the private `/work` export.
+The probe was deactivated at the end of each sweep.
+
+| Generation | Researcher fixture | Bytes | SHA-256 |
+| --- | --- | ---: | --- |
+| 3 | `viewport-oracle.lisp` | 4,082 | `cb965ed81eb3fd384bef0fb1e8bcfc885d8a31aee0d5bb2deb41a7e9bf9918a4` |
+| 4 | `viewport-repaint-oracle.lisp` | 5,202 | `ccbeb3e91348c9b931407928b8337d5d2899ae900c0f9300d764bbeae8c8abe4` |
+
+Both runs used the artifact sizes and SHA-256 identities in the harness study
+for the archive, base and private `Genera-8-5.vlod`, `VLM_debugger`, and Linux
+`genera`. The base and private VLOD hashes matched at start, execution and stop.
+The run records and crop sidecars agree on the VLM execution hash and the
+prepared inputs. The Python harness SHA-256 was
+`bd6540604ef65d745c229ac6dbee36a336316c1f9a76dc42f96c99774a75e21c`.
+The other execution hashes shared by the two runs were as follows.
+[Harness artifact identities](genera-computer-use-harness.md#evidence-boundary)
+
+| Input | SHA-256 at execution |
+| --- | --- |
+| `ifconfig-bypass.so` | `f45f45461622975996ab41138f64bb84a4b17c51fba0dbb649208914898c26b7` |
+| `x-compat.so` | `acd71dbcb948f05b7fd2730b2b4706c08f16f46d792bd9aa6aa64370e855e4b1` |
+| RFC 868 responder | `cc3a2274149c5593b52e6608d732d4048518c766134df5e0f018746ad5cf98bb` |
+| `.VLM` configuration | `5ce6509f5adf2cf2d054d34eb4ba777ce462285b8cd9b01bc071bf819139e086` |
+
+The Guix channel was `230aa373f315f247852ee07dff34146e9b480aec`.
+The toolchain included Python 3.11.14, GCC 15.2.0, Bubblewrap 0.11.0, Xorg
+Xvfb 21.1.21, ImageMagick 6.9.13-5, and xdotool 3.20211022.1.
+The harness used the Bubblewrap filesystem, process, and network sandbox with
+the session-local application-media peer and no external route. Xvfb verified
+MIT-SHM absent. Both X relay substitutions were observed and the RFC 868
+responder recorded the request and reply and exited successfully in each run.
+
+The main X client was `4194310`, titled `Genera on DIS-LOCAL-HOST`, at
+`(72,55)` on screen 0 with dimensions 1200 × 900. A private wrapper used the
+harness window selection and capture provenance and saved only the synthetic
+307 × 247 pane at client offset `(101,103)`. The local
+`viewport-verification.json` (22,718 bytes, SHA-256
+`73e92e2b7926c74a347579066fb48f218e3cdf4dff322e160e27cf50efefa16a`) records
+per-crop PNG and decoded RGB hashes, guest state hashes, and the matching action
+log and run record hashes for all 19 crops. The raw captures remain private.
+
+Both verified runs observed the shutdown prompt, sent `yes`, observed acceptance
+and cleanup progress, and required bounded forced termination after the confirmed
+stall. The launcher exited with 137 and Xvfb with 0. Final status showed no live
+VLM, launcher, supervisor, or Xvfb. Guest checkpoint and Save World status remain
+unknown.
 
 ### Process ownership, locks, and callbacks
 
@@ -2706,7 +2844,7 @@ provenance described below.
 | `DW-F11` | Default pane configuration | Omitted configuration places every declared pane in a vertical column and binds inferred role streams |
 | `DW-F12` | Activity reuse | Compatible existing frame is selected without destructive reinitialization |
 | `DW-F13` | Remote/plain stream | Typed input/query semantics degrade textually without fabricated spatial facilities |
-| `DW-F14` | Ragged margin state | Synthetic vertical and horizontal extents exercise all 16 four-edge predicate combinations allowed without a secondary viewport, both forced horizontal edges with a secondary viewport, the top/bottom-only option, straight-to-ragged and ragged-to-straight redraws, ten-pixel phase anchoring, and absence of presentation/output-history records from margin drawing |
+| `DW-F14` | Ragged margin state | Reproduce the stock oversized-pane sequence above, including right, both, and left states, equality at the terminal extents, margin sizes, the ten-pixel phases, the two changed corner pixels after the round trip, and stable history counts during scrolls. Extend the fixture across all 16 no-secondary predicates, secondary viewports, and the top/bottom-only option |
 
 ### D4 client tests
 
@@ -2859,10 +2997,12 @@ record flags possible incomplete state. The private VLOD retained its initial ha
   assuming spatial Dynamic Window operations.
 - `TODO-RUNTIME`: compare graphics transforms, raster edge rules, clipping,
   history-only/direct modes, mutable raster replay, and binary-graphics framing.
-- `TODO-RUNTIME`: create a synthetic horizontally oversized Dynamic Window and
-  capture right-only, left-and-right, and left-only ragged side states with exact
-  viewport coordinates and margin configuration; then exercise a secondary viewport
-  to confirm the source-defined forced top-and-bottom state.
+- `TODO-RUNTIME` (`DW-F14`): complete the nine unobserved no-secondary
+  predicate combinations and compare their corner transitions. Vary thickness,
+  device size, and the lengths around ten and 320 pixels to distinguish partial
+  periods and raster replication boundaries. Exercise secondary-viewport boundary
+  movement and compare the disabled-side reconfiguration with construction using
+  that option.
 - `TODO-RUNTIME`: measure output-history reclamation and global handler-cache behavior
   to determine which `UIST89` limitations remain in System 452.22.
 - The D5 public API manifest and all `pending` selected-module entries in the coverage
@@ -2952,4 +3092,4 @@ provenance without exposing machine-specific paths.
   [Screen Editor and Frame-Up](../screen-editor-and-frame-up.md), and
   [Genera computer-use harness](genera-computer-use-harness.md).
 
-Last verified: 2026-07-26.
+Last verified: 2026-12-06.

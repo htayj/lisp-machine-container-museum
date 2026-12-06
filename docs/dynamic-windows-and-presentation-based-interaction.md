@@ -3,7 +3,7 @@ type: Museum Guide
 title: Dynamic Windows and presentation-based interaction
 description: A source-, manual-, paper-, and runtime-grounded study of Genera's typed presentations, input contexts, handlers, command tables, output history, redisplay, program frameworks, and their CADR antecedents.
 tags: [genera, dynamic-windows, presentations, user-interface, command-processor, mit-cadr]
-timestamp: 2026-12-06T13:54:47-05:00
+timestamp: 2026-12-06T15:25:23-05:00
 ---
 
 # Dynamic Windows and presentation-based interaction
@@ -73,13 +73,18 @@ secondary viewport exists. A rotated vertical renderer supplies the left and rig
 forms, and side drawing is enabled by default, although most text panes do not
 horizontally pan far enough to display it.
 
-The margin component caches those four states and redraws only an edge whose state
-changes after scrolling. That makes the pattern part of Dynamic Windows' live
-output-history navigation language: it signals unseen retained space without
-becoming part of the output history or a presentation. The detailed
-[ragged-border study](genera/ragged-window-borders.md) gives the exact predicates,
-ten-pixel raster construction, standard margin compositions, caller inventory,
-reviewed runtime example, and the still-open side-edge runtime oracle.
+The margin component caches those four states and redraws an edge when its state
+changes after scrolling. The pattern signals unseen retained space without becoming
+part of the output history or a presentation. [Ragged-border study](genera/ragged-window-borders.md)
+
+A 307 × 247 researcher-made pane in the stock Genera 8.5 world confirmed the side
+edges on 2026-12-06. A 650-pixel bar began with a ragged right edge. Panning right
+made both sides ragged, then made the right side straight when the viewport
+reached the end of the bar. The four-pixel margins held their width throughout. The active sides
+repeated every ten pixels from their bottom-aligned positions. On the return trip
+the left-edge erase cleared two top-rule pixels at the corner, so the final corner
+differed from the starting one at the same scroll position. A margin refresh
+restored both pixels. The captures are private. [Measured viewport sequence and raster](genera/dynamic-windows-reimplementation-specification.md#stock-oversized-pane-measurements)
 
 ## The model in one interaction
 
