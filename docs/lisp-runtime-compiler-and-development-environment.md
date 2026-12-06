@@ -3,7 +3,7 @@ type: Museum Guide
 title: Lisp runtime, compiler, and development environment
 description: A source-, manual-, and runtime-grounded comparison of the MIT CADR and Symbolics Genera Lisp substrates, compiler pipelines, language contexts, storage systems, processes, and development commands.
 tags: [lisp-machine, mit-cadr, lm-3, genera, compiler, runtime, common-lisp, zetalisp]
-timestamp: 2026-07-18T07:55:00-04:00
+timestamp: 2026-12-06T08:16:44-05:00
 ---
 
 # Lisp runtime, compiler, and development environment
@@ -395,7 +395,7 @@ and whole-form descent default off.
 
 `Show Compiled Code` is also wired into presentations: a disassemble gesture on a
 compiled function, function specification, or live stack frame invokes it. In the
-Debugger, Control-X Control-D accelerates the same operation for the current frame.
+Debugger, press Control-X followed by plain D to disassemble the current frame. Control-X followed by Control-D selects Show Source Code.
 The implementation deliberately preserves the exact compiled-function object when
 one was presented, so redefining its name does not silently redirect an inspection
 of an older frame to newer code.
