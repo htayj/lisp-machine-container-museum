@@ -3,7 +3,7 @@ type: Rights Review
 title: Publishing runtime screenshots for museum documentation
 description: Capture-specific U.S. copyright review and publication policy for CADR and Genera runtime screenshots used as historical evidence.
 tags: [screenshots, copyright, fair-use, preservation, cadr, genera]
-timestamp: 2026-12-06T08:16:35-05:00
+timestamp: 2026-12-06T08:17:06-05:00
 ---
 
 # Publishing runtime screenshots for museum documentation
@@ -949,3 +949,7 @@ These specifications reuse individually reviewed runtime stills for comparison w
 - [D19 — Tape systems and the Tape Utility Frame reimplementation specification](tape-systems-and-tape-utility-frame-reimplementation-specification.md) uses the [reviewed still](assets/genera-screenshots/distribute-systems-specify.png). Its observable evidence is described by the specification: Distribute Systems in Specify Systems mode with an empty specification, Tape selected, and separate Generate Plan and Write Distribution commands.
 
 - [D19 — Tape systems and the Tape Utility Frame reimplementation specification](tape-systems-and-tape-utility-frame-reimplementation-specification.md) uses the [reviewed still](assets/genera-screenshots/restore-distribution-initial.png). Its observable evidence is described by the specification: Restore Distribution showing Tape selected, an empty Files to Restore pane, and separate Initialize Restoration and Perform Restoration controls.
+
+- [D21 — Background services and operations dashboards reimplementation specification](background-services-and-operations-dashboards-reimplementation-specification.md) uses the [reviewed still](assets/mit-cadr-screenshots/peek-processes.png). Its observable evidence is described by the specification: System 303 Peek Active Processes table with quantum and idle columns and the Clock Function List below.
+
+- [D21 — Background services and operations dashboards reimplementation specification](background-services-and-operations-dashboards-reimplementation-specification.md) uses the [reviewed still](assets/genera-screenshots/file-server-idle-status.png). Its observable evidence is described by the specification: Genera File Server command menu beside No Shutdown scheduled and an empty File Server Errors pane.

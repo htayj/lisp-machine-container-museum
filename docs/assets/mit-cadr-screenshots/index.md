@@ -670,3 +670,5 @@ and [the D03 Screen Editor and Frame-Up specification](../../screen-editor-and-f
 - [D16 — Flavors, CLOS, and the Flavor Examiner reimplementation specification](../../flavors-clos-and-flavor-examiner-reimplementation-specification.md) uses [System 303 Zmacs stopped at More during the structural report for TV:LISP-LISTENER.](describe-flavor-lisp-listener.png) as a runtime witness.
 
 - [D14 — Peek and live system observation](../../peek-and-live-system-observation-reimplementation-specification.md) uses [System 303 Active Processes with quantum and idle columns above its Clock Function List](peek-processes.png) as a runtime witness.
+
+- [D21 — Background services and operations dashboards reimplementation specification](../../background-services-and-operations-dashboards-reimplementation-specification.md) uses [System 303 Peek Active Processes table with quantum and idle columns and the Clock Function List below](peek-processes.png) as a runtime witness.

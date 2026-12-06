@@ -3,7 +3,7 @@ type: Coverage Index
 title: Reimplementation specification coverage
 description: The finite D01-D60 worklist for release-bounded, implementation-ready specifications of the CADR, LM-3, and Genera software areas documented by this museum.
 tags: [lisp-machine, mit-cadr, lm-3, genera, reimplementation, specification, coverage]
-timestamp: 2026-12-06T08:16:35-05:00
+timestamp: 2026-12-06T08:17:06-05:00
 ---
 
 # Reimplementation specification coverage
@@ -78,7 +78,7 @@ profiles without treating those implementation milestones as application dossier
 | D18 | Disk labels, packs, salvage, and file-system maintenance | Planned | — |
 | D19 | Tape systems and Tape Utility Frame | Specified | [Tape systems and Tape Utility Frame](tape-systems-and-tape-utility-frame-reimplementation-specification.md) |
 | D20 | Site data and Namespace administration | Planned | — |
-| D21 | Background services and operations dashboards | Planned | — |
+| D21 | Background services and operations dashboards | Specified | [Background services and operations dashboards](background-services-and-operations-dashboards-reimplementation-specification.md) |
 | D22 | Lisp runtime, compiler, and development environment | Planned | — |
 | D23 | Compiled objects, QFASL, relocation, and UNFASL | Planned | — |
 | D24 | System construction, patches, worlds, bands, and distribution | Planned | — |

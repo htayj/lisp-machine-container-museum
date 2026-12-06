@@ -1510,3 +1510,5 @@ The empty run history appears above the six command choices and first-run prompt
 - [D19 — Tape systems and the Tape Utility Frame reimplementation specification](../../tape-systems-and-tape-utility-frame-reimplementation-specification.md) uses [Distribute Systems in Specify Systems mode with an empty specification, Tape selected, and separate Generate Plan and Write Distribution commands](distribute-systems-specify.png) as a runtime witness.
 
 - [D19 — Tape systems and the Tape Utility Frame reimplementation specification](../../tape-systems-and-tape-utility-frame-reimplementation-specification.md) uses [Restore Distribution showing Tape selected, an empty Files to Restore pane, and separate Initialize Restoration and Perform Restoration controls](restore-distribution-initial.png) as a runtime witness.
+
+- [D21 — Background services and operations dashboards reimplementation specification](../../background-services-and-operations-dashboards-reimplementation-specification.md) uses [Genera File Server command menu beside No Shutdown scheduled and an empty File Server Errors pane](file-server-idle-status.png) as a runtime witness.
