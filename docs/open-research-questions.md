@@ -3,14 +3,14 @@ type: Research Guide
 title: Open questions in the museum documentation
 description: A reproducible, item-level inventory of research questions, evidence gaps, and TODO references across the museum, with source locations and results of the December 2026 evidence review.
 tags: [preservation, research, evidence, inventory]
-timestamp: 2026-12-06T16:01:09-05:00
+timestamp: 2026-12-06T16:22:59-05:00
 ---
 
 # Open questions in the museum documentation
 
 [Download the research-question inventory (CSV)](assets/research/open-questions.csv). Each row includes the page, heading, source passage, and a permanent link to its exact lines. Filter by `page` for a particular application, by `markers` for a named probe such as `TODO-RUNTIME`, or by `basis` to find questions that the author left untagged.
 
-The current inventory covers **2,349 passages on 192 of 221 pages** at revision [`60987adc7`](https://github.com/htayj/lisp-machine-container-museum/tree/60987adc76116d8f37d2596d2e6664ceff36f47a/docs). It includes 834 passages with TODO or FIXME markers, 34 other question markers, 357 explicit statements of uncertainty, 178 headings and 946 passages of context. Each passage is counted once. Several pages can refer to one missing observation, and a paragraph can describe both a verified result and a remaining question.
+The current inventory covers **2,348 passages on 192 of 221 pages** at revision [`01396aa4d`](https://github.com/htayj/lisp-machine-container-museum/tree/01396aa4d79c24419551a69c767cd7454a4ccf88/docs). It includes 826 passages with TODO or FIXME markers, 35 other question markers, 362 explicit statements of uncertainty, 178 headings and 947 passages of context. Each passage is counted once. Several pages can refer to one missing observation, and a paragraph can describe both a verified result and a remaining question.
 
 The [opening inventory](https://github.com/htayj/lisp-machine-container-museum/blob/b1b1cbc/docs/assets/research/open-questions.csv) recorded 2,098 passages at `731aad9`. During the review we extended the scanner to include untagged statements such as “remains unverified” and the contents of additional verification sections. With the current rules the opening tree has 2,404 entries, including 1,049 explicit marker passages.
 
@@ -71,6 +71,8 @@ At the start of this pass, the same scanner counted 1,003 explicit marker passag
 | Could a custom font survive a legacy FED file round-trip? | The XL1200 editor saved and reopened a synthetic six-cell glyph under a different font name. The independent readback preserved its advance and left kern. [FED observations](fed-and-font-editor-generations.md) |
 
 Two recent probes also distinguish application completion from persistent data. The Explorer’s shipped “Find parts” grammar generated SQL text. An authored NLMenu grammar called RTMS through the same Execute handler and displayed the single matching row, quartz. A separate RTMS probe recovered its matching row after a cold restart. On the XL1200, the supported and unsupported TAR readers both extracted the same synthetic text but assigned different output types. [NLMenu calling RTMS](ti-explorer.md#running-an-rtms-query-from-nlmenu) · [XL1200 TAR readers](tape-systems-and-tape-utility-frame.md)
+
+On Bogodyne System 500.0, System then Greek–E opened the Site Editor. Compile Files succeeded. Load Site Files applied all three compiled inputs before the editor’s cache update failed. On stock Genera 8.5 a selected spelling correction replaced an underlined word, and repeat scanning distinguished the lifetimes of the two Accept commands. In System 303 Spacewar all 128 blocked-input cases passed, and a three-way collision showed that a removed torpedo can receive another callback in the same pass. [Site Editor session](mit-cadr/site-data-login-and-site-editor.md#lambdadelta-runtime-observation-on-bogodyne-system-5000) · [Spelling sessions](formatting-spelling-and-text-production-utilities.md) · [Spacewar tests](mit-cadr/spacewar-on-the-lisp-machine.md)
 
 ## What would resolve the remaining questions?
 
