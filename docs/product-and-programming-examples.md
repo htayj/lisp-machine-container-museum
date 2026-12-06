@@ -3,7 +3,7 @@ type: Historical Article
 title: Product and programming examples in Genera
 description: A source-, manual-, catalog-, and runtime-grounded guide to the core Genera, Joshua, Statice, Color, and CL-HTTP example programs in the inspected Open Genera media.
 tags: [lisp-machine, genera, examples, dynamic-windows, joshua, jericho, statice, color, cl-http]
-timestamp: 2026-07-18T13:09:46-04:00
+timestamp: 2026-12-06T08:20:43-05:00
 ---
 
 # Product and programming examples in Genera
@@ -215,7 +215,7 @@ actions and presentation-to-command translators are not behaviorally equivalent.
 tutorial.
 
 Select Square opens a **Life** title, graphics display, and ten-line Listener. The
-frame owns a nominal 30-cell-axis board and next-generation board. Live cells are
+frame allocates two 32 × 32 arrays at the nominal axis of 30. Initialization and evolution visit coordinates 1 through 29 inclusive on each axis, so 29 × 29 cells participate. Live cells are
 drawn as 5-by-5 filled rectangles. The update implements the familiar Life rule:
 birth with three neighbors and survival with two or three.
 
@@ -720,6 +720,8 @@ validated from a monochrome Listener.
 
 ### Registered major demos
 
+The tables below group related examples by function and source file. The [selector dispatch table](product-and-programming-examples-reimplementation-specification.md#color-registry-and-browser-example-contracts) gives the actual menu category and map policy for each selectable entry.
+
 | Source | Menu entries | Established behavior and controls |
 | --- | --- | --- |
 | `aos-hacks` | **ballantine**, **movie**, **triangles** | Additive-color, pulsating triangle/sphere animations. Any input stops their loops; hardware pan/zoom state is restored where used. |
@@ -737,13 +739,13 @@ validated from a monochrome Listener.
 | `test-patterns` | **Clear Window** in both test-pattern and bar lists; **test grid**; **resolution chart**; **test colors and gray scales** | Clear, geometry/resolution, chip, and ramp tests. The duplicate entry is one operation exposed in two categories. |
 | `test-patterns` | **full field 100% bars**, **full field 75% bars**, **bars + reverse bars**, **bars + red field**, **bars + luminance**, **smpte color bars**, **fcc color bars** | Full-field and composite bar patterns for visual/display evaluation. The source names the intended SMPTE/FCC patterns; calibration accuracy is not runtime-verified. |
 | `test-patterns` | **10 step gray bars**, **10 step color bars**, **20 step gray bars**, **20 step color bars**, **Continuous Gray Ramps** | Discrete and continuous ramp tests that temporarily change an eight-bit map where required. |
-| `test-patterns` | **standardize color maps**, **Color Map Squares**, **Keep this color map**, **Dac output test** | Map reset/inspection/retention and a visual DAC diagnostic. **Keep this color map** deliberately changes the selector's saved baseline. The DAC test's visual interpretation assumes period hardware and monitor behavior. |
+| `test-patterns` | **standardize color maps**, **Color Map Squares**, **Dac output test** | Map reset, inspection and a visual DAC diagnostic. Standardize declares `:set-new`, while the selector tests `:new` before copying a new baseline. The DAC test's visual interpretation assumes period hardware and monitor behavior. |
 | `test-patterns` | **grab frame**, **load or save image**, **color editor** | Optional bridges to a frame grabber, Images, and Color Editor. They are missing-device/system paths, not guaranteed built-ins of Color Demo. |
 | `testpat` | **Grays/Spectrum on grid** | Draws grid, dots, circles, gray/color washes, and date using dependent- or independent-map behavior. |
 
-Counting both category registrations, the tables account for all 47 literal
+Counting both category registrations, the files contain 47 textual
 `DEF-COLOR-DEMO` forms: 3 in `aos-hacks`, 1 in `curve`, 2 in `fog`, 15 in `hacks`,
-1 in `spheres-demo`, 24 in `test-patterns`, and 1 in `testpat`. `mirror` supplies
+1 in `spheres-demo`, 24 in `test-patterns`, and 1 in `testpat`. The count includes **Keep this color map** inside a block comment and the site-conditional **Copyright Notice**. `mirror` supplies
 the wandering-window implementation and `fog-figures` supplies many encoded figure
 paths, but neither adds a selector entry.
 
@@ -908,7 +910,7 @@ holder can repeat the inspection.
 | `joshua/examples/widget-factory.lisp` | 11 | 25,692 | `5b79248e6eb60239c19df845fefa7ee40dce69e5f890fe8e8c704c84e1b4fe77` | factory simulator |
 | `statice/examples/books.lisp` | 4 | 20,318 | `09d51dcc36c3b19d10801edcfda7e638e3f3261ba428523770ae4f2cb4ee3cd0` | Statice Books frame and schema |
 | `color/color-demo-sysdcl.lisp` | 7 | 3,844 | `3d51f6e7e449f67ce2ecb1ecd234837eb0d6f843e8345c175a13ae2958679059` | Color Demo load order and unsupported status |
-| `color/demo/test-patterns.lisp` | 80 | 40,777 | `83a56e4fb3cbfbbcc92de82ef141b897e045ce99befa982cff5bbedb8c1cf99b` | selector, global command, map policies, and 24 registrations |
+| `color/demo/test-patterns.lisp` | 80 | 40,777 | `83a56e4fb3cbfbbcc92de82ef141b897e045ce99befa982cff5bbedb8c1cf99b` | selector, global command, map policies, and 24 textual forms including one commented out |
 | `contributed/cl-http/examples/exports.lisp` | 287 | 113,166 | `7ba0aa8acee3a1f0c03b2e3356a813d600e6d03dbbeee6f5d373a756e9e74e29` | aggregate Web example exports and risks |
 
 No file in this table is copied into the tracked documentation. The table is an
