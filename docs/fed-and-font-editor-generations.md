@@ -3,7 +3,7 @@ type: Historical Article
 title: FED and the Font Editor generations
 description: A source-, help-, and runtime-grounded guide to the bitmap font editors preserved across MIT CADR, LM-3 System 303, and Symbolics Genera materials.
 tags: [lisp-machine, mit-cadr, lm-3, genera, fed, font-editor, bitmap-editor]
-timestamp: 2026-12-06T13:46:17-05:00
+timestamp: 2026-12-06T13:54:04-05:00
 ---
 
 # FED and the Font Editor generations
@@ -36,7 +36,7 @@ loaded extensions, or a different release.
 | Old-window FED | System 46 `src/lmio1/fed.165` | Full source, keyboard and mouse dispatch, metrics, display, sample, merge, and KST file operations. | No compatible System 46 load band is currently wired to the harness. |
 | XFED | System 46 `src/lmio1/xfed.4` | Full source and an exact comparison with `fed.165`. The meaning of the `X` prefix is not established. | No compatible System 46 load band is currently wired to the harness. |
 | New-window FED, historically listed as NFED | System 46 `src/lmwin/fed.73` | Full flavor-based source, generated source Help, menu and key tables, and KST/QFASL/AL paths. This is the FED named by the System 46 package declaration. | No compatible System 46 load band is currently wired to the harness. |
-| System 303 FED | LM-3 check-in `4df393c`, `l/sys/window/fed.lisp` | Full maintained source: frame, menus, gray plane, registers, file formats, unsaved-change tracking, and optional frame grabber. | The preserved System 303-0 band does not contain the optional FED system; loading it attempted to reach an unavailable configured file server. No editor UI was reached. |
+| System 303 FED | LM-3 check-in `4df393c`, `l/sys/window/fed.lisp` | Full maintained source: frame, menus, gray plane, registers, file formats, unsaved-change tracking, and optional frame grabber. | Absent on cold boot. A guest build through the local FILE bridge produced a working editor, including reversible black/gray exchange. |
 | Genera Font Editor | Licensed Genera 8.5 `sys.sct/bitmap-editor/` source and compiled files | Full distributed implementation of the Font Editor and inherited Bitmap Editor commands, plus a five-part installed Font Editor manual from an earlier documentation release. | The cold base world did not have the application loaded: the Select gesture had no visible effect and `Edit Font` was not a command name. The later Color CLIM session opened the frame from private media. |
 | XL1200 legacy FED | Genera 8.3 unsupported FED 1.1, source generation 1565, loaded Ivory binary and patch | TV frame, complete loaded key and grid-button tables, source-defined menu and register behavior | Explicit system load and launch, working-plane edit, draw-mode change and signed numeric argument verified. A separate cold overlay opened modern Bitmap-Editor 436 and its Font Editor. |
 
@@ -341,7 +341,7 @@ a threshold slider and medium-resolution color-screen support. It adds:
 | `Med. Res. File` | Load the medium-resolution screen | Save the medium-resolution screen |
 
 This configuration is conditional on runtime color hardware support. The
-museum's monochrome System 303 harness did not reach FED, so none of these
+museum's monochrome System 303 harness exercised the standard frame. None of these
 frame-grabber operations has runtime confirmation here.
 
 ### Drawing, transformations, and registers
@@ -400,9 +400,7 @@ There are two sequential `X` entries in the source table. Setup writes them in
 order into the same array, so static analysis indicates the later Exchange
 Planes entry shadows Set X. The embedded keyboard Help also calls `X` exchange,
 although another Help passage still discusses `X` and `Y` as coordinate setters.
-Because the optional system could not be loaded, the actual built dispatch was
-not observed. The source-level collision and likely shadowing are established;
-runtime behavior remains `TODO`.
+The compiled guest table resolved X to Exchange Planes and lowercase x to its uppercase entry. The pixel test below confirmed actual dispatch.
 
 ### Fonts, saving, and files
 
@@ -760,7 +758,7 @@ the executed `usim` SHA-256 was
 Calling FED by package name reported an undefined function because the optional
 system was not resident. `(make-system 'fed :noconfirm)` then tried to retrieve
 its configured source/binaries from `AMS-BRIDGE-1` and stopped with “Host not
-responding.” The harness intentionally supplies no guest-visible file service.
+responding.” This July setup supplied no guest-visible file service.
 This proves that the editor is absent from this band and that its configured
 load path needs a file server; it does **not** prove that the FED implementation
 itself fails.
@@ -770,11 +768,11 @@ false`), both emulator and Xvfb exited with status zero, and the base disk was
 unchanged. Raw captures show only the listener and load error. They are not
 application evidence and were not selected for publication.
 
-**Screenshot TODO:** build or obtain a rights-clear System 303 band with the
-optional FED system already loaded, or provide the configured source tree
-through a research file service, then capture the standard FED frame, gray-plane
-merge, register menu, and—only if the required color subsystem can be reproduced—
-the extended frame-grabber configuration.
+The December run supplies a working standard frame. Source-loading four optional modules established the key table but opening FED signaled an unbound WINDOW-ARRAY. Compiling and loading the same modules as QFASLs in the guest opened the editor. Middle-click switched Latch to Draw. After two synthetic marks, lowercase x exchanged the black and gray planes. A 10 × 10 interior changed from 100 black pixels to 25. A second x restored all 760 × 765 pixels of the sampled grid. Register interaction, gray-plane merge and color hardware paths remain open. [Compilation recipe, input sequence and checkpoint hashes](mit-cadr/software-areas-and-applications.md#running-the-system-303-font-editor-through-the-local-file-bridge)
+
+![System 303 FED with two synthetic marks, the character outline, Draw mode and no font selected](assets/mit-cadr-screenshots/system-303-fed-draw.png)
+
+Runtime observation. The control strip, grid, register pane and prompt show the standard editor immediately before the measured plane exchanges. [Image provenance](assets/mit-cadr-screenshots/index.md#compiled-system-303-fed)
 
 ### Genera 8.5
 
@@ -875,8 +873,6 @@ no recovered glyph raster, font file, manual passage, or proprietary source.
 - What did the `X` in `XFED` mean, and was the variant deployed or only tested?
 - Can the historical `NFED` filename be tied to a particular earlier version of
   `lmwin/fed.73` more precisely than the file map and flavor listing allow?
-- Does a build of System 303 reproduce the likely `X`-binding shadow, or did a
-  loader/patch alter the command table?
 - Which exact release first added gray planes, registers, unsaved-change
   tracking, and the optional frame-grabber extensions?
 - Can legacy FED also be launched on Open Genera 8.5? Which implementation and patch level does the Release 6.0 book describe?

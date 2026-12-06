@@ -3,7 +3,7 @@ type: Guided Tour
 title: MIT CADR and LM-3 application atlas
 description: Beginner-facing, D01-D60-complete tour map for opening, safely trying, or understanding the runtime boundary of every CADR and LM-3 software area.
 tags: [mit-cadr, lm-3, tour, manual, applications, catalog]
-timestamp: 2026-12-06T09:24:50-05:00
+timestamp: 2026-12-06T13:54:04-05:00
 ---
 
 # MIT CADR and LM-3 application atlas
@@ -92,7 +92,7 @@ every Inspector release.*
 | --- | --- | --- | --- |
 | D28 Dynamic Windows | Later typed presentations and program frameworks. | Learn CADR's TV/mouse-sensitive typeout model instead. [Comparison](../../dynamic-windows-and-presentation-based-interaction.md) | Dynamic Windows is Genera, not the CADR UI substrate. |
 | D29 CLIM 2 | Portable application frames and presentation interfaces. | Read the [cross-catalog CLIM audit](../../clim-use-across-lisp-machine-software.md). | No CADR CLIM application claimed. |
-| D30 FED | Design and edit raster fonts. | Study public font source, then open FED only in a disposable band if available. [Dossier](../../fed-and-font-editor-generations.md) | Source assets are public; runtime generation/profile differences remain explicit. |
+| D30 FED | Design and edit raster fonts. | Compile the four optional modules through the private FILE bridge and open FED on a disposable disk. [Dossier](../../fed-and-font-editor-generations.md) | The System 303 guest drew on the empty grid and exchanged and restored the two planes. |
 | D31 raster paint | Edit bitmap pictures and raster patterns. | Inspect the screen/raster editor controls and public ink patterns. [Dossier](../../bitmap-stipple-and-raster-paint-editors.md) | Some recovered pictures have unresolved embedded-content rights and stay local. |
 | D32 Graphic Editor | Construct structured drawings. | Read the [drawing dossier](../../genera-graphic-editor-and-structured-drawing.md). | Genera application; do not invent a CADR equivalent from shared drawing primitives. |
 | D33 color | Define color maps and edit colors. | Study the CADR color model and monochrome runtime boundary. [Dossier](../../color-systems-and-color-editor.md) | Tested display is monochrome; Genera Color Editor is separate. |

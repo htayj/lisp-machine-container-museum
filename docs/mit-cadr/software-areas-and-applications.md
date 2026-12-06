@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: Software areas and applications on the MIT CADR and LM-3
 description: A release-bounded census of user applications, programming tools, services, subsystems, engineering utilities, games, and demos in public System 46 and maintained System 303 materials.
 tags: [mit-cadr, lm-3, applications, software-catalog, preservation]
-timestamp: 2026-12-06T09:30:42-05:00
+timestamp: 2026-12-06T13:52:54-05:00
 ---
 
 # Software areas and applications on the MIT CADR and LM-3
@@ -517,6 +517,48 @@ Important snapshot differences include:
   bounded software set.
 - A matching old-window-system band, demo files and Macsyma band are still needed to observe the driver and Picture menu. The optional SCAN program has a tape-directory reference to GFR5.
 - System 303 already produced a [Trace and Step transcript](../trace-stepper-breakpoints-and-call-analysis.md#lm-3-system-303-runtime) and a [Spacewar playfield](spacewar-on-the-lisp-machine.md). The [Dired run](../directory-difference-and-buffer-editors.md#fresh-system-303-runtime-observations) reached the file-host login, the [FED run](../fed-and-font-editor-generations.md#system-303-0) reached its unavailable load host, and [Converse](converse-direct-messaging-bindings-and-semantics.md) failed during source initialization. Open work includes a populated Dired and BDired fixture, compatible FED, Converse and ZMail loads, game-key delivery, and Editing Lisp Listener and Paint sessions.
+
+## Running the System 303 font editor through the local FILE bridge
+
+The earlier System 303 run stopped at the configured file host. A fresh Listener can reach all four maintained FED components through the isolated `LOCAL-BRIDGE` FILE service. Use lowercase raw path components for the Unix directory and filename, the bridge's `lispm` compatibility identity at the FILE prompt, and `lispm@local-bridge t` at the guest login prompt. [Bridge login and pathname construction](cadr-computer-use-harness.md#loading-public-source-through-the-isolated-file-bridge)
+
+Source loading and launching gave different results. In session `fed-bridge`, generation 1, the Listener loaded `io1/fntdef.lisp`, `window/image-tools.lisp`, `io1/fntcnv.lisp` and `window/fed.lisp`, in that order, with `si:inhibit-fdefine-warnings` bound to `t`. Calling `(fed::setup-command-table)` and inspecting the two array slots returned `(FED::COM-EXCHANGE-PLANES 88)` for uppercase and lowercase X respectively (decimal print base). FED's command list assigns X twice. The later Exchange assignment occupies the uppercase slot, and the lowercase slot points to it. Calling `(fed:fed)` then entered the debugger with an unbound `FED::WINDOW-ARRAY` in a deactivated FED pane. The returned pathname and populated key table therefore establish less than a functioning editor. [Maintained FED source](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=window/fed.lisp)
+
+For the compiled run, session `fed-compiled`, generation 1, started with a fresh distribution disk. Create a writable scratch directory named `fedbuild` beside the exported `tree` directory in the private FILE root. The following Listener forms compile each original source to that directory and load it before compiling the next component. The explicit binary-format bindings select ordinary QFASL. The compiler reported warnings, including a free `COLOR:COLOR-SCREEN` reference in image tools and an unknown `TYP` type specifier in font conversion. The color and conversion paths implicated by those warnings need separate tests.
+
+```lisp
+(defun fed-bridge-path (dirs name type)
+  (fs:make-pathname :host "LOCAL-BRIDGE" :raw-directory dirs
+                    :raw-name name :raw-type type))
+
+(let ((si:inhibit-fdefine-warnings t)
+      (compiler::qc-file-rel-format-override t)
+      (compiler::qc-file-rel-format nil))
+  (dolist (part '(("io1" "fntdef") ("window" "image-tools")
+                  ("io1" "fntcnv") ("window" "fed")))
+    (let ((src (fed-bridge-path (list "tree" (car part)) (cadr part) "lisp"))
+          (bin (fed-bridge-path '("fedbuild") (cadr part) "qfasl")))
+      (compiler:qc-file src bin)
+      (load bin))))
+```
+
+With the four binaries loaded, the Listener again returned `(FED::COM-EXCHANGE-PLANES 88)` for the built X/x entries. This time `(fed:fed)` opened the TV frame. A three-row command menu occupied the top, the grid contained a character outline and baseline, and the label below the grid read `Latch  Font: None`. A middle click at (332, 334) changed the label to `Draw` and the prompt to `Drawing mode is DRAW`. Left-button input made black marks with no font selected. After moving the pointer into the register area, typing lowercase `x` changed the marks to stipple. Typing it again restored them. A 10 × 10 interior at (401, 330) contained 100, 25 and 100 black pixels in those three captures. The entire 760 × 765 grid region at (3, 51) returned to the same bytes. This exercise covered editing and plane exchange. Font-file reading, writing and hardware frame-grabber operations remain untested.
+
+The ordered input after launch was middle-click (332, 334), left-drag from (332, 334) to (402, 334), move to (470, 400), two lowercase X keys, left-button release, then move to (300, 860). The first two keys arrived while the who line indicated mouse activity. The three measured states begin after the move into the register area, with the keyboard available, followed by one lowercase X per transition.
+
+| Private capture, generation 1 | PNG SHA-256 | 8-bit RGB SHA-256 |
+| --- | --- | --- |
+| `0024-check-x` | `0cf14e9f5bbc91973e0d71942f467f8ae2f1bb82a968254f903ab635dc1efa0d` | `951eb27e7c175e5b7fc3598fcff72b77b9cd9527ee3c00868480318608e18731` |
+| `0026-frame` | `80af9361c7c82da600b3a98508577c3316800fbc73e5a72fe3d3c28e93591563` | `650a17e5b0592002db41352d043a2fe50418dcce44361742c68bcddaa5bf76d1` |
+| `0033-no-mouse` | `04bf7c65fdcee3ef793105ae7692368bab2637c525a98940c9c90224baf5eb5d` | `2e9d006399174869f458efaa9ef1512e68435185593db716eceec978c6f52cd8` |
+| `0034-x-now` | `8345f3771a84df187c4ddd7a82a926978eaf69e87571dcc743ac3e8626663389` | `aae998bebd04cf2df0c07eb7ce4b50293807b736fd643382e343757690e399a8` |
+| `0035-x-return` | `62c863d4f1e8e0e7a32b029ca3661c6dd2b8cad1e03e069a6dab57e11386f53f` | `290b7219f98311c1c63521d0450e6b10c802ba00cf77495124bce7aacc9457cb` |
+
+All captures are 768 × 963. The single proposed publication image is the unmodified `0033-no-mouse.png`, which shows Draw mode and the operator's marks. Its capture-specific review accompanies the private run for selection by the screenshot catalog editor.
+
+Both cold runs used System 303-0, with base and private start disk SHA-256 `4e2ddb91e0f71b70fcc80aff1a8484594251f4765d7f94a5b429b64cca136a00`. Both private disks ended at `bb16e46ad81decfe1efe691d36b6aa4ce3fd4ffb82474365de3520989d397cb5`. The public disk retained its original digest. The System, Chaos and site archive pins, copy-time and start tree hashes, three private machine-file hashes and Nix tool versions match the D23 fixture. Public and private checkout revisions were null for those archives. In both runs, `usim_sha256_at_start` and `usim_sha256_at_exec` were `c1fbc3d7fe0122a9cd76988897f01703030354701db67be360aebd23ad9b946f`, with the execution hash taken from each run record. [D23 fixture identities](../compiled-objects-qfasl-relocation-and-unfasl.md#a-complete-ship-inspection-through-the-local-file-bridge)
+
+After the source-only launch failure, the emulator halted in microcode during an attempted recovery. Its exit status was zero and the final harness flags were false, but the log records an unexpected exit. The compiled run ended by requested stop with USIM and Xvfb both exiting zero, `forced_stop=false` and `state_may_be_incomplete=false`. Its stopped run record hashes to `4c7f42100f5aec157f29f16a6c93832ff96f8a33b355ea667f90c1bfb2eca8c6`. The private FILE export retains all four QFASLs for subsequent cold loads. Warm restart of this compiled session remains untested.
 
 ## Reproducing the census
 

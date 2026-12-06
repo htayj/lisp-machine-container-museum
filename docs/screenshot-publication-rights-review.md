@@ -3,7 +3,7 @@ type: Rights Review
 title: Publishing runtime screenshots for museum documentation
 description: Capture-specific U.S. copyright review and publication policy for CADR and Genera runtime screenshots used as historical evidence.
 tags: [screenshots, copyright, fair-use, preservation, cadr, genera]
-timestamp: 2026-12-06T13:51:25-05:00
+timestamp: 2026-12-06T13:54:04-05:00
 ---
 
 # Publishing runtime screenshots for museum documentation
@@ -1147,3 +1147,7 @@ These factors support fair use for this image beside the named analysis. The ins
 The [Explorer database study](ti-explorer.md#a-working-rtms-database-on-the-explorer) uses a single crop to distinguish a working RTMS query from a subsystem name in the load-band herald. Its historical and analytical purpose favors fair use. The underlying program is proprietary, but the visible material consists of functional column layout, labels and researcher-authored sample data. The limited crop contains the submitted retrieval, cardinality, column headers and two records. It excludes unrelated Listener output, the rest of the screen and the implementation. This excerpt cannot supply the database engine, release media or the manual, and has little potential to substitute for any of them.
 
 These factors support U.S. fair use for this specific placement. No contrary contractual restriction on this crop was identified. Credit Texas Instruments and respective rights holders. No endorsement or project license grant applies to the pixels.
+
+## Compiled System 303 FED
+
+The [FED study](fed-and-font-editor-generations.md#system-303-0) uses one frame for historical comparison of a working native build with the source-only launch failure. It records the layout and immediate feedback for drawing on an empty grid. The interface contains predominantly functional labels and status information. The two marks are researcher-made. Showing the relation between the top command strip, edit grid, baseline, mode, registers and bottom prompt requires the application frame. It contains no historical glyph or extended Help. A single state cannot supply reusable fonts, software or a substitute for the manual. These factors support fair use for this placement. No contrary contract term was identified. Credit the original CADR and LM-3 authors and respective rights holders. No endorsement is implied. The PNG is excluded from repository licenses.
