@@ -10,4 +10,16 @@
 (let ((*readtable* tao:tao-standard-readtable))
   (assert (equal (read-from-string "(a #_item b) #_item (c d)")
                  '(a (c d) b))))
+;; Each edge is a unit clause in the compatibility library's interpreted prover.
+(let ((edge (gensym "MUSEUM-EDGE"))
+      (tao.logic::*db-predicates* nil)
+      (tao.logic::*uncompiled* nil))
+  (tao.logic::add-clause (list (list edge 'ntt 'elis)))
+  (tao.logic::add-clause (list (list edge 'elis 'tao)))
+  (let ((bindings (tao.logic::prove-all
+                   (list (list edge 'ntt '_mid) (list edge '_mid '_dest))
+                   tao.logic::no-bindings)))
+    (assert (eq (tao.logic::subst-bindings bindings '_dest) 'tao)))
+  (assert (null (tao.logic::prove-all (list (list edge 'elis 'ntt))
+                                     tao.logic::no-bindings))))
 (format t "~&TAO profile checks passed.~%")

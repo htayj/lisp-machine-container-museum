@@ -9,7 +9,7 @@ git -C tao-compat checkout --detach 5120d131cda703dd02b78491bbbd051b84aaef78
 podman run --rm -it --network none -v "$PWD/tao-compat:/source:ro" localhost/museum/tao
 ```
 
-At the prompt try `(tao:xcons 4 9)` or `(tao:jstringp "NTT電気通信研究所")`. Exit with `(sb-ext:quit)`. The first evaluation returns `(9 . 4)` and the second returns `7`. Compilation messages precede the prompt. To run the reader, unification, Japanese text, list and integer checks noninteractively, use:
+At the prompt try `(tao:xcons 4 9)` or `(tao:jstringp "NTT電気通信研究所")`. Exit with `(sb-ext:quit)`. The first evaluation returns `(9 . 4)` and the second returns `7`. Compilation messages precede the prompt. To run the reader, unification, two-edge relational query, Japanese text, list and integer checks noninteractively, use:
 
 ```sh
 podman run --rm --network none -v "$PWD/tao-compat:/source:ro" \
