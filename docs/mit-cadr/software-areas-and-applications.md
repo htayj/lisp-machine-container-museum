@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: Software areas and applications on the MIT CADR and LM-3
 description: A release-bounded census of user applications, programming tools, services, subsystems, engineering utilities, games, and demos in public System 46 and maintained System 303 materials.
 tags: [mit-cadr, lm-3, applications, software-catalog, preservation]
-timestamp: 2026-12-06T13:52:54-05:00
+timestamp: 2026-12-06T14:10:53-05:00
 ---
 
 # Software areas and applications on the MIT CADR and LM-3
@@ -237,7 +237,7 @@ separates those public lineage facts from the later licensed Symbolics 421 media
 | [Ispell](../formatting-spelling-and-text-production-utilities.md#spelling-correction) | Optional spelling checker integrated with ZWEI. | `303-declared`, `optional`; 303-only source in the compared snapshots; full command/source boundary documented |
 | [Math, matrix, rational, and infix support](../mathematical-and-numeric-facilities.md) | Eight-function matrix system plus distinct rational, complex, elementary-function, and infix-reading/evaluation layers. | `303-declared` as `MATH` and core modules; System 46 source; complete API/grammar/algorithm audit and controlled runtime study |
 | [CADR microassembler](cadr-microcode-microassembler-and-console-debugger.md) | Assembles and manages CADR microcode, symbols, microload artifacts, error tables, and incremental modules; the linked dossier inventories its language and exact build boundary. | `303-declared` as `CADR-MICRO-ASSEMBLER`; `46-source` |
-| 8748/8751 assemblers | Source tools for Intel 8748/8751 microcontrollers. Their exact operational deployment is **TODO**. | `303-source`; no active `DEFSYSTEM` component found |
+| 8748/8751 assemblers | The 8748 assembler produced the keyboard controller image. UKBD names the assembler and PROMP programmer for the November 1980 keyboard board, which used a 24-bit shift register and supported a remote mouse. The 8751 assembler shipped on the distribution. Its package and output format alone do not identify a deployed board. [Keyboard firmware instructions](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9&name=io1%2Fukbd.lisp&ln=1-16) · [Assembler comparison](cadr-diagnostics-checkout-and-hardware-tools.md#embedded-controller-assemblers) | `303-source`; no active `DEFSYSTEM` component found |
 
 ## Files, disks, tapes, and release administration
 
