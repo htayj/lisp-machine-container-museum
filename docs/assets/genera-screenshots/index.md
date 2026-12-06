@@ -1,16 +1,15 @@
 # Curated Genera runtime screenshots
 
-This directory contains thirty-five narrowly selected screen captures used to document
+This directory contains thirty-six narrowly selected screen captures used to document
 visible application behavior in the museum's Genera 8.5 world, plus ten short
 runtime animations assembled from ordered captures within one coherent session. Thirty-three stills are exact
 byte-for-byte copies of captures produced by the Xvfb computer-use harness. The two
-Hardcopy images are documented crops of raw captures that remove an unrelated Listener
-and exploratory debugger state. The licensed world, raw sessions, JSON sidecars, logs,
-and all other captures remain untracked.
+Hardcopy images and the CLIM frame are documented crops of raw captures. The licensed
+world, raw sessions, JSON sidecars, logs, and all other captures remain untracked.
 
 ## Rights basis and scope
 
-These thirty-five images were reviewed on 2026-07-18, 2026-07-19, and 2026-07-26
+These thirty-six images were reviewed on 2026-07-18, 2026-07-19, 2026-07-26, and 2026-12-06
 for their specific uses in the linked museum articles and specifications. They
 reproduce sparse,
 predominantly functional application screens in
@@ -706,12 +705,28 @@ while preserving that logical canvas.
 | Shutdown | Confirmation accepted and cleanup began, then the known current-VLM Cold Load channel mutex stall required bounded force; not orderly |
 | Persistence | Private world unchanged; the harness did not invoke Save World and created no host checkpoint |
 
+### CLIM 72 native frame session
+
+| Field | Record |
+| --- | --- |
+| Session | `media-audit-clim`, generation 4, museum revision `d5dba4610bdaebd5cb3fd30f6f3183216fa7e8f8` |
+| Archive and staged base | Purchased archive SHA-256 `89fb3e76b91d612834f565834dea950b603acf8f9dbacacdd0b1c3c284a2d36e`. Stock world SHA-256 `a8ee5e86cc7e322f7385af3e0cd579d7650d4dcfc3ce328acbf8b25515dd0672`. |
+| Private world chain | `inc-clim-from-Genera-8-5.vlod`, 30,720,000 bytes, SHA-256 `1aa7f16c3a3573b8dc4c49b16cf70e99f8884740dcc63def1b7d74175fc9f829`, in the configured world slot. The hashed stock world is the immediate parent in the same private search directory. |
+| Debugger and VLM | `VLM_debugger` SHA-256 `2db918cfe8f35f52c7ff4b7695b0ecd3bb85e41a3327ea5a94874edf05edb54a`, `snap4` VLM at execution SHA-256 `9f5e18d5770f973879716182b6856ef5a8ee9d3b2bb907476ea0cf35986aa4c7` |
+| Execution-time helper and configuration hashes | `ifconfig-bypass.so` `f45f45461622975996ab41138f64bb84a4b17c51fba0dbb649208914898c26b7`, `x-compat.so` `acd71dbcb948f05b7fd2730b2b4706c08f16f46d792bd9aa6aa64370e855e4b1`, RFC 868 responder `cc3a2274149c5593b52e6608d732d4048518c766134df5e0f018746ad5cf98bb`, `.VLM` `5ce6509f5adf2cf2d054d34eb4ba777ce462285b8cd9b01bc071bf819139e086` |
+| Toolchain and namespaces | Guix 1.5.0 channel revision `230aa373f315f247852ee07dff34146e9b480aec`, Python 3.11.14, GCC 15.2.0, Xorg Server 21.1.21, Bubblewrap 0.11.0, ImageMagick 6.9.13-5. Separate user, mount, PID, IPC, hostname, and network namespaces, exact X socket with MIT-SHM absent, read-only Guix store, and private TAP with no external route or guest file service. |
+| Startup | Exact request `1af8d65a98aae0c27c6e80e123ed645f150db6d08efdf1d44c69bd952cbe245b`, validated reply and responder exit 0, both exact X relay substitutions observed. |
+| Action sequence | Enter in order the display function, application-frame definition, and frame execution forms in the [CLIM probe](../../clim-2-on-genera.md#native-frame-probe-on-the-clim-increment), using XTEST and Return. The capture's six intent/outcome records have SHA-256 `6f4972c519c660bb7f82e18c5af7199c9dba2f235e38de6a7551c562fd1224e6`. |
+| Raw capture | `0005-clim-native-frame.png`, 2026-12-06 10:33:46 UTC, 1,978 bytes. Main client `Genera on DIS-LOCAL-HOST`, XID 4194310, 1,200 × 900 at (72, 55). PNG SHA-256 `59b94de6b27115020d217657c2bbecaaf06e0a1033ddfa8d5be96e3125c2a5c0`, normalized-pixel SHA-256 `1b49f6b79e3a8f6e7e30d9d4e7d110f3269c19f5a803d42057612d29f133927a`. |
+| Published asset | [CLIM native frame](clim-native-frame.png), ImageMagick 6.9.13-5 crop `320x160+0+0` with `+repage`. The decoded crop pixels match the same region of the raw capture. Attribution and the project-license exclusion above apply. [Capture-specific fair-use review](../../screenshot-publication-rights-review.md#clim-72-native-frame-reviewed-2026-12-06) |
+| Shutdown and persistence | Prompt observed, confirmation sent and accepted, cleanup progress observed, then bounded forced stop after the confirmed stall. `forced_stop: true`, `state_may_be_incomplete: true`, launcher 137, Xvfb 0. The private world kept its execution input digest. The harness invoked no Save World and created no host checkpoint. |
+
 ## Image identities
 
 The PNG digest covers the exact tracked file bytes. The pixel digest covers the
 SHA-256 of the decoded image normalized by ImageMagick to alpha-off, 8-bit RGB
-bytes. Except for the two explicitly identified Hardcopy crops, no image was
-cropped, resized, recolored, annotated, or re-encoded while being curated. The
+bytes. The two Hardcopy crops and the CLIM frame crop are the only transformed
+stills. The
 Hardcopy crops were made with ImageMagick 7.1.2-27: raw
 `0006-hardcopy-file-form.png` used `625x264+0+0`, and raw
 `0008-screen-hardcopy-form.png` used `1134x157+0+167`; both used `+repage` and no
@@ -719,6 +734,7 @@ other transform.
 
 | Curated image | Bytes | Dimensions | PNG SHA-256 | Normalized-pixel SHA-256 |
 | --- | ---: | ---: | --- | --- |
+| `clim-native-frame.png` | 600 | 320 by 160 | `5f6e740e36b9363c393a8514ca8b093ccb3de514e4357f8b56ee928bf47df588` | `8f31411d38b181f30809fd8f4bcfd80aab2ba6dd33e743cac13d74dedffd3773` |
 | `zmacs-editor-menu.png` | 4,169 | 1200 by 900 | `723851fb4b7b20cc6c0c6aa966c7be6326e82d3934ce2de5a3dddeb7b036c69c` | `c4a8d52560a183ae835995a8ce8101a9fb9344d61fd7c748087b905068b7b0db` |
 | `zmacs-help-dispatcher.png` | 2,846 | 1200 by 900 | `3bb262dd10fbc7e641a749a9047af753fc7886774815d88321e8c5a925a26c28` | `9faf0e0c2fc57d3f81df27896cffaad1e6a4afeafa7fc4b64051702c97dcb474` |
 | `zmacs-two-window-layout.png` | 2,781 | 1200 by 900 | `812a7a2a218e0974899fc49cd46f85a903aa98f07083b6a82b759c4dcad95690` | `c7de742a69646cf37ec00d59e4a745d9327637f110cdd0088de7b17cf5cc5f43` |

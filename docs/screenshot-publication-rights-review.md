@@ -3,7 +3,7 @@ type: Rights Review
 title: Publishing runtime screenshots for museum documentation
 description: Capture-specific U.S. copyright review and publication policy for CADR and Genera runtime screenshots used as historical evidence.
 tags: [screenshots, copyright, fair-use, preservation, cadr, genera]
-timestamp: 2026-07-26T14:31:35-04:00
+timestamp: 2026-12-06T05:38:00-05:00
 ---
 
 # Publishing runtime screenshots for museum documentation
@@ -547,6 +547,33 @@ approves no Help or options screen, connected peer content, error/debugger captu
 future interaction sequence, generic reuse, or project license in the displayed
 material. MIT, LM-3, Symbolics and their contributors/rightsholders are identified
 for historical attribution only; no affiliation or endorsement is implied.
+
+### CLIM 72 native frame reviewed 2026-12-06
+
+The selected `clim-native-frame.png` supports the observation that the shipped
+Open Genera CLIM increment can create a native two-pane application and render
+a rectangle and text from a museum-authored display function. Its publication is
+limited to the [native frame probe](clim-2-on-genera.md#native-frame-probe-on-the-clim-increment).
+
+1. **Purpose and character.** The crop illustrates an original research probe in
+   a nonprofit preservation dossier. The code and surrounding analysis connect
+   the observed layout and drawing to the selected CLIM implementation.
+2. **Nature.** The screen contains the researcher's short label and rectangle,
+   plus functional pane borders, scroll bars, and command prompts from licensed
+   Genera and CLIM.
+3. **Amount.** A single 320 × 160 crop contains both panes and their borders.
+   It omits the unused main canvas and who-line. There is no vendor artwork,
+   Help text, installed example content, source, or personal data.
+4. **Market effect.** The crop provides evidence of a static drawing and frame
+   layout. It supplies no runnable software, binaries, manual, or separately
+   licensable asset.
+
+The four factors support this limited fair-use publication. The Open Genera
+notice and the separate license agreement it references have the evidence status
+recorded below. The review found no capture-specific contract term in the
+available media. Symbolics and Genera are identified for historical attribution
+without implying endorsement. The image receives no repository software or prose
+license. [Capture catalog](assets/genera-screenshots/#clim-72-native-frame-session)
 
 ## U.S. fair-use analysis
 

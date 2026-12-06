@@ -3,7 +3,7 @@ type: Historical Article
 title: CLIM 2 demonstrations and tutorial programs on Genera
 description: A manual-, source-, media-, and runtime-bounded guide to every CLIM Demo, CLIM Tutorial frame, and CLIM test-suite program shipped with the inspected Genera 8.5 media.
 tags: [genera, clim, clim-2, demonstrations, tutorial, applications, preservation]
-timestamp: 2026-07-18T13:03:27-04:00
+timestamp: 2026-12-06T05:38:00-05:00
 ---
 
 # CLIM 2 demonstrations and tutorial programs on Genera
@@ -22,12 +22,13 @@ gestures, the state and file formats, source architecture, dependencies, and
 meaningful discrepancies between the manual and implementation. It deliberately
 does not copy the licensed source or installed tutorial prose.
 
-The implementations could not be launched in the preserved base world. A fresh,
-isolated Genera harness run established that no CLIM package, feature, or
-CLIM-named system was loaded. The descriptions below are therefore **manual and
-source findings**, not claims of observed pixels. Every program retains an
-explicit screenshot TODO instead of substituting an ordinary Genera Listener
-image for the missing application.
+The implementations could not be launched in the preserved base world. The
+December audit verified that the CLIM and Color CLIM increments boot with
+CLIM 72 and the native Genera port. Both Listener queries returned `NIL` for
+loaded CLIM Demo and CLIM Tutorial. The descriptions below remain manual and
+source findings. Their screenshot TODOs now depend on loading the examples
+into a private CLIM increment session. [Incremental-world runtime
+results](genera/preservation-media-cross-check.md#what-booted-in-the-museum)
 
 ## Scope, evidence, and interaction conventions
 
@@ -39,7 +40,7 @@ The evidence layers answer different questions:
 | Recovered installed CLIM User's Guide and tutorial books | The same shipped documentation as Genera Help, including its exact release-local topic organization. | Licensed decoded text remains ignored under `build/help/genera/`; this article paraphrases it. |
 | Licensed `SYS:CLIM;REL-2;DEMO;`, `TUTORIAL;`, and `TEST;` source | Exact frames, panes, commands, gestures, defaults, algorithms, data, conditional compilation, stubs, and defects described below. | Inspected locally; no proprietary source or compiled body is reproduced or tracked. |
 | Compiled `.vbin` inventory | The twenty Demo modules and the test suite were shipped as compiled artifacts. | Presence does not establish that they were loaded into the saved world. The Tutorial directory is source-only in this media copy. |
-| Isolated Genera runtime | CLIM was absent from the base world, so none of these frames was runnable without adding a guest-visible optional-system path. | Session and hashes are recorded in the runtime section. |
+| Isolated Genera runtime | CLIM was absent from the base world. CLIM 72 and the native port were resident in both tested CLIM increments. Demo and Tutorial require separate loads. | Session and hashes are recorded in the runtime section and media comparison. |
 
 All programs are CLIM application frames. A frame owns application state and a
 layout of panes; its command table owns typed commands and menu inheritance;
@@ -1158,9 +1159,8 @@ extractor, not hashes of prose reproduced here.
 - Keep every licensed source, VBin, SAB, decoded Help file, restored world, and raw
   harness capture untracked. This page contains evidence metadata and original
   analysis only.
-- Restore CLIM and Genera-CLIM into a fresh private world through a deliberately
-  configured, read-only guest media service. Load CLIM Demo, CLIM Tutorial, and
-  the test suite separately; do not save over the base world.
+- Start a fresh private CLIM increment. Through a read-only guest media path,
+  load CLIM Demo, CLIM Tutorial, and the test suite separately.
 - Verify each source anomaly independently: bitmap current-color behavior; CAD
   feedback failure; browser package-subnode title; Flight Planner cost edit and
   coordinate warning; Plot label methods; LSQ slot/zoom/visibility defects; Peek's

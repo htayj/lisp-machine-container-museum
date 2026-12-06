@@ -9,6 +9,7 @@ as its Virtual Lisp Machine implementation hosted on Unix.
   provides a source- and runtime-grounded Genera visual profile, contrasts it with
   CADR without averaging the systems, and links the public Genera 8.5 font
   reproduction and its publication boundary.
+- [Genera application availability in the museum](application-availability.md) records what runs today, which products need loading, and which implementations are still missing.
 - [Software areas, applications, and programs in the inspected Genera 8.5 environment](software-areas-and-applications.md)
   catalogs the live activity, Select-key, System Menu, and command-area registries;
   all 98 live loaded-system names; the base release roster; all 133
@@ -192,6 +193,9 @@ as its Virtual Lisp Machine implementation hosted on Unix.
   instructions, VLM interpretation, loader records, and saved-world state.
 - [World loads and the VLOD format](world-loads-and-vlod.md) - How a VLM world stores
   Genera's tagged virtual memory and what can be recovered from it.
+- [Genera preservation media](preservation-media-cross-check.md) - Verified Open
+  Genera world ancestry, CLIM and Color runtime observations, application media
+  equivalence, and the XL1200 disk and Portable Genera leads.
 - [Recovering code and assets from a world](recovering-code-and-assets-from-worlds.md)
   - The boundary between original source, decompiled executable representations, and
   effect-preserving recovery of resident fonts and other assets.

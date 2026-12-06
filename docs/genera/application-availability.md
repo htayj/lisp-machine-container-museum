@@ -1,0 +1,93 @@
+---
+type: Preservation Note
+title: Genera application availability in the museum
+description: What runs in the museum's Open Genera 8.5 world, which products have loadable media, what the separate XL1200 disk adds, and which implementations remain unidentified.
+tags: [genera, open-genera, applications, preservation, xl1200]
+timestamp: 2026-12-06T05:57:42-05:00
+---
+
+# Genera application availability in the museum
+
+**The stock Genera 8.5 world provides a working Lisp workstation. The purchased
+release also contains source and compiled modules for Concordia, Statice, and
+Joshua. Using those three products still requires loading them.** All five
+interactive 8.5 profiles returned no loaded version for any of the three. The
+separate application archive matched all 5,075 regular files in the purchased
+release's `sys.sct` tree. A world is a saved Lisp session. Files elsewhere on
+the installation media become useful to that session only when the guest can
+locate and load them. [Media comparison and boot results](preservation-media-cross-check.md)
+
+## What can I use in Open Genera 8.5?
+
+| World and facility | What the museum verified | Boundary of the observation |
+| --- | --- | --- |
+| Stock Lisp Listener, Zmacs, Debugger, Inspector, Peek | Evaluated Lisp, opened the editor, examined debugger state, inspected a Lisp object, and browsed live system state. | These are local development tools accessible in the ordinary museum session. |
+| Stock Document Examiner, Frame-Up, Notifications | Searched documentation, split a layout and completed it in Frame-Up, and inspected a synthetic notification. | Each observation covers the named operation. |
+| Stock Zmail, Converse, Namespace Editor | Opened the mail reader, conversation buffer, and namespace editor. | Mail transport, peer chat, and administration of a populated site still require configured services. |
+| Other stock activities | Terminal, Flavor Examiner, Distribute Systems, and Restore Distribution appear in the live activity registry. | Registration alone cannot establish a successful remote login, distribution build, or restore. File System Maintenance has neither an activity entry nor the expected Select-F binding in this world. |
+| CLIM increment | Ran a researcher-written CLIM 72 frame with drawing output and an interactor. | CLIM Demo and CLIM Tutorial still need loading. |
+| Color and Color CLIM increments | Observed the Color and Images systems loaded. Color CLIM also has CLIM 72 loaded. | A color-screen session and an Images workflow remain untested locally. Color Demo was unloaded. |
+| Who Calls increment | Observed all-callers mode and an initialized callers database. | The database is specific to this saved profile. |
+
+The stock world is the normal harness entry point. The four increments booted in
+private research sessions with verified parent images and per-world startup
+checks. Their run records identify which result can be reproduced in which
+profile. [Stock harness operation](../../README.md#genera-headless-computer-use-harness)
+· [Live application inventory and individual runtime dossiers](software-areas-and-applications.md)
+· [Increment sessions](preservation-media-cross-check.md#what-booted-in-the-museum)
+· [Reviewed CLIM frame](../clim-2-on-genera.md#native-frame-probe-on-the-clim-increment)
+
+## Which products do we have files for?
+
+The isolated 8.5 guest currently has no file service that exposes the release
+tree. The shared prerequisite is a guest-readable private copy of that tree and
+working logical pathnames for its system definitions and modules. A successful
+system load followed by a representative operation would establish usability.
+The cluster Chaosnet gateway supplies transport and has no FILE server.
+[Guest file access](../file-systems-and-file-service.md#genera-85-file-access-paths)
+
+| Product on 8.5 media | Evidence we hold | What would establish a working application |
+| --- | --- | --- |
+| [Concordia](../concordia-document-and-book-design.md) | 95 files, including 27 Lisp sources and 24 compiled modules. Stock already uses NSage for documentation. | Load the authoring system, open a document for editing, and preview a page. Reading Help in Document Examiner exercises a different workflow. |
+| [Statice](../statice-persistent-object-and-database-environment.md) | 172 files, including 59 Lisp sources and 77 compiled modules. The stock probe found no loaded Statice system. | Load Statice and exercise a transaction against a disposable database with writable storage. |
+| [Joshua and Jericho](../joshua-rule-and-inference-environment.md) | 115 files under Joshua, including 46 Lisp sources and 39 compiled modules. | Load the inference system, define a rule and facts, and obtain an answer through a query. |
+| [Macsyma 421](../macsyma-421-symbolic-mathematics-environment.md) and [NS electronic-design tools](../ns-electronic-design-family.md) | The release includes 211 compiled Macsyma modules and 176 compiled NS modules. | Load each on 8.5, establish applicable authorization, and evaluate an algebra problem or open a design. Password prompts were reported on the separate XL1200 profile. |
+| Symbolics C, FORTRAN, Pascal, CL-HTTP, CLIM demos and tutorial | The application catalog identifies release files for each. The fresh stock world lacked the three language packages and the probed CL-HTTP systems. | Load the relevant system and compile a small program, serve a local request, or run a supplied demo. |
+
+The file counts describe the archived subtrees and include supporting files.
+They do not establish that a product shipped with complete source or that every
+dependency is available. [Release file counts](preservation-media-cross-check.md#application-media)
+· [Language and layered-product inventory](software-areas-and-applications.md#languages-and-development-products)
+
+## What does the separate XL1200 disk add?
+
+The museum verified the disk, its default Genera 8.3 world, the separate Flavors
+Statice world, and the three-file Genera 8.1.1 animation chain offline. Application
+behavior in this table comes from the MiSTer maintainer. A museum XL1200 boot and
+local application tests remain outstanding.
+
+| Profile | Upstream evidence |
+| --- | --- |
+| Layered Genera 8.3 | Joshua/Jericho examples answer queries, the Statice bank example runs, the CLIM 66.3 launcher and 15 Puzzle run, and S-Colorize opens. Concordia lock service was exercised. Saving a document from Concordia remains untested. |
+| Layered Genera 8.3, partial results | Illustrate 425 loads and its frame stalls. Macsyma and NS reach license prompts. S-Compositor and S-Convert are listed as untried. |
+| Genera 8.1.1 animation world | The maintainer identifies S-Paint, S-Geometry, S-Dynamics, S-Render, and S-Record. This disk supplies an identifiable world in which to test them. |
+
+[Disk identities and extraction](preservation-media-cross-check.md#the-xl1200-disk)
+· [Maintainer's product inventory](https://github.com/jakesjews/Symbolics-XL1200_MiSTer/blob/582b2993999f21af16b0eb14fa3104032c4f10ac/docs/applications.md)
+· [Maintainer's application tests](https://github.com/jakesjews/Symbolics-XL1200_MiSTer/blob/582b2993999f21af16b0eb14fa3104032c4f10ac/docs/app-testing.md)
+
+## Which implementations are still missing?
+
+| Product | What the museum can substantiate |
+| --- | --- |
+| CLOE | The 8.5 archive has the compiled documentation database. The audit found no CLOE product implementation. |
+| Plexi and Scope | No implementation identified. Both files in the promising 8.5 Help directory named `scope/` concern Lisp variable scoping. Symbolics Scope used a Pixar Image Computer. |
+| Gatekeeper, Automated Reasoning Tool (ART), ICAD, KEE, Knowledge Craft, Siemens Metal | No verified implementation in the audited holdings. KEE appears in a trademark notice. The XL1200 guest filesystem has yet to be inventoried exhaustively. |
+| Symbolics Prolog, SmartStore, Semanticue | Trademark references on the 8.5 media. No matching product source or system declaration identified. |
+| Standalone Symbolics X11 Server | Its implementation is absent from the inspected 8.5 media. The release does include CLX and remote X screen support. |
+
+These gaps concern this collection. The historical application list covers products
+sold separately by Symbolics and third parties across multiple releases. It gives
+no universal roster for a production site. [Historical list cross-check](preservation-media-cross-check.md#coverage-of-the-historical-application-list)
+· [CLOE media audit](../cloe-development-and-runtime-environment.md)
+· [X11 product inventory](../clx-remote-x-screens-and-x-server-facilities.md)

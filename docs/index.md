@@ -419,6 +419,10 @@ machine-readable metadata layer while retaining ordinary Markdown as the source.
 - [Open Genera world loads and the VLOD format](genera/world-loads-and-vlod.md) explains
   what a `.vlod` contains, why it is closer to a cold heap snapshot than an archive,
   and what can currently be recovered from one.
+- [Genera application availability in the museum](genera/application-availability.md) records what runs today, which products need loading, and which implementations are still missing.
+- [Genera preservation media](genera/preservation-media-cross-check.md) verifies the
+  Open Genera increments, their live system versions, the XL1200 disk and animation
+  worlds, and the historical and licensed VLM lineages.
 - [Recovering code and assets from a Genera world](genera/recovering-code-and-assets-from-worlds.md)
   explains what “decompiled Lisp” can honestly mean and how resident fonts differ
   from their original source files.

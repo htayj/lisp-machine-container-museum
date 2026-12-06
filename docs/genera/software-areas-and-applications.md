@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: Software areas, applications, and programs in the inspected Genera 8.5 environment
 description: Evidence-bounded catalog of interactive programs, command areas, release systems, optional products, services, and demonstrations present in the inspected Open Genera media and world.
 tags: [genera, open-genera, applications, software-catalog, preservation]
-timestamp: 2026-07-19T12:23:53-04:00
+timestamp: 2026-12-06T05:35:00-05:00
 ---
 
 # Software areas, applications, and programs in the inspected Genera 8.5 environment
@@ -68,6 +68,12 @@ names, counts, hashes, and original analysis are published.
 | `sys.sct/doc/installed-440/sig/genera-loadable-systems.sab.~12~` | 45,698 | `c90741ad4d2ba9b23c8868f63164276c2d9aa995d82b52388d256bedfd0d487a` | 28 named loadable-system records plus headings and delivery-world guidance |
 | `sys.sct/window/activities.lisp.~35~` | 22,385 | `8965c6ae99c41efbab9cf10896d0bca253f99dd7a85ad76c30b3e86b7df91089` | activity, Select-key, and System Menu registration mechanics |
 | `sys.sct/dynamic-windows/define-program-framework.lisp.~332~` | 132,692 | `e4fde854b9a36492bf4d23eec0a812bd36c7d42e7d32c649c7aaa5786cd30128` | Dynamic Windows program construction and automatic activity registration |
+
+The separate `var_lib_symbolics.tar.gz` collection contains the same 5,075
+`sys.sct` files at matching paths and SHA-256 digests. The shipped CLIM and
+Color increments do provide additional loaded systems on boot. The XL1200
+Genera 8.3 disk and its Genera 8.1.1 animation world extend the research to
+separate hardware and software profiles. [Media comparison and boot results](preservation-media-cross-check.md)
 
 The ignored help catalog covers all 801 Sage Binary files found in the media and all
 17,266 decoded records. Its SAB-source manifest is

@@ -3,7 +3,7 @@ type: Preservation Note
 title: Operating Genera through the Xvfb computer-use harness
 description: Isolation, compatibility, provenance, input, screenshot, and persistence boundaries for private headless Open Genera sessions.
 tags: [genera, open-genera, vlm, computer-use, xvfb, preservation]
-timestamp: 2026-07-19T08:55:47-04:00
+timestamp: 2026-12-06T05:35:00-05:00
 ---
 
 # Operating Genera through the Xvfb computer-use harness
@@ -239,6 +239,15 @@ The VLM log also contains a finite burst of `tx ip` messages after the one time
 exchange. Packet inspection identified those frames as ICMP echo requests, not
 additional RFC 868 attempts. The time responder still receives and answers exactly
 one UDP request.
+
+The stock fingerprint is specific to the verified stock world. The December
+media comparison recorded stable, different request digests for each of four
+increments and a separate XLIB-patched save. Research starts with an exact
+digest for each selected world preserved the same supervisor checks. The four
+increments passed both X relay checks. The patched world reached a main X
+client, but the supervisor observed only the grab substitution and kept the
+session out of the `running` state. [Profile and run
+identities](preservation-media-cross-check.md#what-booted-in-the-museum)
 
 ## Window discovery and input
 

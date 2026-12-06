@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: Open Genera world loads and the VLOD format
 description: Structure, snapshot semantics, and practical extraction limits of Open Genera VLOD world files.
 tags: [genera, open-genera, vlod, preservation]
-timestamp: 2026-07-16T10:47:32-04:00
+timestamp: 2026-12-06T05:35:00-05:00
 ---
 
 # Open Genera world loads and the VLOD format
@@ -151,11 +151,13 @@ recognizable build messages, command prompts, and documentation strings. That is
 direct evidence that useful semantic material can be recovered offline, even though it
 is not file extraction.
 
-The distribution also includes smaller `inc-...from-Genera-8-5.vlod` files. Those are
-incremental worlds whose names and headers associate them with a base world. They
-cannot in general be treated as standalone complete images. For example, the bundled
-`inc-clim-from-Genera-8-5.vlod` reports generation `1`, and its recorded parent
-timestamp exactly matches the inspected base world's timestamp.
+The distribution also includes four smaller `inc-...from-Genera-8-5.vlod` files.
+Match parents by the two header timestamp words and the preceding generation.
+CLIM, Color, and Who Calls are generation 1 and directly reference stock Genera
+8.5. Color CLIM is generation 2 and references Color, so its load requires Color
+and stock Genera 8.5. The later XLIB-patched save is self-contained at generation
+zero and has a different timestamp pair. [Verified world identities, ancestry,
+and runtime evidence](preservation-media-cross-check.md)
 
 ## Related artifacts
 
@@ -190,4 +192,4 @@ timestamp exactly matches the inspected base world's timestamp.
   (save-world coprocessor structures and world metadata). These artifact-relative
   names record provenance without redistributing or linking the proprietary files.
 
-Last verified: 2026-07-16.
+Last verified 2026-12-06 for the world identities and parent chains.

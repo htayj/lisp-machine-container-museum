@@ -3,7 +3,7 @@ type: Museum Guide
 title: CLIM 2 on Symbolics Genera
 description: A manual-, declaration-, media-, Help-, and runtime-grounded study of the portable Common Lisp Interface Manager, its Genera, CLX, and PostScript ports, architecture, complete facility map, default Genera gestures, and preservation boundary.
 tags: [genera, clim, clim-2, user-interface, presentations, silica, common-lisp]
-timestamp: 2026-07-18T13:59:33-04:00
+timestamp: 2026-12-06T05:35:00-05:00
 ---
 
 # CLIM 2 on Symbolics Genera
@@ -16,6 +16,12 @@ a native Genera port, an explicitly unsupported sample CLX port, a PostScript po
 documentation, and demonstrations. Applications can coexist with Dynamic Windows
 applications in one Genera world, but the contemporary manual says there is no
 direct compatibility and no mixed programming model between the two APIs.
+
+The shipped CLIM increment and the three-file Color CLIM chain boot with CLIM
+72.0 and Genera CLIM 72.0 resident. The CLIM increment rendered a small native
+CLIM frame with an application pane and an interactor. The CLIM Demo and Tutorial
+systems still require a separate load. [World and system
+identities](genera/preservation-media-cross-check.md#what-booted-in-the-museum)
 
 The media inspected here contains CLIM family patch directories released at version
 72 and 125 compiled implementation modules totaling 2,634,250 bytes. It does **not**
@@ -47,14 +53,14 @@ then follows this boundary across the complete CADR and Genera application catal
 | Licensed Genera 8.5 declarations and patch directories | Installed System 452.22 archive | Exact module graph, implementation/port split, conditional features, compiled-only boundary, and media patch versions |
 | Recovered licensed Help catalog | 34 `doc/clim/` SAB files represented only by metadata here | Presence and division of installed on-line documentation without republishing its prose |
 | Fresh isolated Genera 8.5 runtime | `d28-d29-ui-clim-20260718`, generation 3 | Absence of CLIM system registration, package, and feature in the preserved base world |
+| Isolated Genera 8.5 CLIM increment | `media-audit-clim`, generations 3 and 4 | CLIM and Genera CLIM version 72, native frame creation, and the visible drawing and interactor |
 | CLIM II specification | Portable protocol boundary | Cross-check that the facility map includes the protocol layers as well as high-level application conveniences |
 
 The Genera source declarations, compiled objects, recovered Help, raw runtime
-screens, and world remain licensed local inputs. This page records names, counts,
-hashes, short interface facts, and original analysis. It does not reproduce source,
-compiled content, Help prose, or manual pages. No CLIM application screenshot is
-published because no CLIM frame was available in the saved world; a generic Listener
-showing `NIL` would add no distinctive visual-interface evidence.
+screens, and world remain licensed local inputs. The single published crop shows
+researcher-authored drawing output and the native frame around it. The stock
+Listener status images remain private. [Screenshot
+review](screenshot-publication-rights-review.md#clim-72-native-frame-reviewed-2026-12-06)
 
 ## Product identity and historical position
 
@@ -151,8 +157,43 @@ The declaration itself pushes `:CLIM`, `:CLIM-2`, `:CLIM-2.0`, and `:SILICA` whe
 loaded, so the absent package and features independently support the conclusion.
 No `Load System CLIM` attempt was made: the isolated museum session has no
 guest-visible host file service, and optional-system loading through `SYS:` would
-either block or test site configuration rather than CLIM behavior. A runnable CLIM
-frame therefore remains `runtime-blocked`, not inferred from media presence.
+either block or test site configuration rather than CLIM behavior. The later
+incremental-world session provides a separate runtime profile for CLIM.
+
+### Native frame probe on the CLIM increment
+
+The Listener confirmed that the CLIM package and `:CLIM-2` feature are present.
+To exercise the resident port without loading shipped demo code, the researcher
+entered these three forms in a fresh CLIM-increment session, pressing Return
+after each one.
+
+```lisp
+(defun museum-probe-display (frame stream)
+  (declare (ignore frame))
+  (clim:draw-rectangle* stream 20 20 150 64 :filled nil)
+  (clim:draw-text* stream "CLIM 72" 32 47))
+
+(clim:define-application-frame museum-clim-probe () ()
+  (:menu-bar nil)
+  (:panes (canvas :application :display-function 'museum-probe-display)
+          (interactor :interactor))
+  (:layouts (default (clim:vertically () canvas interactor))))
+
+(clim:run-frame-top-level
+ (clim:make-application-frame 'museum-clim-probe :width 320 :height 160))
+```
+
+![CLIM application pane with a rectangle around the text CLIM 72, above an interactor with Command prompts](assets/genera-screenshots/clim-native-frame.png)
+
+*Runtime observation, 2026-12-06.* The native Genera port rendered the rectangle
+and label in the application pane and displayed the command prompt in the
+interactor. The 320 × 160 crop reproduces the complete frame from session
+`media-audit-clim`, generation 4. [Capture, input, and shutdown
+provenance](assets/genera-screenshots/#clim-72-native-frame-session)
+
+The probe exercises native frame creation, a two-pane layout, and two drawing
+operations. CLIM gesture conformance, the CLX and PostScript ports, and the
+bundled examples remain separate tests.
 
 ## Declared architecture
 
@@ -543,9 +584,9 @@ publication.
   and any future loaded world untracked.
 - Treat the six CLIM systems separately in inventories. Restoring documentation or
   demos does not load the portable core or native port.
-- A future runnable study should start from a fresh private world, restore/load CLIM
-  into disposable state through a deliberately configured read-only media service,
-  and never save over the base world.
+- Use the shipped increment for a fresh private CLIM 72 session. A read-only
+  guest media path remains necessary for testing explicit loads and the optional
+  demo or tutorial systems.
 - Record both the CLIM core and selected port version. A CLIM frame without a port
   is not a complete runtime configuration.
 - Do not use modern McCLIM, LispWorks CLIM, or Allegro CLIM behavior as proof of a
@@ -556,10 +597,10 @@ publication.
 
 ## Open questions and deferred tests
 
-- Configure a disposable, read-only guest file-service path and load `CLIM` followed
-  by `Genera-CLIM` into unsaved state; verify exact loaded versions and features.
-- Run a researcher-owned minimal frame that exercises application, interactor,
-  command-menu, pointer-documentation, accepting-values, and portable gadget panes.
+- Verify the explicit `CLIM` and `Genera-CLIM` load sequence through a disposable
+  read-only file-service profile.
+- Extend the native frame probe to command-menu, pointer-documentation,
+  accepting-values, and portable gadget panes.
 - Verify typed presentation selection, command preview, all default editor gestures,
   incremental redisplay, pointer tracking, and dialog abort against synthetic data.
 - Compare native Genera and CLX port rendering only after a supported isolated X
@@ -621,4 +662,4 @@ tests as implementation modules.
   recovered Help catalog, and isolated runtime session identified above; inspected
   2026-07-18.
 
-Last verified: 2026-07-18.
+Last verified 2026-12-06 for the CLIM increment and native frame.

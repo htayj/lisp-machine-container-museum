@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: Images, drawing primitives, and visual-asset substrates in Genera
 description: A source-, manual-, artifact-, and runtime-grounded guide to Genera's image object model, file formats, raster and drawing stack, FrameThrower hardware support, compression boundary, and installed visual-asset families.
 tags: [lisp-machine, genera, images, bitblt, graphics, framethrower, visual-assets, preservation]
-timestamp: 2026-07-18T09:41:58-04:00
+timestamp: 2026-12-06T05:35:00-05:00
 ---
 
 # Images, drawing primitives, and visual-asset substrates in Genera
@@ -45,6 +45,12 @@ Document Examiner pictures, and procedural graphics are separate asset
 families. This is a census of one licensed installed tree, not proof that no
 other Genera distribution, site directory, CD-ROM, or saved world contained
 more images.
+
+The licensed Color increment and its Color CLIM descendant boot with Images
+431.2, Color 427.1, and Graphics Support 431.0 already loaded. This establishes
+two additional VLM profiles for exercising image workflows. Opening color
+output and invoking image operations in those profiles remain open.
+[Incremental-world runtime observations](genera/preservation-media-cross-check.md#what-booted-in-the-museum)
 
 The corresponding public CADR evidence is already documented in
 [Visual assets in the MIT CADR and LM-3 software](mit-cadr/visual-assets-inventory.md).
