@@ -3,7 +3,7 @@ type: Preservation Note
 title: Extracting resident fonts from a Genera world
 description: Reproducible local extraction of resident Genera 8.5 screen fonts, with the direct licensed-world workflow separated from the public bounded font reproduction.
 tags: [genera, open-genera, vlod, fonts, preservation]
-timestamp: 2026-07-26T10:15:00-04:00
+timestamp: 2026-12-06T10:51:17-05:00
 ---
 
 # Extracting resident fonts from a Genera world
@@ -162,17 +162,43 @@ validation command above produced these results:
 | Reference set | Result for the 89 resident fonts |
 | --- | --- |
 | Binary BFD files in `sys.sct/fonts/tv` | 88 matches for every compared runtime field; `40VR` differs only because seven character codes occur in the BFD but not in the resident object, while every shared glyph matches. |
-| X BDF files in `sys.sct/x11/fonts/bdf/genera` | 82 matches for every compared glyph field; five differ only in represented character codes (`40VR`, `CPTFONTCC`, `CPTFONTI`, `MOUSE`, and `TVFONT`); `EUREX21I` and `TVFONTI` have substantive shared-glyph differences. |
+| X BDF files in `sys.sct/x11/fonts/bdf/genera` | 82 matches for every compared glyph field; five differ only in represented character codes (`40VR`, `CPTFONTCC`, `CPTFONTI`, `MOUSE`, and `TVFONT`); `EUREX21I` and `TVFONTI` differ in shared-glyph bounding boxes or bitmap rows. |
 
 The BFD comparison covers font name, line spacing, baseline, default width,
 character-code set, per-character advance, and positioned pixels. The BDF
 comparison covers character-code set, `DWIDTH`, `BBX`, and bitmap. It deliberately
 does not claim equality for untested properties, comments, scalable-width convention,
-or file bytes. The two substantive BDF differences are retained as findings, not
-silently normalized away. Whether they reflect a different source revision, a
-load-time transformation, or another cause remains `TODO`; the matching BFD fields
-show that the world decoder agrees with the supplied native font assets for those
-objects within this comparison boundary.
+or file bytes. A second comparison on 2026-12-06 located the differences in the two italic fonts.
+It read the stock VLOD and both release file pairs with the tracked extractor.
+For each shared character, compare the advance and the coordinates of all set
+pixels relative to the pen and baseline. For a BDF box of height `h` and
+offsets `xoff`, `yoff`, a set pixel in column `c`, top-down row `r`, has
+coordinates `(xoff + c, -yoff - h + r)` with Y increasing down the screen.
+
+| Font | Result on the licensed media |
+| --- | --- |
+| EUREX21I | All 118 codes, advances and positioned glyph images agree. The supplied X BDF retains blank horizontal space that the extractor crops. The bounding boxes differ for 94 glyphs. |
+| TVFONTI | The X BDF represents 128 of the 142 native codes. All 128 shared advances agree. Seven shared glyphs have different positioned pixels, at octal codes `003`, `033`, `050`, `051`, `137`, `160` and `171`. An eighth box differs for the blank space at `040`, with both rasters empty. |
+
+The release writer explains the EUREX21I result. In
+`io1/pxl.lisp.~1520~` (20,654 bytes, SHA-256
+`a1ebcf9dff32a8950b557c9765f2ff67466e1e9dd3a29bd5de8d627333a84bfb`),
+`WRITE-BDF-FILE` trims blank rows above and below the ink while retaining the
+native raster width and left bearing. Applying that rule to the supplied BFD
+reproduces the X file’s bounding box, rows and advance for all 118 EUREX21I
+codes and 120 of the 128 shared TVFONTI codes.
+
+The native BFD agrees with the VLOD for both fonts. The TVFONTI pixel differences
+therefore already exist between the distributed native and X files. Which revision
+or conversion introduced them remains open. The release file names and hashes
+below identify the comparison inputs under `sys.sct/`.
+
+| Artifact | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `fonts/tv/eurex21i.bfd.~3~` | 12862 | `9d0de6a9f31a0c45401e1fe2745730d0e6df441a4eb4c456b96023e851c46d6b` |
+| `x11/fonts/bdf/genera/eurex21i.bdf.~4~` | 18826 | `851aa39fd8f96c9a5213f4d8e9624a06b7eedf91d3bd724b888e1b96bf13eabb` |
+| `fonts/tv/tvfonti.bfd.~6~` | 9062 | `2149d45a4601cde8f3f69461ae391f7b796e34810367c50bc8c5939a3cbb3d97` |
+| `x11/fonts/bdf/genera/tvfonti.bdf.~3~` | 13013 | `108454d732f3f0a6d1932430859aac6c891d9f5e6bf8f863bb58ab813215f863` |
 
 ## Artifact and implementation scope
 
@@ -211,4 +237,4 @@ For the complete evidence-graded inventory, see the
   `sys.sct/hardcopy/postscript.lisp.~1681~` for built-in, bitmap-downloadable, and
   outline-downloadable hardcopy font handling.
 
-Last verified: 2026-07-26.
+The italic font comparisons were rechecked on 2026-12-06.
