@@ -3,7 +3,7 @@ type: Reimplementation Specification
 title: EINE, ZWEI, and Zmacs editor-family reimplementation specification
 description: A release-bounded reconstruction contract for EINE, ZWEI, and Zmacs, including their semantic text models, command loops, complete effective binding trees through normative companions, files, modes, redisplay, failure behavior, visible states, and conformance tests.
 tags: [lisp-machine, mit-cadr, lm-3, genera, eine, zwei, zmacs, editor, keybindings, reimplementation, specification]
-timestamp: 2026-12-06T13:52:03-05:00
+timestamp: 2026-12-06T14:49:02-05:00
 ---
 
 # EINE, ZWEI, and Zmacs editor-family reimplementation specification
@@ -75,6 +75,7 @@ implementation rule rather than a claim about historical representation.
 | `G85-SRC` | Licensed Genera 8.5 source inspected locally | configured tables, object model, modes, file/redisplay behavior and application composition | redistribution permission or proof every definition is loaded unchanged |
 | `G85-BASE-WORLD` | Exact unconfigured `Genera-8-5.vlod` world | identity and resident state of the exercised world | configured-site or optional-product state |
 | `G85-RUN` | Isolated Open Genera session `zmacs-research`, generation 1 | actual editor entry, menu, Help, split, buffer display and contextual pointer behavior | a pristine live-comtab dump or unexercised leaves |
+| `G85-STOCK` | [Stock System 452.22 census](genera/zmacs-keybindings.md#stock-85-comtab-census), session `stock-zmacs-20261206` | resolved root and prefix cells, initialized and selected active contexts, installed names, and sampled reverse lookup | command effects, interactive Help, presentation winners, or optional overlays |
 | `MAN` | Public original manuals or reference cards | intended user contract and names | exhaustive release implementation |
 | `SUBSTRATE` | Normative TV, Dynamic Windows, program-selection and recovery specifications in this repository | global input and window-system behavior explicitly incorporated below | application behavior not named here |
 | `INF` | Implementation-independent reconstruction rule | portable behavior needed to satisfy an observable contract | a historical internal representation |
@@ -139,7 +140,7 @@ site form or user remap MUST be an identified overlay on a selected base graph.
 | `ED-E77` | `L2` | none | runnable band, pixels, timing and live Help |
 | `ED-Z46` | Standard source and built-listing partial | none | missing Zmacs source/QFASL and runnable band |
 | `ED-Z303` | `L2` | representative `System 303-0` operations | exhaustive runtime leaves, failure paths and source-to-band identity |
-| `ED-G85` | `L2` configured-source base | representative base-world operations | pristine live-comtab dump, installed named-command omissions and optional overlays |
+| `ED-G85` | `L2` configured-source base | representative base-world operations and stock lookup comparisons | unmeasured active readers, procedural dispatch, presentation selection, and optional overlays |
 
 ## Evidence ledger
 
@@ -1820,8 +1821,11 @@ after a rights-clear artifact is identified; System 303 is not a substitute.
 10. Publish only original analysis, counts, checksums and bounded interface facts.
 
 The existing `zmacs-research` session had 37 intents and 37 linked outcomes. It
-verified representative paths, not the exhaustive graph required by `ED-K12`
-through `ED-K16`.
+verified representative paths. The later stock census provides fixed-table and
+installed-name comparisons for the measured parts of `ED-K12` and `ED-K15`.
+The remaining tests include numeric and procedural dispatch, presentation hits,
+interactive Help and overlay comparisons. [Stock
+8.5 census](genera/zmacs-keybindings.md#stock-85-comtab-census)
 
 ## Known unknowns and nonclaims
 
@@ -1833,11 +1837,13 @@ through `ED-K16`.
   recursive, Help and actual Zmacs state if present.
 - `TODO-C303-GRAPH`: perform exhaustive live table, alias, prefix, interceptor,
   dynamic pointer-hook and Help comparison on the preserved band; record patches.
-- `TODO-G85-GRAPH`: dump pristine live tables, installed extended commands,
-  optional overlays, applicability and ordering of all 64 base ZWEI translators,
-  two actions, and the selected-source D28 catalog; record resident/redefined
-  identity, equal-score order, gesture remaps, and the 96-cell typed-fixture
-  result matrix under ignored output.
+- `TODO-G85-GRAPH`: compare the remaining active reader and mover tables,
+  procedural dispatch, and interactive Help and Where Is against the stock
+  lookup baseline. Compare optional overlays, applicability and ordering of all
+  64 base ZWEI translators, two actions, and the selected-source D28 catalog.
+  Record resident/redefined identity, equal-score order, gesture remaps, and
+  the 96-cell typed-fixture dispatch matrix under ignored output. [Stock census
+  open questions](genera/zmacs-keybindings.md#open-questions-for-runtime-verification)
 - `TODO-G85-MINI-RUNTIME`: compare the now-complete source-profile gateway and
   generic-ACCEPT/`COMPLETE-INPUT` matrices with resident definitions, patches,
   caller predicates, completion options and reused-editor Help state in the

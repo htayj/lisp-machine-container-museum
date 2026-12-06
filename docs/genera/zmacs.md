@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: Zmacs in Symbolics Genera
 description: Code-, help-, and runtime-grounded study of Genera 8.5 Zmacs, its Zwei architecture, development features, modes, presentations, and observed behavior.
 tags: [genera, zmacs, zwei, editor, source-code, runtime]
-timestamp: 2026-07-19T12:23:53-04:00
+timestamp: 2026-12-06T14:49:02-05:00
 ---
 
 # Zmacs in Symbolics Genera
@@ -287,16 +287,21 @@ in the base world” is therefore not asserted.
   command table and injects an internal `BLIPS:a/` sentinel to terminate replay.
   That implementation detail is invisible in an ordinary keyboard summary.
 - Word Abbrev mode writes its three `Control-X` leaves into the shared standard
-  prefix rather than a mode-local prefix. The static mutation is established;
-  its live cross-buffer scope remains a runtime `TODO`.
+  prefix. The stock probe found 12 changed prefix results, an empty mode-local
+  prefix, and restoration of all lookup results after disabling the mode. The
+  probe used a scratch buffer. Cross-buffer visibility remains open. [Minor
+  modes and task overlays](zmacs-keybindings.md#minor-modes-and-task-overlays)
 - Bolio's documentation and mode description promise Control-Meta font keys,
-  but the implementing mode form is block-commented in this revision. Scribe is
-  defined while `:MSS` is mapped to Text and described in source as not really
-  existing yet. These are shipped-source contradictions, not features inferred
-  from a manual.
-- The inspected Macsyma source configures `//* ... *//` comments and Indent
-  Nested on `Tab`, while the public manual says `/* ... */` and Indent Relative.
-  Which definition is active in the world remains a runtime `TODO`.
+  but the implementing mode form is block-commented in this revision. In the
+  stock probe, Bolio and Text had identical effective root and Control-X
+  bindings. Explicitly selected Scribe also matched Text, and the first
+  resident `:MSS` association pointed to Text. File visits were outside the
+  probe. [General mode deltas](zmacs-keybindings.md#general-mode-deltas)
+- In the stock Macsyma editing mode, `Tab` resolved to Indent Nested, matching
+  the inspected Zwei source. The active comment delimiters were `/*` and `*/`,
+  matching the manual. The doubled slashes in source are reader escapes. The
+  manual gives Indent Relative for `Tab`. [General mode
+  deltas](zmacs-keybindings.md#general-mode-deltas)
 
 ## Runtime observations in Genera 8.5
 

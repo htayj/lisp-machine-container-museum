@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: Genera on-line help and documentation recovery
 description: How Genera stores Document Examiner records and runtime help, and how to recover the licensed corpus locally without executing serialized code.
 tags: [genera, document-examiner, sage, online-help, preservation]
-timestamp: 2026-07-17T01:58:16-04:00
+timestamp: 2026-12-06T14:49:02-05:00
 ---
 
 # Genera on-line help and documentation recovery
@@ -32,7 +32,7 @@ by the running system, not information obtained from the Internet.
 | Teach Zmacs | Two text files plus a Lisp command and keyboard macros | The interactive tutorial and its associated usage instructions are copied only to ignored local output |
 | Macsyma Help and `DESCRIBE` | `engrman.mdoc`, read by the compiled Macsyma help subsystem | The standalone database is copied only to ignored local output; its compiled consumer is inventoried |
 | Extended and program help | Help Program topic mappings plus the Sage topic index | The underlying SAB records are decoded; mappings are inventoried from source |
-| Zmacs self-documentation | `DEFCOM` documentation, documentation functions, key tables, and the Teach Zmacs tutorial | Static source candidates are inventoried; a live command-table census remains a `TODO` |
+| Zmacs self-documentation | `DEFCOM` documentation, documentation functions, key tables, and the Teach Zmacs tutorial | Static source candidates are inventoried. The [stock 8.5 census](zmacs-keybindings.md#stock-85-comtab-census) measured command lookup in the sampled tables and inventoried installed names. A census of generated Help output remains open. |
 | Command Processor and Dynamic Windows help | Command definitions, presentation arguments, and help-topic mappings | Static source candidates are inventoried; macro-expanded and runtime-installed entries remain a `TODO` |
 | Lisp API self-documentation | Definition properties and compiled-function debugging information | Literal source candidates are inventoried; compiled-only world data remains a `TODO` |
 
@@ -221,8 +221,12 @@ The running system can derive additional documentation from command tables, key
 tables, flavor and class metadata, symbol properties, compiled-function debugging
 information, optional systems, patches, and runtime mutation. Reader conditionals and
 macros also mean a lexical source inventory cannot determine exactly what one world
-loaded. A future high-confidence world audit should enumerate those registries in the
-running world, compare them with this filesystem extraction, and retain disagreements.
+loaded. The stock Zmacs measurements provide a baseline for editor command selection and
+name installation. Comparing generated Help, runtime topic mappings, and
+compiled-only documentation with this filesystem extraction remains open. Even
+a successful forward lookup can be absent from a reverse key lookup, as the
+[Zmacs reverse-lookup probe](zmacs-keybindings.md#reverse-lookup-and-pointer-gestures)
+showed for Console Cut. Interactive Help and Where Is output need separate probes.
 
 ## Rights and preservation boundary
 

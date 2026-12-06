@@ -3,7 +3,7 @@ type: Reimplementation Specification
 title: Directory, difference, and buffer editors reimplementation specification
 description: A release-bounded reconstruction contract for Dired, BDired, Edit Buffers, List Buffers, Kill Or Save Buffers, and Compare Directories in MIT System 46, LM-3 System 303, and Genera 8.5.
 tags: [lisp-machine, mit-cadr, lm-3, genera, zwei, zmacs, dired, bdired, buffers, compare-directories, reimplementation, specification]
-timestamp: 2026-12-06T13:40:14-05:00
+timestamp: 2026-12-06T14:49:02-05:00
 ---
 
 # Directory, difference, and buffer editors reimplementation specification
@@ -2381,7 +2381,8 @@ the harness invoked neither Save World nor a checkpoint, and both remain unknown
 | `TODO-G85-KOS` | six synthetic buffers; exercise choice matrix then Abort | grouping/defaults/implications/keyboard fate | chooser runtime/UI |
 | `TODO-G85-KILL-HARDCOPY` | disposable noncurrent buffer; select Kill+Hardcopy under instrumented operations | post-kill hardcopy result/error | source order consequence |
 | G85 Compare, observed | two nonempty sides, six native replays, same and equal-spelling distinct empty inputs | independent records and one versus two no-match lines | stock output, sort parameter and identity branch |
-| `TODO-G85-REGISTRY` | complete the remaining editor tables, translator/action registry, CP registration and patch census after the verified Dired tables | resident surface versus source registry | source-to-world closure |
+| G85 Edit Buffers lookup, observed | enter with `C-X C-Shift-B` on one disposable buffer row and compare against Fundamental | 36 changed root cells, with identical fixed pointer lookups and Control-X child | active stock Edit Buffers command selection. [Stock task-mode probe](genera/zmacs-keybindings.md#minor-modes-and-task-overlays) |
+| `TODO-G85-REGISTRY` | compare unmeasured editor contexts, the translator/action registry, CP registration and patch overlays | resident surface versus source registry | source-to-world closure beyond the measured Dired and Edit Buffers tables |
 
 ## Known unknowns and nonclaims
 

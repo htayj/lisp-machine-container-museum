@@ -3,15 +3,15 @@ type: Reference
 title: Genera 8.5 Zmacs named-command audit
 description: Evidence-only counts, categories, installation semantics, and reproducible audit boundary for the named commands configured by the inspected Genera source.
 tags: [genera, zwei, zmacs, commands, reference, preservation]
-timestamp: 2026-07-18T01:54:01-04:00
+timestamp: 2026-12-06T14:49:02-05:00
 ---
 
 # Genera 8.5 Zmacs named-command audit
 
 The inspected source supplies 277 named-command candidates: 140 to the standard
 Zwei environment, 135 to the main Zmacs environment, and two later CP additions.
-This is a source-constructor count, not a claim that all 277 names were present
-in the running Genera 8.5 world.
+The stock Genera 8.5 census found all 277 candidates in their expected runtime
+arrays. [Installed extended names](zmacs-keybindings.md#installed-extended-names)
 
 This tracked page records counts, functional groupings, installation behavior,
 and the audit method in original prose. The exact ordered symbol arrays and
@@ -72,8 +72,7 @@ named-command surface.
 `MAKE-COMMAND-ALIST` preserves candidate order but does not blindly install every
 symbol. For each candidate it looks up the symbol's `COMMAND-NAME` property. If
 the property is absent at load time, the constructor warns and omits that entry.
-The 140 and 135 counts therefore describe the pinned source inputs to the
-constructor, not a pristine-world runtime census.
+The 140 and 135 counts describe the pinned source inputs to the constructor.
 
 The audit found no duplicate symbol within either constructor and no symbol
 shared by the two arrays. That makes the arithmetic unambiguous at the source
@@ -103,13 +102,18 @@ ignored `build/genera-computer-use/` session. A publishable result should retain
 only the counts, checksums, method, and original analysis unless redistribution
 permission is established separately.
 
-## What remains to verify live
+## Stock installation and open questions
 
-The Xvfb session confirmed entry to Zmacs, the Help dispatcher, and an extended
-command prompt, but it did not dump the pristine named-command registry. A
-future live census should compare the installed names with these constructor
-counts while recording inheritance, loaded optional systems, patch state, and
-site initialization. Its raw dump must remain ignored licensed-derived evidence.
+With user initialization disabled, the census recorded 172 display-name/target
+pairs in Zwei and 141 in Zmacs. Zwei's 172 pairs resolve to 171 distinct targets.
+Lisp mode supplied four additional names. Fundamental, Text and the ordinary
+Control-X chain supplied none. [Installed extended
+names](zmacs-keybindings.md#installed-extended-names)
+
+Global `C-M-X` availability, interactive Help and completion exposure, command
+effects, and the impact of specific patches, optional systems, and site or user
+initialization still require separate comparisons. Raw dumps remain ignored
+licensed-derived evidence.
 
 ## Sources
 

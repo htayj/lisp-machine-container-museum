@@ -3,7 +3,7 @@ type: Reimplementation Specification
 title: Macsyma 421 on Open Genera 8.5
 description: A contract for loading and entering Macsyma 421.45, with release-media specifications for algebra, plotting, command dispatch, and expression editing.
 tags: [genera, macsyma, symbolic-mathematics, reimplementation, keybindings]
-timestamp: 2026-12-06T08:41:29-05:00
+timestamp: 2026-12-06T14:49:02-05:00
 ---
 
 # Macsyma 421 on Open Genera 8.5
@@ -106,9 +106,13 @@ Exact simplifier rule ordering, polynomial factor algorithms, numerical toleranc
 | Mathematical presentation | Meta-Left expands and Meta-Right factors the selected expression. Control-Meta-Middle requests a replacement for Substpart. Control-Meta-Left replaces the operator. Control-Meta-Shift-Middle requests Subst. Super-Left reveals and Super-Right elides. Control-Meta-Right offers Distrib, Evaluate, Multthru, Radcan, Ratsimp, Ratexpand, Simplify, Trigexpand, Trigreduce, Trigsimp or Other. |
 | Display line | Middle names the `DLINE-IDENTITY` handler. Its user-visible result and priority when a subexpression is also under the pointer remain open. [Gesture inventory](../macsyma-421-symbolic-mathematics-environment.md#direct-manipulation-of-mathematical-output) |
 | Computation and break | Control-] reports progress, Control-Abort returns to the innermost Macsyma top level, Control-Suspend enters a break. Within that break `EXIT;` resumes and `ABORT;` abandons the computation. Partial mutation and the exact Genera debugger handoff remain open. |
-| Macsyma Zmacs buffer | Control-Shift-E evaluates a region through Generic Evaluate Region. Tab indents relative. Evaluate Buffer, Evaluate Region, Compile Buffer and Translate Buffer are named commands. TeX conversion can prompt in the minibuffer and insert into a buffer. |
+| Macsyma Zmacs buffer | Control-Shift-E evaluates a region through Generic Evaluate Region. The 421 media and manual give Indent Relative for Tab. Evaluate Buffer, Evaluate Region, Compile Buffer and Translate Buffer are named commands. TeX conversion can prompt in the minibuffer and insert into a buffer. |
 | Linear editor | `MEDIT(exp)` edits text. Omission selects the previous edit, or the value saved by INPUT_SAVE if newer. The manual also mentions Control-E for an Input Editor in 419 and later. Its applicability to this VLM context remains open. |
 | Help | A query ending in `?` requests command-line Help. In the structural editor the same character instead describes a key. |
+
+In the stock System 452.22 Zwei Macsyma mode, Tab resolved to Indent Nested.
+The effective binding after loading Macsyma 421 still needs a runtime comparison.
+[Stock mode lookup](zmacs-keybindings.md#general-mode-deltas)
 
 ### MEDIT command grammar
 
