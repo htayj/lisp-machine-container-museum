@@ -3,7 +3,7 @@ type: Historical Article
 title: Background services and operations dashboards on CADR and Genera
 description: An implementation and interface dossier on CADR file-service processes and the Genera Mailer, Printer Spooler, Domain Server, and File Server operations programs.
 tags: [mit-cadr, lm-3, genera, services, operations, mailer, print-spooler, domain-server, file-server]
-timestamp: 2026-12-06T09:33:55-05:00
+timestamp: 2026-12-06T09:44:16-05:00
 ---
 
 # Background services and operations dashboards on CADR and Genera
@@ -451,6 +451,11 @@ The installed Printer Installation Guide agrees on `Select S`, the log/prompt
 division, startup semantics, persistence of queued requests while halted, and
 reprinting of a request interrupted by spooler shutdown. It disagrees in two
 visible details:
+
+A stock 8.5 lookup found no command table named `print-spooler-log-program`.
+The registered `Printer` table returned NIL for Halt Print Spooler. Testing
+the displayed label requires the spooler program table loaded in its own frame.
+[Stock Listener inputs and capture hashes](clx-remote-x-screens-and-x-server-facilities.md#stock-handler-and-arithmetic-probes)
 
 1. The guide calls the menu item `Stop Print Spooler`. The inspected source
    defines and labels it `Halt Print Spooler`.
