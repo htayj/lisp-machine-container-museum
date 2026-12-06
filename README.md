@@ -370,6 +370,12 @@ That warning by itself is not a failed boot.
 
 ### Genera headless computer-use harness
 
+For application research, stage the private 8.5 release and the x86-64 userspace
+NFSv2 server with `./scripts/genera-computer-use.sh prepare-media --session apps --archive ~/opengenera2.tar.bz2`.
+This creates a session-local release tree and workspace and retrieves six digest-pinned
+Debian packages from the Debian archive. Preparation does not start a service.
+Use a new session name to prepare a separate copy.
+
 Select a shipped increment with `./scripts/genera-computer-use.sh start --session my-clim --world-profile clim`. Choices are `stock` (default), `clim`, `color`, `color-clim`, and `who-calls`. Use a new session name to keep a separate private world for each profile.
 
 The Genera computer-use harness runs the real VLM client on an authenticated private

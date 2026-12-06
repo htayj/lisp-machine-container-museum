@@ -3,7 +3,7 @@ type: Preservation Roadmap
 title: Roadmap for running Genera applications and site services
 description: Sequenced work and acceptance tests for private release media access, optional products, CLIM examples, site services, and XL1200 application recovery.
 tags: [genera, open-genera, preservation, applications, networking, xl1200]
-timestamp: 2026-12-06T06:17:38-05:00
+timestamp: 2026-12-06T06:29:44-05:00
 ---
 
 # Roadmap for running Genera applications and site services
@@ -13,6 +13,11 @@ timestamp: 2026-12-06T06:17:38-05:00
 The milestones below are proposed work. The [availability guide](application-availability.md) records what already works, including the stock development tools and the locally exercised CLIM 72 frame. The [historical list cross-check](preservation-media-cross-check.md#coverage-of-the-historical-application-list) identifies products whose implementation media we still need to find.
 
 ## 1. Give one private 8.5 guest access to the release
+
+**Implemented preparation.** The harness's `prepare-media` command stages the
+verified archive, private workspace and NFSv2 userspace tools under the session.
+The `roadmap-apps` preparation was checked against the separate archive by
+relative path and digest for all 5,075 release files.
 
 1. Create a separate opt-in research profile for application loading. Keep the documented stock harness as the isolated control, including its exact X and time-service checks. Stage the licensed release privately, preserve the versioned filenames and directory layout, and give the guest a separate writable workspace for generated files. Keep the release input read-only.
 2. Prototype a guest-visible file service within the research network. Start with NFSv2 and mount protocol v1, which the guest implements and the historical Linux setup used. Establish the guest's system host and logical pathname translations. A host bind mount alone provides no Genera file-access path. The cluster Chaosnet gateway offers no FILE service and is unnecessary for this milestone.

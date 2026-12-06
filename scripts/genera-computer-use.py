@@ -2849,6 +2849,21 @@ def command_doctor(args: argparse.Namespace, state_root: Path) -> int:
     return 0 if result["ok"] else 1
 
 
+def command_prepare_media(args: argparse.Namespace, state_root: Path) -> int:
+    session = session_dir_for(state_root, args.session)
+    with locked(state_root / ".lifecycle.lock", create_parent=False):
+        ensure_session_directory(session)
+        with locked(session / "control.lock", create_parent=False):
+            if any(live_processes(read_state(session, required=False)).values()):
+                raise HarnessError("session is active; prepare media before starting it")
+            prepared = run([
+                sys.executable, ROOT / "scripts/prepare-genera-application-media.py",
+                archive_path_from(args.archive), session,
+            ], timeout=600)
+    print(prepared.stdout.strip())
+    return 0
+
+
 def command_start(args: argparse.Namespace, state_root: Path) -> int:
     session_dir = session_dir_for(state_root, args.session)
     archive = archive_path_from(args.archive)
@@ -3487,6 +3502,11 @@ def build_parser() -> argparse.ArgumentParser:
     doctor = subparsers.add_parser("doctor", help="check tools, archive, and prepared artifacts")
     doctor.add_argument("--archive", help="path to a legitimately acquired Open Genera archive")
     doctor.set_defaults(handler=command_doctor)
+
+    media = subparsers.add_parser("prepare-media", help="stage a private release tree and userspace NFSv2 peer")
+    add_session_argument(media)
+    media.add_argument("--archive", help="path to a legitimately acquired Open Genera archive")
+    media.set_defaults(handler=command_prepare_media)
 
     start = subparsers.add_parser("start", help="cold boot a detached private Genera session")
     add_session_argument(start)
