@@ -3,7 +3,7 @@ type: Historical Article
 title: Symbolics C, FORTRAN, and Pascal environments
 description: An evidence-bounded guide to the three Genera language products, including their compiler architecture, Zmacs interfaces, commands, interoperation with Lisp, limits, and preservation status.
 tags: [genera, symbolics-c, fortran, pascal, compiler, zmacs, debugger, preservation]
-timestamp: 2026-12-06T07:11:47-05:00
+timestamp: 2026-12-06T07:12:19-05:00
 ---
 
 # Symbolics C, FORTRAN, and Pascal environments
@@ -78,6 +78,33 @@ Evaluate these Listener forms individually, waiting for the command prompt after
 
 The loaded FORTRAN integer function returned 42 to Lisp. Private session `roadmap-apps`, generation 18, capture `0070-step`
 records the result (PNG SHA-256 `ad3d287ad1984b23d0000acc088c3060f9e7fc5f0b8c24a3d76899efd41032c0`). Raw images await publication review.
+
+## Running Pascal 433 on stock 8.5
+
+Start the private application-media profile, log in, and set the SYS translation
+as in the [roadmap](genera/application-enablement-roadmap.md#1-give-one-private-85-guest-access-to-the-release).
+Place the following researcher-written source in the session workspace as
+`museum42.pas`.
+
+```pascal
+{ -*- Mode: Pascal; Package: PASCAL-USER -*- }
+program Museum42(output);
+begin
+  writeln(6 * 7)
+end.
+```
+
+Evaluate these Listener forms individually, waiting for the command prompt after each.
+
+```lisp
+(sct:load-system "Pascal" :query nil)
+(pascal::compile-pascal-file "DIS-EMB-HOST:/work/museum42.pas" "DIS-EMB-HOST:/work/museum-pascal.vbin")
+(load "DIS-EMB-HOST:/work/museum-pascal.vbin")
+(pascal:execute 'pascal-user::museum42)
+```
+
+The Pascal program printed 42 and PASCAL:EXECUTE returned NIL. Private session `roadmap-apps`, generation 18, capture `0074-step`
+records the result (PNG SHA-256 `005295f7f6001004dda03bcd9ed641b18d95261c2a0bdb5f979fb34ce1f05287`). Raw images await publication review.
 
 ## Evidence and release boundary
 

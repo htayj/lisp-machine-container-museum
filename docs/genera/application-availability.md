@@ -3,7 +3,7 @@ type: Preservation Note
 title: Genera application availability in the museum
 description: What runs in the museum's Open Genera 8.5 world, which products have loadable media, what the separate XL1200 disk adds, and which implementations remain unidentified.
 tags: [genera, open-genera, applications, preservation, xl1200]
-timestamp: 2026-12-06T07:11:47-05:00
+timestamp: 2026-12-06T07:12:19-05:00
 ---
 
 # Genera application availability in the museum
@@ -31,6 +31,7 @@ The [application enablement roadmap](application-enablement-roadmap.md) gives th
 | Color and Color CLIM increments | Observed the Color and Images systems loaded. Color CLIM also has CLIM 72 loaded. | A color-screen session and an Images workflow remain untested locally. Color Demo was unloaded. |
 | C 440 with private media | The loaded C function returned 42 to Lisp. | [Source and Listener commands](../symbolics-c-fortran-and-pascal-environments.md#running-c-440-on-stock-85) |
 | FORTRAN 434 with private media | The loaded FORTRAN integer function returned 42 to Lisp. | [Source and Listener commands](../symbolics-c-fortran-and-pascal-environments.md#running-fortran-434-on-stock-85) |
+| Pascal 433 with private media | The Pascal program printed 42 and PASCAL:EXECUTE returned NIL. | [Source and Listener commands](../symbolics-c-fortran-and-pascal-environments.md#running-pascal-433-on-stock-85) |
 | Who Calls increment | Verified all-callers mode and recovered the expected caller of a known system function. | The database is specific to this saved profile. |
 
 The launcher defaults to stock and accepts `--world-profile` for the four increments. The four increments booted in
