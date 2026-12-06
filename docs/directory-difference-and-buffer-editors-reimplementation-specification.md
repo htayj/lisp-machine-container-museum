@@ -3,7 +3,7 @@ type: Reimplementation Specification
 title: Directory, difference, and buffer editors reimplementation specification
 description: A release-bounded reconstruction contract for Dired, BDired, Edit Buffers, List Buffers, Kill Or Save Buffers, and Compare Directories in MIT System 46, LM-3 System 303, and Genera 8.5.
 tags: [lisp-machine, mit-cadr, lm-3, genera, zwei, zmacs, dired, bdired, buffers, compare-directories, reimplementation, specification]
-timestamp: 2026-07-19T13:47:58-04:00
+timestamp: 2026-12-06T09:33:55-05:00
 ---
 
 # Directory, difference, and buffer editors reimplementation specification
@@ -133,7 +133,7 @@ independent:
 | C303 BDired | Source `L2` | No | Two disposable directories and transfer paths |
 | C303 Edit Buffers | `L2` | Entry, visible marks, Rubout, `U` defect, Abort exit | Every file-I/O and kill effect |
 | C303 List/Kill Or Save | Source `L2` | No D06-specific run | Typeout item hits, choice defaults, ordered effects |
-| G85 Dired | Source `L2` | No populated view | Listing, menus, confirmation, errors, protected rollback |
+| G85 Dired | Source `L2` | Color CLIM populated listing and stock 8.5 mutable defaults | Menus, confirmation, errors, protected rollback |
 | G85 Edit Buffers | `L2` | True entry and a visible delete mark | Help, compare, actions, normal exit and Abort |
 | G85 List Buffers | `L2` | Report and generic pointer/menu feedback | Exact row hit and translator selection |
 | G85 Kill Or Save | Source `L2` | No | Choice UI, implications, abort, ordered effects |
@@ -1330,7 +1330,8 @@ ignored at execution; blank plus `:DELETED` schedules undelete.
 Automatic requires the sorted-up-by-name property, retains configured generations,
 and skips Don't Reap/Don't Delete rows. The configured source default for disposable
 types is `:UNBIN` and `:OUTPUT`; Dired docstrings that additionally name Press do not
-match that default. A mutable live-world value remains `TODO-G85-DIRED-DEFAULTS`.
+match that default. The fresh stock 8.5 Listener returned retention 2, temporary
+types `(:UNBIN :OUTPUT)`, always-offer-expunge NIL and kill-buffer-on-exit NIL. [Stock probe, capture hashes and shutdown](ns-electronic-design-family.md#stock-ns-registration-before-loading)
 
 ### Genera Dired sort contract
 
@@ -1785,12 +1786,13 @@ Strict `DB-G85` MUST preserve the one-action-column view, distinct status column
 
 No login prompt is a substitute for a populated Dired view. No Edit Buffers frame is
 a substitute for BDired, List Buffers' row menu, Kill Or Save Buffers' chooser, or
-Compare Directories. The current isolated harness exposes no disposable guest-visible
-host file service, and the preserved CADR Dired attempt stopped at an unconfigured
-ED-FILE login without credentials. Therefore:
+Compare Directories. The original CADR attempt stopped at an unconfigured
+ED-FILE login. On the media-enabled Color CLIM increment, Genera Dired
+displayed two files in the synthetic directory. [Observed listing](directory-difference-and-buffer-editors.md#zmacs-dired-on-open-genera-85)
 
-- `TODO-VIS-DIRED-C303` and `TODO-VIS-DIRED-G85` require populated disposable
-  listings, local Help, fixed menu, and non-destructive confirmation state;
+- `TODO-VIS-DIRED-C303` requires a populated disposable listing.
+  For both C303 and G85, local Help, fixed menu and non-destructive
+  confirmation still need direct comparison.
 - `TODO-VIS-BDIRED` requires two disposable directories and a visible transfer view;
 - `TODO-VIS-LIST-C303` requires a typeout row hit and seven-item menu;
 - `TODO-VIS-KOS-C303` and `TODO-VIS-KOS-G85` require synthetic buffers and an
@@ -2042,7 +2044,7 @@ the harness invoked neither Save World nor a checkpoint, and both remain unknown
 | `TODO-C303-KOS` | synthetic buffers; default/C-U/C-U-C-U; pointer Abort | choice defaults and implications | C303 chooser runtime |
 | `TODO-C303-NEWEST-EDGE` | run the synthetic `DB-D25` boundary matrix in the preserved band and identify the resident patched command | patch behavior or loaded-band delta | source-to-band confirmation, not source ambiguity |
 | `TODO-G85-DIRED` | nonexternal disposable guest pathname; list, menu, confirm without effect | world/source agreement | G85 Dired runtime/UI |
-| `TODO-G85-DIRED-DEFAULTS` | read live retention/temp-type variables without mutation | configured world values | mutable defaults |
+| G85 Dired defaults, observed | read four mutable defaults before login | 2, `(:UNBIN :OUTPUT)`, NIL, NIL | initial stock 8.5 configuration |
 | `TODO-G85-GENERATION-NEGATIVE` | instrument the generation-retention backend and pass one explicit negative value | backend acceptance, condition, or normalization | exact downstream negative-argument behavior |
 | `TODO-G85-NO-PRINTER` | disposable Dired rows with no default printer; confirm marks | diagnostic visibility and continuation | string/nonerror behavior |
 | `TODO-G85-LIST-HIT` | present one synthetic row; exact pointer hit and candidate census | concrete winning translator/menu | presentation runtime |

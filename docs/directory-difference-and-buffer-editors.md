@@ -3,7 +3,7 @@ type: Historical Article
 title: Directory, difference, and buffer editors on CADR and Genera
 description: An implementation, command, and runtime study of Dired, BDired, Edit Buffers, List Buffers, Kill Or Save Buffers, and Compare Directories from MIT System 46 through LM-3 System 303 and Genera 8.5.
 tags: [mit-cadr, lm-3, genera, zwei, zmacs, dired, bdired, buffers, compare-directories]
-timestamp: 2026-12-06T07:57:14-05:00
+timestamp: 2026-12-06T09:33:55-05:00
 ---
 
 # Directory, difference, and buffer editors on CADR and Genera
@@ -424,8 +424,11 @@ types and considers byte size and host machine type. Second, aborting a failed
 protected buffer rebuild restores only the copied old interval and recorded sort
 property described above. The configured source default for disposable file types
 is exactly `(:UNBIN :OUTPUT)`; docstrings that additionally mention Press do not
-match that default. Because the variable is mutable, its value in the exercised
-world remains a read-only runtime `TODO`.
+match that default. Before login on stock 8.5 the Listener read
+`ZWEI::*FILE-VERSIONS-KEPT*`, `*TEMP-FILE-TYPE-LIST*`,
+`*ALWAYS-OFFER-TO-EXPUNGE*` and `*DIRED-KILL-BUFFER-ON-EXIT*` in the
+ZWEI package. The values were 2, `(:UNBIN :OUTPUT)`, NIL and NIL.
+These are the initial values for this world. [Stock probe, capture hashes and shutdown](ns-electronic-design-family.md#stock-ns-registration-before-loading)
 
 ## Genera Edit Buffers, List Buffers, and Kill Or Save Buffers
 
@@ -656,17 +659,15 @@ On Color CLIM, enter `Edit Directory DIS-EMB-HOST:/work/filing-example/` against
 
 - Complete a safe System 303 Dired and BDired runtime study against a disposable
   local file service. Do not enter credentials into a preserved public session.
-- Capture a fresh Genera Dired listing and confirmation screen in the isolated VLM
-  only after a non-external, disposable guest-visible pathname is established. The
-  current harness intentionally exposes no host file service.
+- With the verified private guest pathname, observe Dired’s confirmation
+  choices and abort before applying file operations. The Color CLIM run
+  already recorded the populated listing above.
 - Exercise System 303 and Genera List Buffers with an exact semantic row hit, and
   exercise both Kill Or Save chooser variants using disposable synthetic buffers;
   abort before any unwanted action.
 - Exercise Genera Compare Directories against two disposable guest directories,
   including all six resort views and equal-but-distinct pathname objects.
-- Read the live Genera Dired retention and disposable-type variables without
-  mutation, and test the no-printer and Kill-plus-Hardcopy source-order edges only
-  with disposable fixtures.
+- Test the no-printer and Kill-plus-Hardcopy source-order edges with disposable fixtures.
 - A Dired login prompt is not a substitute for a populated listing and should not be
   published decoratively.
 
