@@ -13,6 +13,8 @@ The [TAO language workbench](containers/tao/README.md) runs a tested subset of t
 
 The [UtiLisp/C container](containers/utilisp/README.md) runs the historical Unix interpreter for the language whose specification Fujitsu adopted for FACOM α.
 
+The [MTS D6.0A launcher](containers/mts-utilisp/README.md) boots Hercules from operator-supplied media and opens local consoles for UtiLisp/360, its compiler and Prolog/KR.
+
 If you only want one system to start exploring, use the CADR path first.
 
 Historical, architectural, and artifact research lives in the

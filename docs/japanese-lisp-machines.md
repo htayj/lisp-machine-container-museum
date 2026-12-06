@@ -3,7 +3,7 @@ type: Historical Article
 title: Japanese Lisp machines, TAO and the surviving ELIS environment
 description: A guide to the Japanese hardware lineages, the ZEN and KANZEN editing environment, evidence for the Celis emulator, and offline runs of UtiLisp and Prolog/KR on an emulated mainframe.
 tags: [lisp-machine, japan, elis, tao, preservation]
-timestamp: 2026-12-06T13:39:31-05:00
+timestamp: 2026-12-06T13:52:37-05:00
 ---
 
 # Japanese Lisp machines, TAO and the surviving ELIS environment
@@ -78,6 +78,8 @@ Eiiti Wada dates Takashi Chikayama’s UtiLisp interpreter to the University of 
 | `(prolog)`, then `(assert (station elis hydrogen))` | The banner identified Prolog/KR C-16.4. At the colon prompt the interpreter echoed the assertion. |
 | `(station elis *x)`, then `(station elis xenon)` | The first query returned the instantiated goal `(STATION ELIS HYDROGEN)`. The second returned `NIL`. |
 | `(quit)` at the Prolog prompt | Prolog printed `EPILOG` and MTS reported execution terminated. After signoff, the operator received `Shutdown All complete`. |
+
+A second boot reproduced the interpreter, compiler and Prolog results in a rootless Podman container using the same D6.0A ZIP. The operator used a local c3270 console on DS01. On DS02, passing the bare function name directly to the compiler returned `(MUSEUM)` and the compiled call returned `(80 81)`. Hercules preserved the supplied base and first shadow as read-only files and created `mts600_2.dsk` for guest writes in the session’s private tmpfs. MTS reported `Shutdown All complete` before the emulator stopped. [Build, boot and repeat the session](../containers/mts-utilisp/README.md)
 
 The Prolog source in the tape extraction identifies Nakashima and returns C-16.4 from its version routine, matching the running program. The accompanying Prolog/KR manual identifies itself as C-15. Its Appendix A describes entry from UtiLisp, while the observed return to MTS above records the exit behavior of the installed version. [Interpreter source](https://softwarepreservation.computerhistory.org/LISP/utilisp/utilisp..sl.019.html) · [Prolog/KR manual](https://softwarepreservation.computerhistory.org/LISP/utilisp/utilisp.prolog_manual.p.047.html) · [UtiLisp manual](https://softwarepreservation.computerhistory.org/LISP/utilisp/utilisp.manual.p.046.html)
 
