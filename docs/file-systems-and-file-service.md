@@ -3,7 +3,7 @@ type: Historical Article
 title: File systems and file service on CADR and Genera
 description: An implementation and interface dossier on System 46 QFILE, LM-3 Local-File and LMFILE, Genera pathname access paths, QFILE, NFILE, NFS, LMFS, file commands, and the File Server program.
 tags: [mit-cadr, lm-3, genera, file-system, pathname, qfile, nfile, nfs, lmfile, lmfs, file-server]
-timestamp: 2026-07-18T07:14:15-04:00
+timestamp: 2026-12-06T15:39:22-05:00
 ---
 
 # File systems and file service on CADR and Genera
@@ -558,31 +558,13 @@ protocol-specific connection state.
 
 ## Runtime status, screenshots, and safety
 
-No new runtime was started for this dossier. The existing Dired article supplies
-reviewed System 303 and Genera screenshots for the visible directory-editor states
-and records its complete harness provenance. Reproducing those images here would add
-no new evidence.
+Three machines provide distinct observations of the pathname and stream interface.
 
-The visible File Server program and live network service paths remain blocked for
-this exact museum configuration:
+- **System 303-0.** Dired listed files exported by the local Chaos FILE bridge. Declining deletion preserved the marked file. Confirming deletion removed it from the export. BDired displayed two directories and accepted Abort after a transfer mark. These operations exercised a remote file service from CADR. Direct LOCAL-FILE allocation and hierarchical LMFILE version handling still need disposable native stores. [System 303 session and disk identities](directory-difference-and-buffer-editors.md#system-303-dired-and-bdired-on-the-local-chaos-file-bridge)
+- **Stock Genera 8.5.** On a writable private NFS export, Dired copied a file, renamed the copy and deleted it after confirmation. Replacing the listed directory with a regular file made the rebuild fail and restored the three prior rows. In a separate session, selecting File Server displayed its three shutdown controls and idle schedule. Guest-side service traffic, log/error updates and the effect of scheduling or cancelling remain open. [NFS operations](directory-difference-and-buffer-editors.md#stock-genera-dired-on-a-disposable-file-set) · [Reviewed File Server capture and run record](file-systems-dired-facing-operations-and-file-service-reimplementation-specification.md#runtime-observations-and-image-specific-reuse)
+- **XL1200 Genera 8.3.** Local LMFS supported soft deletion and Undelete on a synthetic file. Refresh retained a cached listing after a second file was created from the Listener. Decache displayed both files. This native-volume result applies to the XL1200 profile. [XL1200 file operations and menu evidence](genera/fsedit-and-file-system-maintenance.md#deleted-files-directory-links-and-help-on-the-xl1200) · [Cache comparison](genera/fsedit-and-file-system-maintenance.md#tree-edit-any-cached-listings-and-legacy-gestures)
 
-- the observed Genera base world explicitly says that its local site is unconfigured
-  and servers are disabled;
-- full LMFS is excluded from the VLM release;
-- the isolated harness exposes no guest-visible NFS, QFILE, NFILE, or other file
-  peer; and
-- starting a server or destructive expunge against historical disks would be a
-  state-changing experiment, not a read-only interface check.
-
-**TODO — runtime and screenshot:** configure a disposable licensed Genera site and a
-deterministic private NFILE/NFS peer, operate ordinary and failing file commands,
-select the File Server activity, and capture only the status/log/error states needed
-to substantiate the observations. Separately, prepare disposable LM-3 media and a
-private Chaos peer to verify `LOCAL-FILE`, QFILE service, and LMFILE without risking
-the preserved System 303 disks. Review any selected images under the repository's
-[screenshot publication policy](screenshot-publication-rights-review.md). Until
-then, source-visible pane titles and service behavior remain source evidence, not
-claims about a running configured site.
+The remaining protocol comparisons require close and abort traces from the corresponding QFILE and NFILE peers. The NFS cache test requires measuring the client's timed invalidation on an instrumented update. [Release-specific tests and outstanding measurements](file-systems-dired-facing-operations-and-file-service-reimplementation-specification.md#conformance-tests-failure-oracles-and-open-questions)
 
 ## Preservation and rights
 
