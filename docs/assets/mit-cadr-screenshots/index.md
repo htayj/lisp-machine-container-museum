@@ -684,3 +684,5 @@ and [the D03 Screen Editor and Frame-Up specification](../../screen-editor-and-f
 - [D45 — Network transports and protocol architecture on System 46, System 303 and Genera 8.5](../../network-transports-and-protocol-architecture-reimplementation-specification.md) uses [System 303 Listener showing the Chaos contact registry and the result of checking six function cells](network-service-registry.png) as a runtime witness.
 
 - [D56 — Doctor conversational program reimplementation specification](../../doctor-conversational-program-reimplementation-specification.md) uses [Lisp Listener 1 showing three Doctor exchanges about preserving computers and remembering their history](doctor-conversation.png) as a runtime witness.
+
+- [D55 — Spacewar reimplementation specification](../../spacewar-reimplementation-specification.md) uses [Two distinct ship silhouettes occupy opposite parts of the System 303 Spacewar window with the SHIP sun between them after the start gate](spacewar-game.png) as a runtime witness.

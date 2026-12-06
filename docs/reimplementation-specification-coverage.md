@@ -3,7 +3,7 @@ type: Coverage Index
 title: Reimplementation specification coverage
 description: The finite D01-D60 worklist for release-bounded, implementation-ready specifications of the CADR, LM-3, and Genera software areas documented by this museum.
 tags: [lisp-machine, mit-cadr, lm-3, genera, reimplementation, specification, coverage]
-timestamp: 2026-12-06T08:51:16-05:00
+timestamp: 2026-12-06T08:51:39-05:00
 ---
 
 # Reimplementation specification coverage
@@ -114,7 +114,7 @@ profiles without treating those implementation milestones as application dossier
 | D52 | Ivory, FEP, and Open Genera/VLM implementation layers | Planned | Partial processor/VLM contract: [Ivory I-machine and Open Genera VLM](genera/ivory-i-machine-and-vlm-reimplementation-specification.md) |
 | D53 | MUNCH and Munching Squares | Specified | [MUNCH and Munching Squares](munch-and-munching-squares-reimplementation-specification.md) |
 | D54 | LEXIPHAGE | Planned | — |
-| D55 | Spacewar | Planned | — |
+| D55 | Spacewar | Specified | [Spacewar](spacewar-reimplementation-specification.md) |
 | D56 | Doctor conversational program | Specified | [Doctor conversational program](doctor-conversational-program-reimplementation-specification.md) |
 | D57 | CADR HACKS, display, sound, and novelty suite | Specified | [CADR HACKS, display, sound, and novelty suite](cadr-hacks-display-sound-and-novelty-suite-reimplementation-specification.md) |
 | D58 | Genera HACKS demonstration suite | Specified | [Genera HACKS demonstration suite](genera-hacks-demonstration-suite-reimplementation-specification.md) |

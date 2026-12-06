@@ -3,7 +3,7 @@ type: Rights Review
 title: Publishing runtime screenshots for museum documentation
 description: Capture-specific U.S. copyright review and publication policy for CADR and Genera runtime screenshots used as historical evidence.
 tags: [screenshots, copyright, fair-use, preservation, cadr, genera]
-timestamp: 2026-12-06T08:51:16-05:00
+timestamp: 2026-12-06T08:51:39-05:00
 ---
 
 # Publishing runtime screenshots for museum documentation
@@ -1031,3 +1031,5 @@ These specifications reuse individually reviewed runtime stills for comparison w
 - [D47 — RPC, embedding, UX, and Macintosh integration reimplementation specification](rpc-embedding-ux-and-macintosh-integration-reimplementation-specification.md) uses the [reviewed still](assets/genera-screenshots/keyboard-control-console-check.png). Its observable evidence is described by the specification: The Open Genera Listener rejects Keyboard Control because the console keyboard is unrecognized.
 
 - [D56 — Doctor conversational program reimplementation specification](doctor-conversational-program-reimplementation-specification.md) uses the [reviewed still](assets/mit-cadr-screenshots/doctor-conversation.png). Its observable evidence is described by the specification: Lisp Listener 1 showing three Doctor exchanges about preserving computers and remembering their history.
+
+- [D55 — Spacewar reimplementation specification](spacewar-reimplementation-specification.md) uses the [reviewed still](assets/mit-cadr-screenshots/spacewar-game.png). Its observable evidence is described by the specification: Two distinct ship silhouettes occupy opposite parts of the System 303 Spacewar window with the SHIP sun between them after the start gate.
