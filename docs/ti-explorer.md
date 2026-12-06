@@ -3,7 +3,7 @@ type: Historical Article
 title: Texas Instruments Explorer machines, software and a working Explorer I boot
 description: An isolated Meroko boot of Explorer release 4.1+, a disk and application tape inventory, and separate evidence for the Explorer II and MicroExplorer.
 tags: [lisp-machine, ti-explorer, meroko, preservation, nlmenu]
-timestamp: 2026-12-06T10:13:00-05:00
+timestamp: 2026-12-06T10:17:00-05:00
 ---
 
 # Texas Instruments Explorer machines, software and a working Explorer I boot
@@ -53,6 +53,12 @@ On x86-64 Linux with rootless Podman 5.8.9, private networking and the June 2006
 ```
 
 The new Listener returned `7357`. The two full private VNC captures (binary PPM) for arithmetic and cold readback have SHA-256 `c5665eff128698511592e814d711c108e00f0d72c8d9b2ecb8606baf5e4c51eb` and `319e9764006e90763caa8ca03e286b5c2f07458c50cf6555f31e0ac4199cc146`. Shutdown terminated the emulator process. Persistence here covers the closed file and its directory.
+
+## Explorer II and the first compiled call
+
+The museum also ran **E3 against N928.LOAD**. Unlambda provides two different source artifacts. The 103,536-byte working-tree tarball used here has SHA-256 `0da305eaa175cc7514eb71d464c2580b5e1418f2d53dd53e947042dd66d74f6b`. Its larger bzip2 download contains RCS histories and a different directory layout. N928 is 10,003,732 bytes compressed (SHA-256 `b596234521b9c1fe76d429922ae791cfd756cdf193274822be35351fba52a269`) and 32,972,800 bytes decompressed (SHA-256 `b72f7dbf7ea671d49ba31a2d570d3d22c8d3001df17e0c898c116e115e55db40`). [Working source](https://www.unlambda.com/lispm/e3.tar.gz) · [RCS archive](https://www.unlambda.com/download/e3/) · [N928 band](https://www.unlambda.com/lispm/explorer-bands/N928.LOAD.bz2)
+
+The `containers/explorer-ii-e3` diagnostic adapts historical C++ stream headers and template syntax and selects the little-endian host path. E3 loaded the band, resolved the initial function cell at word address `0xa0dac9` to a function at `0x66c000`, and reported current and initial stack groups pointing to `0x4405d`. The first compiled call, opcode 0104 octal, resolved its target to `0x3c2ec8`. The source's compiled-function branch dumps the target and calls `abort()`. An independent host debugger run stopped in specialization 68 decimal of the opcode execution template, called by the macroinstruction engine. The same addresses and terminal abort were observed from the OCI image. The remaining work for a boot includes implementing call-frame transfer and the many instructions still defined as aborting handlers. The last disassembled branch in the trace is not evidence that the guest executed it. [Project milestone and execution model](https://www.unlambda.com/index.php?n=Main.E3)
 
 ## Three application tapes inspected
 

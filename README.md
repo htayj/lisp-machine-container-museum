@@ -7,6 +7,8 @@ This repo launches two Lisp Machine environments in Guix containers:
 
 A separate [TI Explorer I container](containers/ti-explorer/README.md) boots the three-disk Explorer 4.1+ workstation and opens a private graphical console. It uses Podman on Linux and runs independently of Guix.
 
+The [Explorer II E3 diagnostic](containers/explorer-ii-e3/README.md) loads the N928 band and traces its first compiled call.
+
 The [TAO language workbench](containers/tao/README.md) runs a tested subset of the TAO compatibility library on SBCL in a separate OCI container.
 
 If you only want one system to start exploring, use the CADR path first.
