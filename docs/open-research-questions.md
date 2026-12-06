@@ -3,14 +3,14 @@ type: Research Guide
 title: Open questions in the museum documentation
 description: A reproducible, item-level inventory of research questions, evidence gaps, and TODO references across the museum, with source locations and results of the December 2026 evidence review.
 tags: [preservation, research, evidence, inventory]
-timestamp: 2026-12-06T14:20:49-05:00
+timestamp: 2026-12-06T14:38:15-05:00
 ---
 
 # Open questions in the museum documentation
 
 [Download the research-question inventory (CSV)](assets/research/open-questions.csv). Each row includes the page, heading, source passage, and a permanent link to its exact lines. Filter by `page` for a particular application, by `markers` for a named probe such as `TODO-RUNTIME`, or by `basis` to find questions that the author left untagged.
 
-The current inventory covers **2,324 passages on 192 of 221 pages** at revision [`5cca525a9`](https://github.com/htayj/lisp-machine-container-museum/tree/5cca525a91b7e32a1695ebe42b563af052efd348/docs). It includes 856 passages with TODO or FIXME markers, 34 other question markers, 318 explicit statements of uncertainty, 177 headings and 939 passages of context. Each passage is counted once. Several pages can refer to one missing observation, and a paragraph can describe both a verified result and a remaining question.
+The current inventory covers **2,320 passages on 192 of 221 pages** at revision [`7c0e417b2`](https://github.com/htayj/lisp-machine-container-museum/tree/7c0e417b2b1ac62c35bb05e7e618b41f4547fe78/docs). It includes 843 passages with TODO or FIXME markers, 34 other question markers, 322 explicit statements of uncertainty, 177 headings and 944 passages of context. Each passage is counted once. Several pages can refer to one missing observation, and a paragraph can describe both a verified result and a remaining question.
 
 The [opening inventory](https://github.com/htayj/lisp-machine-container-museum/blob/b1b1cbc/docs/assets/research/open-questions.csv) recorded 2,098 passages at `731aad9`. During the review we extended the scanner to include untagged statements such as “remains unverified” and the contents of additional verification sections. With the current rules the opening tree has 2,404 entries, including 1,049 explicit marker passages.
 
@@ -65,10 +65,12 @@ At the start of this pass, the same scanner counted 1,003 explicit marker passag
 
 | Question | Observation |
 | --- | --- |
-| Did the XL1200’s two Namespace Editors validate the same draft the same way? | The supported editor reported an empty Mail Address. The unsupported TV editor listed four missing attributes together. The latter also saved a local Network that a separate Listener lookup could read. [Editor comparison](genera/namespace-administration-and-editor.md#two-namespace-editors-on-the-xl1200) |
+| Did the XL1200’s two Namespace Editors validate the same draft the same way? | The supported editor reported an empty Mail Address. The unsupported TV editor listed four missing attributes together. The latter saved a local Network that a separate Listener lookup could read in the same boot. Two cold boots lost their synthetic Networks while a disk marker survived. [Editor comparison](genera/namespace-administration-and-editor.md#two-namespace-editors-on-the-xl1200) |
 | Could stock Zmail read the files it wrote? | Six synthetic formats were written and cold-read. The Tenex writer encoded 2026 as 126. Its reader collapsed the two messages into one. Changing only the year restored both. [Mail format results](zmail-mail-file-format-semantics.md) |
 | Did the later LMI Tape Utility Frame require a connected drive to open? | System-B opened the compiled frame on System 303-0. Direct mode selection populated all seven sets of rows. Two cold trials raised trap 1203 on a physical Tape Info click. [Native TFrame results](tape-systems-and-tape-utility-frame.md#compiling-tframe-on-system-303-0) |
 | Could a custom font survive a legacy FED file round-trip? | The XL1200 editor saved and reopened a synthetic six-cell glyph under a different font name. The independent readback preserved its advance and left kern. [FED observations](fed-and-font-editor-generations.md) |
+
+Two recent probes also distinguish application completion from persistent data. The Explorer’s NLMenu Execute handler completed “Find parts” with no displayed rows. RTMS separately retrieved a matching row before and after a cold restart. On the XL1200, the supported and unsupported TAR readers both extracted the same synthetic text but assigned different output types. [Explorer database and NLMenu](ti-explorer.md) · [XL1200 TAR readers](tape-systems-and-tape-utility-frame.md)
 
 ## What would resolve the remaining questions?
 
