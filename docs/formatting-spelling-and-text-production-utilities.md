@@ -3,7 +3,7 @@ type: Historical Article
 title: Formatting, spelling, and text production utilities
 description: A release-bounded guide to FORMAT, FQUERY, grinders, dribbling, spelling, Bolio, Sage, fonts, and editor-side text production on the MIT and Symbolics Lisp machines.
 tags: [lisp-machine, mit-cadr, lm-3, genera, format, spelling, bolio, sage, fonts]
-timestamp: 2026-07-18T08:22:08-04:00
+timestamp: 2026-12-06T08:26:49-05:00
 ---
 
 # Formatting, spelling, and text production utilities
@@ -24,9 +24,7 @@ a presentation-aware `FQUERY`, a much richer Zmacs speller, character styles,
 and Sage, but drops some LM-3 `FQUERY` options and some of the maintained
 grinder's special-form handlers. The old Bolio mode survives in Genera as a
 recognizable compatibility mode even though its historical font-key setup is
-commented out. A fresh System 303-0 runtime probe also establishes that its
-load band retains older `FORMAT` case-conversion and indentation handlers that
-the current maintained component source no longer registers.
+commented out. A System 303-0 probe found the case-conversion and indentation handlers registered in the band, matching the maintained `FORMAT` source.
 
 ## Evidence boundary and meaning of “complete”
 
@@ -88,7 +86,7 @@ Genera row describe the same engine under its two syntax modes.
 | Layout and effectors | `~T`, `~%`, `~&`, `~X` for spaces, `~~`, `~\|`, and tilde-newline whitespace control | `~T`, `~%`, `~&`, `~~`, `~\|`, and tilde-newline; `~X` has become hexadecimal | `~T`, `~%`, `~&`, `~~`, `~\|`, tilde-newline, pretty-printer indentation `~I`, and pretty-printer newline `~_` |
 | Argument movement and termination | `~*`, old absolute jump `~G`, and `~^` | `~*` including `~n@*` absolute movement, hybrid `~G`, and `~^` | `~*`, `~^`; ZL `~G` retains the old absolute jump |
 | Plural and indirect operations | `~P` and `~Q`; no `~?` | `~P`, `~Q`, and indirect `~?` | `~P`, `~Q`, indirect `~?`, and ANSI-style `~/function/` |
-| Compound controls | selection `~[...~]`, iteration `~{...~}`, justification `~<...~>`, and clause delimiter `~;` | The same in the current component file; the System 303-0 load band additionally has case conversion `~(...~)` and non-ASCII indentation delimiters, for which retained `format.lisp.208` supplies matching source | The same, plus case conversion `~(...~)`, a non-ASCII indentation delimiter pair, a legacy upcase-one-object control, and character-style delimiters |
+| Compound controls | selection `~[...~]`, iteration `~{...~}`, justification `~<...~>`, and clause delimiter `~;` | The same, plus case conversion `~(...~)` and non-ASCII indentation delimiters in the current component and System 303-0 dispatch | The same, plus case conversion `~(...~)`, a non-ASCII indentation delimiter pair, a legacy upcase-one-object control, and character-style delimiters |
 
 System 46's `~G` means “go to argument,” while `~X` means spaces. System 303
 is transitional: `~X` is hexadecimal and `~@*` is the general absolute
@@ -98,16 +96,7 @@ floating-point formatting. Genera resolves the collision through the dynamic
 syntax mode: its ZL branch keeps old `G`/`X`, while its CL branch gives them the
 Common Lisp floating/hexadecimal meanings.
 
-The System 303 `FORMAT` docstring advertises `~(...~)` case conversion and a
-pair of non-ASCII indentation controls. The selected `format.lisp` does not
-register either handler. An older file retained in the Fossil checkout,
-`format.lisp.208`, does contain those registrations, but it is not the current
-component source. The fresh runtime probe below found all three functions in
-the loaded System 303-0 dispatch properties and exercised all four
-case-conversion variants. Thus the docstring describes the load band correctly
-while the current executable source body does not reconstruct that part of the
-loaded band. The indentation handler's presence is runtime-confirmed; its
-visible line-layout effect was not exercised.
+The System 303 `FORMAT` docstring describes case conversion and two non-ASCII indentation controls. The pinned current component installs all three handlers in lowercase `defprop` forms at lines 1331, 1400 and 1415. The retained `format.lisp.208` also contains the registrations. The runtime probe below found the three functions in the loaded dispatch and exercised all four case variants. The visible effect of the indentation delimiters remains untested. [Pinned current component](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=io%2Fformat.lisp)
 
 ### Named and extensible directives
 
@@ -623,9 +612,7 @@ For the general editor architecture and complete release-bounded keymaps, see
   functions.
 - System 46's old `FORMAT` names conflict with later Common Lisp meanings:
   `~G` jumps and `~X` spaces.
-- The maintained System 303 `FORMAT` source/docstring disagree about case and
-  indentation controls. Archived older source and the live System 303-0
-  dispatch contain them; the current selected component source does not.
+- Both selected System 303 source revisions register case and indentation controls. The loaded band confirms the three dispatch targets and four case-conversion results.
 - System 303 adds `FQUERY` timeout/default features omitted from its public
   query manual, while Genera later removes them.
 - Maintained LM-3's active spelling path is local, despite a historical
@@ -684,10 +671,7 @@ The second form exercised only string-producing case conversion:
 
 It returned `("foo bar" "Foo bar" "Foo Bar" "FOO BAR")`. This confirms,
 respectively, lowercase, capitalize-first-word, capitalize-every-word, and
-uppercase behavior. Those names and effects match the retained older
-`format.lisp.208` implementation. The current `format.lisp` retains the
-docstring but not the three registrations. This is therefore a real
-load-band/current-source divergence, not merely an ambiguous manual phrase.
+uppercase behavior. Both `format.lisp` and `format.lisp.208` register the handlers named by the loaded band.
 The probe confirms that both indentation delimiter functions are installed;
 it does not yet confirm their visible multiline cursor-column effect.
 
