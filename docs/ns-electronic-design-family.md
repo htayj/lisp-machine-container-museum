@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: The NS electronic-design family
 description: An evidence-graded study of Basic-NS, Schematic-NS, Gate-Array-NS, PCB-NS, and VLSI-NS, including their shared editor, commands, gestures, workflows, simulators, formats, and preservation limits.
 tags: [genera, ns, electronic-design, schematic, simulation, pcb, vlsi, gate-array, preservation]
-timestamp: 2026-07-18T11:12:52-04:00
+timestamp: 2026-12-06T06:59:53-05:00
 ---
 
 # The NS electronic-design family
@@ -45,14 +45,16 @@ The separately named documentation, tutorial, routers, DRC, SPICE, Compose, HP, 
 Timberwolf systems named by the distribution manifest are not present in this media
 boundary.
 
-No NS frame was launched for this article. The clean Genera world has not been shown
-to have these contributed systems registered or loaded, `Basic-NS` contains explicit
-password-protection machinery, and loading proprietary compiled objects was outside
-this bounded audit. A fresh read-only probe was attempted, but its sandbox failed
-before the VLM executed; it therefore says nothing about guest registration.
-Consequently no runtime screenshot is published and no source-visible menu is
-represented as having been exercised. Reaching a licensed NS world through the
-Genera harness is a future preservation task.
+On stock Open Genera 8.5 with the private release available through SYS,
+`Load System Basic-NS` returned to the Listener after patch 36.35. Private
+harness session `roadmap-apps`, generation 9, capture `0030-product` records
+the result. Shutdown required forced cleanup after confirmation. This tests
+the shared system load. The release contains product password machinery and
+the separate XL1200 report describes an activation prompt. Activation,
+Schematic-NS startup and a saved design on 8.5 remain open. The capture
+contains the ordinary Listener and is retained privately. The menu inventory
+below comes from the release, with no observed NS editor frame.
+
 
 ## Scope and evidence notation
 
