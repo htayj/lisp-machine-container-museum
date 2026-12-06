@@ -1447,3 +1447,13 @@ Font Editor displays its raster controls and character operations beside the emp
 - roadmap-color-clim, generation 2, `0007-survey-Font-Editor`, 2026-12-06T12:56:07+00:00. Action log through record 26, SHA-256 `25bdf2374216f8b81ce2768256e45bb1577ff743217c648586782ccd18aeb5e9`.
 - Raw PNG `1ce0490b986ae46b556e39b89066391ea3de86619746c9e0db0368003e6dd58a`, RGB `80277eb1147aaf7f52087f2915db1e0a71ed48f96cc33098a08e9992c16d3b23`.
 - Crop `840x307+360+0`, PNG `ac1462f38100362f28c6ca0d9bf4e2840738d7beba8ee52f1ec1e6d6e2e531ed`, RGB `45ec241970ecc7275f72b58cbd73a1c807eb2edd2a59841eab19da4a7469e648`.
+
+### Graphic Editor
+
+[Published crop](genera-graphic-editor-controls.png) · [Application overview](../../genera-graphic-editor-and-structured-drawing.md#graphic-editor-on-open-genera-85)
+
+Graphic Editor opens with drawing, selection, transform and view controls beside the canvas. Implementation evidence: `graphic-editor/graphic-editor.lisp.~351~`.
+
+- roadmap-color-clim, generation 2, `0008-survey-Graphic-Editor`, 2026-12-06T12:56:14+00:00. Action log through record 30, SHA-256 `59cb38ac80be2d35b4174ddbe3638a7a646a9052a514ee4257b454b848bffd6c`.
+- Raw PNG `54f26e09c30f2d18f605a2574806a5d868249189cb82ad0d97d4d221a394c142`, RGB `489cf5094a38abb311b731183423e3b7a8d600b4474a8a58a39f13b36f4752a6`.
+- Crop `906x366+294+0`, PNG `e7a109b32ba76ec4dc809a49e5aee08d502e573032c09a4c961233102a856e5e`, RGB `69bbeaef1fa7a9b67e26ae97af20326d3920c797df55f725d2b9329278e6dcb8`.

@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: Genera Graphic Editor and structured drawing
 description: An evidence-graded study of the Symbolics object drawing editor, its complete command and gesture surface, data model, file formats, integrations, and preservation boundary.
 tags: [genera, graphic-editor, concordia, dynamic-windows, structured-graphics, preservation]
-timestamp: 2026-07-18T09:10:00-04:00
+timestamp: 2026-12-06T07:57:27-05:00
 ---
 
 # Genera Graphic Editor and structured drawing
@@ -814,6 +814,14 @@ The public Concordia PDF inspected for the manual comparison is 3,121,750 bytes,
   appeared. Copyright-year ranges alone are not sufficient lineage evidence.
 - Decode CADR SUDS `.DRW` independently, then compare its actual object and transform
   model with Genera only after both formats are established.
+
+### Graphic Editor on Open Genera 8.5
+
+On Color CLIM, the tested order was `Load System Graphic-Editing`, `Load System Bitmap-Editor`, `Load System Graphic-Editor`, then `Select Activity Graphic Editor`. Graphic Editor 440 opened Drawing-1. Its initial settings selected bounding boxes for selected objects, with the grid and rulers off. Drawing, saving and reopening an object remain unverified.
+
+![Graphic Editor opens with drawing, selection, transform and view controls beside the canvas](assets/genera-screenshots/genera-graphic-editor-controls.png)
+
+*Runtime observation. Graphic Editor opens with drawing, selection, transform and view controls beside the canvas.*
 
 ## Sources
 

@@ -3,7 +3,7 @@ type: Preservation Note
 title: Genera application availability in the museum
 description: What runs in the museum's Open Genera 8.5 world, which products have loadable media, what the separate XL1200 disk adds, and which implementations remain unidentified.
 tags: [genera, open-genera, applications, preservation, xl1200]
-timestamp: 2026-12-06T07:57:24-05:00
+timestamp: 2026-12-06T07:57:27-05:00
 ---
 
 # Genera application availability in the museum
@@ -78,6 +78,8 @@ profile. [Stock harness operation](../../README.md#genera-headless-computer-use-
 - [Stipple Editor](../bitmap-stipple-and-raster-paint-editors.md#stipple-editor-on-open-genera-85) — The Stipple editor debugger offers to skip redisplay of pane SAMPLE.
 
 - [Font Editor](../fed-and-font-editor-generations.md#font-editor-on-open-genera-85) — Font Editor displays its raster controls and character operations beside the empty grid.
+
+- [Graphic Editor](../genera-graphic-editor-and-structured-drawing.md#graphic-editor-on-open-genera-85) — Graphic Editor opens with drawing, selection, transform and view controls beside the canvas.
 
 ## Which products do we have files for?
 
