@@ -3,7 +3,7 @@ type: Historical Article
 title: Mathematical and numeric facilities on CADR and Genera
 description: A source, manual, Help, and runtime dossier on the MATH matrix package, rational and complex arithmetic, numeric interfaces, and infix readers from MIT System 46 through LM-3 System 303 and Symbolics Genera 8.5.
 tags: [mit-cadr, lm-3, genera, math, matrices, numerics, rational, complex, infix]
-timestamp: 2026-12-06T08:27:42-05:00
+timestamp: 2026-12-06T09:24:43-05:00
 ---
 
 # Mathematical and numeric facilities on CADR and Genera
@@ -408,7 +408,7 @@ source's binding powers.
 | prefix 100 | unary `+`, `-` | Identity or negation |
 | 95 | `a . b` | `(LIST* a b)` |
 | 95 | `a @ b` | `(APPEND a b)` |
-| 80 | Lisp Machine character code 006 | `(MEMQ left right)` membership test; the source character's expansion/name is not guessed here |
+| 80 | epsilon (octal 006) | `(MEMQ left right)` membership test |
 | 80 | `<`, `>`, `=`, `≤`, `≥`, `≠` | Corresponding comparison form |
 | prefix 70 | `NOT a` | `(NOT a)` |
 | 60 | `a AND b` | `(AND a b)` |
@@ -701,15 +701,16 @@ tested as a separate evidence boundary rather than silently replacing this resul
 - Was Genera's return to uniform `N×1` vector semantics an intentional compatibility
   decision, a performance-oriented rewrite consequence, or an accidental regression
   from System 303? The inspected source establishes behavior but not rationale.
-- The System 303 infix source's code-006 membership character is preserved by code
-  value. Its authoritative historical glyph/name remains `TODO`; this article does
-  not guess from a modern encoding.
 - The Genera infix self-test should be rerun in its intended package and readtable
   initialization context before treating fixture mismatches as parser defects.
 - Iterative improvement is explicitly unfinished in all inspected matrix lineages.
   No separate implementation was found in the bounded releases.
 
 ## Primary sources
+
+- The System 46 and maintained LM-3 character tables both name octal 006
+  “epsilon.” This identifies the character used by the System 303 infix
+  parser. [System 46 character table](https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/lmdoc/char.18#L15) · [LM-3 character table](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=doc/char.text)
 
 - MIT System 46, pinned [`MATRIX.2`](https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/lispm2/matrix.2),
   [`MATH.3`](https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/lmman/math.3), and
