@@ -1,9 +1,9 @@
 ---
 type: Reimplementation Specification
 title: Doctor conversational program reimplementation specification
-description: Specifies the LM-3 System 303 Doctor engine, its versioned rule script and Listener interface, with a separate System 46 reader profile and a recorded three-turn comparison.
+description: Specifies the LM-3 System 303 Doctor engine and Listener interface, with bounded System 46 and System 99 profiles and a recorded three-turn comparison.
 tags: [mit-cadr, lm-3, doctor, eliza, reimplementation]
-timestamp: 2026-12-06T13:43:18-05:00
+timestamp: 2026-12-06T14:48:25-05:00
 ---
 
 # Doctor conversational program reimplementation specification
@@ -16,6 +16,7 @@ A reconstruction of **LM-3 Doctor** can reproduce the conversation by preserving
 | --- | --- | --- |
 | 303 source | Semantic engine and observable text with `demo/doctor.lisp.14` and `demo/docscr.lisp.6` from the maintained `system-303` check-in | Source controls the algorithm and the ordered vocabulary. The exact script is a normative input. An implementation may import it inertly. |
 | 303 Listener | Adds line submission, synchronous stream output, and the recorded exchange in Experimental System 303.0, microcode 323, after loading those files | The verified transcript begins in an already exercised conversation. Only the recorded path has a guest-runtime oracle. |
+| 99 source and artifact | Historical input and dispatch deltas from the `DOCTOR LISP 10` and `DOCSCR LISP 6` source/compiled pairs on `FILE.sys99` | The engine QFASL records System 99.0, the script QFASL records 98.60. The profile covers the source-visible stream and dispatch contract and identified compiled records. Guest bindings, runtime effects and binary loading remain open. |
 | 46 reader | Selectable historical private-reader behavior and documented engine differences at `LMDOC; DOCTOR 5` | The matching script is missing. This profile excludes a historical transcript claim. |
 
 Normative language: MUST denotes a required effect for the selected profile. Exact Lisp calling conventions outside the entry point, concurrent independent conversations, compiled HACKS compatibility, serialized world state, font metrics and timing are reserved. No Genera profile is established.
@@ -28,8 +29,10 @@ Normative language: MUST denotes a required effect for the selected profile. Exa
 | D | [System 303 script](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=demo/docscr.lisp), 18,705 bytes, SHA-256 `1d899b060ebe0111f7f799b47c7952982b83c3e87eb97a9daef2477eb08bb7d2` | Ordered declarations supply every alias, decomposition, response, priority, translation, word class and memory rule. |
 | H | [HACKS system declaration](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=sys/sysdcl.lisp) and [stream reader](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=io/qio.lisp) | `sysdcl.lisp.200` line 367 orders the files. `qio.lisp.218` lines 923–946 and 994–1029 define READLINE's delimiter and input-editor boundary. |
 | E | [System 46 engine](https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/lmdoc/doctor.5), 7,088 bytes, SHA-256 `538799a09abeaecf9b84e093017ec23b492a8aa5ff2da0652d493098450e6d72` | Private keyboard dispatch at lines 252–271 and earlier analysis and readtable behavior. The [inventory](https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/moon/wall.3#L240) dates the file to February 1977. |
+| N | [System 99 partition source identities](doctor.md#system-99-sources-and-compiled-counterparts) | DEMO source matches the pinned [engine .10](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=demo/doctor.lisp.10) and D after text normalization. DOC matches the preserved older engine copy. In the partition `sysdcl.lisp.1` lines 330–340 declare HACKS load order. `qio.lisp.1` lines 905–928 and 970–1011 define the stream contract below. |
+| Q | [System 99 compiled records](doctor.md#what-the-compiled-files-establish) | The engine and script name OZ source generations 10 and 6 respectively. The engine has 20 compiled frames, with call operands confirming `READLINE` in `READIN` and `QUIT` in `ANALYZE`. The script has 185 ordered `DEFPROP` forms that match D. Inspection consumed both streams inertly. |
 | R | [Residency test and FILE-bridge conversation](doctor.md#runtime-probes-system-303-0), 18 July 2026 | Direct observation in two private Xvfb runs. The base load band returned NIL for Doctor function residency. The successful run loaded source. |
-| W | [Saved compilation warnings](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=patch/cwarns-hacks.lisp) | The undefined QUIT warning conflicts with .14, which has no such call. A matching compiled method or function body has not been identified. |
+| W | [Saved compilation warnings](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=patch/cwarns-hacks.lisp&ln=62-76) | The undefined `HACKS::QUIT` warning describes a call present in N and Q and removed at .11. The warning's newest-version pathname identifies neither a version nor the compile that produced Q. |
 
 The [1966 ELIZA paper](https://doi.org/10.1145/365153.365168) supplies the engine/script distinction. No release-specific operator manual for this program was identified in the [dossier's manual and source review](doctor.md#evidence-boundary). Source, script structure and curated capture were rechecked on 6 December 2026.
 
@@ -94,6 +97,39 @@ For the 303 Listener profile the [System 303 standard and fallback input-editor 
 
 The **46 reader** instead calls KBD-TYI on its private string buffer of octal 200 elements. Start with fill length zero. The complete source-code dispatch, in octal, is: `202` prints QUIT and a newline and restarts the buffer; `203` requests BREAK with CALL and, upon return, restarts the buffer; `207` removes the last character, backspaces and clears its cell, doing nothing if empty; `215` prints a newline and returns the accumulated line. Ignore every other code at least `200`. Echo each lower code and fill the array. There are no local prefix or modifier tables. The System 46 old-keyboard table maps the four codes to Clear, Call, Rubout and Return. Check decoder output separately from application dispatch because the keyboard supervisor can intercept Call. Overflow behavior remains open. [Historical reader and keyboard evidence](doctor.md#historical-private-line-reader) In E the ZAP path calls QUIT, and CEVAL is recognized separately from EVAL. E also folds ASCII lowercase via character properties and tests clause punctuation inside the pending-word branch. For punctuation immediately after a word with a keyword present, the early return bypasses the normal sentence reversal. These are selectable historical differences. D is not evidence for the missing System 46 script.
 
+### System 99 input and dispatch
+
+N and Q require a synchronous no-argument call to the stream's `READLINE`.
+At the application boundary the Newline and End delimiters are equivalent.
+N specifies one returned string without the delimiter and supplies the
+ordinary stream EOF behavior. `READIN` uppercases that string, appends a
+newline sentinel, and uses the same clause-selection order described above for
+S. Check punctuation even after a word-read attempt produces no word. When a
+keyword has already been seen, consume the suffix without interning more
+words, then reverse the accumulated sentence. The historical private
+`KBD-TYI` buffer and its four special codes belong to E.
+
+The complete application-owned dispatch in N consists of the Lisp entry,
+processing submitted lines, and D's rule-triggered actions. It defines no
+keymaps, modifier overrides, prefix leaves, numeric arguments, repeats, pointer
+gestures, menu accelerators, presentation translators or Help command. An
+unbound gesture falls through to the invoking stream and its enclosing
+dispatcher. The 303 Listener inventories describe that later profile.
+The effective System 99 inherited bindings and supervisor interception remain
+open under TODO-99-STREAM.
+
+When N reaches `ZAP`, invoke the no-argument `QUIT` link after the analysis
+flip-flop advances. If a replacement binding returns normally, continue at
+the alias lookup for `ZAP`; the historical engine supplies no success return
+at this point. Preserve an undefined call or nonlocal exit from the selected
+host binding if encountered. The call's actual binding and outcome on a
+preserved System 99 guest are open. S instead returns true immediately from
+`ANALYZE` at `ZAP`, which the outer loop ignores. For custom trusted rule
+scripts N distinguishes `CEVAL`, which passes the tail wrapped in `PROG`
+to `CEVAL`, from the ordinary `EVAL` branch, which uses `PROGN`. D contains
+one `EVAL` response and zero `CEVAL` forms. Its Lisp response's 303
+runtime condition supplies no historical result for that branch.
+
 ## Failure, abort and recovery
 
 In S, failure of a *pattern* advances to the next group. A missing or malformed rule property, an alias where a full group was expected, and a reference beyond the capture array have no Doctor recovery protocol. For example, the final Multics alias in D can replace its own target under case folding. Inspect the loaded property and the shape expected by CAAR before assigning an error or a looping disposition. A whole-line or rule-attempt transaction would be historically misleading: interning, flip-flop advancement, cursor writes and stream output can precede a break or failure. There is no application rollback. The engine shares its captures and properties and specifies no locking.
@@ -124,10 +160,17 @@ For source conformance use a fresh engine and D for each independent fixture unl
 | Stream behavior (R) | Compare the three ordered input/output pairs with the figure and dossier using their recorded starting context. As a separate source fixture, advance COMPUTER twice before comparing its next two responses. Verify the one-time greeting on entry, word separators and two trailing newlines on analysis return with an instrumented stream. |
 | ZAP (R) | Submit `10-4` alone and then a normal conversation line in the same Listener. R establishes silence and continued reading after ZAP. In the source fixture verify flip-flop advancement and outer-loop newlines even on ZAP. |
 | 46 raw keys | Feed every code 0–377 octal to the private-reader dispatcher in both empty and nonempty states. Compare echo, fill length, erase operations, break, restart and return with the six cases above. Do not use the 303 rubout handler for this fixture. |
+| 46 / 99 / 303 clause boundary | Supply deterministic fixture properties giving COMPUTER priority and no translations for these words. For `COMPUTER ARCHIVE,`, E passes the reversed sentence, while N and S pass COMPUTER ARCHIVE in encounter order. For `COMPUTER ARCHIVE , TAIL`, E reaches and interns TAIL, while N and S stop tokenizing at the comma. |
+| 99 submitted line | With an instrumented stream using N's reader contract, supply the same text with Newline and End, then partial text followed by EOF, then EOF before any characters. Compare primary strings, delimiter suppression and the initial EOF error. Supply a Lisp-looking form followed by more text before the delimiter and verify a single submission. |
+| 99 QFASL identification | Verify the five raw payload hashes and both decoded hashes in the dossier. Walk both streams to EOF. Resolve the two source pathname records and check the 185 ordered property forms against the script. Follow the function-cell stores for `READIN` and `ANALYZE` and verify the call operands for `READLINE` and `QUIT`. |
+| 99 ZAP source fixture | Load one fresh set of D's properties, submit `10-4`, and instrument a `QUIT` binding to record the call and return. Check the flip-flop update before the call and the subsequent `ZAP` alias lookup. Repeat with a nonlocal-exit fixture. The 303 source fixture should make no `QUIT` call. |
 
 ## Open questions and closure probes
 
 - **TODO-RUNTIME-BINDINGS.** In separate private runs with the standard and fallback handlers, compare every live editor association and modifier variant to the normative inventories with Doctor waiting in READLINE. Exercise numeric and quoted input, each global prefix leaf under the inherited dispatcher, unbound keys, Help, pointer contexts, and both activation delimiters. Compare dispatch with an ordinary call to READLINE on the same stream. Doctor should introduce zero additional bindings. R proves Return and ordinary text on the exercised path.
 - **TODO-RUNTIME-STATE.** The loaded alias identity and the fresh engine-plus-script memory sequence have been observed. Compare state across re-entry and script-only reload. Abort and re-enter between the first and second turns, then repeat after reloading just D and after reloading S followed by D. Record cursor and flip-flop changes separately to discriminate re-entry, script replacement and engine initialization.
 - The [System 303-0 condition and memory checks](doctor.md#the-lisp-response-memory-and-abort-on-system-303-0) establish the self-alias, printed Lisp reply, debugger condition and successful abort. Resuming with either dynamic-binding recovery choice remains untested.
-- **Historical unknowns.** Identify an original script paired with E before extending the 46 profile to full conversations. Effective Call delivery needs a matching keyboard supervisor and runtime. A compiled compatibility claim would also require an identified HACKS binary and inspection of its actual Doctor body.
+- **TODO-46-SCRIPT.** Identify the original `DLW; SCRIPT >` paired with E before extending the 46 profile to full conversations. For effective Call delivery, feed the four mapped positions in all ordinary, Shift and Top variants through a matching keyboard supervisor and trace interception before the private reader.
+- **TODO-99-STREAM.** In a matching historical environment, enumerate key, modifier, numeric, repeat and prefix dispatch, Help, unbound handling and pointer contexts while the selected input stream edits. Exercise Newline, End and old Clear, Call and Rubout delivery. Compare with an ordinary no-argument `READLINE` on the same stream and record every effective association before claiming a historical Listener binding inventory.
+- **TODO-99-LOAD-ZAP.** Identify a matching load band and its HACKS package setup. Load the two exact QFASLs in declaration order, inspect the resolved `QUIT` function cell, then submit isolated `10-4` and trace exit, condition or continued dispatch. This would establish guest loadability and the disposition of the call. The inert check provides no System 99 screenshot or guest transcript.
+- **TODO-303-BINARY.** Locate a surviving binary naming `DOCTOR LISP 14` or a known later equivalent and inspect its `ANALYZE` branch and input references. Q is a historical compiled witness for .10. A loader compatibility claim still requires format, relocation, object layout and runtime validation for the selected binary.

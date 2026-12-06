@@ -1,9 +1,9 @@
 ---
 type: Artifact Analysis
 title: DOCTOR, the ELIZA-style conversational program on MIT CADR and LM-3
-description: Source- and runtime-grounded study of the CADR DOCTOR engine, its DOCSCR property-list rule base, controls, lineage, state, and preservation limits.
+description: Study of the CADR DOCTOR engine and DOCSCR rule base across System 46, the System 99 FILE partition, and maintained LM-3 System 303.
 tags: [mit-cadr, lm-3, doctor, eliza, conversational-program, rule-system, hacks]
-timestamp: 2026-12-06T13:43:18-05:00
+timestamp: 2026-12-06T14:48:25-05:00
 ---
 
 # DOCTOR, the ELIZA-style conversational program on MIT CADR and LM-3
@@ -28,8 +28,12 @@ without reproducing the response corpus.
 
 ## Evidence boundary
 
-The evidence has three different dates and must not be collapsed into one
-release:
+The System 99 FILE partition preserves a `DOCTOR LISP 10` engine compiled
+under System 99.0 and a `DOCSCR LISP 6` rule script compiled under System 98.60.
+Both sources accompany their compiled files. The compiled engine reads via
+`READLINE` and calls `QUIT` in `ANALYZE`, placing it between the private
+keyboard reader of System 46 and the revised exit branch of maintained System
+303.
 
 - Joseph Weizenbaum's 1966 ELIZA paper establishes the earlier engine/script
   architecture and the historical DOCTOR script context. It does not specify
@@ -37,6 +41,9 @@ release:
 - The public System 46 snapshot contains `LMDOC; DOCTOR 5`, inventoried as 14
   February 1977. It preserves an older engine but not the corresponding rule
   script in this snapshot.
+- The Unlambda System 99 FILE partition is a distributed filesystem copy. It
+  contains the historical engine and script source and QFASL pairs, plus a
+  separate text copy of the older engine.
 - The LM-3 System 303 Fossil tree is a maintained restoration branch. Its
   `system-303` check-in preserves a later engine and `DOCSCR` together; the
   restoration check-in date is not the historical creation date of the code.
@@ -58,17 +65,74 @@ Fossil check-in
 `4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91`,
 tagged `system-303`.
 
-The two 7,088-byte historical files are not byte-identical. The System 46
-artifact has four non-ASCII bytes near the final reminder to load the script;
-the LM-3 copy replaces those bytes so the phrase reads `you expect`. This is a
-local byte comparison, not evidence that the repaired copy was the exact file
-run in 1977.
+The two 7,088-byte historical files differ at four byte positions near the
+final reminder to load the script. The LM-3 copy reads `you expect`. The
+normalized System 99 DOC entry matches that repaired text byte for byte.
 
 A bounded search of the System 46 manual tree and the LM-3 documentation tree
 found no dedicated DOCTOR user manual. `doctor.text.5` is Lisp source despite
 its location and extension, not an operator guide. The controls and detailed
 behavior below consequently come from code and the runtime probe, while the
 Weizenbaum paper supplies historical context only.
+
+## System 99 sources and compiled counterparts
+
+The read-only directory walk verified the active entries through their parent
+links, file headers, record maps and page markers. Sizes are logical payload
+sizes after removing filesystem page framing and allocation padding. Slots
+and header records are decimal. Hashes in the last column cover the raw
+payload before any character conversion. [Unlambda disk notes](https://www.unlambda.com/download/cadr/disks/README) · [FILE partition archive](https://www.unlambda.com/download/cadr/disks/FILE.sys99.tar.gz)
+
+| Entry | Slot / header record | Logical size | Raw SHA-256 |
+| --- | --- | --- | --- |
+| `>DEMO>doctor.lisp.1` | 26 / 718 | 6,417 × 8 bits | `626d8da6c1b011e619f12dec011c633d6d2c3985ea83aa094bfa314cce361af8` |
+| `>DEMO>doctor.qfasl.1` | 27 / 720 | 6,560 × 16 bits (13,120 bytes) | `32e65a722ad47c7c1cd17f4e2ab3c5a1989da94d2cf17681169fa8d3d8d96118` |
+| `>DEMO>docscr.lisp.1` | 24 / 702 | 18,705 × 8 bits | `e60647412b79c262f080b31eaf2400d194f81e49452372574dae04b05c5aaf61` |
+| `>DEMO>docscr.qfasl.1` | 25 / 707 | 20,990 × 16 bits (41,980 bytes) | `e0531be92a12c569aa704782692b9bc2bf1fce26599280456a995fd1fe33123e` |
+| `>DOC>doctor.text.1` | 64 / 6196 | 7,088 × 8 bits | `70132413570989e78699534219d5e0e94e9af381a69ede3465b430ff6c2dc21a` |
+
+Normalizing Lisp Machine newline, tab and page characters gives three exact
+matches in the pinned LM-3 tree. The DEMO engine matches
+`demo/doctor.lisp.10` (normalized SHA-256
+`b92591808c47dc58b7f534b84c84377bb72b91c35801781acfd3268fbc3a3a6b`).
+The DEMO script matches `demo/docscr.lisp.6`. The DOC article matches
+`doc/doctor.text.5`. The DOC entry is the earlier Lisp engine with its private
+reader and a reminder to load `DLW; SCRIPT >`. The reminder does not identify
+the exact script it used. The partition's `>SYS>sysdcl.lisp.1` lines 330–340
+declare `HACKS` and list DOCTOR immediately before DOCSCR in MAIN. [Preserved .10 engine](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=demo/doctor.lisp.10) · [Preserved DOC article](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=doc/doctor.text.5)
+
+### What the compiled files establish
+
+The LMFS generation `.1` is the copy's directory version. In both compiled
+files the embedded `QFASL-SOURCE-FILE-UNIQUE-ID` records a source pathname on
+host `OZ`, directory components `L` and `DEMO`. The engine names device
+`OZ` and source `DOCTOR LISP 10`. The script names device `PS` and source
+`DOCSCR LISP 6`. Both specify package HACKS and base 8. The compile headers
+record System 99.0 on Lisp Machine Twenty-five at 1984-09-07 21:27:24 UTC for
+DOCTOR and System 98.60 on Lisp Machine One at 1984-06-06 11:10:46 UTC for
+DOCSCR. These are embedded compile records. The LMFS directory dates and 2006
+archive timestamp describe the preserved copy independently. [Compiler metadata writer](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=sys/qcfile.lisp)
+
+- **DOCTOR.** The stream contains 20 frames and 20 function-cell stores. The
+  store at halfword 1985 (zero-based) installs the frame beginning at 1738
+  under `ANALYZE`. In that frame, instruction `001021` (octal) is
+  `CALL0` through boxed slot 17 (decimal), a function-cell reference to
+  `QUIT`. The `READIN` frame at 498 likewise contains `CALL0` to
+  `READLINE` (`141017` through slot 15), as well as references to
+  `STRING-UPCASE`, `STRING-APPEND` and `EXPLODEC`. These instructions
+  corroborate the identified source revision at the disputed call sites.
+  [Frame loader](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=sys/qfasl.lisp) · [Instruction decoder](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=sys2/disass.lisp)
+- **DOCSCR.** The stream contains no compiled frames. Its 186 `EVAL1`
+  groups encode one pathname constructor and 185 `DEFPROP` forms. Resolving
+  table references as inert values and comparing ordered, case-folded form
+  structures gives equality for all 185 declarations, including the
+  priority and `ZAP` rules for `10-4` and the scripted Lisp response.
+
+This establishes a source/compiled pairing on the partition and common
+script declarations across the historical and maintained sources. The
+inspection did not run either historical file or reproduce either compiler
+build. How a System 99 guest resolves `QUIT` and whether the later `.14`
+engine has a surviving compiled artifact remain open.
 
 ## Lineage
 
@@ -97,11 +161,11 @@ December 1980; that internal historical note must likewise be distinguished
 from the later Fossil restoration check-in date.
 
 The System 46 artifact uses older storage, character, readtable, and evaluator
-idioms. The maintained LM-3 sequence `.9` through `.14` then records several
-restoration changes: constants for break characters, replacement of an
-undefined `QUIT` call, Zetalisp readtable/package modernization, removal of a
-temporary debug print, and final syntax cleanup. These revisions preserve the
-algorithm while changing some observable edge behavior.
+idioms. The LM-3 tree preserves revisions `.9` through `.14`. The `.10`
+engine already declares constants for break characters in the System 99
+partition. Subsequent revisions replace the `QUIT` call, modernize readtable
+and package handling, and add and remove a temporary debug print. These
+changes preserve the basic matching algorithm and alter some edge behavior.
 
 ## Program boundary and entry
 
@@ -118,7 +182,7 @@ Once the `HACKS` system or the two files are loaded, the callable entry is:
 ```
 
 There is no `DEFDEMO` registration for DOCTOR in the pinned tree, no Dynamic
-Windows frame, no System Menu entry, no Select key, no command table, and no
+Windows or CLIM frame, no System Menu entry, no Select key, no command table, and no
 mouse command. It runs synchronously in the invoking stream, normally a
 [Lisp Listener](lisp-listener.md), prints the one-time prompt `Tell me about
 your problem.`, and then repeatedly reads and answers lines.
@@ -262,7 +326,7 @@ global window system.
 | type ordinary text | DOCTOR | tokenize and analyze the submitted line; printable characters have no immediate command meaning |
 | `Return` | inherited `READLINE` | submit the current line through the standard Listener input editor |
 | submit an empty line | DOCTOR | ignore it and read another line |
-| enter the token `10-4` | `DOCSCR` | select the special `ZAP` rule; the 1977 engine calls `QUIT`, while the maintained `.14` engine was observed to emit no response and continue reading rather than exit |
+| enter the token `10-4` | `DOCSCR` | select the special `ZAP` rule if it wins dispatch. The System 99 engine calls `QUIT`. The source-loaded System 303 engine was observed to emit no answer and continue reading. |
 | submit a line translating to `YOU WANT ... LISP` | `DOCSCR` | select the script's sole `EVAL` response, print its fixed text, and evaluate the stored `(BREAK DOCTOR)` form. System 303-0 signals a free-variable condition while evaluating the argument |
 | `Abort` or `Control-Z` | global Listener/window system | abort the running computation back toward the Listener command level; not a DOCTOR binding |
 | `Break` | global Listener/window system | enter a Lisp break loop; additionally, the script's special Lisp response deliberately calls `BREAK` |
@@ -293,7 +357,35 @@ exhaustive in the file:
 | a lower code | echo it and append it to the line |
 
 The System 46 old-keyboard table maps raw positions 21, 20, 46 and 62 (octal) to Clear, Call, Rubout and Return respectively. Each yields the same code in the ordinary, Shift and Top columns. Doctor dispatches on the translated character. The keyboard supervisor can intercept Call before delivery, so the table alone cannot establish that pressing Call reaches Doctor in a given session. [Keyboard translation](https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/lmio/kbd.123#L287-L349) · [Interrupt check](https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/lmio/kbd.123#L206-L235) · [Character chart](https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/lmdoc/char.18#L42-L55) The
-maintained `.14` engine removes this reader and calls standard `READLINE`.
+System 99 engine already delegates to standard `READLINE`, as does maintained
+`.14`.
+
+### System 99 stream and tokenizer
+
+The System 99 reader in `>IO>qio.lisp.1` lines 905–928 and 970–1011 accepts
+Newline or End as the delimiter, excludes it from the returned string, and
+uses input editing when the stream supplies a rubout handler. With Doctor's
+no-argument call, EOF before any text is an error and EOF after some text
+returns the partial line. Clear, Call, Rubout, modifiers and other editing
+gestures therefore depend on the invoking stream and keyboard supervisor.
+The `.10` engine defines no direct keyboard dispatch. Its `READIN` consumes
+the primary string, folds it with `STRING-UPCASE`, and appends its own
+newline before word parsing. The System 46 engine instead folds ASCII
+lowercase through character properties after its private reader returns.
+
+Both examples here are source-derived. When a keyword is present and
+punctuation immediately follows a word, System 46 returns with the sentence
+still in reverse accumulation order. When punctuation follows a space, that
+reader has no pending word and skips its punctuation check. The System 99 and
+303 engines check punctuation after every word-break attempt, including one
+that returns no word. Once a keyword has been seen, they consume the suffix
+without interning it and reverse the selected sentence normally. With
+`COMPUTER ARCHIVE,` the earlier engine leaves ARCHIVE before COMPUTER in the
+sentence passed to analysis. With `COMPUTER ARCHIVE , TAIL`, it also reads
+TAIL, whereas the later engines keep only the first clause. These comparisons
+assume COMPUTER has a priority and the example words have no translations.
+Exact System 99 key delivery and display effects have no runtime capture from
+this inert inspection.
 
 ## Workflows and observable behavior
 
@@ -357,18 +449,21 @@ invoking stream's existing fonts.
 
 Several details would be missed by reading only a general ELIZA description:
 
-1. **The exit token regressed.** `DOCSCR` maps `10-4` to `ZAP`. The 1977 engine
-   handles `ZAP` by calling `QUIT`. In maintained revision `.11`, that call was
+1. **The `ZAP` branch changed.** `DOCSCR` maps `10-4` to `ZAP`. Both the 1977
+   source and the paired System 99 engine call `QUIT` when dispatch reaches
+   `ZAP`. The guest effect of the call remains unverified. In revision `.11`, that call was
    replaced by `(RETURN-FROM ANALYZE T)`. The outer `DOCTOR` loop immediately
    reads another line. The live `.14` probe confirmed the static prediction:
    `10-4` produced no answer and did not return the original Listener to Lisp
    evaluation. Two following Lisp-looking lines were echoed but not evaluated;
    a second Listener was required for the next test.
-2. **The saved warning is stale.** `cwarns-hacks.lisp.1` reports obsolete
-   `EXPLODEC` and `MAKNAM` calls and an undefined `HACKS::QUIT`. The first two
-   still apply to `.14`; the `QUIT` warning can only describe a pre-`.11`
-   compile or a warning record carried forward without regeneration, because
-   `.14` has no such call.
+2. **The saved warning is stale for `.14`.** `cwarns-hacks.lisp.1` records
+   obsolete `EXPLODEC` and `MAKNAM` calls and undefined `HACKS::QUIT` in
+   `ANALYZE`. Its pathname selects the newest Lisp source with `>` and
+   records no exact source version. The first two calls persist in `.14`.
+   The `QUIT` call agrees with the older `.10` source and is present in its
+   System 99.0 QFASL. Revision `.11` removes it. The warning record cannot
+   identify the compile that emitted the diagnostic. [Saved warning](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=patch/cwarns-hacks.lisp&ln=62-76) · [Revision .11](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=demo/doctor.lisp.11)
 3. **A debug print briefly escaped.** Revision `.12` wrapped the exploded input
    list in `PRINT`, which would expose tokenizer state on every line. Revision
    `.13` removes it; `.14` retains the quiet path.
@@ -525,15 +620,45 @@ Session `history-doctor`, generation 1, used the [raw FILE bridge, pinned archiv
 
 - How does response rotation change on re-entry versus reloading only the script?
 - Who performed the original Multics-to-Lisp-Machine port?
-- Where is the exact rule script paired with the inventoried 1977 System 46
-  engine, and did it differ from `docscr.lisp.6` beyond readtable cleanup and
-  later local jokes?
+- Where is the exact `DLW; SCRIPT >` generation for the 1977 engine? The
+  System 99 DOC copy retains the reminder, and the verified version-6 pairing
+  belongs to the later DEMO engine.
 - Under which interrupt settings does the old keyboard deliver Call to the private reader?
-- Was `doctor.lisp.14` ever rebuilt into a surviving HACKS load artifact after
-  the stale `QUIT` warning, or is the source ahead of the available compiled
-  state?
+- What does the System 99 guest do when the historical QFASL calls `QUIT`, and
+  which keyboard and editor bindings are effective while its `READLINE` waits?
+- Is there a surviving HACKS load artifact built from `doctor.lisp.14` or a
+  later engine with the same `ZAP` branch?
 
 ## Reproducibility and sources
+
+The read-only System 99 input was `FILE.sys99` (134,217,728 bytes,
+SHA-256 `867caaa1abc8cc84c40b956cd471380eae4eb218b3ac461349bf18867935064d`),
+the sole member of `FILE.sys99.tar.gz` (20,590,672 bytes, SHA-256
+`656ec29ebdd5de6de86472a03a1f32a70956a819eb2640261b113573b714cd1d`).
+Use the validated local `sys99-audit/read.py` directory reader (SHA-256
+`895f2699698663c4eba914a4bd7d63accdbfa9642275b8ee1d2192060e6c30ec`).
+With its helper definitions, read the root record from disk offset 44 and use
+`entries` and `descend` through DEMO and DOC. Truncate each reassembled
+payload to the entry length times its bit width, rounded up to bytes.
+For text comparison map hex `8D 89 8C` to LF, HT and FF respectively.
+The companion stream source `>IO>qio.lisp.1` is 58,634 raw bytes
+(SHA-256 `55dc4c9cdfb03a772694327ffa93bd0007a2362117e4645c406b85a9c7db0711`).
+
+For these two QFASLs, every stored 16-bit unit has a zero high byte. Take
+each low byte, map `8A` to hex `0D` and `8D` to hex `0A`, then strip
+the high bit from the remaining bytes. Group the resulting seven-bit values
+in fives and place them at bit positions 29, 22, 15, 8 and 1 of a 36-bit
+word. The low four bits are zero in every word. Take bits 35–20 and 19–4
+as two little-endian 16-bit QFASL units. This reconstruction yields the
+common QFASL magic and passes the repository's inert inventory under both
+opcode tables. The shared opcode subset gives no independent release
+attribution. DOCTOR reaches EOF after 2,624 units with no padding
+(decoded SHA-256 `33d4ea1ab3c4cb617171dde97214c1ac3695ead68cbc2501bb93863321d836d6`).
+DOCSCR reaches EOF after 8,395 units with one zero unit of padding
+(decoded SHA-256 `20d3be98a1b13739738bbc97adc14844d04309a2304f6a067f4c4d079cb112a1`).
+For metadata and frame references, resolve `INDEX` against the serialized
+table starting at octal `40`, keep `EVAL1` inputs as data, and follow the
+function-cell stores to their frames. [QFASL inspection and limits](../compiled-objects-qfasl-relocation-and-unfasl.md#inspecting-a-compiled-file-before-loading-it)
 
 The artifact sizes and hashes above can be reproduced with `wc -c` and
 `sha256sum`. The structural inventory was made without loading `DOCSCR`: tokenize
@@ -563,4 +688,5 @@ mutation.
   [`HACKS` compiler-warning record](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=patch/cwarns-hacks.lisp),
   used only as evidence about the saved build and its stale warning.
 
-Original audit verified 2026-07-18. Rechecked Doctor attribution and the old-keyboard table on 2026-12-06.
+Original runtime audit verified 2026-07-18. System 99 media and public source
+comparison verified 2026-12-06.
