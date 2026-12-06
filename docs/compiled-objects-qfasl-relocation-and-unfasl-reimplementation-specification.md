@@ -2,7 +2,7 @@
 type: Reimplementation Specification
 title: Compiled objects, QFASL, relocation, and UNFASL reimplementation specification
 description: Release-specific contracts for decoding CADR loader groups, fixing up LM-3 REL sections, inspecting compiled functions, and interpreting Genera L-BIN commands.
-timestamp: 2026-12-06T10:56:00-05:00
+timestamp: 2026-12-06T11:07:57-05:00
 ---
 
 # Compiled objects, QFASL, relocation, and UNFASL reimplementation specification
@@ -116,6 +116,14 @@ Read a 16-bit command. The high four bits choose an immediate operation, the low
 | --- | ---: | --- |
 | `sys.sct/patch/define-vbin-for-8-3.ibin.~1~` | 1,280 | `30ed7a0e03e0a9c1fb00f566cc7985a699ba9a0b17874e8e9f878772e4ddd56b` |
 | `sys.sct/doc/patch/doc-440/doc-440-1.bin.~1~` | 7,244 | `335f4065302791fcbee9b2be8e39258c1bf4fb57b4a8057b6a119a908d83f0b4` |
+
+## Stock Genera serializer conformance
+
+For the separate `SYS:BIN` string and object stream, the stock 8.5 profile MUST produce the exact synthetic octets in the [guest byte table](compiled-objects-qfasl-relocation-and-unfasl.md#stock-genera-serializer-byte-tests) for the indicated writer entry points on an unsigned-byte-8 stream. Compare the complete file after closing it, then read each file with its indicated guest reader. The low header bit selects an extended string header. Bits 1–5 select the opcode and bits 6–7 encode integer width minus one. The tested scalar payloads encode magnitude low octet first. The negative opcode carries a positive magnitude. The default object reader recovered the original signed integer from the direct writer's bytes.
+
+Conformance includes three failure cases. At the default object entry, −4660 and 1/2 MUST signal a wrong-type condition. At the direct ratio entry, 1/2 MUST reach the integer-width calculation and signal there. For the homogeneous character-array fixtures, verify the entire 255-character run, then its 256-character counterpart. Splitting after 254, decrementing the run count, or omitting the second run's type index changes the observed file.
+
+**TODO-RUNTIME-SYS-BIN.** Exercise a typed 16- or 32-bit underlying stream, distinct character styles, multi-dimensional and displaced strings, leader contents, and a supplied object callback on separate synthetic fixtures. Record complete output and the loader result at each entry before claiming broader interchange compatibility.
 
 ## Failure and recovery
 

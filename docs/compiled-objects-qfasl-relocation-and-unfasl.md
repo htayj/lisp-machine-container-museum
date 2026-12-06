@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: Compiled objects, QFASL, relocation, and UNFASL
 description: A source and runtime dossier on CADR QFASL and QFASL-REL, Genera L-BIN, their inspection tools, load-time effects, and realistic source-recovery limits.
 tags: [mit-cadr, lm-3, genera, qfasl, rel, l-bin, unfasl, unbin, compiled-code, preservation]
-timestamp: 2026-12-06T10:56:00-05:00
+timestamp: 2026-12-06T11:07:57-05:00
 ---
 
 # Compiled objects, QFASL, relocation, and UNFASL
@@ -458,6 +458,58 @@ reparse/upgrade boundary and licensed-oracle tests. It deliberately reserves exa
 KBIN bytes, so this correction does not turn KBIN into a closed compiled-object or
 redistributable-format claim.
 
+### Stock Genera serializer byte tests
+
+The stock Open Genera 8.5 Listener wrote the following files through `BIN::WITH-CHARACTER-DUMPER` on an `(UNSIGNED-BYTE 8)` output stream. Each case closed the file, reopened it for successive `READ-BYTE` calls, then reopened it with the original character loader. The private NFS peer retained the same octets. The generated data came from synthetic Lisp values. All integer inputs and decoded lengths below are decimal.
+
+| Object or string | Octets in file (hex) | Guest readback |
+| --- | --- | --- |
+| Simple string `"ABC"` | `00 03 41 42 43` | `"ABC"` |
+| `NIL` | `10` | `NIL` |
+| `:XY` | `14 02 58 59` | `:XY` |
+| `CL:CAR` | `0C 04 4C 49 53 50 03 43 41 52` | `CAR` (the package field spells `LISP`) |
+| 0 | `08 00` | 0 |
+| 4660 | `48 34 12` | 4660 |
+| −4660 via `:DUMP-FIXNUM` | `4A 34 12` | −4660 |
+| 1193046 | `88 56 34 12` | 1193046 |
+| 305419896 | `C8 78 56 34 12` | 305419896 |
+| One A in a `CHARACTER` array | `02 01 00 01 00 41` | `"A"` |
+| 255 As in a `CHARACTER` array | `02 FF 00 FF 00`, then 255 copies of `41` | Length 255 |
+| 256 As in a `CHARACTER` array | `42 00 01 00 FF 00`, then 255 copies of `41`, then `01 00 41` | Length 256 |
+
+The object writer rejected −4660 and 1/2 with `SYS:WRONG-TYPE-DATUM` in `BIN:DEFAULT-CHARACTER-DUMP-OBJECT`. Calling `:DUMP-FIXNUM` directly encoded −4660 successfully. Calling `:DUMP-RATIO` directly reached `BIN:INTEGER-BYTES`, which rejected 1/2 with the same condition class. The aborted output opens left no completed binary file for those three cases. These observations distinguish a reachable negative-number encoding from the default writer's accepted input domain.
+
+The two long arrays expose the run-count convention. One run of 255 characters carries count `FF`. The next character starts a second run with count `01` and type index `00`. The dimensions of the two arrays also show the transition from one length octet to two. The released source's run diagram labels the count as length minus one, while the method body and guest bytes agree on the literal count. [Conformance rules and remaining cases](compiled-objects-qfasl-relocation-and-unfasl-reimplementation-specification.md#stock-genera-serializer-conformance)
+
+**Reproduction.** Session `stock-bin-byte-20261206`, generation 5, used a fresh stock world with the harness's private application-media option. Log in as `LISP-MACHINE` on `DIS-EMB-HOST` without an init file, disable More processing and evaluate the cases in the Listener. Use `:DUMP-STRING` and `:LOAD-STRING` for strings. Use the default object writer for NIL, the keyword, CAR, zero and 4660. Use `:DUMP-FIXNUM` for the remaining successful integers and the default object reader for all scalar cases. Read back the ASCII, positive and negative files in the Listener after the batch. Generation 1 independently wrote and read the five ASCII octets. Their file SHA-256 was `97f905ba0270ecfffc47359f0d8483be3b77a51932695a35886a02443982944c`. The 260- and 264-byte run files had SHA-256 `f53829e00b83c8695255f10a99b774b9d9b8a837970c8f68452cebed5e27fc0e` and `9bdcadcbcebf682053992606260eead095bcca2f778fe23c2a244ab470a9d801`.
+
+### Runtime provenance for the serializer and tutorial arithmetic
+
+Generations 3 and 4 used the two compiled LSQ tutorial stages on the CLIM increment. Generation 5 returned to the stock parent. Each cold boot used Bubblewrap filesystem, process and network isolation, a private TAP with no external route, a read-only release export and the session's writable work export. All three used the main window `Genera on DIS-LOCAL-HOST`, ID 4194310, 1200 × 900 at (72,55). The guest data files establish the byte and numerical results. Listener captures remain private pending image review. [Tutorial arithmetic and inputs](genera/clim-demonstrations-and-tutorial-reimplementation-specification.md#least-squares-coefficients-and-failure-state)
+
+| Generation and capture | PNG SHA-256 | Pixel SHA-256 |
+| --- | --- | --- |
+| 1, `0001-stock-first` | `8e791fcb4fec39ee41bdc86b4676258f80588bf22b46399ebb649eee0fa02699` | `7c530ca2e742cd953cb13bc1f7177727f5f0ad918dae62d4731dbea9082eb82d` |
+| 3, `0005-1-result` | `1ede3b4dfd317b74ce49194d31496900668fef9ef545270a5dd614bb9111db9c` | `709c8cef06e475618aeb3a78824fc78c23e758d45ed138011aea490e5389fc0f` |
+| 4, `0006-2-result` | `2bd976382243042697a1282870edb941bde0f4492cf868e2ae13d0fb0e497700` | `be0b03fcad2e2afcfd5efd8979498371c79ee888e4e853296905b70fe831dd14` |
+| 5, `0008-stock-file-readback` | `4a1f411371f000c3bbb0b1d537c3cd6c792e6445a73f38e8d5e7339cdbd33065` | `4d6b21054b2ff9e511a3747deaf69602e35816304ff2fbc7384ce98f36d8ec98` |
+
+| Artifact | Bytes | SHA-256 |
+| --- | ---: | --- |
+| Open Genera 2.0 archive | 206,213,430 | `89fb3e76b91d612834f565834dea950b603acf8f9dbacacdd0b1c3c284a2d36e` |
+| Stock VLOD, base and private | 54,804,480 | `a8ee5e86cc7e322f7385af3e0cd579d7650d4dcfc3ce328acbf8b25515dd0672` |
+| VLM debugger, base and private | 346,880 | `2db918cfe8f35f52c7ff4b7695b0ecd3bb85e41a3327ea5a94874edf05edb54a` |
+| VLM executable | 1,533,760 | `9f5e18d5770f973879716182b6856ef5a8ee9d3b2bb907476ea0cf35986aa4c7` |
+| Interface preload | 15,248 | `f45f45461622975996ab41138f64bb84a4b17c51fba0dbb649208914898c26b7` |
+| X compatibility preload | 21,280 | `acd71dbcb948f05b7fd2730b2b4706c08f16f46d792bd9aa6aa64370e855e4b1` |
+| RFC 868 responder | 10,032 | `cc3a2274149c5593b52e6608d732d4048518c766134df5e0f018746ad5cf98bb` |
+| Runtime configuration | 285 | `5ce6509f5adf2cf2d054d34eb4ba777ce462285b8cd9b01bc071bf819139e086` |
+| `sys.sct/bin/string-defs.lisp.~9~` | 16,753 | `1eb8ffd09b82ed5eb499ee31337afb22ce3468186ff3b14afa79467e37c5b1fe` |
+| `sys.sct/bin/string-dump.lisp.~8~` | 33,064 | `8d167ef8ab71676e455743e6106731fcefee07aadeaf379895d518db1b12c902` |
+| `sys.sct/bin/string-load.lisp.~9~` | 50,214 | `45387025f4652218f1c5fc0c2f06a911bba9281df7fd77f5fa641a45f412d0fd` |
+
+Guix 1.5.0 ran Python 3.11.14 with manifest SHA-256 `3adae999bbe420182f22adc2499fcc82449a46eaf580a362de9c0e718fa6b37d` and Guix channel commit `230aa373f315f247852ee07dff34146e9b480aec`. The ordered intent/outcome logs for generations 3, 4 and 5 have SHA-256 `e099dd1e83309c10b2968830ce6264d50947880748b9a7e6ea6b5963346df41b`, `b65f267e356bb72e1827cdaa58d691340dc4c39aa3addb09ca82d82acd4f0c40`, `2a052e9f358db73da4ef6f3a0c5e4aec64831054c0e0724eb33b197b2f162702`, respectively. Each recorded the shutdown prompt, confirmation sent and accepted, cleanup progress, then a forced stop after the confirmed stall. Launcher exit was 137 and Xvfb exit was 0. The harness marked state potentially incomplete. Generation 1 used a shorter stop timeout and recorded cleanup progress and forced fallback without confirmed acceptance. All four private world hashes matched at start and stop. In-guest Save World and checkpoint status remain unknown.
+
 ## Practical recovery model
 
 ### Recoverable at high confidence
@@ -525,8 +577,8 @@ committing the proprietary result.
 
 - **TODO:** Compare actual QFASL and REL outputs of the same small public source file
   to quantify which names, forms, and debug structures each retains. The [paired compile attempt](#a-complete-ship-inspection-through-the-local-file-bridge) produced ordinary QFASL and identified the first stock REL writer error.
-- **TODO:** Complete exact byte-level specifications for Genera's separate `SYS:BIN`,
-  Zmail `KBIN`, and embedding/RPC octet-structure facilities. D08 now specifies
+- **TODO:** Extend the [stock serializer byte tests](#stock-genera-serializer-byte-tests) to the remaining string and stream cases, and complete byte-level specifications for
+  Zmail `KBIN` and embedding/RPC octet-structure facilities. D08 now specifies
   KBIN's application-level integration, while its licensed byte oracle remains open.
 - **TODO:** A high-confidence compiled-function decompiler would require complete
   instruction semantics, control/dataflow recovery, and tests against known source;
