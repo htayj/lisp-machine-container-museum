@@ -3,7 +3,7 @@ type: Historical Article
 title: FED and the Font Editor generations
 description: A source-, help-, and runtime-grounded guide to the bitmap font editors preserved across MIT CADR, LM-3 System 303, and Symbolics Genera materials.
 tags: [lisp-machine, mit-cadr, lm-3, genera, fed, font-editor, bitmap-editor]
-timestamp: 2026-07-18T08:41:58-04:00
+timestamp: 2026-12-06T07:57:24-05:00
 ---
 
 # FED and the Font Editor generations
@@ -738,6 +738,14 @@ capture only the minimum scholarly evidence needed: the initial Font Editor
 frame, one character with black/gray planes and metrics, one register or
 transform interaction, and the format chooser. Each image must separately pass
 the [runtime screenshot publication review](screenshot-publication-rights-review.md).
+
+### Font Editor on Open Genera 8.5
+
+On Color CLIM, load `Graphic-Editing` and then `Bitmap-Editor` with Load System. Enter `Select Activity Font Editor`. The editor opened with Draw points selected. Font-specific controls include Edit font, Rename Char and Save Char. Editing metrics and reopening a saved font remain unverified.
+
+![Font Editor displays its raster controls and character operations beside the empty grid](assets/genera-screenshots/genera-font-editor-controls.png)
+
+*Runtime observation. Font Editor displays its raster controls and character operations beside the empty grid.*
 
 ## Artifact identities
 

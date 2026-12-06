@@ -1437,3 +1437,13 @@ The Stipple editor debugger offers to skip redisplay of pane SAMPLE. Implementat
 - roadmap-color-clim, generation 2, `0006-survey-Stipple-Editor`, 2026-12-06T12:56:00+00:00. Action log through record 22, SHA-256 `0cccb9932c41c933414d7133ca9be69ad0885b6eb962a989d5ffadcdcf924e0b`.
 - Raw PNG `6a4b5743f53a456a885e17fd4d3fd971ba155da95bd4e860157c8f230e3ee0cd`, RGB `143aa1930fbc3a732167878f8b38590ab8421dbf17310c11b5e735c116e8e780`.
 - Crop `500x330+0+0`, PNG `a9615f8e5426e091f7bd6d8838da4d1b8c3e84f089d9917675884da664e1183e`, RGB `38d33e1ad3c440f053536752063c91a820f1703b9b626aebffdf10de84853969`.
+
+### Font Editor
+
+[Published crop](genera-font-editor-controls.png) · [Application overview](../../fed-and-font-editor-generations.md#font-editor-on-open-genera-85)
+
+Font Editor displays its raster controls and character operations beside the empty grid. Implementation evidence: `bitmap-editor/font-editor.lisp.~124~`.
+
+- roadmap-color-clim, generation 2, `0007-survey-Font-Editor`, 2026-12-06T12:56:07+00:00. Action log through record 26, SHA-256 `25bdf2374216f8b81ce2768256e45bb1577ff743217c648586782ccd18aeb5e9`.
+- Raw PNG `1ce0490b986ae46b556e39b89066391ea3de86619746c9e0db0368003e6dd58a`, RGB `80277eb1147aaf7f52087f2915db1e0a71ed48f96cc33098a08e9992c16d3b23`.
+- Crop `840x307+360+0`, PNG `ac1462f38100362f28c6ca0d9bf4e2840738d7beba8ee52f1ec1e6d6e2e531ed`, RGB `45ec241970ecc7275f72b58cbd73a1c807eb2edd2a59841eab19da4a7469e648`.
