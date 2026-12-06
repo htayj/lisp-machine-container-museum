@@ -3,7 +3,7 @@ type: Rights Review
 title: Publishing runtime screenshots for museum documentation
 description: Capture-specific U.S. copyright review and publication policy for CADR and Genera runtime screenshots used as historical evidence.
 tags: [screenshots, copyright, fair-use, preservation, cadr, genera]
-timestamp: 2026-12-06T09:30:13-05:00
+timestamp: 2026-12-06T09:36:20-05:00
 ---
 
 # Publishing runtime screenshots for museum documentation
@@ -911,6 +911,10 @@ The [stock Open Genera pause crop](assets/genera-screenshots/vlm-halt-pause.png)
 ## LEXIPHAGE erasure
 
 The [LEXIPHAGE crop](assets/genera-screenshots/lexiphage-eating-museum.png) documents how the Genera implementation erases a researcher-supplied word as its triangular jaws advance. The historical comparison requires the visible intersection between the mouth and the remaining suffix. The lettering and jaw shape have some expressive character. The crop retains only that intersection, the next two characters and the cleared space immediately to the left, at a single instant. It supplies neither a reusable font nor a substitute for the demonstration, manual or world. The archive notice reserves rights and cites a separate agreement absent from the inspected holdings. No contrary term was identified. The museum relies on case-specific fair use for this evidentiary purpose, with attribution, no vendor endorsement and exclusion from all repository licenses. [Capture provenance](assets/genera-screenshots/index.md#lexiphage-eating-museum)
+
+## CLIM tutorial stage one direction controls
+
+The [stage-one crop](assets/genera-screenshots/clim-tutorial-stage-one-controls.png) supports a scholarly comparison of the first lesson's four direction buttons with tile selection in later lessons. The distributed proprietary tutorial includes expressive interface choices, while the portion reproduced consists of a functional number grid and four short labels. One 320 × 240 crop preserves the spatial relation between the empty cell, tile 15 and the controls. It omits the surrounding desktop, tutorial prose and implementation. A single resulting board position cannot replace an interactive lesson, software distribution or manual. The archive notice reserves rights and refers to a separate agreement absent from the inspected holdings. The museum relies on U.S. fair use for this comparison. Credit and license scope accompany the [capture record](assets/genera-screenshots/index.md#clim-tutorial-stage-one-direction-controls).
 
 ## MUNCH indirect drawable diagnostic
 

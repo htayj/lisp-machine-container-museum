@@ -3,7 +3,7 @@ type: Reimplementation Specification
 title: CLIM demonstrations and tutorial reimplementation specification
 description: A behavioral contract for the optional Genera CLIM Demo 72 frames, separately loaded test suite, and release-2 tutorial stages, including dispatch, frame state, file effects, and runtime comparisons.
 tags: [genera, clim, demonstrations, tutorial, reimplementation, specification]
-timestamp: 2026-12-06T08:15:00-05:00
+timestamp: 2026-12-06T09:39:16-05:00
 ---
 
 # CLIM demonstrations and tutorial reimplementation specification
@@ -30,7 +30,7 @@ The compatibility target is the application-level state, command routing, persis
 | --- | --- |
 | Source | Licensed `sys.sct/clim/rel-2/` Demo, Tutorial and Test trees. The dossier's per-file byte counts, SHA-256 values and revisions identify the normative source inventory. Particularly discriminating definitions include Demo `start-demo`, `com-load-data`, `drop-a-marble`, Tutorial `which-way-to-move` and Test `define-test`. [Source manifests](../clim-demonstrations-and-tutorial.md#artifact-identities) |
 | Compiled | Twenty shipped Demo VBin modules total 617,368 bytes. The separate Test VBin is 269,118 bytes, SHA-256 `902d99205d76dca16d2110a2fbab83c9f378b05e1939a1a178781487aea49ba7`. The inspected Tutorial directory contains sources only. A module's presence establishes distribution. [Compiled census](../clim-demonstrations-and-tutorial.md#demo-source-manifest) |
-| Runtime | Base session `d28-d29-ui-clim-20260718` g3 and private-media session `roadmap-clim-apps` g1–4 and g8 distinguish absence, loaded code, launched frames and exercised commands. The Xvfb records identify input history, isolation and artifact chain. [Base probe](../clim-demonstrations-and-tutorial.md#runtime-record-and-screenshot-decision) · [Increment and media configuration](application-enablement-roadmap.md) |
+| Runtime | Base session `d28-d29-ui-clim-20260718` g3 and private-media session `roadmap-clim-apps` g1–4 and g8 distinguish absence, loaded code, launched frames and exercised commands. Session `d59-tutorial-four-20261206` adds independent cold boots of puzzle stages 1–4. The Xvfb records identify input history, isolation and artifact chain. [Base probe](../clim-demonstrations-and-tutorial.md#runtime-record-and-screenshot-decision) · [Increment and media configuration](application-enablement-roadmap.md) |
 | Manual | Symbolics Release 2.0, “Using the CLIM Demos” and the puzzle, least-squares and Tic-Tac-Toe tutorials establish the intended progression and interactions. Source controls Genera feature conditionals and side effects. No independent contemporary paper is used as a behavioral oracle. [CLIM Release 2.0 manual](https://bitsavers.org/pdf/symbolics/software/genera_8/Common_Lisp_Interface_Manager__CLIM__Release_2.0.pdf) |
 
 ## Frame architecture and launch lifecycle
@@ -75,9 +75,82 @@ Index the board by (row, column) from zero at the upper left. Initial row-major 
 | Tutorial 5 | Apply the movement-path predicate before offering the translator. An unaligned tile is insensitive. Move, Reset and Exit retain stage-four semantics. An accepted move still rechecks the path. |
 | Demo 72 | Select only aligned numbered cells. The same run shift applies. Scramble randomly orders the fifteen tiles, swaps the first two if parity needs repair, then places the gap last. Test solvability and permutation membership. No distribution or seeded order is specified. Exit is available through the menu and character reader. |
 
+### Comparing the first four tutorial stages on the CLIM increment
+
+Session `d59-tutorial-four-20261206` used the CLIM 72 increment and private
+application media. For each stage, load just its `puzzle-N.vbin` from the
+workspace into a cold guest, then run `CLIM:RUN-FRAME-TOP-LEVEL` on a fresh
+`CLIM-USER::FIFTEEN-PUZZLE-N` frame at (150,100), width 320 and height 240.
+The binaries came from the earlier `roadmap-clim-apps` tutorial build. This
+procedure avoids loading one stage’s presentation definitions over another’s.
+
+![Stage one’s Down, Up, Left and Right controls beneath a board with the gap immediately before tile 15](../assets/genera-screenshots/clim-tutorial-stage-one-controls.png)
+
+*Runtime observation, stage 1.* A left click on **Right** at (407,327) moved
+tile 15 one column to the right. A click on **Left** at (336,327) restored the
+solved board. The crop shows the Right result. The action log already includes
+the Left click at capture 0003, while the pixels still show the preceding move.
+Capture 0004 shows its reversal. The harness stopped with the frame selected.
+The four stage-one buttons provide no application Exit command.
+
+In stages 2, 3 and 4, clicking tile 14 moved both 14 and 15 one column to
+the right. Clicking tile 1, diagonal to the new gap, outlined the tile and
+left the board unchanged. Reset restored the initial bottom row. Exit returned
+`NIL` at the Listener in all three stages. The stage-2 Reset result comes
+from a second fresh frame in the same boot. In that attempt and in stages 3
+and 4 the harness moved the pointer onto each target before clicking.
+
+| Stage and generation | Left-button targets in main-window coordinates | Raw capture numbers in observed order |
+| --- | --- | --- |
+| 1, g1 | Right (407,327), Left (336,327) | 0001 initial, 0003 rightward move, 0004 restored |
+| 2, g2 | Tile 14 (218,197), tile 1 (185,131), Reset (255,109), Exit (373,109) | 0005 initial, 0006 slide, 0007 diagonal, 0009 return. Second frame 0010 slide, 0011 reset, 0012 return. |
+| 3, g4 | Tile 14 (216,220), tile 1 (185,131), Reset (255,109), Exit (373,109) | 0013 initial, 0014 slide, 0015 diagonal, 0016 reset, 0017 return |
+| 4, g5 | Same as stage 3 | 0018 initial, 0019 slide, 0020 diagonal, 0021 reset, 0022 return |
+
+The visual tests establish where tiles ended up. A trace inside CLIM would
+still be needed to distinguish an unchanged board after command execution
+from one after input rejection, and to compare the ordinary redisplay, manual
+record replacement and keyed update paths.
+
+**Capture provenance.** Each private 1200 × 900 PNG has a same-stem JSON
+sidecar with its pixel digest, capture time and action-log prefix. The main
+window was `Genera on DIS-LOCAL-HOST`, XID 4194310 at (72,55). The private
+VLM used the harness Bubblewrap filesystem, process and network isolation with
+its NFSv2 media peer and no external route. Guix was pinned at
+`230aa373f315f247852ee07dff34146e9b480aec` with Python 3.11.14. Generation
+records retain the base and private VLOD chain, VLM, debugger, configuration,
+both preloads, responder and tool hashes. Stage 3 was retried after a launcher
+interruption in g3, whose record lacks a final shutdown observation.
+
+| Stage | Loaded VBin SHA-256 | Move capture PNG SHA-256 | Decoded pixel SHA-256 |
+| --- | --- | --- | --- |
+| 1 | `236b6b37d46a65f0c8405eebf93b8f9ccf0c56b7991f0f2c71dc4951f99a393a` | `6070b71db3021af95bef12afa36d9718eeb7ebe4c4c0dd087e1636506e13db35` | `918848f280a9af1fab449cabc9f03548281201569af43f934b8189abf979195d` |
+| 2 | `f9e43f45a80b7642829a0f4ad9b143ec6654dcbc42172b3beeb4171671a591c8` | `f5208a8a431308c7b7e78c1a8d02b1b95ac999698e0dad73b12d03b7cbcee058` | `7b97758cfb06f9c4890828934df2ebd7655cb07106169217f2cc72bffeec1a7b` |
+| 3 | `8965937c41aad7dc1c6ab88117ed66660e3523721739414f8094f8bf4971c000` | `1738c3086ef38dd62e5ea5f5b3cf4aede389bcfdd1595dfb25a8496a4d978458` | `96cb3b22f41ad6e85b5814d36a70230e1e70a30ad818ae410c125b1770fa8b59` |
+| 4 | `491f37e3cea47abbc49c08ad259dcef2d3cf4b07bca920a17d1f993feee553a3` | `b5baf14dcd5e507b7c9aed3d4f0cb2f36f031f0ce4255e1adc9ecb50885b700b` | `61b1fc6fc9325ce638af65856a22bec8c7151f539524745fb072a12d16365814` |
+
+The four completed runs observed the shutdown prompt, sent confirmation and
+observed cleanup progress. In g1 and g2 the 12-second stop deadline triggered
+the supervisor fallback before acceptance was recorded. Both had
+`forced_stop=true`, `vlm_forced_stop=false` and
+`forced_after_confirmed_shutdown_stall=false`. In g4 and g5 the 45-second
+deadline allowed the harness to record accepted confirmation, a cleanup stall
+and forced VLM termination. All four recorded `orderly_vlm_host_shutdown=false`
+and unchanged private world bytes. In-guest Save World and checkpoint status
+remain unknown.
+
+| Generation | Final action count and SHA-256 | Generation record SHA-256 |
+| --- | --- | --- |
+| g1 | 12 · `b1059cf1bbe2a84355ed364b45583d6abc906197a203d5c84d91a8a34cc258d6` | `5b568e730809d9c91d988f79dc0342f287ad44d8e28166526420687c99ecec9c` |
+| g2 | 30 · `ed37907071d8d5986990738efd54eac248a113013877aa089c4ae61c9cf03458` | `7baf57fcd86065d335a13cb001a4dc1ee924f0df10696e641a67590caa8444da` |
+| g4 | 24 · `0954b1d9bbf58b07c0ca47c551272939fe8084dcc86a6496282649832dfe44c4` | `8f9f12c59a0307dcfb156fda7318acff9936cfc136d0ce450df4ea7bd6cd9c8b` |
+| g5 | 24 · `4f44659928af29659834bb696c2deb459233ac70eaba1c76052241d5e47cfc8f` | `49b85b42a74cc836678924a62511f47b7bd4ff0757281c4b32e04fe72309b201` |
+
+### Tutorial stage five
+
 ![Tutorial Puzzle 5 after selecting tile 14, with the gap between 13 and 14](../assets/genera-screenshots/clim-tutorial-puzzle-move.png)
 
-*Runtime observation.* In g2, after building the five stages and opening stage five at 320 × 240, clicking tile 14 changed the last row from `13 14 15 _` to `13 _ 14 15`. Exit returned NIL. The endpoint discriminates a run shift from an adjacent-only implementation. Sensitivity over a diagonal tile still requires a pointer probe. [Stage-five launch and ordered results](../clim-demonstrations-and-tutorial.md#fifteen-puzzle-5) · [Capture, crop and hashes](../assets/genera-screenshots/index.md#clim-tutorial-puzzle-move)
+*Runtime observation.* In `roadmap-clim-apps` g2, after building the five stages and opening stage five at 320 × 240, clicking tile 14 changed the last row from `13 14 15 _` to `13 _ 14 15`. Exit returned NIL. The endpoint discriminates a run shift from an adjacent-only implementation. Sensitivity over a diagonal tile still requires a pointer probe. [Stage-five launch and ordered results](../clim-demonstrations-and-tutorial.md#fifteen-puzzle-5) · [Capture, crop and hashes](../assets/genera-screenshots/index.md#clim-tutorial-puzzle-move)
 
 ## Thinkadot transition model
 
@@ -141,12 +214,13 @@ Stage one uses an Edit gesture and a Set Axis Ranges dialog. Stage two has edita
 | Selection and cancellation | A disabled translator cannot commit an application mutation. For dialogs, distinguish editor abort from frame exit. Test the shared CLIM abort path and the app's first mutation separately. Preserve any earlier committed changes in compound operations such as file loads. Modal abort during a drag or submenu is an open per-frame oracle. |
 | Exit and host shutdown | Child Exit, chooser unwind, and VLM shutdown have separate outcomes. In the cited successful g2 and g8 frame runs the VLM accepted shutdown confirmation, reached cleanup and required a forced stop after a stall. Private-world SHA-256 at stop matched start. Save World and guest checkpoint status remain unknown. |
 
-## Screenshot reuse for this specification
+## Screenshots used in this specification
 
-These are two existing reviewed native-scale crops from the private CLIM-increment Xvfb harness. For this article the four-factor assessment is image-specific. Both uses are nonprofit comparative scholarship. Genera, CLIM and the depicted software belong to their respective rights holders. No endorsement is implied. The two PNGs are excluded from the repository's software and content licenses.
+Three native-scale crops from the CLIM-increment Xvfb harness support the comparisons in this article. Each has a four-factor assessment for this scholarly use. Genera, CLIM and the depicted software belong to their respective rights holders. No endorsement is implied. The PNGs are excluded from the repository's software and content licenses.
 
-| Reused asset | Purpose and nature | Amount and market effect | Record |
+| Asset | Purpose and nature | Amount and market effect | Record |
 | --- | --- | --- | --- |
+| Tutorial Puzzle 1 | Compares the four direction controls with later stages’ tile selection. | One 320 × 240 frame records the adjacent move. The controls and their position relative to the board make the routing visible. | [Image provenance](../assets/genera-screenshots/index.md#clim-tutorial-stage-one-direction-controls) · [Use review](../screenshot-publication-rights-review.md#clim-tutorial-stage-one-direction-controls) |
 | Tutorial Puzzle 5 | Tests the position of the gap after one specified input. The functional numbered board and controls identify the compiled tutorial stage in context. | One 324 × 244 frame crop, g2 `0024-step`. This result cannot deliver the tutorial, its source or an interactive puzzle. | [Image provenance](../assets/genera-screenshots/index.md#clim-tutorial-puzzle-move) · [Original review](../screenshot-publication-rights-review.md#newly-enabled-applications) |
 | Thinkadot | Tests the exit marker and visible diverter state against the transition contract. The functional toy diagram carries the evidence. | One 740 × 550 frame crop, g8 `0049-exercise-thinkadot`. It omits the rest of the desktop and supplies neither the simulation nor a substitute for the software or manual. | [Image provenance](../assets/genera-screenshots/index.md#thinkadot) · [Original review](../screenshot-publication-rights-review.md#additional-genera-applications) |
 
@@ -172,4 +246,4 @@ Record release and world hash, loaded system/stage, frame and pane, logical inpu
 
 TODO-RUNTIME-FRAMES covers Bitmap Editor cell cycling after changing the palette radio, Browser class/package graphs and snapshots, Color Chooser drag versus commit, Activity Demo peer selection, Flight Planner map/log and cost editing, Graphics Demos wait interruption, Graphics Editor's background launch condition, Ico halt and palette release, Peek refresh/options, and Custom Output Records hit selection. Each has source and a comparison fixture above. No verified D59 frame capture is available here for those states. For Address Book capture an actual field edit, for CAD select an output and inspect its expression, for Listener enter a synthetic nested restart, and for Plot compare bar/pie and save/load. Thinkadot has one observed endpoint, with exhaustive transitions still pending.
 
-TODO-RUNTIME-TUTORIAL covers visible interaction and record traces for puzzle stages 1–4, legal versus diagonal hover in stage 5, LSQ numerical results, point filtering and tabular edits in each applicable layout, Tic-Tac-Toe edited starts, and the separately loaded test workbench. Runtime Help, error restarts, redraw order on abnormal exits, and precise timing remain open. These obligations apply to the named December increment and loaded modules. The earlier negative base-world result has no bearing on their attainability there.
+TODO-RUNTIME-TUTORIAL still covers command-dispatch and output-record traces for the first four puzzle stages, legal versus diagonal hover in stage 5, LSQ numerical results, point filtering and tabular edits in each applicable layout, Tic-Tac-Toe edited starts, and the separately loaded test workbench. Runtime Help, error restarts, redraw order on abnormal exits, and precise timing remain open. These obligations apply to the named December increment and loaded modules. The earlier negative base-world result has no bearing on their attainability there.

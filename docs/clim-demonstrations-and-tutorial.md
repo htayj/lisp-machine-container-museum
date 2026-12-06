@@ -3,7 +3,7 @@ type: Historical Article
 title: CLIM 2 demonstrations and tutorial programs on Genera
 description: A manual-, source-, media-, and runtime-bounded guide to every CLIM Demo, CLIM Tutorial frame, and CLIM test-suite program shipped with the inspected Genera 8.5 media.
 tags: [genera, clim, clim-2, demonstrations, tutorial, applications, preservation]
-timestamp: 2026-12-06T07:55:43-05:00
+timestamp: 2026-12-06T09:38:09-05:00
 ---
 
 # CLIM 2 demonstrations and tutorial programs on Genera
@@ -166,8 +166,7 @@ file is read or written.
 Dependencies are CLIM Demo, accepting-values, gadgets, colors, patterns, and the
 demo color chooser. Safety impact is confined to volatile pattern and palette
 state; the program performs no filesystem I/O. **Screenshot/runtime TODO:**
-capture palette, grid, preview,
-and Options after optional CLIM loading is possible; the base world has no CLIM.
+use the CLIM Demo increment to compare the selected radio button with the palette index that a cell click actually sets. Capture the grid and preview after the change.
 
 ## browser
 
@@ -228,8 +227,7 @@ asserted without runtime or character-encoding confirmation.
 Dependencies are CLIM Demo plus Genera CLOS, packages, filesystem, compiler
 cross-reference data, and optional hardcopy services according to browser type.
 **Screenshot/runtime TODO:** capture the control pane and at least class and
-package graphs after CLIM becomes loadable in isolation; currently no browser
-frame can be created.
+package graphs on the media-enabled CLIM increment.
 
 ## cad-demo
 
@@ -291,8 +289,7 @@ dynamic-color branch and precise ranges come from source.
 Dependencies are CLIM Demo, physical slider gadgets, color conversion, and a
 color-capable or stipple-fallback port. Safety impact is confined to volatile
 frame and palette state. **Screenshot/runtime TODO:** capture the
-swatch and both linked slider groups after CLIM loading is restored; currently
-blocked.
+swatch and both linked slider groups during drag and after commit on the CLIM increment.
 
 ## demo-app
 
@@ -316,8 +313,7 @@ source-only findings. Source attribution includes portions credited to Franz.
 
 Dependencies are CLIM Demo, `activity-frame`, presentations, and a random-number
 generator. **Screenshot/runtime TODO:** capture two named peer frames and the
-number translator when CLIM is available; currently blocked by the unloaded
-system.
+number translator after opening two Activity Demo frames on the CLIM increment.
 
 ## flight-planner
 
@@ -371,9 +367,9 @@ value. That last item is a source-visible edit bug pending runtime confirmation.
 
 Dependencies are CLIM Demo, `navdata`, trigonometric/numeric code, presentations,
 tables, dialogs, and Genera display services. No filesystem operation is defined.
-**Screenshot/runtime TODO:** after CLIM can be loaded, capture the bounded map and
+**Screenshot/runtime TODO:** on the CLIM increment, capture the bounded map and
 a synthetic route/log with a conspicuous “historical demo—do not navigate”
-caption; currently blocked.
+caption.
 
 ## graphics-demo
 
@@ -405,8 +401,7 @@ impact is limited to volatile drawing, short waits, and operator-triggered frame
 exit; the demos perform no file I/O.
 
 **Screenshot/runtime TODO:** capture one transformation example and the solved
-maze, as two distinct visible claims, after CLIM can run; the present world has
-no CLIM.
+maze, during a CLIM Demo session.
 
 ## graphics-editor
 
@@ -447,9 +442,7 @@ rectangles, command-table groups, and graphical option presentations. Automatic
 chain wiring, click-without-drag behavior, and the lack of persistence are
 source findings. Dependencies are CLIM Demo, presentations, pointer tracking,
 incremental redisplay, and the private demo object substrate. Safety impact is
-confined to volatile scene state. **Screenshot/runtime TODO:** capture creation,
-selection handles,
-and tracked arrows in a disposable loaded world; currently blocked.
+confined to volatile scene state. **Screenshot/runtime TODO:** resolve the recorded background launch error, then capture creation, selection handles and tracked arrows in the running frame.
 
 ## ico-frame
 
@@ -573,7 +566,7 @@ Process actions are live and destructive. Exercise Activate, Deactivate,
 Destroy, or Restart only in an isolated disposable world and never against a
 needed service. There is no data file or export format. Dependencies are CLIM
 Demo and `clim-sys` process introspection/control. **Screenshot/runtime TODO:**
-capture the table and Options dialog only after CLIM can be loaded; destructive
+capture the table and Options dialog on the CLIM increment; destructive
 commands should be verified on a synthetic expendable process.
 
 ## plot-demo
@@ -694,8 +687,7 @@ manual result, not a measurement reproduced by this audit.
 Dependencies are CLIM Demo, custom output-record protocols, presentations,
 timing, and random-number generation. Safety impact is limited to volatile point
 generation, allocation, and timing. **Screenshot/runtime TODO:** capture all
-three labeled results in one controlled run and record their measured times only
-after CLIM can be loaded; currently blocked.
+three labeled results in one controlled run and record their measured times on the CLIM increment.
 
 ## thinkadot
 
@@ -749,9 +741,7 @@ The tutorial manual presents this as the elementary application before adding
 semantic output. Source confirms the exact button semantics and the conspicuous
 lack of an exit path. Dependencies are CLIM Tutorial, application-frame panes,
 a command-menu pane, and ordinary table/text output. Safety impact is confined
-to volatile puzzle state. **Screenshot/runtime TODO:** capture the solved board and
-four-button command pane after CLIM Tutorial can be loaded; currently blocked by
-absent CLIM.
+to volatile puzzle state. On the CLIM increment, Right moved tile 15 and Left restored the solved board. The [reviewed four-button frame and run evidence](genera/clim-demonstrations-and-tutorial-reimplementation-specification.md#comparing-the-first-four-tutorial-stages-on-the-clim-increment) show why the last input in a capture label can precede the visible redisplay.
 
 ## fifteen-puzzle-2
 
@@ -775,8 +765,7 @@ scramble or persistence.
 The tutorial uses this version to introduce presentations, translators, and clean
 frame exit. Dependencies are CLIM Tutorial, presentations, a translator, and
 formatted table output; safety impact is confined to volatile puzzle state.
-**Screenshot/runtime TODO:** capture a legal sensitive tile and a
-multi-cell slide when the tutorial system is runnable; currently blocked.
+In the [stage-two session](genera/clim-demonstrations-and-tutorial-reimplementation-specification.md#comparing-the-first-four-tutorial-stages-on-the-clim-increment), selecting 14 shifted it and 15. Selecting diagonal tile 1 left the board unchanged. A fresh frame confirmed Reset. Exit returned NIL.
 
 ## fifteen-puzzle-3
 
@@ -794,10 +783,7 @@ scramble, undo, saved game, or file format.
 The direct controls are exactly Select a piece, `Reset`, and `Exit`, with the same
 legal-move semantics as stage 2. Dependencies are CLIM Tutorial, presentations,
 and direct output-record erasure/replacement; safety impact is confined to volatile
-puzzle and display-record state. **Screenshot/runtime TODO:** one final board
-image
-cannot prove the manual record operations; after CLIM loads, capture before/after
-screens and retain timing/record inspection as local evidence. Currently blocked.
+puzzle and display-record state. Selecting 14 shifted two tiles. Selecting diagonal tile 1 highlighted it and left the board unchanged. Reset restored the solved board, and Exit returned NIL. The [stage-three run](genera/clim-demonstrations-and-tutorial-reimplementation-specification.md#comparing-the-first-four-tutorial-stages-on-the-clim-increment) records the visible board. **Runtime TODO:** inspect the identities of touched and untouched records across a move to test manual replacement.
 
 ## fifteen-puzzle-4
 
@@ -814,10 +800,7 @@ The tutorial's point is architectural: stage 3 and stage 4 should look the same,
 but stage 4 delegates record reconciliation to CLIM. Dependencies are CLIM
 Tutorial, presentations, `updating-output`, and incremental redisplay; safety
 impact is confined to volatile puzzle and output-record state.
-**Screenshot/runtime TODO:**
-capture the board plus an output-record inspection or controlled redraw trace
-after loading CLIM, because pixels alone cannot establish the implementation
-difference. Currently blocked.
+The same move, diagonal selection, reset and exit produced the same visible results. Compare the [stage-four run](genera/clim-demonstrations-and-tutorial-reimplementation-specification.md#comparing-the-first-four-tutorial-stages-on-the-clim-increment) with stage three. **Runtime TODO:** trace keyed record reuse during redisplay to distinguish the two implementations at runtime.
 
 ## fifteen-puzzle-5
 
@@ -1007,7 +990,7 @@ semantics and exact tactical policy. Dependencies are CLIM Tutorial,
 presentations, transformations, command enablement, incremental redisplay, and
 random selection among equivalent moves. Safety impact is confined to volatile
 game state. **Screenshot/runtime TODO:** capture editing,
-active play, and a terminal status after CLIM Tutorial can run; currently blocked.
+active play, and a terminal status using the compiled Tic-Tac-Toe tutorial.
 
 ## clim-tests
 
@@ -1153,9 +1136,7 @@ designed in 1998.
 
 ## Runtime record and screenshot decision
 
-The runtime evidence is reused from the fresh CLIM core audit because it asks the
-exact prerequisite question for every frame on this page. Rebooting the same
-unchanged base world would not make an absent package or system present.
+The following record establishes the stock base-world state. The application observations elsewhere on this page use separate increments with private release media.
 
 | Field | Recorded value |
 | --- | --- |
@@ -1179,10 +1160,7 @@ unchanged base world would not make an absent package or system present.
 The final system scan searched all registered system names for `CLIM`, rather than
 only a hand-picked six-name list. The package and feature check independently
 corroborates absence: the CLIM declaration would create the package and push CLIM
-features when loaded. The optional source media exists on the host, but the sandbox
-deliberately exposes no guest file service. No `Load System CLIM` attempt was made,
-because it could only test missing site/media configuration or widen the isolation
-boundary; it could not safely reach these frames in the current setup.
+features when loaded. That stock session had no guest file service. Later CLIM-increment sessions used the private media profile to load and exercise individual programs.
 
 Two raw Listener captures record those negative results. They remain ignored and
 unpublished: `0010-clim-system-status-runtime.png` is 11,748 bytes, PNG SHA-256
@@ -1273,10 +1251,8 @@ extractor, not hashes of prose reproduced here.
 ## Preservation and future verification
 
 - Keep every licensed source, VBin, SAB, decoded Help file, restored world, and raw
-  harness capture untracked. This page contains evidence metadata and original
-  analysis only.
-- Start a fresh private CLIM increment. Through a read-only guest media path,
-  load CLIM Demo, CLIM Tutorial, and the test suite separately.
+  harness capture untracked. Keep curated screenshot uses and their provenance in the linked review.
+- Use separate private CLIM-increment sessions for the remaining Demo frames, individually compiled Tutorial stages and the test suite.
 - Verify each source anomaly independently: bitmap current-color behavior; CAD
   feedback failure; browser package-subnode title; Flight Planner cost edit and
   coordinate warning; Plot label methods; LSQ slot/zoom/visibility defects; Peek's
