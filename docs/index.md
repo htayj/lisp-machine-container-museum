@@ -364,6 +364,7 @@ machine-readable metadata layer while retaining ordinary Markdown as the source.
 - [D21 — Background services and operations dashboards reimplementation specification](background-services-and-operations-dashboards-reimplementation-specification.md)
 - [D22 — Lisp runtime, compiler, and development environment reimplementation specification](lisp-runtime-compiler-and-development-environment-reimplementation-specification.md)
 - [D57 — CADR HACKS, display, sound, and novelty suite reimplementation specification](cadr-hacks-display-sound-and-novelty-suite-reimplementation-specification.md)
+- [D58 — Genera HACKS 440.0 demonstration suite](genera-hacks-demonstration-suite-reimplementation-specification.md)
 - [D59 — CLIM demonstrations and tutorial reimplementation specification](clim-demonstrations-and-tutorial-reimplementation-specification.md)
 - [D60 — Product and programming examples reimplementation specification](product-and-programming-examples-reimplementation-specification.md)
   defines separately selectable System 46, maintained System 303, Genera selected-

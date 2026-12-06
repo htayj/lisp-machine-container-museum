@@ -3,7 +3,7 @@ type: Rights Review
 title: Publishing runtime screenshots for museum documentation
 description: Capture-specific U.S. copyright review and publication policy for CADR and Genera runtime screenshots used as historical evidence.
 tags: [screenshots, copyright, fair-use, preservation, cadr, genera]
-timestamp: 2026-12-06T08:21:01-05:00
+timestamp: 2026-12-06T08:22:25-05:00
 ---
 
 # Publishing runtime screenshots for museum documentation
@@ -973,3 +973,7 @@ These specifications reuse individually reviewed runtime stills for comparison w
 - [D60 — Product and programming examples reimplementation specification](product-and-programming-examples-reimplementation-specification.md) uses the [reviewed still](assets/genera-screenshots/statice-xl1200-reopen.png). Its observable evidence is described by the specification: The XL1200 bank listing after a second boot includes the Museum account with balance 10.
 
 - [D57 — CADR HACKS, display, sound, and novelty suite reimplementation specification](cadr-hacks-display-sound-and-novelty-suite-reimplementation-specification.md) uses the [reviewed still](assets/mit-cadr-screenshots/qix-live.png). Its observable evidence is described by the specification: Monochrome trail of overlapping QIX segments across the System 303 Listener during a direct call.
+
+- [D58 — Genera HACKS 440.0 demonstration suite](genera-hacks-demonstration-suite-reimplementation-specification.md) uses the [reviewed still](assets/genera-screenshots/hollerith-card-input.png). Its observable evidence is described by the specification: Cut corner at the upper left of a simulated card with holes beneath the first six input columns.
+
+- [D58 — Genera HACKS 440.0 demonstration suite](genera-hacks-demonstration-suite-reimplementation-specification.md) uses the [reviewed still](assets/genera-screenshots/abacus-value-42.png). Its observable evidence is described by the specification: Two rightmost Abacus columns encode four tens and two units with the lower beads.

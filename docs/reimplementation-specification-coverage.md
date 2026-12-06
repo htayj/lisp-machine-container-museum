@@ -3,7 +3,7 @@ type: Coverage Index
 title: Reimplementation specification coverage
 description: The finite D01-D60 worklist for release-bounded, implementation-ready specifications of the CADR, LM-3, and Genera software areas documented by this museum.
 tags: [lisp-machine, mit-cadr, lm-3, genera, reimplementation, specification, coverage]
-timestamp: 2026-12-06T08:21:01-05:00
+timestamp: 2026-12-06T08:22:25-05:00
 ---
 
 # Reimplementation specification coverage
@@ -117,7 +117,7 @@ profiles without treating those implementation milestones as application dossier
 | D55 | Spacewar | Planned | — |
 | D56 | Doctor conversational program | Planned | — |
 | D57 | CADR HACKS, display, sound, and novelty suite | Specified | [CADR HACKS, display, sound, and novelty suite](cadr-hacks-display-sound-and-novelty-suite-reimplementation-specification.md) |
-| D58 | Genera HACKS demonstration suite | Planned | — |
+| D58 | Genera HACKS demonstration suite | Specified | [Genera HACKS demonstration suite](genera-hacks-demonstration-suite-reimplementation-specification.md) |
 | D59 | CLIM demonstrations and tutorial | Specified | [CLIM demonstrations and tutorial](clim-demonstrations-and-tutorial-reimplementation-specification.md) |
 | D60 | Product and programming examples | Partial | [Product and programming examples](product-and-programming-examples-reimplementation-specification.md) |
 

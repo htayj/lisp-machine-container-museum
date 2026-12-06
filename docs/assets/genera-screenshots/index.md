@@ -1528,3 +1528,7 @@ The empty run history appears above the six command choices and first-run prompt
 - [D60 — Product and programming examples reimplementation specification](../../product-and-programming-examples-reimplementation-specification.md) uses [A stock Genera Listener returns the package-qualified GRAMPS:ME in the wrapped grandparent query result](jericho-grandparent-answer.png) as a runtime witness.
 
 - [D60 — Product and programming examples reimplementation specification](../../product-and-programming-examples-reimplementation-specification.md) uses [The XL1200 bank listing after a second boot includes the Museum account with balance 10](statice-xl1200-reopen.png) as a runtime witness.
+
+- [D58 — Genera HACKS 440.0 demonstration suite](../../genera-hacks-demonstration-suite-reimplementation-specification.md) uses [Cut corner at the upper left of a simulated card with holes beneath the first six input columns](hollerith-card-input.png) as a runtime witness.
+
+- [D58 — Genera HACKS 440.0 demonstration suite](../../genera-hacks-demonstration-suite-reimplementation-specification.md) uses [Two rightmost Abacus columns encode four tens and two units with the lower beads](abacus-value-42.png) as a runtime witness.
