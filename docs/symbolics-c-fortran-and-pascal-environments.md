@@ -3,7 +3,7 @@ type: Historical Article
 title: Symbolics C, FORTRAN, and Pascal environments
 description: An evidence-bounded guide to the three Genera language products, including their compiler architecture, Zmacs interfaces, commands, interoperation with Lisp, limits, and preservation status.
 tags: [genera, symbolics-c, fortran, pascal, compiler, zmacs, debugger, preservation]
-timestamp: 2026-12-06T09:27:36-05:00
+timestamp: 2026-12-06T15:45:30-05:00
 ---
 
 # Symbolics C, FORTRAN, and Pascal environments
@@ -18,11 +18,11 @@ debugger, call trees, systems, and virtual memory as Lisp definitions.
 That integration is also the main preservation difficulty. The purchased Open
 Genera media inspected here contains the three products, their on-line books,
 system declarations, and compiled implementation modules, but the museum's
-base Genera 8.5 world has none of their packages loaded. This page can therefore
-establish architecture, files, commands, documented behavior, and source-visible
-facts at high confidence. It cannot yet confirm the visible editor modes,
-listeners, debuggers, or exact effective command tables in a running installed
-product. Those runtime gaps are marked explicitly.
+base Genera 8.5 world has none of their packages loaded. The private
+application-media profile runs authored fixtures in all three products.
+FORTRAN 434 also runs a named main with separately compiled COMMON users and
+a BLOCK DATA initializer. The effective editor modes, language listeners,
+debuggers, and command tables still need dedicated runtime probes.
 
 This is one dossier covering three separately sold or versioned environments.
 It does not treat the C-like, FORTRAN-like, Pascal-like, PL/I, MIDAS, TECO, or
@@ -87,6 +87,143 @@ records the result (PNG SHA-256 `ad3d287ad1984b23d0000acc088c3060f9e7fc5f0b8c24a
 
 *Runtime observation. The compiled FORTRAN function MUSEUM42 returns 42 through the FTN-USER package.*
 
+### Named main, COMMON, and BLOCK DATA
+
+FORTRAN 434 initialized a named COMMON block before a named main called its
+reader. Loading the BLOCK DATA binary and listing its source in an SCT program
+were insufficient to select the initializer in this fixture. The Listener
+invocation selected it explicitly through `:blockdata`. [FORTRAN execution contract and capture records](genera/symbolics-c-fortran-and-pascal-environments-reimplementation-specification.md#fortran-434-runtime-provenance)
+
+Use the same private media setup as for MUSEUM42. Give each fixture its own
+file and preserve the fixed-format columns. Compile and explicitly load each
+file with the two-pathname sequence above, using a fresh output pathname for
+each compilation.
+
+`read.for`
+
+```fortran
+C     -*- Mode: FORTRAN; Package: FTN-USER -*-
+      INTEGER FUNCTION MREAD()
+      INTEGER I, J
+      COMMON /MBOX/ I, J
+      MREAD=I+0
+      END
+```
+
+`main.for`
+
+```fortran
+C     -*- Mode: FORTRAN; Package: FTN-USER -*-
+      PROGRAM MMAIN
+      INTEGER I, J, MREAD
+      COMMON /MBOX/ I, J
+      EXTERNAL MREAD
+      PRINT *, MREAD()
+      I=91
+      END
+```
+
+`seed.for`
+
+```fortran
+C     -*- Mode: FORTRAN; Package: FTN-USER -*-
+      BLOCK DATA MSEED
+      INTEGER I, J
+      COMMON /MBOX/ I, J
+      DATA I/37/
+      END
+```
+
+`blank.for`
+
+```fortran
+C     -*- Mode: FORTRAN; Package: FTN-USER -*-
+      PROGRAM MBLANK
+      INTEGER I, J
+      COMMON /MBOX/ I, J
+      PRINT *, J+0
+      END
+```
+
+`spaces.for`
+
+```fortran
+C     -*- Mode: FORTRAN; Package: FTN-USER -*-
+      PROGRAM MSPACE
+      LISPFUNCTION MPROBE 'CL-USER::MPROBE'
+      CALL MPROBE
+      END
+```
+
+In a cold guest with only `read.vbin` loaded after the compiler, the direct
+call `(ftn-user:mread)` trapped on the unbound
+`F77:*GLOBAL-NUMBER-ARRAY*`. The comparison used a second cold boot and
+loaded all five fixture binaries. `F77:EXECUTE` was a macro in the loaded
+product, and the forms below use a bare main name and an unquoted list of
+BLOCK DATA names.
+
+```lisp
+(f77:execute ftn-user:mmain :blockdata (ftn-user:mseed))
+(f77:execute ftn-user:mmain :blockdata (ftn-user:mseed))
+(f77:execute ftn-user:mmain :blockdata (ftn-user:mseed) :init-to-zero t)
+(f77:execute ftn-user:mmain :init-to-zero t)
+(f77:execute ftn-user:mblank :blockdata (ftn-user:mseed) :init-to-zero t)
+```
+
+The programs printed `37`, `37`, `37`, `0`, and `0` in order. The
+executor returned NIL each time. MMAIN writes 91 after printing, so the
+second run distinguishes initialization on entry from carrying that write
+into the next invocation. Zero initialization supplied a value for the
+unseeded cell without erasing the selected initializer. With the option
+omitted, both MBLANK with the seed selected and MMAIN without the seed
+signaled `F77:IO-ERROR` 27 at formatted output on unit 6. The condition
+reported a data item that failed the declared INTEGER type check. The
+manual describes an undefined value for uninitialized storage. The probe
+establishes the formatted-output failure and leaves the representation
+of that value open.
+
+Wrap either failing form in
+`(conditions:handler-case FORM (error (e) (list (type-of e) (format nil "~A" e))))`
+to inspect the condition and return to the Listener. A later
+`(f77:xqt ftn-user:mmain :blockdata (ftn-user:mseed))` printed 37 and returned NIL.
+
+After the binaries were already loaded, the following declaration created
+an SCT system. With the resulting `:system` option, the run without explicit
+BLOCK DATA printed 0 and the run selecting MSEED printed 37. This tests
+initializer selection in a warm world. SCT-driven compilation and cold
+loading of MTEST remain open.
+
+```lisp
+(f77:def-program mtest
+  (:default-package "FTN-USER" :default-pathname "DIS-EMB-HOST:/work/")
+  (:files "main.for" "read.for" "seed.for"))
+(f77:execute ftn-user:mmain :system mtest :init-to-zero t)
+(f77:execute ftn-user:mmain :system mtest
+             :blockdata (ftn-user:mseed) :init-to-zero t)
+```
+
+For the address-space check, define this callback in CL-USER and run MSPACE.
+The first probe, using only a one-element numeric allocation, gave numeric
+offset 32 and character offset 1024. The padding below makes the second
+numeric allocation begin at the same offset as the character allocation.
+
+```lisp
+(defun mprobe ()
+  (f77:with-fortran-number-data ((pad poff 992) (num noff 1))
+    (f77:with-fortran-character-data ((chars coff 1))
+      (setf (aref num 0) 73 (aref chars 0) #\Q)
+      (format t "~&~S~%"
+              (list :pad poff :offsets noff coff
+                    :values (aref num 0) (aref chars 0))))))
+(f77:execute ftn-user:mspace)
+```
+
+The callback printed `(:PAD 32 :OFFSETS 1024 1024 :VALUES 73 #\Q)`.
+The two scoped views held independent values at offset 1024. The numeric
+array variable was unbound again in the Listener after execution.
+These offsets identify this fixture in this release. Passing either offset
+back to FORTRAN and using a view after scope exit remain untested.
+
 ## Running Pascal 433 on stock 8.5
 
 Start the private application-media profile, log in, and set the SYS translation
@@ -122,7 +259,7 @@ records the result (PNG SHA-256 `005295f7f6001004dda03bcd9ed641b18d95261c2a0bdb5
 
 The principal documentary witnesses are the public Genera 8 manuals, the
 licensed but untracked Open Genera media, recovered on-line Help metadata, and
-one isolated Genera 8.5 runtime probe. Version labels in those witnesses do not
+isolated Genera 8.5 runtime probes. Version labels in those witnesses do not
 form one simple sequence:
 
 | Product | Manual identity | Inspected media system versions | What the number means |
@@ -542,8 +679,9 @@ The Command Processor interface exposes:
 | Units | Select program units. |
 
 F77:DEF-LIBRARY and F77:DEF-PROGRAM define language-level libraries and
-program call trees. DEFSYSTEM and Compile/Load System integrate FORTRAN,
-Lisp, and—subject to dependency order—Pascal components. Explicit PROGRAM
+program call trees. In the fixture, `:system` names the declaration and
+`:blockdata` selects the loaded initializer. DEFSYSTEM and Compile/Load System integrate
+FORTRAN, Lisp, and—subject to dependency order—Pascal components. Explicit PROGRAM
 names are recommended because unnamed main programs reuse the conventional
 .MAIN. name and can replace one another.
 
@@ -741,6 +879,7 @@ particular preserved release:
 | Pascal version | Book says 5.2; units chapter says Release 6.0 and calls 5.2 mechanism obsolete. | Marketing-to-system version remains unknown. |
 | Pascal conformance | Overview says full ISO/Pascal/VS; restriction chapters list omissions. | Report the restrictions, not the unqualified slogan. |
 | Pascal execution streams | Option table says Streams; prose says Stream; Lisp arglist omits it and Use Abort Mode. | Keep all three witnesses and defer effective arglist to runtime. |
+| FORTRAN executor | The FORTRAN 6.1 guide labels `F77:EXECUTE` a function and shows an unquoted main name. The loaded 434 definition is a macro. | Use the verified unquoted form for the 434 profile. |
 | FORTRAN intrinsics | A recovered record bearing a FORTRAN-functions title contains Pascal EOF/EOLN content. | It is not used as an intrinsic inventory. |
 | Editor/debugger status | Records retain questions such as whether Control-Shift-A, traps, or breakpoint operations work. | Treat as editorial uncertainty until runtime use. |
 
@@ -896,8 +1035,12 @@ The corresponding public-source witnesses were hashed separately:
   and FORTRAN function return values from Pascal’s printed output and executor result.
 - TODO: test C breakpoints, FORTRAN/Pascal breakpoint and trap commands, and
   source-level statement stepping against the exact media versions.
+- TODO: compile and load MTEST through SCT from a cold guest. Measure saved
+  environments and pass scoped numeric and character offsets back into
+  FORTRAN callees.
 - TODO: enumerate FORTRAN intrinsics and libraries, and Pascal units/runtime
   library exports, from loaded systems rather than the mislabeled Help record.
+
 ## Sources
 
 - Symbolics,
@@ -914,7 +1057,9 @@ The corresponding public-source witnesses were hashed separately:
 - Symbolics,
   [User's Guide to Symbolics FORTRAN](https://www.chai.uni-hamburg.de/~moeller/symbolics-info/documentation/Users-Guide-to-Symbolics-Fortran.pdf),
   FORTRAN 6.1 / Genera 8.0; language, editor, program/system, debugger,
-  execution, and Lisp-interface chapters; verified 2026-07-18.
+  execution, and Lisp-interface chapters. Compiler versus run-time
+  initialization, system declaration, main options, and dynamic storage
+  checked again on 2026-12-06 (pp. 440, 447, 454–458, 460, 487, 490–491).
 - Licensed Open Genera media, logical subtrees sys.sct/c, sys.sct/fortran,
   and sys.sct/pascal; inspected locally 2026-07-18 using the manifest and
   selected-artifact hashes above; no proprietary payload is reproduced.
