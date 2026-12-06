@@ -3,7 +3,7 @@ type: Historical Article
 title: Directory, difference, and buffer editors on CADR and Genera
 description: An implementation, command, and runtime study of Dired, BDired, Edit Buffers, List Buffers, Kill Or Save Buffers, and Compare Directories from MIT System 46 through LM-3 System 303 and Genera 8.5.
 tags: [mit-cadr, lm-3, genera, zwei, zmacs, dired, bdired, buffers, compare-directories]
-timestamp: 2026-12-06T13:40:14-05:00
+timestamp: 2026-12-06T14:29:56-05:00
 ---
 
 # Directory, difference, and buffer editors on CADR and Genera
@@ -87,13 +87,15 @@ flag. The mode line carries the device and directory, not a pathname object atta
 to a unique buffer. That architecture explains why the later System 303 rewrite is
 more than a command-table expansion.
 
+The dollar flag has a traceable meaning across releases. In System 46, Help explains it in the confirmation display, and REAP-ONE-FILE tests the parsed flag string before adding an old version to the deletion list. The 78.48 source binds the same key to a differently named command, COM-DIRED-COMPLEMENT-NO-REAP-FLAG. It toggles the row’s DONT-REAP property, requests the file-property change and rewrites the displayed row. Its reaper consults that property. The 78.48 command supplies a successor implementation, while the System 46 key still points to a missing body. The archive member `tree/zwei/dired.lisp` is 38,892 bytes, SHA-256 `ad2f610f221cc02d4fc68f66cd657eff36683cba244b0a572ec45ce80532dff2`, with the binding at line 33 and command at 209–218. [System 46 Help](https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/nzwei/dired.55#L133-L151) · [System 46 reaper](https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/nzwei/dired.55#L682-L704) · [78.48 source archive](https://www.unlambda.com/download/cadr/src-tree-78.48.tar.gz)
+
 ### Complete System 46 local controls
 
 | Binding(s) | Operation |
 | --- | --- |
 | `Space` | Move to the next real line |
 | `!` | Find the next file not backed up |
-| `$` | Select `COM-DIRED-COMPLEMENT-NO-DELETE-FLAG`; its body is absent from the complete pinned public source tree and generated command listing, so strict selected-source behavior is not-implemented and its intended effect remains `TODO` |
+| `$` | Select `COM-DIRED-COMPLEMENT-NO-DELETE-FLAG`; its body is absent from the pinned source and generated command listing. Help identifies the displayed dollar flag as protection from reaping, which the reaper honors. The key’s actual mutation on 46 remains unverified |
 | `?`, `Help` | Show Dired's local command explanation |
 | `D`, `d`, `Control-D`, `K`, `k`, `Control-K` | Mark one or more files for deletion |
 | `E`, `e` | Edit the current file |
