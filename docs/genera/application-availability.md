@@ -3,14 +3,14 @@ type: Preservation Note
 title: Genera application availability in the museum
 description: What runs in the museum's Open Genera 8.5 world, which products have loadable media, what the separate XL1200 disk adds, and which implementations remain unidentified.
 tags: [genera, open-genera, applications, preservation, xl1200]
-timestamp: 2026-12-06T06:35:00-05:00
+timestamp: 2026-12-06T06:39:00-05:00
 ---
 
 # Genera application availability in the museum
 
 **The stock Genera 8.5 world provides a working Lisp workstation. The purchased
 release also contains source and compiled modules for Concordia, Statice, and
-Joshua. Using those three products still requires loading them.** All five
+Joshua. All three require loading. Joshua and its Jericho examples now run in the stock world with private media access.** All five
 interactive 8.5 profiles returned no loaded version for any of the three. The
 separate application archive matched all 5,075 regular files in the purchased
 release's `sys.sct` tree. A world is a saved Lisp session. Files elsewhere on
@@ -52,7 +52,7 @@ The cluster Chaosnet gateway supplies transport and has no FILE server.
 | --- | --- | --- |
 | [Concordia](../concordia-document-and-book-design.md) | 95 files, including 27 Lisp sources and 24 compiled modules. Stock already uses NSage for documentation. | Load the authoring system, open a document for editing, and preview a page. Reading Help in Document Examiner exercises a different workflow. |
 | [Statice](../statice-persistent-object-and-database-environment.md) | 172 files, including 59 Lisp sources and 77 compiled modules. The stock probe found no loaded Statice system. | Load Statice and exercise a transaction against a disposable database with writable storage. |
-| [Joshua and Jericho](../joshua-rule-and-inference-environment.md) | 115 files under Joshua, including 46 Lisp sources and 39 compiled modules. | Load the inference system, define a rule and facts, and obtain an answer through a query. |
+| [Joshua and Jericho](../joshua-rule-and-inference-environment.md) | 115 files under Joshua, including 46 Lisp sources and 39 compiled modules. | Loaded Joshua 237.3 and Jericho 237 on stock 8.5. The supplied family-rule query returned the expected `GRAMPS:ME`. |
 | [Macsyma 421](../macsyma-421-symbolic-mathematics-environment.md) and [NS electronic-design tools](../ns-electronic-design-family.md) | The release includes 211 compiled Macsyma modules and 176 compiled NS modules. | Load each on 8.5, establish applicable authorization, and evaluate an algebra problem or open a design. Password prompts were reported on the separate XL1200 profile. |
 | Symbolics C, FORTRAN, Pascal, CL-HTTP, CLIM demos and tutorial | The application catalog identifies release files for each. The fresh stock world lacked the three language packages and the probed CL-HTTP systems. | Load the relevant system and compile a small program, serve a local request, or run a supplied demo. |
 

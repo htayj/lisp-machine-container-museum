@@ -3,12 +3,12 @@ type: Preservation Roadmap
 title: Roadmap for running Genera applications and site services
 description: Sequenced work and acceptance tests for private release media access, optional products, CLIM examples, site services, and XL1200 application recovery.
 tags: [genera, open-genera, preservation, applications, networking, xl1200]
-timestamp: 2026-12-06T06:35:00-05:00
+timestamp: 2026-12-06T06:39:00-05:00
 ---
 
 # Roadmap for running Genera applications and site services
 
-**First deliverable: boot stock Open Genera 8.5, read a known file from the purchased release inside the guest, load Joshua and Jericho, and get the expected answer to a supplied inference example.** That exercises the common dependency for most optional 8.5 products. CLIM Demo can then use the same media path on the CLIM increment. Mail, chat, and namespace administration need a configured site and peers of their own.
+**Stock Open Genera 8.5 can read the purchased release, load Joshua and Jericho, and return the expected answer to the supplied grandparent inference example.** That exercises the common dependency for most optional 8.5 products. CLIM Demo can then use the same media path on the CLIM increment. Mail, chat, and namespace administration need a configured site and peers of their own.
 
 The milestones below are proposed work. The [availability guide](application-availability.md) records what already works, including the stock development tools and the locally exercised CLIM 72 frame. The [historical list cross-check](preservation-media-cross-check.md#coverage-of-the-historical-application-list) identifies products whose implementation media we still need to find.
 

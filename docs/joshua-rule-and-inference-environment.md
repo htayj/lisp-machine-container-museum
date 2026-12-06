@@ -3,7 +3,7 @@ type: Historical Article
 title: Joshua rule and inference environment
 description: A source-, manual-, help-, and runtime-grounded guide to the optional Symbolics Joshua expert-system environment, its rule engine, truth maintenance, object model, tools, and Jericho demonstrations.
 tags: [lisp-machine, genera, joshua, jericho, expert-system, rete, truth-maintenance, zmacs]
-timestamp: 2026-07-18T10:33:00-04:00
+timestamp: 2026-12-06T06:39:00-05:00
 ---
 
 # Joshua rule and inference environment
@@ -29,9 +29,37 @@ Four names belong together but should not be collapsed:
 The licensed media contains source, binaries, system declarations, and documentation
 for all four. A fresh Genera 8.5 world did **not** have the Joshua, internal, user, or
 LTMS packages resident, and its system lookup did not know `Joshua` without trying a
-site file host. The implementation and intended workflow are therefore established by
-licensed source and manuals; the runtime result establishes nonresidency in this exact
-base world, not that the optional product cannot run on Open Genera.
+site file host. With private release access, stock 8.5 loaded Joshua through patch
+237.3 and Jericho version 237. The supplied grandparent example ran in the Listener.
+
+## Run the supplied grandparent example
+
+Start the stock world with application media, log in, and set the SYS translation
+as shown in the [application roadmap](genera/application-enablement-roadmap.md#1-give-one-private-85-guest-access-to-the-release).
+At the Listener enter each line separately, waiting for the command prompt after each load.
+
+```text
+(setq tv:more-processing-global-enable nil)
+Load System Joshua
+Load System Jericho
+(list :answer (gramps::find-own-grandparent))
+```
+
+The first form disables screen pagination for this session. With pagination
+enabled, press Space at each `**MORE**` before typing the next command.
+The query initializes the supplied family facts, asks for a male who is his own
+grandfather, prints the match, and returns `(:ANSWER GRAMPS:ME)` in the wrapper
+above. Run it in a fresh research session because the example clears its database.
+
+The stock `roadmap-apps` generation 4 Listener recorded this result in
+`0015-product` (PNG SHA-256 `ede0208da46a551ed49147abb405147dd14a48b1faa4cc47b2589e4f9c44a7e1`,
+pixel SHA-256 `5cfcf7ef707e7e8fba3c5ad139d39bcf3fb46d80840eece2a8e31d318b5b01f3`).
+A second cold boot in generation 5 returned the same answer in capture
+`0019-product` (PNG SHA-256 `cb70655809755c7b3cc87f708471b3e5ac3b681349bd791871a9cc4e4d9a3d9a`).
+The sidecar records the world and runtime hashes, authenticated display, peer
+configuration, and action log digest. Shutdown required forced cleanup after
+confirmation and the observed VLM stall. The raw Listener image remains private
+pending image-specific review.
 
 There is no exact Joshua counterpart in the bounded MIT CADR System 46 or maintained
 LM-3 System 303 trees. A narrower historical connection is established below: the
@@ -664,9 +692,8 @@ site login prompt, in the ignored session tree. Neither image shows the Joshua
 application, its rule displays, tracing prompt, or Jericho frame. Publishing one would
 be decorative evidence of an absence rather than a representative application state.
 
-**TODO:** safely provide the isolated guest with the licensed optional system, load it
-without configuring a historical site, exercise the command tables and one minimal
-rule/TMS workflow, and capture a representative frame. Any selected image must receive
+**TODO:** exercise the loaded command tables and one minimal rule/TMS workflow,
+and capture a representative frame. Any selected image must receive
 the image-specific review required by
 [the screenshot publication policy](screenshot-publication-rights-review.md). Raw
 licensed Help pages, example artwork, and bulk interaction sequences remain excluded.
@@ -742,8 +769,6 @@ original analysis are evidence-only. The public manuals are linked rather than c
 
 ## Open questions and next runtime work
 
-- **TODO:** establish a safe, reproducible optional-system media bridge inside the
-  isolated Genera harness and load Joshua/Jericho from a private copy.
 - **TODO:** enumerate effective command tables after load and compare them with the
   static 19-command/23-translator inventory, including reader-conditionals and patches.
 - **TODO:** run one minimal fact, forward-rule, backward-rule, unification, and LTMS
