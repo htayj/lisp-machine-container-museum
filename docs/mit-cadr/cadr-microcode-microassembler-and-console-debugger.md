@@ -3,7 +3,7 @@ type: Architecture Note
 title: CADR microcode, microassembler, and console debugger
 description: A source-grounded guide to the CADR microcode build pipeline, incremental microassembly, microload artifacts, and the complete release-bounded console-debugger interface.
 tags: [mit-cadr, lm-3, microcode, microassembler, console-debugger, preservation]
-timestamp: 2026-12-06T08:45:53-05:00
+timestamp: 2026-12-06T09:26:21-05:00
 ---
 
 # CADR microcode, microassembler, and console debugger
@@ -431,8 +431,7 @@ rights review. Until then, visible layout and live command behavior remain an ex
   `_I` while its introductory comment retained it, and why Control-T was disabled.
 - Compare the split System 303 microcode modules byte-for-byte with the final monolithic
   System 46 source to distinguish refactoring from functional changes.
-- Recover and document the exact MCR, SYM, and TBL versions used by the museum's
-  System 303 load band without modifying or redistributing unrelated band content.
+- The compiler session ran microcode 323 and its private symbol file matches the published `ucadr.sym.323` digest. The preserved 323 MCR, LOCS and TBL are also individually identified. Which exact MCR bytes were loaded from the disk partition, and which error table did the band use? [Artifact identities](cadr-microcode-microassembler-and-console-debugger-reimplementation-specification.md#artifact-identities-and-instruction-comparison) · [Compiler session provenance](../assets/mit-cadr-screenshots/index.md#runtime-and-compiler-session)
 
 ## Local artifact records
 
@@ -488,4 +487,4 @@ within the cited source trees.
   [`cc.help`](https://tumbleweed.nu/r/lm-3/file/l/sys/cc/cc.help?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91),
   check-in `4df393c`; verified 2026-07-18.
 
-Last verified: 2026-07-18.
+Original audit verified 2026-07-18. Rechecked the 323 artifact identities on 2026-12-06.
