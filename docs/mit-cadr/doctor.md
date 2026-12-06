@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: DOCTOR, the ELIZA-style conversational program on MIT CADR and LM-3
 description: Study of the CADR DOCTOR engine and DOCSCR rule base across System 46, the System 99 FILE partition, and maintained LM-3 System 303.
 tags: [mit-cadr, lm-3, doctor, eliza, conversational-program, rule-system, hacks]
-timestamp: 2026-12-06T15:05:04-05:00
+timestamp: 2026-12-06T15:56:19-05:00
 ---
 
 # DOCTOR, the ELIZA-style conversational program on MIT CADR and LM-3
@@ -131,8 +131,21 @@ archive timestamp describe the preserved copy independently. [Compiler metadata 
 This establishes a source/compiled pairing on the partition and common
 script declarations across the historical and maintained sources. The
 inspection did not run either historical file or reproduce either compiler
-build. How a System 99 guest resolves `QUIT` and whether the later `.14`
-engine has a surviving compiled artifact remain open.
+build. How a System 99 guest resolves `QUIT` remains open.
+
+### Two compiled Lambda engines return from ANALYZE on ZAP
+
+Two later distribution binaries preserve the alternate branch observed in the source-loaded System 303 engine. The Bitsavers Lambda system tape and Release 5 prototype options tape carry the same 5,274-byte HACKS binary. Its compile record identifies System 125.1, July 9, 1988 UTC, and `L;DEMO;DOCTOR.LISP.13`. Bogodyne System 500.0 Release 1 carries a 5,322-byte Lambda-format version-2 binary naming `RELEASE-1;DEMO;DOCTOR.LISP.14`, compiled on August 13, 2020 UTC. The two .14 generations on separate distributions have different histories. Compared with the maintained LM-3 .14 source, the Bogodyne copy changes header material and quotes the three final readtable syntax keywords. Both carry the same return-from-ANALYZE expression. [Bitsavers Lambda tape](https://bitsavers.trailing-edge.com/bits/LMI/lambda/02_system.tap) · [Release 5 prototype](https://s3.us-east-2.amazonaws.com/ds.storage.0000/Lambda-Release5.tar.gz) · [Bogodyne release and terms](https://www.bogodyne.com/download/download-zetalisp/)
+
+| Compiled observation | System 125.1 | System 500.0 |
+| --- | ---: | ---: |
+| DOCTOR QFASL SHA-256 | `e74e46ec909ce84d8d56e906fd9553a3e351b6a493d507f2164daf7be13da3e6` | `b37945288de4181e9770c807a7fb3bc38e825daf4fc02d288369540dc6a417b8` |
+| READIN frame start / function-cell store, decimal halfword offsets | 551 / 688 | 575 / 712 |
+| ANALYZE frame start / function-cell store | 1777 / 2007 | 1801 / 2031 |
+
+An inert traversal reached end-of-file on both streams and resolved 20 function-cell stores in each. All 22 READIN instruction halfwords match across releases. Instruction `141017` octal calls READLINE through boxed slot 15 decimal. All 100 ANALYZE instruction halfwords also match. At offsets 25–27 within its instruction stream, `072016` compares against boxed slot 14 (ZAP), `034001` branches past the next instruction on NIL, and `102401` moves constant-page entry 1 (T) to the return destination. Neither ANALYZE frame links to QUIT. The earlier System 99 binary has a different branch and remains the witness for the historical QUIT call.
+
+For reproduction, read LMFL DOCTOR records through the declared length in **16-bit units**. Inspect the following payload as little-endian halfwords. For the System 500 stream, process the leading VERSION-INFO section and its end marker with a separate reference table. Start the file-property section with a fresh table. Retain EVAL1 inputs as data and follow the function-cell stores. Use the corresponding release’s QFASL, DISASS and cold QDEFS sources to decode the instructions and the constants page. These are serialized-code observations. Executing either Lambda binary on a particular host still needs a matching loader and runtime. [System-tape extraction and identities](site-data-login-and-site-editor.md#entry-points-and-visible-frame)
 
 ## Lineage
 
@@ -704,8 +717,6 @@ evidence is the comparison of state readbacks.
 - Under which interrupt settings does the old keyboard deliver Call to the private reader?
 - What does the System 99 guest do when the historical QFASL calls `QUIT`, and
   which keyboard and editor bindings are effective while its `READLINE` waits?
-- Is there a surviving HACKS load artifact built from `doctor.lisp.14` or a
-  later engine with the same `ZAP` branch?
 
 ## Reproducibility and sources
 

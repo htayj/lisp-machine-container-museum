@@ -3,7 +3,7 @@ type: Reimplementation Specification
 title: Doctor conversational program reimplementation specification
 description: Specifies the LM-3 System 303 Doctor engine and Listener interface, with bounded System 46 and System 99 profiles and verified conversation and reload probes.
 tags: [mit-cadr, lm-3, doctor, eliza, reimplementation]
-timestamp: 2026-12-06T15:05:04-05:00
+timestamp: 2026-12-06T15:56:19-05:00
 ---
 
 # Doctor conversational program reimplementation specification
@@ -174,4 +174,4 @@ For source conformance use a fresh engine and D for each independent fixture unl
 - **TODO-46-SCRIPT.** Identify the original `DLW; SCRIPT >` paired with E before extending the 46 profile to full conversations. For effective Call delivery, feed the four mapped positions in all ordinary, Shift and Top variants through a matching keyboard supervisor and trace interception before the private reader.
 - **TODO-99-STREAM.** In a matching historical environment, enumerate key, modifier, numeric, repeat and prefix dispatch, Help, unbound handling and pointer contexts while the selected input stream edits. Exercise Newline, End and old Clear, Call and Rubout delivery. Compare with an ordinary no-argument `READLINE` on the same stream and record every effective association before claiming a historical Listener binding inventory.
 - **TODO-99-LOAD-ZAP.** Identify a matching load band and its HACKS package setup. Load the two exact QFASLs in declaration order, inspect the resolved `QUIT` function cell, then submit isolated `10-4` and trace exit, condition or continued dispatch. This would establish guest loadability and the disposition of the call. The inert check provides no System 99 screenshot or guest transcript.
-- **TODO-303-BINARY.** Locate a surviving binary naming `DOCTOR LISP 14` or a known later equivalent and inspect its `ANALYZE` branch and input references. Q is a historical compiled witness for .10. A loader compatibility claim still requires format, relocation, object layout and runtime validation for the selected binary.
+- **Compiled ZAP comparison.** System 125.1 and Bogodyne 500.0 HACKS binaries both compare the rule with ZAP and return T from ANALYZE. Both READIN frames call READLINE. The embedded source generations are .13 and .14 respectively. Apply the System 99 QUIT expectation only to the older profile. Native loading of the two Lambda artifacts on the selected System 303 band remains unverified. [Exact binary identities, instructions and table offsets](doctor.md#two-compiled-lambda-engines-return-from-analyze-on-zap)
