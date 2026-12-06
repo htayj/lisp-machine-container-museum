@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: DOCTOR, the ELIZA-style conversational program on MIT CADR and LM-3
 description: Study of the CADR DOCTOR engine and DOCSCR rule base across System 46, the System 99 FILE partition, and maintained LM-3 System 303.
 tags: [mit-cadr, lm-3, doctor, eliza, conversational-program, rule-system, hacks]
-timestamp: 2026-12-06T14:48:25-05:00
+timestamp: 2026-12-06T15:05:04-05:00
 ---
 
 # DOCTOR, the ELIZA-style conversational program on MIT CADR and LM-3
@@ -405,12 +405,11 @@ host, as the runtime probe demonstrated.
 
 ### Why repeated answers change
 
-Response change is not evidence of learning or randomness. Matching the same
-rule advances its shared reassembly cursor. Some accepted inputs also append a
-reconstructed phrase to the memory fallback. Restarting the function without
-reloading the rule properties does not reset either mechanism. A controlled
-comparison must therefore record whether the files or world were freshly
-loaded, not merely whether the prompt was re-entered.
+Matching the same rule advances its shared reassembly cursor. Some accepted
+inputs also append a reconstructed phrase to the memory fallback. When comparing
+runs, record whether the operator entered Doctor again, reloaded the script,
+or reloaded both files. Each operation leaves different starting state for
+the next turn. [System 303-0 comparison](#re-entry-script-reload-and-engine-reload)
 
 ### Script development
 
@@ -616,9 +615,88 @@ Session `history-doctor`, generation 1, used the [raw FILE bridge, pinned archiv
 | `0044-action-138` | `72997f558f605aaf947ebf1ec9b9f37c78f24df1821325f3ed13247927cd2d56` | `15a41f9f813cb87d942d09f911f6f1f56fa55d357997d54f4a6d878286551870` |
 | `0045-action-139` | `d7447a1e1a35d5c8d84ce0f081103a4dcc2a61c86cc910e8918e3023cd518eff` | `597679ce7ed8fda8b9136e50a99745845c4289f989dcbaa1c8f38802f3a307c5` |
 
+### Re-entry, script reload, and engine reload
+
+In Experimental System 303.0, re-entering Doctor preserved the response
+cursors, pending memory reply and flip-flop. Reloading only `DOCSCR` reset
+the two tested script cursors and kept the engine's pending memory reply
+and flip-flop. Reloading `DOCTOR` followed by `DOCSCR` gave the tested rules
+and fallbacks fresh state.
+
+Each branch began by loading the pinned engine and script through
+`LOCAL-BRIDGE` in the same private Lisp Listener. Entering `(HACKS:DOCTOR)`
+and submitting `MY ARCHIVE` printed `YOUR ARCHIVE`. Control-Abort (host
+Control+Page Up) returned to the Listener. At that point, the first ordinary
+`MY` response and the first `MY` memory response had been selected, the
+latter was pending in `NONE`'s `MEM` fallback, and `FLIPFLOP` was 2.
+The `LASTRESORT` cursor had yet to advance.
+
+| Between the seed and the next turn | Ordinary and memory `MY` cursors | Engine memory and flip-flop before `QUARTZ` | Reply to `QUARTZ` | Reply to the next `MY ARCHIVE` |
+| --- | --- | --- | --- | --- |
+| Enter and abort at the greeting | Both still at alternative 1 | First archive reply pending, flip-flop 2 | `EARLIER YOU SAID YOUR ARCHIVE` | `WHY DO YOU SAY YOUR ARCHIVE` |
+| Reload `DOCSCR` | Both unadvanced in replacement rule lists | Same archive reply pending, flip-flop 2 | `EARLIER YOU SAID YOUR ARCHIVE` | `YOUR ARCHIVE` |
+| Reload `DOCTOR`, then `DOCSCR` | Both unadvanced in replacement rule lists | No pending reply, flip-flop 0 | `I AM NOT SURE I UNDERSTAND YOU FULLY` | `YOUR ARCHIVE` |
+
+For each row, re-enter and submit `QUARTZ`, abort for the state query,
+then re-enter and submit `MY ARCHIVE` again. In the first two rows, the
+`QUARTZ` turn set the flip-flop to 0 and advanced `MEM` to the remembered
+reply. The reply stayed at the head of its cursor after printing, with no
+further response queued. The `LASTRESORT` cursor stayed unadvanced.
+In the third row, `QUARTZ` set the flip-flop to 2 and advanced
+`LASTRESORT` to its first alternative. `MEM` stayed unadvanced.
+Listener queries compared the `MY` RULES and MEMR objects and the anonymous
+`MEM` and `LASTRESORT` symbols by `EQ`. All four survived greeting-only
+re-entry, the two fallback symbols survived script-only reload, and all
+four changed after the combined reload. The query measured the mutable
+second element of each rule group and kept the seed's identities in a probe
+variable.
+
+The isolated Xvfb session was `doctor-reentry-confirm-20261206`, generation
+1, on 6 December 2026. The load band was System 303-0 with
+microcode 323. The public base and private start disks shared SHA-256
+`4e2ddb91e0f71b70fcc80aff1a8484594251f4765d7f94a5b429b64cca136a00`.
+The two `usim` hashes at start and execution were
+`c1fbc3d7fe0122a9cd76988897f01703030354701db67be360aebd23ad9b946f`.
+The archive inputs had null public-at-start and private-copy-time Fossil
+revision fields. The pinned archive identities, matching private source
+hashes, machine-file hashes and Nix toolchain are recorded in the
+[shared native setup](../compiled-objects-qfasl-relocation-and-unfasl.md#a-complete-ship-inspection-through-the-local-file-bridge).
+Both processes exited with status 0, the public base checksum held, and
+`forced_stop` and `state_may_be_incomplete` were false. The final
+`run.json` SHA-256 is `3c851f1820a2a701dafd8b10741795153fc01e18a36454ed21499bc2a5b6b3e9`.
+
+The three-way session stopped after the combined-reload `QUARTZ` readback and
+the next greeting. A separate cold boot, `doctor-engine-reload-check-20261206`
+generation 1, repeated that branch through the final `MY ARCHIVE`.
+The final readback showed both `MY` cursors at alternative 1, a newly queued
+archive reply and flip-flop 0. It used the same disk, sources, executable and
+toolchain identities and stopped cleanly with the base unchanged. Its final
+`run.json` SHA-256 is `3e8f42682d0212705defd612ae3c1305382289b766b955332eab1f7d516bee5b`.
+
+Both ignored sessions contain ordered XTEST input and outcomes in
+`actions.log`, the readback helper `state.lisp`, and raw screenshots and
+sidecars. The action-log SHA-256 values are
+`fe837b56ce4cb3516c6b75b2eea9b0c4e90fea069fa3950f65de2f2e63e77049`
+for the three-way session and
+`820a0900cbcf095e42402ccee75887619550afd8b607bbdee261741269e160e3`
+for the combined-reload repeat.
+The checkpoints below show replies and post-turn Listener state in the
+768 × 963 `LOCAL-CADR [running]` window. The last checkpoint is from
+the separate cold boot. Each sidecar records the start-time `usim` hash.
+The corresponding final run record supplies the execution-time value.
+The captures remain private under the session tree. The reviewed
+conversation image above covers the visible interaction, and the new
+evidence is the comparison of state readbacks.
+
+| Private checkpoint | PNG SHA-256 | RGB SHA-256 |
+| --- | --- | --- |
+| `0022-verified-reentry-post-quartz-state` | `3ac3b523b98a621b28ca1defc41e9dd4ae4a23371f36d0b25951671118121c53` | `2f8e6bde1d26dedd30dee499c157241935338d648a763eca7e53a932f6421297` |
+| `0039-verified-script-only-post-quartz-state` | `908c9042badbe122aa07a4cb7923cf6c0e331e902036a538a997b3d43cd9533f` | `4b011c6631826f4b6e433fc06683251e1ef8ddcf173ba827c01286d8264dd5a4` |
+| `0057-verified-engine-and-script-post-quartz-state` | `79a3976a637c91830438a01547925c0e88cbf2ca0c74151f85e397940989ab42` | `01d364c2756832dfaa23f9333f71a4dfa652a44859e32016080f8785718ba726` |
+| `0024-verified-engine-and-script-final` | `6b3de7d4f1085a540c32dc1b034e7cc2015bbe89b9cc4dcf3b3c92d8d7df3c9d` | `8fc25e8b5e243fe6ed00877c65b57b7557b8b11125d3eeea1e5bf670edbc6cd4` |
+
 ## Open questions
 
-- How does response rotation change on re-entry versus reloading only the script?
 - Who performed the original Multics-to-Lisp-Machine port?
 - Where is the exact `DLW; SCRIPT >` generation for the 1977 engine? The
   System 99 DOC copy retains the reminder, and the verified version-6 pairing
