@@ -3,7 +3,7 @@ type: Coverage Index
 title: Reimplementation specification coverage
 description: The finite D01-D60 worklist for release-bounded, implementation-ready specifications of the CADR, LM-3, and Genera software areas documented by this museum.
 tags: [lisp-machine, mit-cadr, lm-3, genera, reimplementation, specification, coverage]
-timestamp: 2026-12-06T08:45:12-05:00
+timestamp: 2026-12-06T08:45:20-05:00
 ---
 
 # Reimplementation specification coverage
@@ -109,7 +109,7 @@ profiles without treating those implementation milestones as application dossier
 | D47 | RPC, embedding, UX, and Macintosh integration | Partial | [RPC, embedding, UX, and Macintosh integration](rpc-embedding-ux-and-macintosh-integration-reimplementation-specification.md) |
 | D48 | CLX, remote X screens, and X server facilities | Partial | [CLX, remote X screens, and X server facilities](clx-remote-x-screens-and-x-server-facilities-reimplementation-specification.md) |
 | D49 | CL-HTTP and contributed Web systems | Partial | [CL-HTTP and contributed Web systems](cl-http-and-contributed-web-systems-reimplementation-specification.md) |
-| D50 | CADR microcode, microassembler, and console debugger | Planned | Partial processor contract: [CADR System 303 macroinstruction and microarchitecture](mit-cadr/cadr-macroinstruction-and-microarchitecture-reimplementation-specification.md) |
+| D50 | CADR microcode, microassembler, and console debugger | Specified | [CADR microcode, microassembler, and console debugger](cadr-microcode-microassembler-and-console-debugger-reimplementation-specification.md) · Partial processor contract: [CADR System 303 macroinstruction and microarchitecture](mit-cadr/cadr-macroinstruction-and-microarchitecture-reimplementation-specification.md) |
 | D51 | CADR diagnostics, checkout, and hardware tools | Planned | — |
 | D52 | Ivory, FEP, and Open Genera/VLM implementation layers | Planned | Partial processor/VLM contract: [Ivory I-machine and Open Genera VLM](genera/ivory-i-machine-and-vlm-reimplementation-specification.md) |
 | D53 | MUNCH and Munching Squares | Planned | — |

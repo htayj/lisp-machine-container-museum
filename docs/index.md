@@ -388,6 +388,7 @@ machine-readable metadata layer while retaining ordinary Markdown as the source.
 - [D47 — RPC, embedding, UX, and Macintosh integration reimplementation specification](rpc-embedding-ux-and-macintosh-integration-reimplementation-specification.md)
 - [D48 — CLX, remote X screens, and X server facilities](clx-remote-x-screens-and-x-server-facilities-reimplementation-specification.md)
 - [D49 — CL-HTTP and contributed Web systems reimplementation specification](cl-http-and-contributed-web-systems-reimplementation-specification.md)
+- [D50 — CADR microcode, microassembler, and console debugger reimplementation specification](cadr-microcode-microassembler-and-console-debugger-reimplementation-specification.md)
 - [D57 — CADR HACKS, display, sound, and novelty suite reimplementation specification](cadr-hacks-display-sound-and-novelty-suite-reimplementation-specification.md)
 - [D58 — Genera HACKS 440.0 demonstration suite](genera-hacks-demonstration-suite-reimplementation-specification.md)
 - [D59 — CLIM demonstrations and tutorial reimplementation specification](clim-demonstrations-and-tutorial-reimplementation-specification.md)
