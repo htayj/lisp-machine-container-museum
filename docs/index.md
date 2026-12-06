@@ -358,6 +358,7 @@ machine-readable metadata layer while retaining ordinary Markdown as the source.
 - [D15 — Metering and performance analysis reimplementation specification](metering-and-performance-analysis-reimplementation-specification.md)
 - [D16 — Flavors, CLOS, and the Flavor Examiner reimplementation specification](flavors-clos-and-flavor-examiner-reimplementation-specification.md)
 - [D17 — File systems, Dired-facing operations, and file service](file-systems-dired-facing-operations-and-file-service-reimplementation-specification.md)
+- [D19 — Tape systems and the Tape Utility Frame reimplementation specification](tape-systems-and-tape-utility-frame-reimplementation-specification.md)
   defines separately selectable System 46, maintained System 303, Genera selected-
   source/manual, and Genera 8.5 runtime profiles, with complete effective input trees
   through its normative [CADR](mit-cadr/supdup-telnet-bindings-and-protocol-semantics.md)

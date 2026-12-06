@@ -1506,3 +1506,7 @@ The empty run history appears above the six command choices and first-run prompt
 - [D17 — File systems, Dired-facing operations, and file service](../../file-systems-dired-facing-operations-and-file-service-reimplementation-specification.md) uses [Genera Dired header followed by catalog.txt and observations.txt rows with file metadata](genera-dired-directory.png) as a runtime witness.
 
 - [D17 — File systems, Dired-facing operations, and file service](../../file-systems-dired-facing-operations-and-file-service-reimplementation-specification.md) uses [File Server command menu beside idle shutdown status and empty error area](file-server-idle-status.png) as a runtime witness.
+
+- [D19 — Tape systems and the Tape Utility Frame reimplementation specification](../../tape-systems-and-tape-utility-frame-reimplementation-specification.md) uses [Distribute Systems in Specify Systems mode with an empty specification, Tape selected, and separate Generate Plan and Write Distribution commands](distribute-systems-specify.png) as a runtime witness.
+
+- [D19 — Tape systems and the Tape Utility Frame reimplementation specification](../../tape-systems-and-tape-utility-frame-reimplementation-specification.md) uses [Restore Distribution showing Tape selected, an empty Files to Restore pane, and separate Initialize Restoration and Perform Restoration controls](restore-distribution-initial.png) as a runtime witness.
