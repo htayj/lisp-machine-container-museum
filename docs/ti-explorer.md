@@ -3,7 +3,7 @@ type: Historical Article
 title: Texas Instruments Explorer machines, software and a working Explorer I boot
 description: An isolated Meroko boot of Explorer release 4.1+, a disk and application tape inventory, and separate evidence for the Explorer II and MicroExplorer.
 tags: [lisp-machine, ti-explorer, meroko, preservation, nlmenu]
-timestamp: 2026-12-06T10:17:00-05:00
+timestamp: 2026-12-06T10:24:00-05:00
 ---
 
 # Texas Instruments Explorer machines, software and a working Explorer I boot
@@ -78,6 +78,21 @@ The 1987 cartridge images contain implementation files as well as installation m
 
 **NLMenu 3.3 startup was exercised on the 4.1+ disk.** A fresh boot returned an NLM package and true for the function binding of `NLM::SESSIONER`. Calling it brought up the guest login prompt. In a further cold boot we supplied the synthetic name `museum` and the prompt's option to skip the init file. The guest displayed “Running NLMenu” and then a Sessioner 1 process error. The screen did not identify the condition. No grammar selection or database query was observed. The raw package/entry, login and post-login capture hashes are `7ee054c849053d60bdf3d4fb9d76a06e28ae1c63d8761fe3e89bfbde911f787d`, `9e542c9a76f869d65d7060ee89b13e71a6b0f86c278f247ead8b03e173a30b8d` and `82e12713b6dd6887c86972201e1728bb9b79b64de5389332f5a5abeb67134201`. Each boot used disposable disks, isolated networking and host termination. The post-login session changed only the private FIL1 disk.
 
-The next application test is to inspect that process condition, then submit a synthetic Parts and Suppliers query and compare the choices and translation against the manual. A herald identifies the installed subsystems, while a completed query would also exercise grammar, lexicon and database access. For a clean installation comparison, Bitsavers separately lists bootable 4.1 and 6.0 cartridges, system source for 3.0, 4.1 and 6.0, Visidoc and diagnostics. Unlambda exposes selected compiler, disk I/O, kernel, memory-management and microcode sources for lower-level questions. The release and model matter before comparing any of these results with the MIT CADR and Genera collections. [TI cartridges](https://bitsavers.org/bits/TI/Explorer/cartridge_tapes/) · [Selected Explorer system sources](https://www.unlambda.com/lispm/explorer-source/)
+**A local logical-host mapping reaches the Sessioner chooser.** In a fresh OCI boot, probing the interface registry on the restored logical host led into NET:PARSE-HOST with an unknown historical Goofy host. The 3.0 tape's TRANSLATIONS member maps NLMENU to a physical host obtained from SYS. For the recovered 4.1+ world we gave the logical host a disk-local translation instead. In Lisp Listener 1 enter:
+
+```lisp
+(fs:set-logical-pathname-host
+  "NLMENU" :physical-host (fs:get-pathname-host "FAWLTY-TOWERS")
+  :translations '(("NLMENU" "NLMENU;")))
+(nlm::sessioner)
+```
+
+At the login prompt enter `museum t` to skip the init file. This also worked in a session where that synthetic user had already logged in. The mapping is in guest memory and can be repeated after a cold boot.
+
+![Explorer NLMenu chooser showing system commands, Parts-and-Suppliers and the user-created interfaces heading](assets/ti-explorer-screenshots/nlmenu-chooser.png)
+
+*Runtime observation.* Both independent container boots reached this menu. The three administrative choices are distinct from the supplied sample. In the second boot, hovering Parts-and-Suppliers highlighted the entry and displayed a grammar-load hint. Clicking it printed the interface name, announced that reading a grammar from disk had started, then raised a Sessioner process error. This narrows the remaining problem to a later stage. The tape contains the two example data files, with LMFL header lengths of 8,447 bytes for the grammar and 7,353 for the lexicon. Their presence on a distribution tape does not establish installation at the new physical path. [Capture provenance and image review](assets/ti-explorer-screenshots/index.md)
+
+The remaining application test is to supply the example at the translated path, submit a synthetic query and compare the choices and translation against the manual. A herald identifies the installed subsystems, while a completed query would also exercise grammar, lexicon and database access. For a clean installation comparison, Bitsavers separately lists bootable 4.1 and 6.0 cartridges, system source for 3.0, 4.1 and 6.0, Visidoc and diagnostics. Unlambda exposes selected compiler, disk I/O, kernel, memory-management and microcode sources for lower-level questions. The release and model matter before comparing any of these results with the MIT CADR and Genera collections. [TI cartridges](https://bitsavers.org/bits/TI/Explorer/cartridge_tapes/) · [Selected Explorer system sources](https://www.unlambda.com/lispm/explorer-source/)
 
 Meroko's source carries its own GPL notice. Its README treats the TI PROMs and disks separately, and the running guest displays a TI restricted-rights notice. This article publishes original findings and artifact identities. The ROMs, disks, tape payloads and full guest screens remain private.

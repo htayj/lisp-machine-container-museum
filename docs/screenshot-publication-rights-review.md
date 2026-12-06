@@ -3,7 +3,7 @@ type: Rights Review
 title: Publishing runtime screenshots for museum documentation
 description: Capture-specific U.S. copyright review and publication policy for CADR and Genera runtime screenshots used as historical evidence.
 tags: [screenshots, copyright, fair-use, preservation, cadr, genera]
-timestamp: 2026-12-06T10:00:30-05:00
+timestamp: 2026-12-06T10:24:00-05:00
 ---
 
 # Publishing runtime screenshots for museum documentation
@@ -1057,3 +1057,7 @@ These specifications reuse individually reviewed runtime stills for comparison w
 ## Explorer I release and application versions
 
 The [herald crop](assets/ti-explorer-screenshots/release-and-applications.png) accompanies historical analysis of which subsystem versions ran together. The scholarship depends on seeing the installed names and values together, including the distinct numbers for NLMenu and its RTMS interface. The screen comes from commercial TI software. Its selected portion is a functional table of names and version numbers. One 693 × 106 crop omits the logo, site identity, notices, Listener history and remaining desktop. It cannot substitute for the applications, the disk image or their documentation. The guest's legal notice reserves copyright, identifies the Explorer trademark and sets out a U.S. government restricted-rights legend. No separate screenshot restriction was identified in the inspected materials. The museum relies on U.S. fair use for this evidentiary use. Credit Texas Instruments and the respective rights holders. The image is outside the repository licenses and carries no endorsement. [Catalog and capture identities](assets/ti-explorer-screenshots/index.md)
+
+## Explorer NLMenu chooser
+
+The [chooser crop](assets/ti-explorer-screenshots/nlmenu-chooser.png) documents the functional distinction between system commands and the Parts-and-Suppliers entry after repairing local host resolution. Its placement beside a reproducible comparison of two startup outcomes serves historical research. The proprietary application includes expressive type and layout. The single 286 × 232 selection retains just the title, command names, sample and section labels needed to identify that interaction. It omits the desktop, account, application data, menu footer and remaining interaction. The image cannot serve in place of the software, grammar, manual or machine. The guest displays TI's rights notice. We identified no contrary screenshot term in the inspected material. This use relies on US fair use. Credit Texas Instruments and respective rights holders. No endorsement or repository license grant applies. [Provenance](assets/ti-explorer-screenshots/index.md)
