@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: Gray patterns, textures, and stipples in Symbolics Genera
 description: Exact source-grounded # and . diagrams of every active and inactive named Genera stipple in the selected source, plus dynamic pattern protocols, storage, selection, customization, uses, and runtime reachability evidence.
 tags: [genera, graphics, stipples, gray, raster, dynamic-windows, preservation]
-timestamp: 2026-07-26T08:02:00-04:00
+timestamp: 2026-12-06T09:25:19-05:00
 ---
 
 # Gray patterns, textures, and stipples in Symbolics Genera
@@ -607,11 +607,15 @@ A fresh isolated runtime probe was nevertheless performed on 2026-07-26. In sess
 `stipple-catalog-20260726`, the Dynamic Lisp Listener rejected `Stipple Editor` as
 an activity name, and direct evaluation reported `FED::EDIT-STIPPLE` undefined in
 the running world. The unsuccessful listener captures remain in the ignored session
-tree and are not suitable publication evidence of the editor. This establishes only
-that the editor was not loaded/reachable through those two routes in this world; it
-does not contradict the retained source or prove that the subsystem cannot be
-loaded. A reviewed screenshot remains a `TODO` until the actual editor or a
-substantively discussed live pattern use can be reached.
+tree. These two routes establish the stock-world baseline.
+
+On the Color CLIM increment with private release media, the operator loaded
+Graphic-Editing, Bitmap-Editor and Graphic-Editor, then selected Stipple Editor.
+The frame entered the debugger in `COPY-ARRAY-PORTION` during redisplay of its
+SAMPLE pane. The offered restart would skip that pane. Session
+`roadmap-color-clim`, generation 2, records this state in capture
+`0006-survey-Stipple-Editor`. Tile editing and saving still need a successful
+interaction. [Runtime observation and reviewed diagnostic](../bitmap-stipple-and-raster-paint-editors.md#stipple-editor-on-open-genera-85) · [Capture provenance](../assets/genera-screenshots/index.md#stipple-editor)
 
 ### Runtime probe provenance
 
@@ -715,9 +719,8 @@ set of pattern objects that applications can construct dynamically.
 
 - Exercise **Set Screen Options** in the isolated Genera world and record the exact
   choice order, defaults, mutation timing, and rollback behavior.
-- Load or otherwise reach the Stipple Editor in a fresh isolated world, then capture
-  one reviewed, application-specific editor state under the screenshot publication
-  policy.
+- Determine which array dimensions cause SAMPLE redisplay to fail on Color CLIM,
+  then verify whether the editor can change and save one synthetic tile.
 - Determine the historical expansion of `HES`, if contemporary evidence exists.
 - Test phase alignment across window origins, nested patterns, transformed drawing,
   reverse video, and hardcopy devices.
