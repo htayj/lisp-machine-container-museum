@@ -3,7 +3,7 @@ type: Historical Article
 title: Texas Instruments Explorer machines, software and a working Explorer I boot
 description: An isolated Meroko boot of Explorer release 4.1+, a disk and application tape inventory, and separate evidence for the Explorer II and MicroExplorer.
 tags: [lisp-machine, ti-explorer, meroko, preservation, nlmenu]
-timestamp: 2026-12-06T15:44:10-05:00
+timestamp: 2026-12-06T15:50:00-05:00
 ---
 
 # Texas Instruments Explorer machines, software and a working Explorer I boot
@@ -209,7 +209,32 @@ We changed the physical portion of the mapping from `NLMENU;` to `MUSEUM;`, wher
 
 The private run `nlexecute5` used Meroko SHA-256 `4b5058aa8cf292598bb8a6203e5ddca7f33634102f02ea13117c2bff4d0862e6` with local SDL/Xvfb, the verified sample disks, and no grammar cache write. The 52- and 97-second 1024 × 864 captures have PNG SHA-256 `8573a0fb533503af5d52cc37d12ec5783f6e13c60432c7d120a2cc5ab1c00141` and `8b89dea140d633ac72e85f9fcae5a0effb8fe5af59e143b20026f374a1ceaa6d`. The host ended the emulator after the last capture. [Launcher and probe forms](../containers/ti-explorer/README.md)
 
-**Why Execute printed no rows.** In a fresh 4.1+ run, a session-local probe called the stock Execute method on the same selection, then inspected the sole selected parse. It passed the target through the guest’s `MAYBE-EVAL` and both `TRANSLATION-CONVERT` passes, in the order used by the 3.0 method. The result was the Lisp **string** `"(Select * from PART)"`. The guest returned T for both `STRINGP` and equality between the result of evaluating that string and the string itself. In the 3.0 source the Execute method evaluates the converted target, discards the resulting value and prints the completion message. That explains the observed result without needing an empty or missing PART relation. Running an interface whose grammar emits a callable RTMS operation is a separate test. The private run `nl-execute-type` used the same emulator and restored sample as above. Its 1,024 × 864 result PNG has SHA-256 `a6d38bb67bb53c4ad0153f9b0b740e5b88dbc561fdfb099850280b515545493a`. [NLMenu 3.0 distribution, NLMENU.LISP and Parts-and-Suppliers lexicon](https://bitsavers.trailing-edge.com/bits/TI/Explorer/cartridge_tapes/2537113-0001B_NLMenu_3.0_1987.zip)
+**Why Execute printed no rows.** In a fresh 4.1+ run, a session-local probe called the stock Execute method on the same selection, then inspected the sole selected parse. It passed the target through the guest’s `MAYBE-EVAL` and both `TRANSLATION-CONVERT` passes, in the order used by the 3.0 method. The result was the Lisp **string** `"(Select * from PART)"`. The guest returned T for both `STRINGP` and equality between the result of evaluating that string and the string itself. In the 3.0 source the Execute method evaluates the converted target, discards the resulting value and prints the completion message. That explains the observed result without needing an empty or missing PART relation. The following test supplies a callable RTMS target. The private run `nl-execute-type` used the same emulator and restored sample as above. Its 1,024 × 864 result PNG has SHA-256 `a6d38bb67bb53c4ad0153f9b0b740e5b88dbc561fdfb099850280b515545493a`. [NLMenu 3.0 distribution, NLMENU.LISP and Parts-and-Suppliers lexicon](https://bitsavers.trailing-edge.com/bits/TI/Explorer/cartridge_tapes/2537113-0001B_NLMenu_3.0_1987.zip)
+
+### Running an RTMS query from NLMenu
+
+On Explorer 4.1+, NLMenu 3.3 accepted a researcher-authored one-word grammar and called RTMS 7.0 from its native Execute method. The output pane identified the two-row ROCKS relation and displayed the one projected value `"quartz"`. A call counter reached one before the completion message.
+
+![NLMenu output for Lookup showing ROCKS cardinality two, the matching quartz row, one call and completion](assets/ti-explorer-screenshots/nlmenu-rtms-call.png)
+
+*Runtime observation.* The relation contained basalt with quantity 17 and quartz with quantity 25. The query selected quantities greater than 20 and projected the tag. The result identifies which row passed the filter and demonstrates where application output appeared. [Capture and private disk provenance](assets/ti-explorer-screenshots/index.md#nlmenu-calls-rtms)
+
+The probe retained the existing Parts-and-Suppliers registration, assigned two new data payloads to its private files, and cold-booted with the same in-memory grammar-cache setting as the parser test. The grammar body was `(("s --> lookup" ((1))))`. The lexicon body was `((LOOKUP "Lookup" ACTIONS (USER::MUSEUM-QUERY)))`. Each file began with a Common Lisp mode line, used native Return separators and was space-padded to the original guest file length. The mode line was `;;; -*- Mode:Common-Lisp; Base:10 -*-`. The resulting grammar and lexicon SHA-256 digests were `bf339d576d22a113a83bfc28ed3cdfef45c65c3c244093778e9bf2ebea1b3686` and `3aa94f4740b75bd5fa59bf23f9298bed9a99faf4119f70398c7a9470b4726185`.
+
+Create the MUSEUM database and both rows using the [RTMS fixture above](#a-working-rtms-database-on-the-explorer). From the USER package define the target and the startup method before launching Sessioner. The method uses the `museum-pick` helper from the [launcher instructions](../containers/ti-explorer/README.md). Selecting the registered interface starts its original parser and Execute path.
+
+```lisp
+(defvar user::*museum-count* 0)
+(defun user::museum-query ()
+  (incf user::*museum-count*)
+  (let ((*standard-output* nlm::*output-window*))
+    (rtms::retrieve 'rtms::rocks 'rtms::project '(rtms::tag)
+                    'rtms::where '(> rtms::qty 20))
+    (format t "~%Museum call ~S~%" user::*museum-count*)))
+(defmethod (nlm::nlmenu :before :nlmenu-loop) ()
+  (museum-pick nlm::nlm 'nlm::actions "Lookup")
+  (send nlm::nlm :handle-execute nil nil))
+```
 
 CMU also reported Garnet 1.2 running on Explorer Common Lisp. The release notes and six sets of source distinguish that historical report from the later Garnet 2.2 port and its CLX requirements. [Garnet on TI Explorer](lisp-machine-preservation-web.md#garnet-on-ti-explorer)
 

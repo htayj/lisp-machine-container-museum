@@ -3,7 +3,7 @@ type: Rights Review
 title: Publishing runtime screenshots for museum documentation
 description: Capture-specific U.S. copyright review and publication policy for CADR and Genera runtime screenshots used as historical evidence.
 tags: [screenshots, copyright, fair-use, preservation, cadr, genera]
-timestamp: 2026-12-06T15:29:30-05:00
+timestamp: 2026-12-06T15:50:00-05:00
 ---
 
 # Publishing runtime screenshots for museum documentation
@@ -1167,3 +1167,7 @@ The [Munch comparison](munch-and-munching-squares-reimplementation-specification
 ## Explorer 6.0 compiler result
 
 The [711 × 124 Listener crop](assets/ti-explorer-screenshots/release-6-compiled-function.png) documents the distinction between reaching a boot herald and executing newly compiled Lisp on a recovered TI release. Its purpose is historical and technical scholarship, with the emulator changes and comparison runs described beside it. The underlying commercial software has expressive elements. This crop consists of functional prompts, researcher-authored input and brief computed answers. One contiguous rectangle is enough to show the definition, compilation, predicate and application together. It omits the desktop, logo, menus and boot sequence. It cannot substitute for the world, compiler, fonts or documentation. The guest displayed a restricted-rights notice, and the project identified no separate term governing this limited screenshot use in the materials inspected. On balance, the museum relies on U.S. fair use for this specific publication. Credit Texas Instruments and the respective rights holders. The crop is outside the repository licenses and implies no endorsement. [Provenance](assets/ti-explorer-screenshots/index.md#release-6-compiled-function)
+
+## Explorer NLMenu query result
+
+The [single output-pane excerpt](assets/ti-explorer-screenshots/nlmenu-rtms-call.png) supports a scholarly comparison of two native Execute outcomes, the distributed SQL-string grammar and a researcher-authored grammar that calls RTMS. Its expressive content consists principally of the functional layout and lettering of published commercial software. The data, command word and call count come from the museum fixture. The crop retains the query, source relation, matching row and completion, omitting the rest of the screen. It supplies neither software functionality nor a substitute for a manual or historical media. This placement relies on U.S. fair use. Texas Instruments and respective rights holders retain their rights. No endorsement or repository license grant applies. [Capture record](assets/ti-explorer-screenshots/index.md#nlmenu-calls-rtms)
