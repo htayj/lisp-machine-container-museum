@@ -3,7 +3,7 @@ type: Preservation Roadmap
 title: Roadmap for running Genera applications and site services
 description: Sequenced work and acceptance tests for private release media access, optional products, CLIM examples, site services, and XL1200 application recovery.
 tags: [genera, open-genera, preservation, applications, networking, xl1200]
-timestamp: 2026-12-06T07:09:00-05:00
+timestamp: 2026-12-06T07:11:15-05:00
 ---
 
 # Roadmap for running Genera applications and site services
@@ -88,7 +88,7 @@ The existing cluster gateway could later support a Chaosnet interoperability exp
 
 | Work item | Next decision or test |
 | --- | --- |
-| Symbolics C, FORTRAN, Pascal, compiler and conversion tools | Resolve each language's declared dependencies. Compile and run a small program with known output in each language. Exercise Conversion Tools against a private sample and inspect the resulting edits. |
+| Symbolics C, FORTRAN, Pascal, compiler and conversion tools | C 440 passed the arithmetic example. Resolve each language's declared dependencies. Compile and run a small program with known output in each language. Exercise Conversion Tools against a private sample and inspect the resulting edits. |
 | Font Editor, Bitmap Editor, and Metering Interface | Resolve the required systems. Create and edit a synthetic glyph or bitmap in a private session. Meter a small known function and inspect the report. Track the separately named legacy FED as an implementation search. |
 | File System Maintenance and FEP-Tape | The usual Select-F entry is absent and the FEP-Tape activity failed selection on stock 8.5. Establish a compatible world and backing device or filesystem before testing maintenance on disposable media. The 8.5 VLM release excludes LMFS. |
 | XL1200 hardware profile | Booted the verified padded disk with an 8 MW configuration and a private overlay. Verified display, keyboard input, and the resident 8.3 Joshua grandparent example. Verified the Statice bank tutorial persisted a new account across two cold boots of the same overlay. Reproduce the Illustrate frame stall. Booted the separate 8.1.1 animation chain. S-Record 68.7 opens a frame but needs its options file on an unavailable file host. Resolve the file and test S-Graphics and S-Utilities in their respective worlds. |

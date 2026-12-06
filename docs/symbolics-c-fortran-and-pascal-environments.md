@@ -3,7 +3,7 @@ type: Historical Article
 title: Symbolics C, FORTRAN, and Pascal environments
 description: An evidence-bounded guide to the three Genera language products, including their compiler architecture, Zmacs interfaces, commands, interoperation with Lisp, limits, and preservation status.
 tags: [genera, symbolics-c, fortran, pascal, compiler, zmacs, debugger, preservation]
-timestamp: 2026-07-18T09:56:15-04:00
+timestamp: 2026-12-06T07:11:15-05:00
 ---
 
 # Symbolics C, FORTRAN, and Pascal environments
@@ -28,6 +28,30 @@ This is one dossier covering three separately sold or versioned environments.
 It does not treat the C-like, FORTRAN-like, Pascal-like, PL/I, MIDAS, TECO, or
 Macsyma *editor modes* found in another Lisp-machine source tree as evidence
 that the corresponding language product was installed.
+
+## Running C 440 on stock 8.5
+
+Start the private application-media profile, log in, and set the SYS translation
+as in the [roadmap](genera/application-enablement-roadmap.md#1-give-one-private-85-guest-access-to-the-release).
+Place the following researcher-written source in the session workspace as
+`museum-arithmetic.c`.
+
+```c
+/* -*- Mode: C; Package: C-USER -*- */
+int museum_answer(void) { return 6 * 7; }
+```
+
+Evaluate these Listener forms individually, waiting for the command prompt after each.
+
+```lisp
+(sct:load-system "C" :query nil)
+(c-sys::compile-c-file "DIS-EMB-HOST:/work/museum-arithmetic.c" "DIS-EMB-HOST:/work/museum-arithmetic.vbin")
+(load "DIS-EMB-HOST:/work/museum-arithmetic.vbin")
+(list :c-result (c-user::|museum_answer|))
+```
+
+The loaded C function returned 42 to Lisp. Private session `roadmap-apps`, generation 18, capture `0066-step`
+records the result (PNG SHA-256 `0232d9a30d12d9428f292a15a7a07b1cae8682e258309ac969eee80769fff056`). Raw images await publication review.
 
 ## Evidence and release boundary
 
@@ -717,13 +741,10 @@ used ASSQ in CL-USER, where it was undefined, and entered the debugger. It
 produced no valid evidence about mode registration. The session then returned
 to the listener and shut down.
 
-No screenshot is published with this article. The only verified visible state
-was the ordinary Lisp Listener reporting package absence, not any C, FORTRAN,
-or Pascal interface. Publishing that generic screen would add no evidence
+No screenshot is published with this article. The original base-world probe showed package absence. The private media runs below cover compilation and execution. Publishing that generic screen would add no evidence
 beyond the reproducible expression and would not satisfy the purpose of a
 product screenshot. Raw captures and sidecars remain in the ignored session
-tree. A representative editor/listener/debugger capture is explicitly blocked
-until a private world can safely load each licensed product; any selected image
+tree. A representative editor/listener/debugger capture remains to be verified; any selected image
 must then pass the image-specific
 [screenshot publication rights review](screenshot-publication-rights-review.md).
 

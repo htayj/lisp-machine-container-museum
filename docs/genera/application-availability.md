@@ -3,7 +3,7 @@ type: Preservation Note
 title: Genera application availability in the museum
 description: What runs in the museum's Open Genera 8.5 world, which products have loadable media, what the separate XL1200 disk adds, and which implementations remain unidentified.
 tags: [genera, open-genera, applications, preservation, xl1200]
-timestamp: 2026-12-06T07:09:00-05:00
+timestamp: 2026-12-06T07:11:15-05:00
 ---
 
 # Genera application availability in the museum
@@ -29,6 +29,7 @@ The [application enablement roadmap](application-enablement-roadmap.md) gives th
 | Other stock activities | Terminal, Flavor Examiner, Distribute Systems, and Restore Distribution appear in the live activity registry. | Registration alone cannot establish a successful remote login, distribution build, or restore. File System Maintenance has neither an activity entry nor the expected Select-F binding in this world. |
 | CLIM increment | Ran a researcher-written CLIM 72 frame with drawing output and an interactor. | Loaded CLIM Demo 72 and moved tile 15 through its direct puzzle entry. The general chooser trapped on NIL coordinates. Compiled the five tutorial puzzle stages, moved two tiles in stage five, and exited. Both least-squares stages plotted three input points on separate cold boots. |
 | Color and Color CLIM increments | Observed the Color and Images systems loaded. Color CLIM also has CLIM 72 loaded. | A color-screen session and an Images workflow remain untested locally. Color Demo was unloaded. |
+| C 440 with private media | The loaded C function returned 42 to Lisp. | [Source and Listener commands](../symbolics-c-fortran-and-pascal-environments.md#running-c-440-on-stock-85) |
 | Who Calls increment | Verified all-callers mode and recovered the expected caller of a known system function. | The database is specific to this saved profile. |
 
 The launcher defaults to stock and accepts `--world-profile` for the four increments. The four increments booted in
