@@ -3,7 +3,7 @@ type: Historical Article
 title: Converse, direct messages, and notifications on CADR and Genera
 description: A source, manual, help, and bounded runtime study of QSend, Converse, SHOUT, NOTIFY, saved sends, notification delivery, and their complete local command surfaces.
 tags: [mit-cadr, lm-3, genera, converse, qsend, notifications, chaosnet, zwei]
-timestamp: 2026-07-19T20:08:26-04:00
+timestamp: 2026-12-06T09:24:43-05:00
 ---
 
 # Converse, direct messages, and notifications on CADR and Genera
@@ -116,6 +116,14 @@ important version boundary: the direct-message protocol and received-message buf
 predate the editor that later organized those messages into conversations. The
 absence claim is limited to this public snapshot and is not a claim about all MIT
 Lisp Machine software ever produced.
+
+David L. Andre announced Converse as a new subsystem in the System 79.8 release
+notice of February 12, 1982. Users could select its window with `(qsend)` or
+System-C and press Help there for documentation. Later notices date two behavior
+changes. System 85 stopped opening Converse by default on receipt, and System 94
+swapped End and Control-End so that End sent the message and stayed in Converse.
+These notices date the user-visible transitions independently of the maintained
+System 303 source. [System 79, item 1](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=doc/sys79.msg) · [System 85, item 5](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=doc/sys85.msg) · [System 94, Converse](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=doc/sys94.msg)
 
 ## LM-3 System 303: the Converse editor
 
@@ -981,8 +989,6 @@ network behavior from these two local application states.
 
 ## Open questions
 
-- Which historical MIT release first introduced the full Converse application? The
-  System 46/System 303 comparison brackets the change but does not date it.
 - Can a compatible public CADR band or reproducible load procedure reach the
   maintained Converse frame without the System 303-0 interval initialization error?
 - In such a compatible band, does `Control-Z` signal an undefined-command failure,
