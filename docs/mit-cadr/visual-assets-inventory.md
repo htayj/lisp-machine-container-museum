@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: Visual assets in the MIT CADR and LM-3 software
 description: An evidence-graded inventory of stored pictures, graphical fonts, paint patterns, hardware drawings, and procedural imagery in public CADR and LM-3 sources.
 tags: [mit-cadr, lm-3, graphics, visual-assets, preservation]
-timestamp: 2026-12-06T13:22:40-05:00
+timestamp: 2026-12-06T13:24:28-05:00
 ---
 
 # Visual assets in the MIT CADR and LM-3 software
@@ -291,6 +291,19 @@ All but one begin with drawing format 27 octal. The older `cadr1/busses.drw` use
 
 **Comparison with the plot files.** FIG1 contains 17 bodies, 56 points, four saved sets and the title *Processor Data Paths*. To compare text, collect the point-label strings, then read text-mode continuation words from each companion PLT stream using the seven-bit character positions in DPLT. Intersect the two multisets of strings, retaining exact spelling and multiplicity. The numbers of matching labels out of the DRW point labels are FIG1 2/3, FIG2 0/0, FIG3 1/3, CHOD1 63/69, CHODAM 26/30, CHODI 37/43 and CHODTM 23/34. Plot text can also come from bodies and other sources. These findings compare the archived pairs without assuming exact revision or pixel parity. [DPLT text and vector modes](https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/lmio1/dplt.63#L162-L279)
 
+**Geometry across all 73 native drawing/plot pairs.** Of 8,854 distinct point-neighbor segments in these DRW files, 8,783 have an exact endpoint-for-endpoint counterpart in their PLT file under the per-sheet scale and translation below. All segments match on 72 sheets. On the remaining sheet, CHAOS QBUS, 147 of 218 match. Its directory lists the DRW on August 8 and the PLT on September 25, 1980. The different dates support treating them as separate artifacts; they do not identify which edits produced the other 71 segments. [QBUS directory entries](https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/moon/wall.1#L597-L598)
+
+| Mapping from signed DRW halfwords to decoded PLT coordinates | Sheets | Example |
+| --- | ---: | --- |
+| Multiply both coordinates by 8 | 57 | FIG1 matches all 63 segments, FIG2 all 182 |
+| Multiply by 7 | 10 | FIG3 matches all 119 |
+| Multiply by 16 | 3 | CHOD1, CHODI, CHODTM |
+| Multiply by 20 | 1 | CHODAM matches all 52 |
+| Multiply by 8 and add (4096, 2048) | 1 | CADR DRAM0 matches all 243 |
+| Multiply by 8 and add (−2048, 1024) | 1 | CADR DRAM1 matches all 243 |
+
+To reproduce the comparison, unpack each point's position as two signed 18-bit coordinates. Use the point ID table to resolve its four neighbor fields and retain each unordered pair of endpoint positions once. For each PLT vector start, remember the signed position after shifting each half right one bit. Only a vector-mode continuation draws a segment to the next position. Text, diamonds and moves contribute no segments to this test. For a candidate scale, group PLT segments by the difference between their lexicographically sorted endpoints. For each scaled DRW segment in the same group, subtract its start from the plot start. The most frequent translation counts exactly the distinct segments present at that translation. This checks wire geometry before the Dover printer's separate page rotation, font selection and page positioning. [Original coordinate conventions](https://github.com/PDP-10/its/blob/f036013539366d98db22723a50315aff58d1a166/src/draw/lowcor.520#L344-L359) · [Plot reader and line drawing](https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/lmio1/dplt.63#L162-L242)
+
 The maintained System 303 files need a separate input profile. For example, projecting each System 46 FIG5 word to its five seven-bit characters discards 205 set low bits. The resulting 6,750 bytes match the maintained FIG5 file except for twelve octal 15 characters represented there as uppercase M. FIG3 has the same pattern at seventeen positions. Recovering the original 36-bit drawings from the maintained bytes alone is ambiguous. [Maintained FIG5 artifact](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9&name=doc%2Ffig5.drw)
 
 ### The missing tail of AMEM0 and the printed sheet
@@ -361,7 +374,7 @@ substitute for the program.
 - Establish the photographer and publication rights of `10LEAF`.
 - Find a consumer or documentation for `figs.texsq1` and determine what its two
   coordinate fields represent.
-- Locate a complete native AMEM0 DRW to recover the missing point and set identities. Page 6 of the printed schematic and the Verilog establish the visible chip layout and its data connections. Other drawings still need a geometry and transform comparison with rendered plots.
+- Locate a complete native AMEM0 DRW to recover the missing point and set identities. Page 6 of the printed schematic and the Verilog establish the visible chip layout and its data connections. The 73 paired-file comparisons above resolve the wire geometry for 72 complete matches. QBUS differs on 71 segments, and body artwork, lettering and printer placement require independent comparisons.
 - Find an executable consumer for the LM-3 `PANES` font and establish whether the
   full `ICONS` atlas had a standard system role.
 - Locate authoritative license or provenance metadata for the maintained LM-3
