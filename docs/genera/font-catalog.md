@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: Genera 8.5 resident font catalog
 description: Evidence-graded inventory of all 89 distinct fonts resident in the inspected Genera 8.5 base world, with unknown application uses left as TODO.
 tags: [genera, open-genera, fonts, catalog, preservation]
-timestamp: 2026-12-06T09:25:19-05:00
+timestamp: 2026-12-06T09:33:58-05:00
 ---
 
 # Genera 8.5 resident font catalog
@@ -48,7 +48,7 @@ mapping and matching font-selection source establish that role.
 | `BIGFNTBI` | FIX/BOLD-ITALIC/VERY-LARGE | `A` | TODO | `TODO` |
 | `BIGFNTI` | FIX/ITALIC/VERY-LARGE | `A` | TODO | `TODO` |
 | `BOXFONT` | Stand-in font for undefined styles on the standard and symbol character sets. | `A+B` | TODO | `TODO` |
-| `CPTFONT` | World default font and FIX/ROMAN/NORMAL screen-style font; also bound as `TV:*DEFAULT-FONT*`. | `A` | Graphics Toolkit uses CPTFONT for the echoed response to a text menu item. | `B` |
+| `CPTFONT` | World default font and FIX/ROMAN/NORMAL screen-style font; also bound as `TV:*DEFAULT-FONT*`. | `A` | Graphics Toolkit uses CPTFONT for the echoed response to a text menu item. The [Munching Squares number pane](../munch-and-munching-squares-reimplementation-specification.md) returned CPTFONT in a stock 8.5 runtime query. | `B` |
 | `CPTFONTB` | FIX/BOLD-EXTENDED/NORMAL | `A` | Graphics Toolkit defaults the font of a monochrome command menu item to CPTFONTB. | `B` |
 | `CPTFONTBI` | FIX/BOLD-ITALIC/NORMAL | `A` | TODO | `TODO` |
 | `CPTFONTC` | FIX/CONDENSED/NORMAL | `A` | TODO | `TODO` |
