@@ -3,7 +3,7 @@ type: Rights Review
 title: Publishing runtime screenshots for museum documentation
 description: Capture-specific U.S. copyright review and publication policy for CADR and Genera runtime screenshots used as historical evidence.
 tags: [screenshots, copyright, fair-use, preservation, cadr, genera]
-timestamp: 2026-12-06T07:45:15-05:00
+timestamp: 2026-12-06T07:46:20-05:00
 ---
 
 # Publishing runtime screenshots for museum documentation
@@ -887,3 +887,5 @@ These crops support historical analysis of how individual applications operate o
 | --- | --- |
 | [Distribute Systems](assets/genera-screenshots/distribute-systems-specify.png) | The empty specification appears beside Add System Specs, Generate Plan and Write Distribution. The selected medium is Tape. |
 | [Restore Distribution](assets/genera-screenshots/restore-distribution-initial.png) | Restore Distribution offers separate Initialize Restoration and Perform Restoration commands above the empty system list. |
+| [Select Key Selector](assets/genera-screenshots/select-key-selector-assignments.png) | Twelve bindings appear on the right. File Server and Keyboard Control appear among the activities on the left without assigned keys. |
+| [Keyboard Control](assets/genera-screenshots/keyboard-control-console-check.png) | The Listener reports that Keyboard Control cannot use this unrecognized keyboard. The configuration frame was unreachable on this VLM console. |

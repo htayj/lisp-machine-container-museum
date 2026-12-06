@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: Activities, Select keys, and the System Menu in Symbolics Genera
 description: Code-, help-, manual-, and runtime-grounded study of Genera 8.5 activity registration, selection, window reuse, System Menu operations, layouts, and split-screen behavior.
 tags: [genera, activities, select-keys, system-menu, windows, runtime]
-timestamp: 2026-07-19T04:36:35-04:00
+timestamp: 2026-12-06T07:46:20-05:00
 ---
 
 # Activities, Select keys, and the System Menu in Symbolics Genera
@@ -141,6 +141,14 @@ activity table, while the live table includes File Server and Namespace Editor e
 though the installed selector-help database has no activity record for either. Those
 are version/install-state differences preserved as evidence, not reconciled by
 guessing.
+
+### Select Key Selector on Open Genera 8.5
+
+Open `Select Activity Select Key Selector` to inspect the keys that switch between activities. The left side lists possible keys and registered activities separately. The right side shows the current pairings. The Dynamic Windows implementation stages edits in the frame, with separate commands to copy assignments from the system, apply changes to the system or save them. This observation opened the frame with the stock assignments.
+
+![Twelve bindings appear on the right](../assets/genera-screenshots/select-key-selector-assignments.png)
+
+*Runtime observation. Twelve bindings appear on the right. File Server and Keyboard Control appear among the activities on the left without assigned keys.*
 
 ## System Menu construction
 

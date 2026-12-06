@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: RPC, embedding, UX, and Macintosh integration
 description: Source-, manual-, Help-, and runtime-grounded dossier on Genera RPC, host embedding, UX and MacIvory support, Keyboard Control, HyperCard and Mac-Dex integration, and the CADR UNIX-interface boundary.
 tags: [mit-cadr, lm-3, genera, rpc, xdr, embedding, ux, macivory, keyboard-control, hypercard, mac-dex, dbfs]
-timestamp: 2026-07-18T12:07:17-04:00
+timestamp: 2026-12-06T07:46:20-05:00
 ---
 
 # RPC, embedding, UX, and Macintosh integration
@@ -513,6 +513,14 @@ The application defines no direct command accelerator.  End terminates only the
 raw Key Test and Typing Test loops, and inherited Help and Accept Values editing
 come from parent command tables.  A `:menu-accelerator t` declaration means “use
 the generated command name as a menu label”; it is not a keyboard shortcut.
+
+### Keyboard Control on Open Genera 8.5
+
+The embedding software uses Keyboard Control to configure supported console keyboard mappings. In the private 8.5 guest, entering `Select Activity Keyboard Control` leaves the operator at the Listener. The activity checks the console layout before it can open the editor. An entry in the activity list is therefore insufficient to establish that mappings can be edited on a particular console.
+
+![The Listener reports that Keyboard Control cannot use this unrecognized keyboard](assets/genera-screenshots/keyboard-control-console-check.png)
+
+*Runtime observation. The Listener reports that Keyboard Control cannot use this unrecognized keyboard. The configuration frame was unreachable on this VLM console.*
 
 ### The separate Show Keyboard Layout command
 

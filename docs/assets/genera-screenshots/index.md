@@ -1274,3 +1274,23 @@ Restore Distribution offers separate Initialize Restoration and Perform Restorat
 - Generation 31, `0141-survey-Restore-Distribution`, 2026-12-06T12:43:02+00:00. Action log through record 12, SHA-256 `2434e065c1751c92264087406ce181fa1909ab8b0bbbe4105d899da9c1373e02`.
 - Raw PNG `21bdb1166b573ca60bfd28873dc1db3a64ade0b95bed6c9a35876ba626dd782b`, RGB `3a95b87af4597047239d32653e66cdebbca81775c10702be2e38bcad052acbb4`.
 - Crop `615x291+0+0`, PNG `e73c0c15db6510dc03de7c8d082bc1e989e155fd73dc6bb6f9bc6e7ce8af3b07`, RGB `305b492f01f5fb826e442afd979db3d1c4d4537bc43cdc5203cef8b4c1fc4015`.
+
+### Select Key Selector
+
+[Published crop](select-key-selector-assignments.png) · [Application overview](../../genera/activities-and-system-menu.md#select-key-selector-on-open-genera-85)
+
+Twelve bindings appear on the right. File Server and Keyboard Control appear among the activities on the left without assigned keys. Implementation evidence: `window/select-select.lisp.~4011~`.
+
+- Generation 31, `0143-survey-Select-Key-Selector`, 2026-12-06T12:43:16+00:00. Action log through record 20, SHA-256 `6cc02a10e3fe37cf295f3f6cbacf6bb6163c8f65b2432460cfcfcd826b50d32f`.
+- Raw PNG `f9e06cf38b7eeca5f4dc3a2176cb5d310c6393bfdb81ad4bb196656e17d2bbcf`, RGB `e402706be1b24f61596284ad3a5badf143859bea563515edb3bc19f6b70904ba`.
+- Crop `780x495+0+0`, PNG `9fd5962cbd19e48013e27f2303d8f368d21db85574a75ebbd052b91445c1b755`, RGB `42717f0372948e6d6e128037c29238e9427d523e141d90d5de70fd4b22fa2661`.
+
+### Keyboard Control
+
+[Published crop](keyboard-control-console-check.png) · [Application overview](../../rpc-embedding-ux-and-macintosh-integration.md#keyboard-control-on-open-genera-85)
+
+The Listener reports that Keyboard Control cannot use this unrecognized keyboard. The configuration frame was unreachable on this VLM console. Implementation evidence: `embedding/keyboards/keyboard-control.lisp.~9~`.
+
+- Generation 31, `0142-survey-Keyboard-Control`, 2026-12-06T12:43:09+00:00. Action log through record 16, SHA-256 `b49656199b28e96d8d06539bc05df6a49816683aff13a77025f57c67168dbe12`.
+- Raw PNG `b0b209a239d71398f622394038158e4feda564e5e603eb9b3a6e90febbaefe71`, RGB `cc7ce05ebfd25bcd1f630baadf0e628b34faed5996aae8d65ef46ff4cde89730`.
+- Crop `700x31+82+749`, PNG `f28a3ad6bca203eea310c976b43aa01f6faa8210dc668cf86b5d9a4c22e438f2`, RGB `9033a5e35ac810056de2c28c5d92013ccb7641ab95f8f70f5a61eabe7f02e9a0`.
