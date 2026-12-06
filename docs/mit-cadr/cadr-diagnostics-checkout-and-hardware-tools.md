@@ -3,7 +3,7 @@ type: Historical Article
 title: CADR diagnostics, checkout, and hardware tools
 description: A source-grounded guide to the CADR machine diagnostics, memory and disk checkout, PROM and embedded-controller assemblers, continuity tester, probe drive, and Chaos interface tester.
 tags: [mit-cadr, lm-3, diagnostics, hardware, prom, chaosnet, preservation]
-timestamp: 2026-07-18T11:38:36-04:00
+timestamp: 2026-12-06T08:50:25-05:00
 ---
 
 # CADR diagnostics, checkout, and hardware tools
@@ -123,10 +123,13 @@ sets up a straight virtual-to-physical map.  The caller may constrain the tested
 address range or offset the map.
 
 The runner executes test numbers 0 through 7: the Lisp loop terminates when the
-octal counter reaches `10`.  Ordinary mode stops for an engineer at a diagnostic
-halt.  `CC-RUN-MTEST-AUTO` proceeds through recognized wrong-data stops, counts up to
-100 errors per test, and accumulates bitwise summaries for addresses and erroneous
-data.  An unexpected micro-PC still drops into `CC`; Space aborts the current test.
+octal counter reaches `10`.  In the maintained System 303 monitor, ordinary mode
+prints the halt address and advances to the next test. Automatic mode counts each
+non-success halt and accumulates bitwise summaries for recognized wrong-data stops.
+An unexpected micro-PC enters `CC` in automatic mode. If the engineer returns,
+the monitor resumes the same test. The limit check precedes the increment, so
+the monitor can count 101 errors before the next halt ends the test. Space skips
+the current test.
 This is more informative than a boolean memory test because the accumulated AND/OR
 patterns expose lines which are always or sometimes involved.
 
