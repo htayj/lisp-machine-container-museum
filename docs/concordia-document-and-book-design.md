@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: Concordia, structured documentation, and book design
 description: An evidence-graded study of Symbolics Concordia authoring, NSage records and formatting, the Page Previewer, Book Design Browser, complete application-specific command surfaces, file formats, and the CADR and LM-3 boundary.
 tags: [genera, concordia, nsage, writer-tools, book-design, page-previewer, documentation, preservation]
-timestamp: 2026-12-06T07:41:06-05:00
+timestamp: 2026-12-06T09:27:36-05:00
 ---
 
 # Concordia, structured documentation, and book design
@@ -67,9 +67,8 @@ A fresh isolated Genera 8.5 run established a partial load boundary. `SAGE` and
 `NSAGE` named the same resident package, but the Concordia program, Page Previewer,
 Book Design Browser, and bound Writer Tools command table were absent. Looking up
 the optional Concordia system fell through to the unconfigured world's inaccessible
-site system host; no optional system was loaded. Consequently this page has no
-published Concordia screenshot. The runtime proves the resident/optional boundary,
-not the visible behavior of an actually loaded Concordia frame.
+site system host. The later media-enabled run initialized Concordia 444 and
+exposed the empty authoring frame. [Frame capture and provenance](assets/genera-screenshots/index.md#concordia-authoring-frame)
 
 The public MIT CADR System 46 snapshot has no Concordia, Sage, Writer Tools, Page
 Previewer, or Book Design Browser implementation. The maintained LM-3 System 303
@@ -1167,10 +1166,6 @@ hash before assuming pagination or wording is identical.
 - **TODO — exercise the loaded application:** open a disposable copied `.sab` and verify visible pane geometry, icon labels,
   configuration switching, menu expansion, presentation gestures, and Page
   Previewer navigation.
-- **TODO — curate one evidentiary screenshot:** after that run, review a minimal
-  Concordia editor or Page Previewer capture under the repository's four-factor
-  screenshot policy. Do not substitute a Listener probe or publish recovered manual
-  pages, embedded pictures, or full Help text.
 - **TODO — round-trip a disposable `.sab`:** the serializer and extractor establish
   the format model, but this investigation did not compare a live editor save with a
   normalized external decode/re-encode. Such a test must use a private copy and must
