@@ -3,7 +3,7 @@ type: Historical Article
 title: Directory, difference, and buffer editors on CADR and Genera
 description: An implementation, command, and runtime study of Dired, BDired, Edit Buffers, List Buffers, Kill Or Save Buffers, and Compare Directories from MIT System 46 through LM-3 System 303 and Genera 8.5.
 tags: [mit-cadr, lm-3, genera, zwei, zmacs, dired, bdired, buffers, compare-directories]
-timestamp: 2026-12-06T09:33:55-05:00
+timestamp: 2026-12-06T13:40:14-05:00
 ---
 
 # Directory, difference, and buffer editors on CADR and Genera
@@ -381,7 +381,7 @@ documents Command Processor entry through `Edit Directory pathname`.
 | `?`, `Help` | Show Dired's local Help |
 | `A`, `a` | Mark files for applying a function |
 | `C`, `c` | Copy |
-| `D`, `d`, `Control-D`, `K`, `k`, `Control-K` | Mark for soft deletion |
+| `D`, `d`, `Control-D`, `K`, `k`, `Control-K` | Mark for deletion |
 | `E`, `e` | Edit a file, or open another Dired buffer for a directory |
 | `F`, `f` | Mark for formatting and hardcopy |
 | `G`, `g` | Set and enforce generation retention |
@@ -570,8 +570,7 @@ with Common Lisp `EQUALP`, and version is included unless Ignore Versions is tru
 directory components, and contents are not compared. The command performs no file
 mutation and owns no raw key, prefix leaf, pointer translator, or menu accelerator;
 it inherits Command Processor input editing and generic resortable-output behavior.
-The both-empty, equal-but-not-identical pathname branch and a live six-view report
-remain explicit runtime `TODO`s.
+The stock run below exercised all six view values and the both-empty pathname identity branch.
 
 ## Fresh System 303 runtime observations
 
@@ -655,19 +654,63 @@ On Color CLIM, enter `Edit Directory DIS-EMB-HOST:/work/filing-example/` against
 
 *Runtime observation. Dired lists catalog.txt and observations.txt in the private example directory.*
 
+### Stock Genera Dired on a disposable file set
+
+The stock 8.5 world also opened a populated, read-only Zmacs Dired buffer. In session `stock-dired-20261206`, generation 1, the
+private NFS export contained three one-line text files named alpha, beta and
+gamma. The Command Processor accepted `Edit Directory DIS-EMB-HOST:/work/dired-test/`.
+The mode line identified a read-only Zmacs Dired buffer and point started on alpha.
+
+| Action | Stock observation |
+| --- | --- |
+| Mark alpha with `d`, then `q` | The confirmation named alpha alone and offered Y, N, Q and X. Lowercase `n` restored the listing with the D still beside alpha. Rubout cleared it. |
+| Right-click in the listing, choose descending file name | The menu showed all fourteen entries in the [local binding table](directory-difference-and-buffer-editors-reimplementation-specification.md#complete-genera-dired-local-table). The rows changed to gamma, beta, alpha. The direct `?` key displayed Dired's command help. |
+| Copy gamma with `c` to `copy.txt` in the same directory | Dired reported a text copy while still displaying three rows. The export contained the six-byte copy. With no marks, `i` rebuilt the listing in ascending name order with four rows. |
+| Rename the copy with `r`, then mark it with `d` and press `i` | Rename changed the row immediately. The confirmation named only `renamed.txt` and offered Y or N. Lowercase `y` returned to Dired with the three originals. The exported directory contained those same three files. |
+| Mark alpha for hardcopy and beta for format-and-hardcopy, then `i` and `y` | The stock default text printer was NIL. The confirmation listed alpha and beta under separate operations. The settled display returned to three unmarked rows without a diagnostic or retry prompt. |
+| Supply `-1` to `g` | The editor reported that the file did not support generation retention. The NFS capability check precedes the setter. A backend advertising the property is needed to test negative-value handling. |
+
+From the alpha row, hosted `e` visited the six-character Text buffer and advertised
+Control-Meta-L as the return to Dired. From that file, `C-X D` listed the three
+files, `C-U 1 C-X D` listed `alpha.*` alone, and `C-U 2 C-X D` prompted for a
+pathname and accepted a second directory. The standalone Lisp entry
+`ZWEI::DIRED` displayed the same three files under a ZWEI mode line. Its `e`
+command signalled that editing requires entry from within the editor. In a fresh generation,
+`C-X C-D` from alpha displayed a one-row `alpha.*` report while the mode line
+still identified the Text buffer.
+The first standalone call was made in the Listener debugger, which exposed a
+prompt to pass the condition to the program. Repeating the call in an ordinary
+Listener produced the populated standalone listing and the edit refusal directly.
+
+On the second directory, clicking the displayed N in a deletion confirmation
+returned to the listing with beta still marked. Clicking the adjacent gap had
+merely repeated the question. To test a failed refresh, the host temporarily
+moved this disposable directory aside and placed a regular file under its name.
+Dired reported the pathname error and restored its three visible rows. Restoring
+the directory on the export allowed the next refresh to succeed.
+
+The Command Processor's Compare Directories command on the same private service
+produced separate difference records. The left contained alpha and gamma, the
+right contained delta and omega, and neither included the common beta. Right-click
+on delta offered pathname operations including Edit File and Show File. Both
+output records exposed independent sort parameters. Replaying the right record
+in Type view moved omega.lisp ahead of delta.txt. Returning it to Name restored
+delta first. Comparing the same empty-directory pathname object twice printed
+one no-match line. Two distinct objects with identical pathname components
+printed two. The raw
+captures and Help text remain in the private session. The [specification](directory-difference-and-buffer-editors-reimplementation-specification.md#stock-dired-runtime-record)
+identifies the stock observations independently of the reviewed Color CLIM image.
+
 ## Preservation and open questions
 
 - Complete a safe System 303 Dired and BDired runtime study against a disposable
   local file service. Do not enter credentials into a preserved public session.
-- With the verified private guest pathname, observe Dired’s confirmation
-  choices and abort before applying file operations. The Color CLIM run
-  already recorded the populated listing above.
 - Exercise System 303 and Genera List Buffers with an exact semantic row hit, and
   exercise both Kill Or Save chooser variants using disposable synthetic buffers;
   abort before any unwanted action.
-- Exercise Genera Compare Directories against two disposable guest directories,
-  including all six resort views and equal-but-distinct pathname objects.
-- Test the no-printer and Kill-plus-Hardcopy source-order edges with disposable fixtures.
+- Exercise the interactive Compare Directories sort chooser. The stock test selected
+  all six view values through the native presentation replay protocol.
+- Test the buffer chooser’s Kill-plus-Hardcopy source-order edge with a disposable buffer.
 - A Dired login prompt is not a substitute for a populated listing and should not be
   published decoratively.
 
@@ -720,4 +763,5 @@ On Color CLIM, enter `Edit Directory DIS-EMB-HOST:/work/filing-example/` against
   `d06-edit-buffers-genera-20260719`, generation 1, with limits described above and
   in the curated catalogs.
 
-Last verified: 2026-07-19.
+The older source and manual survey was verified on 2026-07-19. The stock Dired
+and Compare Directories observations were verified on 2026-12-06.

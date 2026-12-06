@@ -3,7 +3,7 @@ type: Reimplementation Specification
 title: Directory, difference, and buffer editors reimplementation specification
 description: A release-bounded reconstruction contract for Dired, BDired, Edit Buffers, List Buffers, Kill Or Save Buffers, and Compare Directories in MIT System 46, LM-3 System 303, and Genera 8.5.
 tags: [lisp-machine, mit-cadr, lm-3, genera, zwei, zmacs, dired, bdired, buffers, compare-directories, reimplementation, specification]
-timestamp: 2026-12-06T09:33:55-05:00
+timestamp: 2026-12-06T13:40:14-05:00
 ---
 
 # Directory, difference, and buffer editors reimplementation specification
@@ -36,9 +36,8 @@ metadata directory comparison; and the release-specific defects named below.
 The strongest claim is **semantic compatibility** for the closed source profiles
 and source-present members; `DB-C46-HOSTED` remains explicitly partial. Observable
 behavioral compatibility is claimed only for the exercised
-System 303 and Genera Edit Buffers paths. The file-service-backed Dired and BDired
-workflows have not been exercised end to end in the preserved systems and remain
-explicit runtime oracles.
+System 303 and Genera Edit Buffers paths and the stock Genera Dired and Compare
+Directories observations in the runtime record below. System 303 populated Dired and BDired remain runtime oracles.
 
 This document does not claim:
 
@@ -75,7 +74,7 @@ it is not an attribution to the historical implementation.
 | `C303-SRC` | Maintained LM-3 source | Source-visible Dired, BDired, and buffer-manager behavior at the pinned check-in | That every historical CADR used this revision |
 | `C303-RUN` | Isolated `System 303-0` harness session | Exact exercised Edit Buffers pixels, marks, unmark defect, and shutdown result | Configured Dired/BDired behavior or every command leaf |
 | `G85-SRC` | Licensed Genera 8.5 source inspected locally | Source-visible data models, command tables, presentations, transactions, and failures in exact hashed files | Redistribution permission or source-to-world build identity |
-| `G85-RUN` | Isolated Genera 8.5 harness sessions | Exact exercised List Buffers and true Edit Buffers states and input paths | Unexercised file operations, pointer-hit dispatch, or orderly VLM shutdown |
+| `G85-RUN` | Isolated Genera 8.5 harness sessions | Exercised List Buffers, Edit Buffers, Dired and Compare Directories states and input paths | Unexercised file operations, other pointer targets, or orderly VLM shutdown |
 | `MIT-MAN` | Contemporary MIT operator/editor documentation | Intended System 46 interaction and surrounding TV/ZWEI conventions | Exhaustive System 303 behavior |
 | `G8-MAN` | Public Genera 8 manuals | Supported Dired and buffer-management workflows | Exact 8.5 implementation without source/runtime cross-check |
 | `ZWEI-PAP` | Contemporary editor design and conversion account | The editor's view, interval, command-table, and display lineage | Application-specific transaction details not discussed there |
@@ -133,11 +132,11 @@ independent:
 | C303 BDired | Source `L2` | No | Two disposable directories and transfer paths |
 | C303 Edit Buffers | `L2` | Entry, visible marks, Rubout, `U` defect, Abort exit | Every file-I/O and kill effect |
 | C303 List/Kill Or Save | Source `L2` | No D06-specific run | Typeout item hits, choice defaults, ordered effects |
-| G85 Dired | Source `L2` | Color CLIM populated listing and stock 8.5 mutable defaults | Menus, confirmation, errors, protected rollback |
+| G85 Dired | Source `L2` | Stock local comtabs, menu, Help, numeric entry, copy, rename, confirmed deletion, no-printer continuation and standalone edit refusal | Retention-capable backend, internal restoration beyond visible rows |
 | G85 Edit Buffers | `L2` | True entry and a visible delete mark | Help, compare, actions, normal exit and Abort |
 | G85 List Buffers | `L2` | Report and generic pointer/menu feedback | Exact row hit and translator selection |
 | G85 Kill Or Save | Source `L2` | No | Choice UI, implications, abort, ordered effects |
-| G85 Compare Directories | Source `L2` | No | Disposable directory pair, six resort views, identity edge |
+| G85 Compare Directories | Source `L2` | Two difference records, all six replay parameters, both-empty identity branch | Pointer-driven sort chooser and missing-metadata comparators |
 
 `L3` remains reserved. A test suite MUST report semantic/source conformance
 separately from preserved-runtime closure.
@@ -828,8 +827,17 @@ cells and one pointer cell.
 | `Abort` | with no argument exit without marks; with argument beep and remain |
 | `Mouse-3-1` | fixed Dired menu |
 
-The local named-only command is Show File Properties. Dired has no local `C-X`
-child. `?` and `Help` shadow the global staged Help dispatcher with direct local
+The stock world agreed on all 60 Dired-owned cells, including every lowercase
+indirection, both control deletes and the pointer menu. Enumerating the resident
+sparse table immediately after entry yielded **61** cells. The extra cell was
+`Control-X`, installed by the top-level editor initializer as a closure over its
+per-editor prefix table. The hosted parent chain read Zmacs, then Zwei. The
+standalone table had 61 cells over Zwei alone. A later hosted sample after visiting
+a Text file contained 62 cells, with `Tab` resolving to Insert Tab as well.
+Implementations comparing raw tables must record the preceding buffer and mode.
+The runtime method and receipts are in the [stock run record](#stock-dired-runtime-record).
+
+The local named-only command is Show File Properties. Dired installs no application-specific `C-X` child. `?` and `Help` shadow the global staged Help dispatcher with direct local
 typeout. `X` enters the inherited completing reader.
 
 The fixed menu has exactly fourteen leaves and no application-declared keyboard
@@ -852,6 +860,263 @@ It is a cached TV momentary menu, remembers its last selection per screen, and
 returns no command on cancel. Ordinary Dired rows are line-property records, not
 typed presentations. Pathnames in confirmation output are presentations; applicable
 Zmacs pathname translators and Dynamic Windows handlers then participate.
+
+### Stock Dired effective binding matrix
+
+Use this matrix for stock 452.22 in the two observed contexts. The [Dired local table](#complete-genera-dired-local-table) gives operator key names and actions. The [Zmacs keybinding inventory](genera/zmacs-keybindings.md) supplies the inherited command descriptions and procedural readers. Each row below groups cells with identical resolved targets. Keyboard codes and modifier masks are decimal arguments to the guest character constructor. For example, `1:68,75` means Control-D and Control-K. In pointer rows the numbers after the colon are the native button indices. The spelling `[0x0b]` within a command name represents one control character. The mask is the argument to the mouse-character constructor. Ranges are inclusive. A dash or an omitted cell means NIL from command lookup. The finite domain is 192 keyboard codes × 16 masks and three pointer indices × 32 masks per table. Other character sets, pathname readers, extended-command completion and presentation hits use the separate dispatch contracts above.
+
+The fresh hosted Dired table and the later hosted sample differed at Tab in the physical overlay. The hosted column records the later sample, after visiting alpha in Text mode. The standalone column records a separate editor instance. Prefix lookup found only Control-X at the root in each instance. Every child cell was resolved separately. The prefix reader rejects pointer input before dispatch.
+
+#### Root table
+
+| Cells (modifier mask: codes) | Standalone target | Zmacs target |
+| --- | --- | --- |
+| `0:0–31,34–35,37–43,47,58–60,62,66,74,77,79,83–84,87,89–96,98,106,109,111,115–116,119,121–127,136,140` | `COM-STANDARD` | `COM-STANDARD` |
+| `0:32` · `1:78` | `COM-DOWN-REAL-LINE` | `COM-DOWN-REAL-LINE` |
+| `1:32,64` | `COM-SET-POP-MARK` | `COM-SET-POP-MARK` |
+| `2:32` | `COM-PUSH-POP-POINT-EXPLICIT` | `COM-PUSH-POP-POINT-EXPLICIT` |
+| `3:32` | `COM-MOVE-TO-PREVIOUS-POINT` | `COM-MOVE-TO-PREVIOUS-POINT` |
+| `0:33` | `COM-DIRED-NEXT-UNDUMPED` | `COM-DIRED-NEXT-UNDUMPED` |
+| `0:139` · `3:33` | `COM-COMPLETE-REDISPLAY` | `COM-COMPLETE-REDISPLAY` |
+| `2:35` | `COM-TEXT-JUSTIFIER-CHANGE-FONT-WORD` | `COM-TEXT-JUSTIFIER-CHANGE-FONT-WORD` |
+| `3:35` | `COM-GOTO-CHARACTER` | `COM-GOTO-CHARACTER` |
+| `0:36` | `COM-DIRED-COMPLEMENT-NO-REAP-FLAG` | `COM-DIRED-COMPLEMENT-NO-REAP-FLAG` |
+| `2:36` | `COM-SPELL-THIS-WORD` | `COM-SPELL-THIS-WORD` |
+| `1:37` | `COM-REPLACE-STRING` | `COM-REPLACE-STRING` |
+| `2:37` | `COM-QUERY-REPLACE` | `COM-QUERY-REPLACE` |
+| `2:39` | `COM-UPCASE-DIGIT` | `COM-UPCASE-DIGIT` |
+| `2:40` | `COM-MAKE-()` | `COM-MAKE-()` |
+| `3:40,85` | `COM-BACKWARD-UP-LIST` | `COM-BACKWARD-UP-LIST` |
+| `2:41` | `COM-MOVE-OVER-)` | `COM-MOVE-OVER-)` |
+| `3:41` | `COM-FORWARD-UP-LIST` | `COM-FORWARD-UP-LIST` |
+| `0:44` | `COM-DIRED-DESCRIBE-ATTRIBUTE-LIST` | `COM-DIRED-DESCRIBE-ATTRIBUTE-LIST` |
+| `0:45` · `1:45` · `2:45` · `3:45` · `4:45` · `5:45` · `6:45` · `7:45` · `8:45` · `9:45` · `10:45` · `11:45` · `12:45` · `13:45` · `14:45` · `15:45` | `COM-NEGATE-NUMERIC-ARG` | `COM-NEGATE-NUMERIC-ARG` |
+| `0:46` | `COM-DIRED-CHANGE-FILE-PROPERTIES` | `COM-DIRED-CHANGE-FILE-PROPERTIES` |
+| `1:46` | — | `COM-NEXT-POSSIBILITY` |
+| `2:46` | — | `COM-EDIT-DEFINITION-AND-OTHER-DEFINITIONS` |
+| `0:48–57` · `1:48–57` · `2:48–57` · `3:48–57` · `4:48–57` · `5:48–57` · `6:48–57` · `7:48–57` · `8:48–57` · `9:48–57` · `10:48–57` · `11:48–57` · `12:48–57` · `13:48–57` · `14:48–57` · `15:48–57` | `COM-NUMBERS` | `COM-NUMBERS` |
+| `1:59` · `2:59` | — | `COM-INDENT-FOR-COMMENT` |
+| `3:59` | — | `COM-KILL-COMMENT` |
+| `1:60` | `COM-MARK-BEGINNING` | `COM-MARK-BEGINNING` |
+| `2:60` | `COM-GOTO-BEGINNING` | `COM-GOTO-BEGINNING` |
+| `0:61` | `COM-DIRED-SRCCOM` | `COM-DIRED-SRCCOM` |
+| `1:61` | `COM-FAST-WHERE-AM-I` | `COM-FAST-WHERE-AM-I` |
+| `2:61` | `COM-COUNT-LINES-REGION` | `COM-COUNT-LINES-REGION` |
+| `1:62` | `COM-MARK-END` | `COM-MARK-END` |
+| `2:62` | `COM-GOTO-END` | `COM-GOTO-END` |
+| `0:63,134` | `COM-DIRED-HELP` | `COM-DIRED-HELP` |
+| `1:63` | `COM-LIST-DEFINITION-NAMES` | `COM-LIST-DEFINITION-NAMES` |
+| `2:63` | `COM-SELF-DOCUMENT` | `COM-SELF-DOCUMENT` |
+| `1:134` · `3:63` | `COM-DOCUMENTATION` | `COM-DOCUMENTATION` |
+| `0:64` | `COM-DIRED-COMPLEMENT-DONT-DELETE` | `COM-DIRED-COMPLEMENT-DONT-DELETE` |
+| `2:64` | `COM-MARK-WORD` | `COM-MARK-WORD` |
+| `3:64` | `COM-MARK-SEXP` | `COM-MARK-SEXP` |
+| `0:65,97` | `COM-DIRED-APPLY-FUNCTION` | `COM-DIRED-APPLY-FUNCTION` |
+| `1:65` | `COM-BEGINNING-OF-LINE` | `COM-BEGINNING-OF-LINE` |
+| `2:65` | `COM-BACKWARD-SENTENCE` | `COM-BACKWARD-SENTENCE` |
+| `3:65,91` | `COM-BEGINNING-OF-DEFINITION` | `COM-BEGINNING-OF-DEFINITION` |
+| `1:66` | `COM-BACKWARD` | `COM-BACKWARD` |
+| `2:66` | `COM-BACKWARD-WORD` | `COM-BACKWARD-WORD` |
+| `3:66` | `COM-BACKWARD-SEXP` | `COM-BACKWARD-SEXP` |
+| `0:67,99` | `COM-DIRED-COPY-FILE` | `COM-DIRED-COPY-FILE` |
+| `2:67` | `COM-UPPERCASE-INITIAL` | `COM-UPPERCASE-INITIAL` |
+| `0:68,75,100,107` · `1:68,75` | `COM-DIRED-DELETE` | `COM-DIRED-DELETE` |
+| `2:68` | `COM-KILL-WORD` | `COM-KILL-WORD` |
+| `3:68` | `COM-DOWN-LIST` | `COM-DOWN-LIST` |
+| `0:69,101` | `COM-DIRED-EDIT-FILE` | `COM-DIRED-EDIT-FILE` |
+| `1:69` | `COM-END-OF-LINE` | `COM-END-OF-LINE` |
+| `2:69` | `COM-FORWARD-SENTENCE` | `COM-FORWARD-SENTENCE` |
+| `3:69,93` | `COM-END-OF-DEFINITION` | `COM-END-OF-DEFINITION` |
+| `0:70,102` | `COM-DIRED-FORMAT-FILE` | `COM-DIRED-FORMAT-FILE` |
+| `1:70` | `COM-FORWARD` | `COM-FORWARD` |
+| `2:70` | `COM-FORWARD-WORD` | `COM-FORWARD-WORD` |
+| `3:70` | `COM-FORWARD-SEXP` | `COM-FORWARD-SEXP` |
+| `0:71,103` | `COM-DIRED-SET-GENERATION-RETENTION-COUNT` | `COM-DIRED-SET-GENERATION-RETENTION-COUNT` |
+| `1:71` | `COM-BEEP` | `COM-BEEP` |
+| `2:71` | `COM-FILL-REGION` | `COM-FILL-REGION` |
+| `0:72,104` | `COM-DIRED-AUTOMATIC` | `COM-DIRED-AUTOMATIC` |
+| `2:72` | `COM-MARK-PARAGRAPH` | `COM-MARK-PARAGRAPH` |
+| `3:72` | `COM-MARK-DEFINITION` | `COM-MARK-DEFINITION` |
+| `0:73,105` | `COM-DIRED-IMMEDIATE` | `COM-DIRED-IMMEDIATE` |
+| `2:73` | `COM-INDENT-RELATIVE` | `COM-INDENT-RELATIVE` |
+| `1:74` | `COM-CHANGE-STYLE-CHAR` | `COM-CHANGE-STYLE-CHAR` |
+| `2:74` | `COM-CHANGE-STYLE-WORD` | `COM-CHANGE-STYLE-WORD` |
+| `3:74` | `COM-CHANGE-TYPEIN-STYLE` | `COM-CHANGE-TYPEIN-STYLE` |
+| `2:75` | `COM-KILL-SENTENCE` | `COM-KILL-SENTENCE` |
+| `3:75` | `COM-KILL-SEXP` | `COM-KILL-SEXP` |
+| `0:76,108` | `COM-DIRED-LOAD-FILE` | `COM-DIRED-LOAD-FILE` |
+| `1:76` | `COM-RECENTER-WINDOW` | `COM-RECENTER-WINDOW` |
+| `2:76` | `COM-LOWERCASE-WORD` | `COM-LOWERCASE-WORD` |
+| `3:76` | — | `COM-SELECT-PREVIOUS-BUFFER` |
+| `2:77,141` · `3:77,141` | `COM-BACK-TO-INDENTATION` | `COM-BACK-TO-INDENTATION` |
+| `0:78,110` | `COM-DIRED-NEXT-HOG` | `COM-DIRED-NEXT-HOG` |
+| `2:78` | — | `COM-DOWN-COMMENT-LINE` |
+| `3:78` | `COM-FORWARD-LIST` | `COM-FORWARD-LIST` |
+| `1:79` | `COM-MAKE-ROOM` | `COM-MAKE-ROOM` |
+| `2:79` | `COM-THIS-INDENTATION` | `COM-THIS-INDENTATION` |
+| `3:79` | `COM-SPLIT-LINE` | `COM-SPLIT-LINE` |
+| `0:80,112` | `COM-DIRED-HARDCOPY-FILE` | `COM-DIRED-HARDCOPY-FILE` |
+| `1:80` | `COM-UP-REAL-LINE` | `COM-UP-REAL-LINE` |
+| `2:80` | `COM-UP-COMMENT-LINE` | `COM-UP-COMMENT-LINE` |
+| `3:80` | `COM-BACKWARD-LIST` | `COM-BACKWARD-LIST` |
+| `0:81,113,148` | `COM-DIRED-EXIT` | `COM-DIRED-EXIT` |
+| `1:81` | `COM-VARIOUS-QUANTITIES` | `COM-VARIOUS-QUANTITIES` |
+| `2:81` | `COM-FILL-PARAGRAPH` | `COM-FILL-PARAGRAPH` |
+| `3:81` | `COM-INDENT-SEXP` | `COM-INDENT-SEXP` |
+| `0:82,114` | `COM-DIRED-RENAME-FILE` | `COM-DIRED-RENAME-FILE` |
+| `1:82` | `COM-REVERSE-INCREMENTAL-SEARCH` | `COM-REVERSE-INCREMENTAL-SEARCH` |
+| `2:82` | `COM-MOVE-TO-SCREEN-EDGE` | `COM-MOVE-TO-SCREEN-EDGE` |
+| `3:82` | `COM-REPOSITION-WINDOW` | `COM-REPOSITION-WINDOW` |
+| `1:83` | `COM-INCREMENTAL-SEARCH` | `COM-INCREMENTAL-SEARCH` |
+| `2:83` | `COM-CENTER-LINE` | `COM-CENTER-LINE` |
+| `1:84` | `COM-EXCHANGE-CHARACTERS` | `COM-EXCHANGE-CHARACTERS` |
+| `2:84` | `COM-EXCHANGE-WORDS` | `COM-EXCHANGE-WORDS` |
+| `3:84` | `COM-EXCHANGE-SEXPS` | `COM-EXCHANGE-SEXPS` |
+| `0:85,117` | `COM-DIRED-UNDELETE` | `COM-DIRED-UNDELETE` |
+| `1:85` | `COM-QUADRUPLE-NUMERIC-ARG` | `COM-QUADRUPLE-NUMERIC-ARG` |
+| `2:85` | `COM-UPPERCASE-WORD` | `COM-UPPERCASE-WORD` |
+| `0:86,118` | `COM-DIRED-SHOW-FILE` | `COM-DIRED-SHOW-FILE` |
+| `0:154` · `1:86` | `COM-NEXT-SCREEN` | `COM-NEXT-SCREEN` |
+| `2:86,154` | `COM-PREVIOUS-SCREEN` | `COM-PREVIOUS-SCREEN` |
+| `3:86` | `COM-SCROLL-OTHER-WINDOW` | `COM-SCROLL-OTHER-WINDOW` |
+| `1:87` | `COM-KILL-REGION` | `COM-KILL-REGION` |
+| `2:87` | `COM-SAVE-REGION` | `COM-SAVE-REGION` |
+| `3:87` | `COM-APPEND-NEXT-KILL` | `COM-APPEND-NEXT-KILL` |
+| `0:88,120` · `2:88` | `COM-EXTENDED-COMMAND` | `COM-EXTENDED-COMMAND` |
+| `1:88` | `Prefix` | `Prefix` |
+| `3:88` | `COM-ANY-EXTENDED-COMMAND` | `COM-ANY-EXTENDED-COMMAND` |
+| `1:89` | `COM-YANK` | `COM-YANK` |
+| `2:89` | `COM-YANK-POP` | `COM-YANK-POP` |
+| `3:89` | `COM-REPEAT-LAST-MINI-BUFFER-COMMAND` | `COM-REPEAT-LAST-MINI-BUFFER-COMMAND` |
+| `1:90` | `COM-QUIT` | `COM-QUIT` |
+| `2:91` | `COM-BACKWARD-PARAGRAPH` | `COM-BACKWARD-PARAGRAPH` |
+| `2:92` | `COM-DELETE-HORIZONTAL-SPACE` | `COM-DELETE-HORIZONTAL-SPACE` |
+| `3:92` | `COM-INDENT-REGION` | `COM-INDENT-REGION` |
+| `2:93` | `COM-FORWARD-PARAGRAPH` | `COM-FORWARD-PARAGRAPH` |
+| `2:94` · `3:94` | `COM-DELETE-INDENTATION` | `COM-DELETE-INDENTATION` |
+| `2:95` | `COM-TEXT-JUSTIFIER-UNDERLINE-WORD` | `COM-TEXT-JUSTIFIER-UNDERLINE-WORD` |
+| `1:97` | `COM-QUICK-ARGLIST` | `COM-QUICK-ARGLIST` |
+| `2:97` | — | `COM-SHOW-DOCUMENTATION-FUNCTION` |
+| `1:99` | `COM-COMPILE-REGION` | `COM-COMPILE-REGION` |
+| `2:99` | — | `COM-COMPILE-CHANGED-DEFINITIONS-OF-BUFFER` |
+| `3:99` | `COM-COMPILE-REGION-TOGGLING-LOCATORS` | `COM-COMPILE-REGION-TOGGLING-LOCATORS` |
+| `1:100` | `COM-LONG-DOCUMENTATION` | `COM-LONG-DOCUMENTATION` |
+| `2:100` | `COM-SHOW-DOCUMENTATION` | `COM-SHOW-DOCUMENTATION` |
+| `1:101` | `COM-EVALUATE-REGION` | `COM-EVALUATE-REGION` |
+| `2:101` | — | `COM-EVALUATE-CHANGED-DEFINITIONS-OF-BUFFER` |
+| `3:101` | `COM-EVALUATE-REGION-VERBOSE` | `COM-EVALUATE-REGION-VERBOSE` |
+| `1:102` | `COM-QUICK-SHOW-FLAVOR-INIT-KEYWORDS-AND-DOCUMENTATION` | `COM-QUICK-SHOW-FLAVOR-INIT-KEYWORDS-AND-DOCUMENTATION` |
+| `2:102` | — | `COM-SHOW-DOCUMENTATION-FLAVOR` |
+| `1:106` | `COM-SHOW-CHARACTER` | `COM-SHOW-CHARACTER` |
+| `1:109` | `COM-MACRO-EXPAND-EXPRESSION` | `COM-MACRO-EXPAND-EXPRESSION` |
+| `2:109` | `COM-MACRO-EXPAND-EXPRESSION-ALL` | `COM-MACRO-EXPAND-EXPRESSION-ALL` |
+| `1:112` | `COM-SHOW-PRESENTATION-ARGLIST` | `COM-SHOW-PRESENTATION-ARGLIST` |
+| `2:113` | `COM-FILL-DIFFERENTLY` | `COM-FILL-DIFFERENTLY` |
+| `1:114` | `COM-QUICK-REDO` | `COM-QUICK-REDO` |
+| `2:114` | `COM-QUICK-REDO-IN-REGION` | `COM-QUICK-REDO-IN-REGION` |
+| `3:114` | `COM-SHOW-RESOURCE-ARGLIST` | `COM-SHOW-RESOURCE-ARGLIST` |
+| `1:115` | `COM-FIND-PATTERN` | `COM-FIND-PATTERN` |
+| `1:117` | `COM-QUICK-UNDO` | `COM-QUICK-UNDO` |
+| `2:117` | `COM-QUICK-UNDO-IN-REGION` | `COM-QUICK-UNDO-IN-REGION` |
+| `1:118` | `COM-DESCRIBE-VARIABLE-AT-POINT` | `COM-DESCRIBE-VARIABLE-AT-POINT` |
+| `2:118` | — | `COM-SHOW-DOCUMENTATION-VARIABLE` |
+| `3:118` | `COM-SCROLL-OTHER-WINDOW-BACKWARD` | `COM-SCROLL-OTHER-WINDOW-BACKWARD` |
+| `1:121` | `COM-YANK-MATCHING` | `COM-YANK-MATCHING` |
+| `2:121` | `COM-YANK-POP-MATCHING` | `COM-YANK-POP-MATCHING` |
+| `3:121` | `COM-REPEAT-LAST-MATCHING-MINI-BUFFER-COMMAND` | `COM-REPEAT-LAST-MATCHING-MINI-BUFFER-COMMAND` |
+| `2:124` | `COM-JUST-ONE-SPACE` | `COM-JUST-ONE-SPACE` |
+| `2:126` | — | `COM-NOT-MODIFIED` |
+| `3:126` | — | `COM-SET-READ-ONLY` |
+| `0:129` | `COM-BREAK` | `COM-BREAK` |
+| `2:129` | `COM-DEBUGGER-BREAK` | `COM-DEBUGGER-BREAK` |
+| `0:130` | `COM-CLEAR` | `COM-CLEAR` |
+| `0:135` | `COM-DIRED-REVERSE-UNDELETE` | `COM-DIRED-REVERSE-UNDELETE` |
+| `1:135` | `COM-TAB-HACKING-RUBOUT` | `COM-TAB-HACKING-RUBOUT` |
+| `2:135` | `COM-BACKWARD-KILL-WORD` | `COM-BACKWARD-KILL-WORD` |
+| `3:135` | `COM-BACKWARD-KILL-SEXP` | `COM-BACKWARD-KILL-SEXP` |
+| `0:137` · `2:137` | `COM-INSERT-TAB` | `COM-INSERT-TAB` |
+| `1:137` | `COM-INDENT-DIFFERENTLY` | `COM-INDENT-DIFFERENTLY` |
+| `3:137` | `COM-INDENT-FOR-LISP` | `COM-INDENT-FOR-LISP` |
+| `0:138` | `COM-INDENT-NEW-LINE` | `COM-INDENT-NEW-LINE` |
+| `2:138` | `COM-INDENT-NEW-COMMENT-LINE` | `COM-INDENT-NEW-COMMENT-LINE` |
+| `2:139–140` | `COM-INSERT-FF` | `COM-INSERT-FF` |
+| `0:141` | `COM-INSERT-CRS` | `COM-INSERT-CRS` |
+| `1:141` | `COM-END-OF-CODE-LINE` | `COM-END-OF-CODE-LINE` |
+| `0:145` | `COM-DIRED-ABORT` | `COM-DIRED-ABORT` |
+| `1:154` | `COM-SCROLL-TYPEOUT-WINDOW` | `COM-SCROLL-TYPEOUT-WINDOW` |
+| `3:154` | `COM-SCROLL-BACK-TYPEOUT-WINDOW` | `COM-SCROLL-BACK-TYPEOUT-WINDOW` |
+| `2:159` | `COM-EVALUATE-MINIBUFFER` | `COM-EVALUATE-MINIBUFFER` |
+| `0:160` | `COM-COMPLETE-DEFINITION-NAME` | `COM-COMPLETE-DEFINITION-NAME` |
+| mouse `16:0` | `COM-MOUSE-MOVE-REGION` | `COM-MOUSE-MOVE-REGION` |
+| mouse `16:1` | `COM-MOUSE-KILL-YANK` | `COM-MOUSE-KILL-YANK` |
+| mouse `0:2` | `Dired menu` | `Dired menu` |
+
+#### After Control-X
+
+| Cells (modifier mask: codes) | Standalone target | Zmacs target |
+| --- | --- | --- |
+| `1:32` | `COM-CANONICALIZE-WHITESPACE` | `COM-CANONICALIZE-WHITESPACE` |
+| `3:32` | `COM-MOVE-TO-DEFAULT-PREVIOUS-POINT` | `COM-MOVE-TO-DEFAULT-PREVIOUS-POINT` |
+| `0:35` · `1:35` · `2:35` · `3:35` | `COM-TEXT-JUSTIFIER-CHANGE-FONT-REGION` | `COM-TEXT-JUSTIFIER-CHANGE-FONT-REGION` |
+| `0:40` · `1:40` · `2:40` · `3:40` | `COM-START-KBD-MACRO` | `COM-START-KBD-MACRO` |
+| `0:41` · `1:41` · `2:41` · `3:41` | `COM-END-KBD-MACRO` | `COM-END-KBD-MACRO` |
+| `0:46` · `1:46` · `2:46` · `3:46` | `COM-SET-FILL-PREFIX` | `COM-SET-FILL-PREFIX` |
+| `0:49` · `1:49` · `2:49` · `3:49` | — | `COM-ONE-WINDOW` |
+| `0:50` · `1:50` · `2:50` · `3:50` | — | `COM-TWO-WINDOWS` |
+| `0:51` · `1:51` · `2:51` · `3:51` | — | `COM-VIEW-TWO-WINDOWS` |
+| `0:52` · `1:52` · `2:52` · `3:52` | — | `COM-MODIFIED-TWO-WINDOWS` |
+| `0:56` · `1:56` · `2:56` · `3:56` | — | `COM-TWO-WINDOWS-SHOWING-REGION` |
+| `0:59` · `2:59` | `COM-SET-COMMENT-COLUMN` | `COM-SET-COMMENT-COLUMN` |
+| `1:59` · `3:59` | `COM-COMMENT-OUT-REGION` | `COM-COMMENT-OUT-REGION` |
+| `0:61` · `1:61` · `2:61` · `3:61` | `COM-WHERE-AM-I` | `COM-WHERE-AM-I` |
+| `0:65,97` · `1:97` · `2:65,97` · `3:97` | — | `COM-APPEND-TO-BUFFER` |
+| `0:66,98` · `2:66,98` | — | `COM-SELECT-BUFFER` |
+| `1:66` | — | `COM-LIST-BUFFERS` |
+| `3:66` | — | `COM-KILL-OR-SAVE-BUFFERS` |
+| `1:67` · `3:67` | `COM-QUIT` | `COM-QUIT` |
+| `0:68,100` · `1:100` · `2:68,100` · `3:100` | — | `COM-[0x0b]R-DIRED` |
+| `1:68` · `3:68` | `COM-DISPLAY-DIRECTORY` | `COM-DISPLAY-DIRECTORY` |
+| `0:69,101` · `1:101` · `2:69,101` · `3:101` | `COM-CALL-LAST-KBD-MACRO` | `COM-CALL-LAST-KBD-MACRO` |
+| `0:70,102` · `1:102` · `2:70,102` · `3:102` | `COM-SET-FILL-COLUMN` | `COM-SET-FILL-COLUMN` |
+| `1:70` · `3:70` | — | `COM-FIND-FILE` |
+| `0:71,103` · `1:103` · `2:71,103` · `3:103` | `COM-OPEN-GET-REGISTER` | `COM-OPEN-GET-REGISTER` |
+| `1:71` · `3:71` | `COM-PREFIX-BEEP` | `COM-PREFIX-BEEP` |
+| `0:72,104` · `1:104` · `2:72,104` · `3:104` | `COM-MARK-WHOLE` | `COM-MARK-WHOLE` |
+| `0:73,105` · `1:105` · `2:73,105` · `3:105` | `COM-INSERT-FILE` | `COM-INSERT-FILE` |
+| `0:137` · `1:73,137` · `2:137` · `3:73,137` | `COM-INDENT-RIGIDLY` | `COM-INDENT-RIGIDLY` |
+| `0:74,106` · `1:106` · `2:74,106` · `3:106` | `COM-JUMP-TO-SAVED-POSITION` | `COM-JUMP-TO-SAVED-POSITION` |
+| `0:138` · `1:74,138` · `2:138` · `3:74,138` | `COM-CHANGE-STYLE-REGION` | `COM-CHANGE-STYLE-REGION` |
+| `0:75,107` · `1:107` · `2:75,107` · `3:107` | — | `COM-KILL-BUFFER` |
+| `0:76,108` · `1:108` · `2:76,108` · `3:108` | `COM-COUNT-LINES-PAGE` | `COM-COUNT-LINES-PAGE` |
+| `0:140` · `1:76,140` · `2:140` · `3:140` | `COM-LOWERCASE-REGION` | `COM-LOWERCASE-REGION` |
+| `3:76` | `COM-LOWERCASE-REGION` | `COM-SELECT-DEFAULT-PREVIOUS-BUFFER` |
+| `0:77,109` · `1:109` · `2:77,109` · `3:109` | — | `COM-MAIL` |
+| `1:78` · `3:78` | `COM-SET-GOAL-COLUMN` | `COM-SET-GOAL-COLUMN` |
+| `0:79,111` · `1:111` · `2:79,111` · `3:111` | — | `COM-OTHER-WINDOW` |
+| `1:79` · `3:79` | `COM-DELETE-BLANK-LINES` | `COM-DELETE-BLANK-LINES` |
+| `1:80` · `3:80` | `COM-MARK-PAGE` | `COM-MARK-PAGE` |
+| `0:81,113` · `1:113` · `2:81,113` · `3:113` | `COM-KBD-MACRO-QUERY` | `COM-KBD-MACRO-QUERY` |
+| `1:82` · `3:82` | — | `COM-FIND-FILE-IN-READ-ONLY-MODE` |
+| `0:83,115` · `1:115` · `2:83,115` · `3:115` | `COM-SAVE-POSITION` | `COM-SAVE-POSITION` |
+| `1:83` · `3:83` | — | `COM-SAVE-FILE` |
+| `0:84,116` · `1:116` · `2:84,116` · `3:116` | `COM-EXCHANGE-REGIONS` | `COM-EXCHANGE-REGIONS` |
+| `1:84` · `3:84` | `COM-EXCHANGE-LINES` | `COM-EXCHANGE-LINES` |
+| `1:85` · `3:85` | `COM-UPPERCASE-REGION` | `COM-UPPERCASE-REGION` |
+| `0:86,118` · `1:118` · `2:86,118` · `3:118` | — | `COM-SHOW-BUFFER` |
+| `1:86` · `3:86` | — | `COM-VISIT-FILE` |
+| `0:87,119` · `1:119` · `2:87,119` · `3:119` | `COM-WRITE-BUFFER` | `COM-WRITE-BUFFER` |
+| `1:87` · `3:87` | — | `COM-WRITE-FILE` |
+| `0:88,120` · `1:120` · `2:88,120` · `3:120` | `COM-PUT-REGISTER` | `COM-PUT-REGISTER` |
+| `1:88` · `3:88` | `COM-SWAP-POINT-AND-MARK` | `COM-SWAP-POINT-AND-MARK` |
+| `0:91` · `2:91` | `COM-PREVIOUS-PAGE` | `COM-PREVIOUS-PAGE` |
+| `0:93` · `2:93` | `COM-NEXT-PAGE` | `COM-NEXT-PAGE` |
+| `0:94` · `2:94` | — | `COM-GROW-WINDOW` |
+| `0:95` · `2:95` | `COM-TEXT-JUSTIFIER-UNDERLINE-REGION` | `COM-TEXT-JUSTIFIER-UNDERLINE-REGION` |
+| `1:98` · `3:98` | — | `COM-EDIT-BUFFERS` |
+| `0:134` · `1:134` · `2:134` · `3:134` | `COM-DOCUMENT-CONTAINING-PREFIX-COMMAND` | `COM-DOCUMENT-CONTAINING-PREFIX-COMMAND` |
+| `0:135` · `1:135` · `2:135` · `3:135` | `COM-BACKWARD-KILL-SENTENCE` | `COM-BACKWARD-KILL-SENTENCE` |
+| `0:145` · `1:145` · `2:145` · `3:145` | `COM-PREFIX-ABORT` | `COM-PREFIX-ABORT` |
+| `0:159` · `1:159` · `2:159` · `3:159` | `COM-REPEAT-LAST-MINI-BUFFER-COMMAND` | `COM-REPEAT-LAST-MINI-BUFFER-COMMAND` |
 
 ### Complete Genera Edit Buffers local table
 
@@ -1295,7 +1560,11 @@ argument rule above; standalone Lisp entry composes Dired over Standard and reje
 A Dired special buffer is reusable exactly when the requested pathname is `EQ` to
 the stored pathname. Pathname equality without object identity is insufficient.
 Selecting it as new causes revert. Revert's bounded old-display recovery is the only
-rollback specified. (`G85-SRC`)
+rollback specified. Stock confirmed the visible recovery: replacing a populated
+fixture directory with a regular file during the session caused `i` to report a
+directory error and restoration of the original state. Its three old rows were
+visible, and another `i` succeeded after the directory was put back. Point
+identity and the hidden sort property were not inspected in that probe. (`G85-SRC`)
 
 ### Genera Dired numeric and command semantics
 
@@ -1316,7 +1585,9 @@ rollback specified. (`G85-SRC`)
   internal mask zero after the source's validity path.
 - `G` without an argument accepts `:ALL` or a nonnegative integer, with `:ALL`
   converted to zero. An explicit numeric argument is passed onward without a local
-  negative check; downstream negative behavior is `TODO-G85-GENERATION-NEGATIVE`.
+  negative check. On the stock NFS fixture, `-1 g` stopped at the file capability
+  check. `TODO-G85-GENERATION-NEGATIVE` applies to a backend that advertises
+  generation retention.
 - `Abort` with an argument beeps and remains; without one exits without applying
   pending marks.
 
@@ -1411,7 +1682,8 @@ effects and can leave Dired active. (`G85-SRC`)
 When no default printer exists, both hardcopy paths return a diagnostic string. The
 generic file-list executor tests only the historical error predicate, so that string
 is treated as a nonerror. A conforming strict implementation MUST preserve this
-distinction pending `TODO-G85-NO-PRINTER` runtime output.
+distinction. On stock 8.5, confirming both categories with a NIL default text
+printer returned to an unmarked listing. The settled frame showed no diagnostic.
 
 ## BDired contract
 
@@ -1703,6 +1975,18 @@ side, and each initially uses the Name view. Missing block counts sort using sen
 reader as `(ash 1 40)` = 1,099,511,627,776. Directory elements are normal
 presentations. Strict mode MUST preserve the identity-sensitive both-empty branch.
 
+On stock 452.22 the right-side replay record and the left-side record each
+reported an initial Name selection and all six options. A guest probe selected
+each value in the right record and invoked the window’s native
+`:REPRESENT-PRESENTATION` method. Type moved omega.lisp before delta.txt and
+Name restored delta.txt first. Their equal block counts and equal creation dates
+leave tie-breaking and missing-value sentinels source-only. The user-facing
+sort chooser was not exercised. The empty-directory control compared a parsed
+pathname with itself, then with a separately allocated and validated pathname
+constructed from the same host and raw components. The second object had the
+same printed name, was distinct by `EQ`, and retained identity through parsing.
+The two runs printed one and two no-match lines respectively. (`G85-RUN`)
+
 The command performs no filesystem mutation. Directory-list errors propagate through
 the Command Processor boundary. Partial typeout can remain if later output or
 interactive resorting fails.
@@ -1782,6 +2066,53 @@ scholarship; Symbolics and other rightsholders do not endorse this museum.*
 Strict `DB-G85` MUST preserve the one-action-column view, distinct status column,
 `Buffers in Zmacs` heading presentation, read-only mode line, and visible exit hint.
 
+### Stock Dired runtime record
+
+`G85-RUN`, 2026-12-06. The [stock Dired study](directory-difference-and-buffer-editors.md#stock-genera-dired-on-a-disposable-file-set) gives the ordered operator actions. All three cold boots used session `stock-dired-20261206`, the stock System 452.22 VLOD, and the application-media profile with an isolated NFSv2 service. Only disposable files under the private work export were used as editor targets. All three original files matched their initial contents at the end (their lowercase stems followed by one LF). The confirmed deletion removed only the renamed copy from this export. Other file services can retain deleted versions or offer expunge.
+
+**Resident tables.** A guest probe walked the physical sparse tables, resolved each entry with the resident command lookup function, and inspected the named array and parent chain. A second probe enumerated all 3,168 base keyboard and pointer cells in each root and Control-X table, including NIL results. The standalone root had 451 bound keyboard cells and three pointer cells. Its prefix table had 156 keyboard cells. The hosted root had 465 bound keyboard cells and three pointer cells after the Text visit. Its prefix table had 232 keyboard cells. Both prefix tables had zero pointer cells and zero additional prefix closures. The resulting [binding matrix](#stock-dired-effective-binding-matrix) preserves the two profiles. Procedural readers are specified separately. The two-context local census was `dired-final.txt`, SHA-256 `4493de088ad16069ed6e101ab8dee309026c9a2f58a6e00f3aafa398bcbd98af`. The finite-domain result was `domain.txt`, SHA-256 `c8f93320bbc7ad3a883e830019409eac6b37d6b6f50dd837c6fc34ab884c1de4`. The independent empty-directory identity receipt was `identity-final.txt`, SHA-256 `d9715ea412d2d0df413c014fe1a9b6cdcecbc0e34a4ad75a5e3e9440bd0b2173`.
+
+**Related Zmacs command.** Generation 2 entered hosted Dired, visited alpha with `e`, then pressed `C-X C-D` from the Text file. Typeout displayed the one-row `alpha.*` listing and a completion line over the current Text buffer. There was no pathname prompt. Subsequent input reached the editable buffer and was discarded unsaved. The source tests numeric *value* one for the no-prompt path in Display Directory. Dired’s `C-X D` instead tests numeric-argument presence first and distinguishes the three cases observed in generation 1.
+
+**Reproduction environment.** Guix revision `230aa373f315f247852ee07dff34146e9b480aec`, Python 3.11.14, Xvfb 21.1.21, Bubblewrap 0.11.0, GCC 15.2.0 and xdotool 3.20211022.1. The main window `Genera on DIS-LOCAL-HOST`, XID 4194310, had geometry 1200 × 900 at (72, 55). The VLM ran with private user, mount, PID, IPC, hostname and network namespaces, a read-only Guix store, writable private runtime, a verified MIT-SHM-disabled X socket and no external route. Each generation recorded a validated RFC 868 exchange and responder exit zero.
+
+| Runtime input | SHA-256 |
+| --- | --- |
+| Stock VLOD (base and private) | `a8ee5e86cc7e322f7385af3e0cd579d7650d4dcfc3ce328acbf8b25515dd0672` |
+| Debugger | `2db918cfe8f35f52c7ff4b7695b0ecd3bb85e41a3327ea5a94874edf05edb54a` |
+| VLM executable | `9f5e18d5770f973879716182b6856ef5a8ee9d3b2bb907476ea0cf35986aa4c7` |
+| ifconfig interposer | `f45f45461622975996ab41138f64bb84a4b17c51fba0dbb649208914898c26b7` |
+| X compatibility interposer | `acd71dbcb948f05b7fd2730b2b4706c08f16f46d792bd9aa6aa64370e855e4b1` |
+| RFC 868 responder | `cc3a2274149c5593b52e6608d732d4048518c766134df5e0f018746ad5cf98bb` |
+| VLM configuration | `5ce6509f5adf2cf2d054d34eb4ba777ce462285b8cd9b01bc071bf819139e086` |
+
+The private run records retain launch identities, tool paths and executable hashes. The generation-specific action logs pair each XTEST intent with its outcome. Every final record reported forced stop and potentially incomplete state. Both base and private world hashes matched the starting VLOD at stop in all generations. Guest save and guest checkpoint status remain unknown. No host checkpoint was created.
+
+| Generation | Final run-record SHA-256 | Action-log SHA-256 | Shutdown outcome |
+| --- | --- | --- | --- |
+| 1 | `07ad38efa745215d71bb608605de4049f8cbdec9fc1f5d63ad6002fb92e7d1b0` | `9cc360d8252ae3b8dff4b0dec161a44022208103447533cf4261f1e13432bd28` | Job exited 143 before supervised shutdown. All recorded processes gone. No prompt, confirmation or cleanup observed. |
+| 2 | `3316df611b5156eb006c2ae9097a436167473b9b1f20dd69c1ec130ec696065c` | `dad769117b3c4ffcef721271a3b5231dd3e91901095a820de23eb6ec11b1ad98` | Supervisor signalled VLM, saw the prompt, sent yes, observed acceptance and cleanup, then forced termination after the stall. Launcher returned 137. |
+| 3 | `d4ab70faf248c1aad80dc7cc0ca4e8cce4c3844a95da09abbf8e82054267f5d9` | `2e8523e5b2e8590574f60bf9a9bac1c6c00bf7194a3d9e4b8b95d40b3c0c58ac` | Retry ended with job exit 143 before the named-command probe completed. All recorded processes gone. No shutdown stages observed. |
+
+Selected private captures identify the states used above. The existing reviewed Color CLIM image illustrates the populated listing in the article. The stock Help screen, bulk interaction sequence and all raw sidecars remain private.
+
+| Generation / capture | State | PNG SHA-256 | Pixel SHA-256 |
+| --- | --- | --- | --- |
+| 1 / 0001 | listing | `34bddaa127aeb598b810820ba6abeb67df2486f68302ac6bf7fd134718ec37fb` | `044ad2c9798f5323c06f1a29d3edb59eb4fecd793a6264f2d1292c4d60881009` |
+| 1 / 0003 | confirm | `2bfa4736129aec235ed946b2e937c4467d3be4321371b3f6636f972263ce632a` | `7e6caad371ed318f70220dfe47e7302cb29d916eecd5961a823e1acca7f6bf69` |
+| 1 / 0007 | menu-settled | `ba53e0037711e260c5700f73d069075ab8f6918be73c13f7524c2b5e4adc2bde` | `256f84d3e2f9e04267863185cfc9ca73c1ef84708352435f795e20a1c78d06d7` |
+| 1 / 0012 | copied | `7bbe6ac11c4638e8aca4e0aec6dba2499d1e863b41c4f076037d25ea005e0cec` | `cbc446a56cc2c274fbd49a6d0d8f5d0935f8e788b1d3ae3b187c09b2700d3812` |
+| 1 / 0017 | deletion | `23f5033ac9d49908086047952a899348e153c2f1db2ee7748f2cd4e27d768bb5` | `572b5a951ac58faa99f199f57c2f4b46e264050ee74416254843c0ff401c0930` |
+| 1 / 0028 | print-done | `bab1e34521f1fac11c9204402001a30db0dfbce0f07f15e62a874e40957a450e` | `fea97a99ef9b85150207c359a3b1bc335210ed6f372f5cdb6b5642fb1515095c` |
+| 1 / 0031 | one-cxd | `39c1081fa30f6e4d0815432d9ade078fa4d165bf773103c20d5d03dcd6a484df` | `4ef0d4220709f0e8daecab5fd337ea580813d6dd72adc2a1e9f631f093e28a69` |
+| 1 / 0033 | cxd-other | `41cc7805f93c506252ee2aa4e7504aaa2078f2404b987d93308b4ef7b979ff91` | `f8ecbada6d67d8557d07152cbc7cd33d171ef3cccf226c1d679e041f97f3d13e` |
+| 1 / 0045 | view-type | `1e96c892dfb6c19ce753e185ffe3a3eb77033f9b5ff1bc8d3d44dffca0dcca95` | `c64031dd3bdb4bc79495a81670ed53b94306f6355605ebc60f063822859a1bc4` |
+| 1 / 0055 | failed-rebuild | `75f52fe7a11183c870e831acb4e593e09a46c94502c0b06889921aa176432c1b` | `c4d66fd4a07ec82fecc5fc1e5e97066617308f239878be897a72a0ce9d814d90` |
+| 1 / 0062 | clicked-n | `7566cb282651e1ee1874208240e96df8eb690ab35b15c517a75027c872ef5528` | `16392f5393c1e4e4a818a8fe64a768280133317680da1a5997597f152cccd4b3` |
+| 1 / 0021 | standalone-e | `d760f4072caf75691e6362274e96edbcf7b0b7e5f073c63cba2139f920d521e8` | `04cc789f70b1c68bdf8f4f58281e0653d9172ccafc069ec7732367f2617643b7` |
+| 1 / 0066 | clean-standalone | `a2436fa329f912b63147d35811c8f2adbdb5300311b9822f2828d81234642c51` | `e0eeb55bda490e43581c613c09761852526f076667acb009fa2dcdcd313d6178` |
+| 2 / 0069 | directory-prompt | `5bc00383ac721d1124b532bc3461b25248015bcc8bf1d2639a5376d89263a8dc` | `e1a29b5deb5dee9094650d7f3e32218cfb2c46ed4b2ed39ab2cda7e94ec910fa` |
+
 ### Screenshot boundaries for the remaining applications
 
 No login prompt is a substitute for a populated Dired view. No Edit Buffers frame is
@@ -1791,14 +2122,13 @@ ED-FILE login. On the media-enabled Color CLIM increment, Genera Dired
 displayed two files in the synthetic directory. [Observed listing](directory-difference-and-buffer-editors.md#zmacs-dired-on-open-genera-85)
 
 - `TODO-VIS-DIRED-C303` requires a populated disposable listing.
-  For both C303 and G85, local Help, fixed menu and non-destructive
-  confirmation still need direct comparison.
+  Local Help, the fixed menu and confirmation still need direct comparison on C303.
+  Stock G85 exercised those paths on three disposable files.
 - `TODO-VIS-BDIRED` requires two disposable directories and a visible transfer view;
 - `TODO-VIS-LIST-C303` requires a typeout row hit and seven-item menu;
 - `TODO-VIS-KOS-C303` and `TODO-VIS-KOS-G85` require synthetic buffers and an
   aborted choice transaction;
-- `TODO-VIS-COMPARE-G85` requires two disposable guest directories and both
-  resortable difference records; and
+- Both G85 Compare Directories difference records appeared on the stock private service; and
 - `TODO-G85-LIST-HIT` requires a concrete presentation hit rather than the
   already reviewed generic pointer documentation.
 
@@ -2043,15 +2373,15 @@ the harness invoked neither Save World nor a checkpoint, and both remain unknown
 | `TODO-C303-LIST` | synthetic buffers; List, row left/right hits | exact order/menu and live typeout behavior | C303 List runtime |
 | `TODO-C303-KOS` | synthetic buffers; default/C-U/C-U-C-U; pointer Abort | choice defaults and implications | C303 chooser runtime |
 | `TODO-C303-NEWEST-EDGE` | run the synthetic `DB-D25` boundary matrix in the preserved band and identify the resident patched command | patch behavior or loaded-band delta | source-to-band confirmation, not source ambiguity |
-| `TODO-G85-DIRED` | nonexternal disposable guest pathname; list, menu, confirm without effect | world/source agreement | G85 Dired runtime/UI |
+| G85 Dired, observed | private NFS listing, fourteen-leaf menu, mark, decline and unmark | three rows preserved; copy, rename and confirmed deletion also exercised | stock Dired runtime/UI |
 | G85 Dired defaults, observed | read four mutable defaults before login | 2, `(:UNBIN :OUTPUT)`, NIL, NIL | initial stock 8.5 configuration |
-| `TODO-G85-GENERATION-NEGATIVE` | instrument the generation-retention backend and pass one explicit negative value | backend acceptance, condition, or normalization | exact downstream negative-argument behavior |
-| `TODO-G85-NO-PRINTER` | disposable Dired rows with no default printer; confirm marks | diagnostic visibility and continuation | string/nonerror behavior |
+| `TODO-G85-GENERATION-NEGATIVE` | use a backend advertising retention and pass one explicit negative value | backend acceptance, condition, or normalization | exact downstream negative-argument behavior |
+| G85 Dired no printer, observed | queried default printer, confirmed P and F on separate rows | clean listing resumed without an error prompt | no-printer continuation on stock 8.5 |
 | `TODO-G85-LIST-HIT` | present one synthetic row; exact pointer hit and candidate census | concrete winning translator/menu | presentation runtime |
 | `TODO-G85-KOS` | six synthetic buffers; exercise choice matrix then Abort | grouping/defaults/implications/keyboard fate | chooser runtime/UI |
 | `TODO-G85-KILL-HARDCOPY` | disposable noncurrent buffer; select Kill+Hardcopy under instrumented operations | post-kill hardcopy result/error | source order consequence |
-| `TODO-G85-COMPARE` | two disposable guest directories; six resorts; equal-distinct pathnames | output, identity edge, live handlers | Compare Directories runtime/UI |
-| `TODO-G85-REGISTRY` | read-only dump of live comtabs, translator/actions, CP command and patches | resident surface versus source registry | source-to-world closure |
+| G85 Compare, observed | two nonempty sides, six native replays, same and equal-spelling distinct empty inputs | independent records and one versus two no-match lines | stock output, sort parameter and identity branch |
+| `TODO-G85-REGISTRY` | complete the remaining editor tables, translator/action registry, CP registration and patch census after the verified Dired tables | resident surface versus source registry | source-to-world closure |
 
 ## Known unknowns and nonclaims
 
@@ -2059,13 +2389,12 @@ the harness invoked neither Save World nor a checkpoint, and both remain unknown
   metadata. Its buffer managers are not reconstructed from System 303.
 - No preserved matching System 46 band has exercised Dired.
 - System 303 source-to-band and Genera source-to-world identities are unproved.
-- Dired and BDired external workflows are blocked by the intentionally absent
-  disposable guest-visible file service, not filled in from manuals.
+- System 303 Dired and BDired still require a disposable CADR file service. The
+  stock Genera private NFS service exercised the Dired workflows recorded here.
 - Live Help prose, site variables, printers, file-server capabilities, and patches
   may differ from selected source defaults.
 - System 303 `>` patch residency, Genera negative generation-retention backend
-  result, no-printer display, Kill-plus-Hardcopy result, and equal-pathname Compare
-  Directories behavior remain named runtime oracles; the source-profile semantics
+  result on a supporting backend and Kill-plus-Hardcopy result remain named runtime oracles; the source-profile semantics
   themselves are specified above.
 - List Buffers screenshots do not prove concrete row object recognition; generic
   pointer documentation does not prove a presentation hit.
