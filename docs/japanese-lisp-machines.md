@@ -3,7 +3,7 @@ type: Historical Article
 title: Japanese Lisp machines, TAO and the surviving ELIS environment
 description: A guide to the Japanese hardware lineages, the ZEN and KANZEN editing environment, evidence for the Celis emulator, and offline runs of UtiLisp and Prolog/KR on an emulated mainframe.
 tags: [lisp-machine, japan, elis, tao, preservation]
-timestamp: 2026-12-06T14:49:44-05:00
+timestamp: 2026-12-06T14:51:41-05:00
 ---
 
 # Japanese Lisp machines, TAO and the surviving ELIS environment
@@ -20,6 +20,10 @@ timestamp: 2026-12-06T14:49:44-05:00
 | RIKEN FLATS, 1984 | RIKEN pursued symbolic formula manipulation, including the possibility of running REDUCE with hashing-based HLisp. The machine paired a computational back end with a service processor for I/O and maintenance. | A distinct symbolic-mathematics lead. Recovering its software would support comparison with the museum's Macsyma work. [FLATS record](https://museum.ipsj.or.jp/en/computer/other/0005.html) |
 | Fujitsu FACOM α, announced 1984 | Fujitsu developed its research machine in 1982 and commercialized it in 1985. A steelworks blast-furnace diagnostic expert system is a documented application. | The Japanese account gives July 1984 for the announcement. The English page prints 1974 in that parenthesis. [Japanese account](https://museum.ipsj.or.jp/computer/other/0006.html) · [English account](https://museum.ipsj.or.jp/en/computer/other/0006.html) |
 | NEC LIME | JAL and NEC announced operational monthly flight-crew scheduling in February 1990, for a workforce of 2,200. LIME used 40-bit words with eight bits for type. | A named production application and customer. The account establishes deployment, while implementation media still need identification. [LIME record](https://museum.ipsj.or.jp/en/computer/other/0008.html) |
+
+## Kobe FAST-LISP and the Takeuchi benchmark
+
+Taki, Kaneda and Maekawa’s implementation paper identifies the processor components behind the Kobe machine. Four Am2903 processor slices and an Am2910 microprogram sequencer executed the writable microcode. Both the processor and its main memory attached to the LSI-11 bus. The authors measured the interpreter on the second IPSJ Lisp contest programs. Table 1 reports 55 ms for TARAI-3 and 1,013 ms for TARAI-4 on FAST-LISP. For TARAI-4 the same table reports 1,443 and 3,727 ms for the HLISP and OLISP interpreters, and 330 and 670 ms for their compiled programs. These figures preserve a concrete comparison workload for a future reconstruction. [Implementation and timing table](https://ijcai.org/proceedings/1979/0189.pdf) · [Surviving hardware](https://museum.ipsj.or.jp/en/computer/other/0001.html)
 
 ## Kyoto NK3 ran a measured Lisp 1.5 interpreter
 
