@@ -3,7 +3,7 @@ type: Historical Article
 title: Formatting, spelling, and text production utilities
 description: A release-bounded guide to FORMAT, FQUERY, grinders, dribbling, spelling, Bolio, Sage, fonts, and editor-side text production on the MIT and Symbolics Lisp machines.
 tags: [lisp-machine, mit-cadr, lm-3, genera, format, spelling, bolio, sage, fonts]
-timestamp: 2026-12-06T15:06:00-05:00
+timestamp: 2026-12-06T15:50:47-05:00
 ---
 
 # Formatting, spelling, and text production utilities
@@ -31,7 +31,7 @@ commented out. A System 303-0 probe found the case-conversion and indentation ha
 | System | Inspected release | What establishes behavior here |
 | --- | --- | --- |
 | MIT CADR | Public System 46 source at Git revision `8e978d7d1704096a63edd4386a3b8326a2e584af` | Source definitions and contemporary manual source. |
-| LM-3 | Maintained System 303 source at Fossil check-in `4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91`, tag `system-303`; System 303-0 load band | Current files at that check-in, retained historical file versions, public manual source, and one fresh isolated listener probe. A maintained restoration is not silently treated as an untouched 1980s release. |
+| LM-3 | Maintained System 303 source at Fossil check-in `4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91`, tag `system-303`; System 303-0 load band | Current files at that check-in, retained historical file versions, public manual source, an isolated formatter probe, and a [Zmacs spelling session](#system-303-spelling-runtime). |
 | Symbolics Genera | Genera 8.5 purchased archive, `og2/sys.sct`, plus locally extracted Help and the stock `Genera-8-5.vlod` | Licensed source and Help establish the inventories. [Two stock Genera boots](#runtime-observations-in-stock-genera-85) establish the exercised formatting, spelling, and font-entry behavior. |
 
 “Complete” below has an explicit grain. For `FORMAT`, it means the directives
@@ -304,8 +304,9 @@ surface is small:
 | `Correct Word Spelling` | Meta-$ | Check the word immediately around point; automatically replace when there is exactly one near match. |
 | `Correct Spelling` | Meta-X only in the selected command table | Check the active region, or the whole buffer when there is no mark. |
 
-If the checker is not loaded, the interface offers to load the optional system,
-with a two-hour timeout whose default is yes. The local checker seeks a root in
+If the checker is absent, the source attempts to offer to load the optional
+system, defaulting to yes. The timeout argument is 7,200 sixtieths of a
+second, or two minutes. The local checker seeks a root in
 a hash-table dictionary after single wrong-letter, extra-letter,
 missing-letter, and adjacent-transposition permutations, returning at most ten
 variants. Dictionary flags are `V`, `N`, `X`, `H`, `Y`, `G`, `J`, `D`, `T`,
@@ -313,12 +314,11 @@ variants. Dictionary flags are `V`, `N`, `X`, `H`, `Y`, `G`, `J`, `D`, `T`,
 nominal, ordinal, adverbial, participial, past-tense, comparative,
 superlative, plural, possessive, and related endings.
 
-For multiple suggestions, the ZWEI interface displays at most nine numbered
-choices, `R` for an explicitly typed replacement, and Space to accept the
-questioned word. The digit-range test in `select-word` can admit the digit equal
-to the candidate count, while the caller later rejects an index outside the
-list. That is a questionable source-visible edge, not a runtime-confirmed user
-bug.
+The chooser displays at most nine numbered entries, `R` for a typed
+replacement, and Space to accept the questioned word. A digit equal to the
+count left the choices open in the one-, two-, and nine-candidate trials.
+At ten candidates, the tested digit keys and `R` caused a numeric type trap.
+Space still accepted the word at ten.
 
 The older `ispell.lisp` remains in the tree and talks to a Chaosnet `ISPELL`
 server. It is historical/dormant relative to `NEW-ISPELL` plus the current
@@ -330,6 +330,142 @@ manual/comment-to-current-table disagreement.
 The source-advertised programming interface is `SPELL-WORD`, `SPELL-CHECK`,
 `WORD-OK-P`, and `WORD-IN-DICTIONARY-P`, with `ZWEI:SPELL-WORD` linked to the
 local implementation.
+
+#### System 303 spelling runtime
+
+The distribution band reached `ZWEI::COM-CORRECT-WORD-SPELLING` from
+Meta-$ in Zmacs Lisp mode. In the CADR Xvfb harness, System E
+(host `F1` then `e`) selected the scratch editor and host
+`Alt+Shift+4` invoked the spelling command. The Listener read that chord as
+decimal 4,194,340, with character code 36 (`$`) and modifier bits 2
+(Meta). Looking up the observed character in `ZWEI::*STANDARD-COMTAB*`
+returned `ZWEI::COM-CORRECT-WORD-SPELLING`. The cold band already had
+the editor command, but the listener reported `ZWEI:SPELL-WORD` unbound.
+The command trapped on the undefined `ZWEI::Y-OR-N-P-WITH-TIMEOUT`.
+Answering `Y` to the debugger's offer to use
+`FORMAT::Y-OR-N-P-WITH-TIMEOUT` reached the editor's load question,
+which displayed a two-minute default of yes.
+
+Accepting that question first reached the local FILE login, then failed
+because the band's `SYS:` still pointed at `AMS-BRIDGE-1`. After returning
+to the Listener and loading the site's supplied `usite/sys.translations`
+from `LOCAL-BRIDGE` with raw lowercase pathname components, a repeat of
+the same Zmacs command and debugger recovery read `SYS:SYS;SYSDCL LISP`
+over the local bridge. The ordinary load then failed because the private
+source tree lacked `SYS:ZWEI;SPELL-CHECK QFASL`. The native Listener
+command `(make-system :ispell :compile :noconfirm)` then compiled and loaded
+the checker. The probe answered `N` to the default dictionary initialization
+so it could install only synthetic roots. All correction attempts after setup
+used the regular editor commands and the compiled checker.
+
+##### Fixture and observed transitions
+
+The input `roots.text` was a 110-byte ASCII file with one uppercase root
+per LF-terminated line and no flags. In order it contained `AZXQ`,
+`AZVQ`, `BZVQ`, the nine letters A through I followed by `JXN`, and the
+ten letters A through J followed by `VXP`. Its SHA-256 was
+`ea567f890e1b58c3b1a587aa210edd4886ee49b6a5d1547d3f57bf6de8bf645a`.
+The file lived in the private FILE root. The Listener installed it using the
+checker’s own text loader and dictionary builder.
+
+```lisp
+(when (spell::make-word-list
+        (fs:make-pathname :host "LOCAL-BRIDGE"
+                          :raw-directory (list "spellfixture")
+                          :raw-name "roots" :raw-type "text"))
+  (spell::make-dictionary)
+  (spell::add-dictionary))
+```
+
+The Listener reported 22 loaded roots. A separate call to
+`ZWEI:SPELL-WORD` for each lowercase query yielded the lists below, in
+returned order. Each editor trial started by clearing the scratch buffer
+with Control-X H and Control-W, then typing the query without a trailing
+Return. Meta-$ checked the word at point. For the singleton scan, Control-X H
+marked the buffer and Meta-X `Correct Spelling` followed by Return invoked the
+scan. None of the buffer edits were saved.
+
+| Query | Returned candidates, in order | Editor inputs and observed result |
+| --- | --- | --- |
+| `qzxq` | `azxq` | Meta-$ replaced the word immediately. In a fresh marked-region trial, Meta-X `Correct Spelling` offered `0 azxq`. `1` left the chooser open and `0` replaced the word. |
+| `qzvq` | `bzvq`, `azvq` | Meta-$ showed entries 0 and 1 in that order. `2` left the chooser open and `1` replaced the word with `azvq`. |
+| `qjxn` | `ijxn`, `hjxn`, `gjxn`, `fjxn`, `ejxn`, `djxn`, `cjxn`, `bjxn`, `ajxn` | Meta-$ showed entries 0 through 8. `9` left the chooser open and `8` replaced the word with `ajxn`. |
+| `qvxp` | `jvxp`, `ivxp`, `hvxp`, `gvxp`, `fvxp`, `evxp`, `dvxp`, `cvxp`, `bvxp`, `avxp` | Meta-$ showed entries 0 through 8, ending at `bvxp`. `9` trapped in `<=` in `ZWEI::SELECT-WORD`. In separate repeats, `0` and lowercase `r` trapped at the same comparison. Space closed the chooser and left `qvxp` unchanged. |
+
+At ten, the debugger showed `NIL` where the comparison expected a
+number. The Listener separately returned a character for
+`(digit-char 9. 10.)` and `NIL` for `(digit-char 10. 10.)`.
+Between those error trials, debugger Super-B returned to the editor command
+loop before Meta-$ reopened the chooser. The source explains both boundary
+effects. The first comparison admits the digit equal to counts 1 through 9,
+but the caller checks the index strictly and repeats the lookup. At ten the
+upper bound is `NIL`, so reaching that comparison traps before `R` can start
+replacement. Space falls below the lower bound and reaches accept.
+[Character conversion](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=sys2/character.lisp)
+· [Chooser and caller](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=zwei/new-ispell.lisp)
+
+##### Spelling session provenance
+
+The [CADR Xvfb harness](mit-cadr/cadr-computer-use-harness.md) cold-booted
+`formatting-spell-20261206`, generation 1, on 2026-12-06. The distribution
+disk was the 269,562,880-byte `disk-sys-303-0.img`, with System 303.0,
+ZWEI 129.0 and microcode 323. Base and private start SHA-256 were both
+`4e2ddb91e0f71b70fcc80aff1a8484594251f4765d7f94a5b429b64cca136a00`.
+The local source archives had no Fossil checkout databases, so both
+public-at-start and private-at-copy revision fields report null.
+The archive pins, private machine-file hashes, and Nix tool versions match
+the [D23 public-archive identity table](compiled-objects-qfasl-relocation-and-unfasl.md#a-complete-ship-inspection-through-the-local-file-bridge).
+The private source tree hashes were equal at copy and start.
+
+| Tree | SHA-256 |
+| --- | --- |
+| System | `d4be27063996748b155ed64c55317fe252db96c3f153de0f9f4fcdda36827ac7` |
+| Site | `748caf4149849687e01860aab3e27f5ec15e3259b22595b3c6cb1c03a26a6b4b` |
+| Chaos | `d596d67fe8ba1fcb9b6473e2a07dedd9be40730a52cf342dab4d6d976665e13a` |
+
+The locally compiled `spell-check.qfasl` was 31,192 bytes, SHA-256
+`7fb4961f64252e77ea5a98531edc7b1c479cf4d696aa882d012761e4f4874a6f`.
+Emulator start and execution SHA-256 both equaled
+`c1fbc3d7fe0122a9cd76988897f01703030354701db67be360aebd23ad9b946f`.
+The execution hash comes from `run.json`. The harness SHA-256 was
+`3b11f7a13557a3a95a9da4e566a47b3dc05647d202ac63f11f7a640c1b75e5cd`,
+and the host manifest SHA-256 was
+`3adae999bbe420182f22adc2499fcc82449a46eaf580a362de9c0e718fa6b37d`.
+
+The private chronological `actions.log` SHA-256 was
+`5bbec635c61d0e77ea4a204e640aae2ae8754b3a709d40b99067fed4994298a7`.
+The final `run.json` SHA-256 was
+`7126231f412d9d006219918609d17c0f22ee54d62ba0d58ce535ccefcf740e67`.
+The harness recorded `stopped`, both process exit statuses 0,
+`forced_stop=false`, `state_may_be_incomplete=false`, and an unchanged
+public base disk. The private disk ended at
+`bb16e46ad81decfe1efe691d36b6aa4ce3fd4ffb82474365de3520989d397cb5`.
+
+The following 768 × 963 runtime captures show the boot-path failures and
+recovery, chooser states, replacements, and Listener probes. Their raw
+frames remain private pending capture-specific publication review.
+
+| Capture | PNG SHA-256 | Pixel SHA-256 |
+| --- | --- | --- |
+| `0005-normal-offer.png` | `46451505552337e8d1aa8424c5d9475a5c86d94998cc60393a9e8c74f8721458` | `a788225ebd5ef18c4bb67e7ed84d1cf43316bb92a0bfc57cbacf53bd8222cb12` |
+| `0006-recovered-offer.png` | `73ebab320a41a43c1cbcf8c76c377cbccb028742ba80153eab3cb85295806a5e` | `0e32bad4ca1ab6a786aff9a1cb4aaa723ebab61e584987df6c294bcbe1ad2757` |
+| `0010-after-wait.png` | `572bf511497c6ede68cc08b0a6c20ff7be66393c9027576ecaf4257d80bd6fa4` | `10829fd7c8bf3155104b3c6341a6cf2ec153cbd06db02a3382d223e9d2e5833a` |
+| `0019-remapped-progress.png` | `77cd9427be163708e116c8b41961a2b9548adf284664537a50f88fd58b319930` | `60919947ea148d4b210f3b70f4857137754ccbaa6d42c46781449fc5625b07a6` |
+| `0023-compile-state.png` | `58827751c978168100c20ff52f006dd9eb4117ee6a53a4bae858c6f7bc22feee` | `b211d6b9731c1d26be21d8fab91e16ecfc1190b8bdafbf1ea3c1b7a20039d874` |
+| `0026-dictionary.png` | `7d88023e0655e2d5da9223f0a006c9833062f8d62c579aa553d5b3404a509965` | `ba7840d90c027fcdee7a066c4fd48be12f75f50ca175898cb2597b09ec310df8` |
+| `0029-one-direct.png` | `2b0b1a7ec6d6cc219bf7e2e62d7b3322d34f00010c0eb905435a3f19ff882f65` | `877bbfaef06b743781f12b66729d38c4965d8f227530a204e0358cda79e59bb5` |
+| `0031-one-boundary.png` | `17c14543b37fe43b1859f2cca1f9eb1200498e9b5511fbae5ca1c6f2dfe5e57f` | `626a1cc2a0b43d7e05eb697516f2b3206d93051e7fef65a71c80f27cfb429631` |
+| `0032-one-scan-result.png` | `4be202fe931f03bc9a95e04b072358fd8b83a3aa17b3f7bae0ec2b5fb236352b` | `00a740b6a44eb8d34cc5ef5677373d0cdf204f5addd73a85d1eaa74a11f87685` |
+| `0034-two-boundary.png` | `cdab7acf43c873694b1d05011ad70ab216fd980a47db28389360d10b4a878f73` | `dd6a25da4d6f5df3b8d4c00e0196e1ca6201bb6926a8e5993d6b9edaec6bf4b1` |
+| `0035-two-result.png` | `01333e9ab5af8b34ddb49b419130143b414849cf279ebfbed40de4bc814e3e8f` | `cf22901eafa5b1a6c6d4219fb36981a94ae8d896d93d86c4c5c08dc493172da9` |
+| `0037-nine-boundary.png` | `52d28aeab96e6269363bd3a2293b7c9f40df8e49c6143e81c59b972169ac3953` | `1b1b8bc23593ca2b00e97992421b822fb1c56b53361e16e4519f8fe1cc82acd8` |
+| `0038-nine-result.png` | `d82fd86f0e9201587ed5de5456210c71911a21508c629f8b650026314e90f5bc` | `11969ae130aa09e79a8bee4cd8fcb488a174603ed20e1ed9d8001afb6c058318` |
+| `0039-ten-menu.png` | `5ec9862756865332978290ec09226f29d5efae4311315689d3c2f5d477659e85` | `efe11091aac427534637aca37c291a3615e7fc908c4a3819891f1a42821c59f1` |
+| `0040-ten-boundary.png` | `5185123c1d55f1db9d5b7e1e8063e0f09b2820680bffd083a1c3a4263f5055c4` | `52c94b27d33f01a84dc4c1b57459800081fedc27d0a9424a0906ef8b0890d955` |
+| `0041-ten-zero.png` | `82995edc8d76d21d8c0119054317448c36c9b56ac2516ae62dcac75dbe629368` | `8900d9e9efeb18e95b22b173701a173843ec0bfa761710adc4e4abac05843496` |
+| `0042-ten-replace.png` | `e8253f9caae3158066e19c71520927b4044c8e9db4badae28c426c7009897e24` | `962e5cba94280addd25c7cace746bed964277c126ba964effffdd320d5f0cdc5` |
+| `0043-ten-space.png` | `e3de9065ad3bf3594d375633f605128e1a0400ee23d0e24363db40bac83f6a51` | `870846a327d7f7a2b2867c188d1cfa6affe81c75cdd5d0e28b0ae11fc2569127` |
+| `0044-binding-confirmed.png` | `79132a42778a4313b1747403618a6b4fbfb8cac5b6b468410c142127664daa6b` | `d7920066f718273181730f23726e9608b884a802f8609aa0c7ba84604d0afa34` |
 
 ### Genera: full Zmacs dictionary workflow
 
