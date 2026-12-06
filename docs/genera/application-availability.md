@@ -3,7 +3,7 @@ type: Preservation Note
 title: Genera application availability in the museum
 description: What runs in the museum's Open Genera 8.5 world, which products have loadable media, what the separate XL1200 disk adds, and which implementations remain unidentified.
 tags: [genera, open-genera, applications, preservation, xl1200]
-timestamp: 2026-12-06T06:59:53-05:00
+timestamp: 2026-12-06T07:03:22-05:00
 ---
 
 # Genera application availability in the museum
@@ -53,7 +53,7 @@ The cluster Chaosnet gateway supplies transport and has no FILE server.
 | [Concordia](../concordia-document-and-book-design.md) | 95 files, including 27 Lisp sources and 24 compiled modules. Stock already uses NSage for documentation. | Loaded Concordia 444 and opened its authoring frame. Editing a document, previewing a page, and saving it remain open. Reading Help in Document Examiner exercises a different workflow. |
 | [Statice](../statice-persistent-object-and-database-environment.md) | 172 files, including 59 Lisp sources and 77 compiled modules. The stock probe found no loaded Statice system. | Load Statice-Runtime and Statice-Browser, then select the Statice activity. The Browser opens on 8.5. Transaction persistence was verified separately on XL1200. |
 | [Joshua and Jericho](../joshua-rule-and-inference-environment.md) | 115 files under Joshua, including 46 Lisp sources and 39 compiled modules. | Loaded Joshua 237.3 and Jericho 237 on stock 8.5. The supplied family-rule query returned the expected `GRAMPS:ME`. |
-| [Macsyma 421](../macsyma-421-symbolic-mathematics-environment.md) and [NS electronic-design tools](../ns-electronic-design-family.md) | The release includes 211 compiled Macsyma modules and 176 compiled NS modules. | Macsyma loads through 421.45 on 8.5 after installing its pathname translations. Basic-NS loads through 36.35 on 8.5. An algebra result and a working NS design remain unverified. Password prompts were reported on the separate XL1200 profile. |
+| [Macsyma 421](../macsyma-421-symbolic-mathematics-environment.md) and [NS electronic-design tools](../ns-electronic-design-family.md) | The release includes 211 compiled Macsyma modules and 176 compiled NS modules. | Macsyma 421.45 opens on 8.5 after installing its pathname translations and asks for a machine-specific product password. Basic-NS loads through 36.35 on 8.5. An algebra result and a working NS design remain unverified. Password prompts were reported on the separate XL1200 profile. |
 | Symbolics C, FORTRAN, Pascal, CL-HTTP, CLIM demos and tutorial | The application catalog identifies release files for each. The fresh stock world lacked the three language packages and the probed CL-HTTP systems. | Load the relevant system and compile a small program, serve a local request, or run a supplied demo. |
 
 The file counts describe the archived subtrees and include supporting files.

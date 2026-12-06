@@ -3,7 +3,7 @@ type: Historical Article
 title: Macsyma 421 on Lisp machines
 description: An evidence-bounded guide to the Symbolics Macsyma 421 symbolic mathematics environment, its architecture, user interface, mathematical facilities, editors, help system, and earlier MIT Lisp-machine lineage.
 tags: [genera, mit-cadr, lm-3, macsyma, symbolic-mathematics, display-editor, plotting, preservation]
-timestamp: 2026-12-06T06:59:47-05:00
+timestamp: 2026-12-06T07:03:22-05:00
 ---
 
 # Macsyma 421 on Lisp machines
@@ -20,11 +20,7 @@ expression editors.
 
 The museum can establish those facts from the licensed but untracked release
 media, compiled-object inspection, the product's local Help database, public
-historical sources, and a controlled Genera run. It cannot yet show the running
-Macsyma frame: the purchased media includes the contributed product, but the
-museum's clean Genera 8.5 base world does not have Macsyma registered or loaded.
-Exact behavior which depends on loading that product is therefore marked
-`TODO`, rather than inferred from menus or manuals.
+historical sources, and a controlled Genera run. Stock Open Genera 8.5 loads the contributed system from the private release. Selecting Macsyma opens its frame, where version 421.45 asks for a machine-specific product password before accepting algebra input.
 
 The evidence also corrects an important catalog boundary. The public MIT CADR
 System 46 tree and maintained LM-3 System 303 tree do not contain the Macsyma
@@ -47,7 +43,7 @@ This dossier distinguishes four kinds of evidence:
   is reproduced here.
 - **Interpretation** connects those implementation surfaces into a workflow.
   Interpretations are labelled where the exact visible effect has not been run.
-- **Runtime observation** covers the clean base and a private release-media load on stock 8.5. The latter reached patch 421.45. The Macsyma Listener and algebra evaluation still need verification.
+- **Runtime observation** covers the clean base and a private release-media load on stock 8.5. The latter reached patch 421.45. Frame startup reaches the product password screen. Algebra evaluation still needs verification.
 
 “Complete” in the command tables means every Macsyma-specific top-level and
 nested menu entry recovered from the exact 421 compiled media, plus every
@@ -545,8 +541,15 @@ evaluate `(load "SYS:SITE;MACSYMA.TRANSLATIONS.NEWEST")` before issuing
 patch 421.45. Capture `0039-product` shows the ordinary Listener prompt after
 the load. The action log includes an attempt to select Macsyma, but the capture
 does not establish a Macsyma frame, an activation prompt, or an algebra result.
-The archived generation 12 record lacks a final shutdown outcome. Raw captures
-remain private pending a representative Macsyma display and publication review.
+The archived generation 12 record lacks a final shutdown outcome. Generation 14 repeated the load from a cold boot. Once the Dynamic Lisp
+Listener returned to its command prompt, `Select Activity Macsyma` opened
+Macsyma Frame 1. The banner identified 421.45 and the frame reported that a
+Macsyma password had yet to be set up for this machine. The status line read
+`Await License Agreement`. The run captured no algebra prompt or result.
+Capture `0048-step` has PNG SHA-256
+`5cc8d603cc27b67f5d4affbc8b02534a202f2181355afe6988671af439089309`.
+It remains private because it includes machine registration information.
+The run required forced cleanup after the confirmed shutdown stall.
 
 **TODO:** exercise the listener, command/topic panes,
 Display Editor, Help frame, and representative plot, then review the smallest
@@ -579,9 +582,7 @@ names, macros, declarations, and comments.
 
 ## Open questions
 
-- `TODO`: load unmodified Macsyma 421 through supported Genera mechanisms and
-  record the exact startup command, product checks, greeting, Select activity,
-  frame layout, and patch version.
+- `TODO`: test the first algebra prompt and factor a polynomial on an installation with a valid Macsyma password.
 - `TODO`: run Display Editor's List Keys operation and publish the complete
   effective key table, distinguishing defaults, user bindings, and inherited
   editor operations.
