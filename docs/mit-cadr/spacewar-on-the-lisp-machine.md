@@ -3,7 +3,7 @@ type: Historical Article
 title: Spacewar on the MIT Lisp Machine
 description: A source- and runtime-grounded dossier on the CADR and LM-3 Spacewar game, including every control, simulation rule, tunable parameter, SHIP sprite font, lineage changes, and a reviewed live capture.
 tags: [mit-cadr, lm-3, spacewar, games, graphics, fonts, runtime]
-timestamp: 2026-12-06T11:03:00-05:00
+timestamp: 2026-12-06T16:07:00-05:00
 ---
 
 # Spacewar on the MIT Lisp Machine
@@ -183,18 +183,19 @@ and [font-usage audit](font-usage-audit.md#direct-runtime-uses).
 
 ### Motion and the playfield edge
 
-With the default `WALL-BOUNCE = NIL`, an object crossing an edge reappears at the
-opposite edge. Setting it true reflects both position and the corresponding
-velocity component; the loop permits repeated reflection when one cycle would
-cross more than one boundary.
+With the default `WALL-BOUNCE = NIL`, movement corrects an out-of-range coordinate
+by one inclusive playfield span. A large enough displacement can leave the
+coordinate outside the playfield after that correction. Setting wall bounce to
+true reflects both position and the corresponding velocity component and repeats
+until both coordinates are inside the walls. The movement routine places the
+blinker at the pre-move coordinates after storing the new logical position.
 
 The collision detector sorts all objects by horizontal position, then stops
 comparing once later objects are too far away. This normally reduces the work from
-all-pairs quadratic scanning toward a linear pass. The source explicitly retains a
-left-edge exception in the stopping test because wraparound can put an object near
-the left edge in collision range of one near the right edge. The optimization is
-thus aware of the topology rather than treating screen coordinates as an ordinary
-bounded plane.
+all-pairs quadratic scanning toward a linear pass. The left-edge exception can
+keep opposite-edge pairs in the scan. The distance calculation still uses their
+direct coordinate differences, so a pair can sit one unit inside each opposite
+wall without touching. [System 303 movement and collision source](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=io1%2Fswar.lisp)
 
 The effective collision threshold is the greater of the two objects' summed radii
 and `TORP-TORP-COLLISION-DISTANCE`. The latter is intentionally larger than two
@@ -432,6 +433,128 @@ reported matrix result came from the compiled probe, with source SHA-256
 QFASL SHA-256 `53a6c6f3c2580243558bb19ccea9fe1f7f921d5e83c625ba163d5afa4f2a641d`.
 Both full-screen captures remain private. The reviewed July still above provides
 the playfield context.
+
+### System 303 numeric and state-transition probes
+
+The follow-up reused the `spacewar-input` FILE loader, `SW-MASK` and `SW-RESET`
+in a fresh System 303-0 guest. After synchronous `INIT` and a left Control press,
+the probes supplied synthetic state to the running Lisp definitions. Collision
+and movement used real character blinkers. The collision logger called the
+ordinary torpedo callback before recording the remaining objects and free list.
+For deterministic hyperspace returns the probe replaced `RANDOM-IN-RANGE` for
+one call, logged every requested range, and restored the original function.
+All probe numbers below are decimal.
+
+| Probe | Guest observation |
+| --- | --- |
+| Exact half ties | `ROUND` on −2.5 through 2.5 in steps of 1 returned −2, −2, 0, 0, 2, 2. The same quotients resulted from integer coordinates −2,500 through 2,500 divided by 1,000. The real cursor conversion at (10,500, 11,500) placed the blinker at (0, 2) relative to the inside margins. Setting FOO's angle to 1/64 then 3/64 of the game's full turn selected glyphs 64 and 66. |
+| Projected increments | FOO at (30,000, 40,000), initially at rest, with acceleration 2 and projections (0.25, −0.75) acquired velocity (0, −2). With both radii zero and torpedo speed 2, its shot started at (30,000, 39,998) with velocity (0, −4). A sun at (30,020, 40,000) with mass parameter 6 gave stationary objects 20 units left and right horizontal increments of +2 and −2 respectively. |
+| Three torpedoes | Starting in list order A, B, C at y = 30,000, 31,000, 32,000, equal x = 30,000 produced callback pairs C/A, C/B, A/B. Setting the respective x coordinates to 32,000, 30,000, 31,000 produced B/C, B/A, C/A. Each pair called its first operand before its second. The first pair removed both torpedoes from the live list, yet the scan reached them again. The equal-x trial ended with an empty live list and free stack B, A, B, C, A, C, in top-first order. |
+| Contact boundary | Two torpedoes on the same y hit at horizontal separation 9,999 and missed at 10,000. Two torpedoes at x = 20,001 and 59,998 with y = 30,000 and 31,000 survived opposite one another with x walls at 20,000 and 59,999. |
+| Wall correction | With x limits [20,000, 29,999], y limits [40,000, 49,999] and FOO starting at (29,000, 41,000), velocity (999, −1,000) landed exactly on the walls. Velocity (1,000, −1,001) wrapped to (20,000, 49,999). Velocity (11,000, −11,001) wrapped once to (30,000, 39,999), still one unit outside on both axes. In bounce mode the latter case landed at (20,002, 49,997) with its original velocity after two reflections per axis. All four cases placed the blinker at (19, 31), the old position after scaling and the ten-dot offsets. |
+
+The death and hyperspace fixture started at cycle 100 with BAR's last return
+at 50. BAR could depart at 101 and remained hidden at its due cycle 131.
+FOO's ordinary death at 101 switched its blinker to `:BLINK`, cleared thrust and
+turn, kept its (1,200, −400) velocity, and set the countdown to 30. A repeat
+hit left a synthetic countdown of 11 untouched. Holding all five controls in
+both guest banks changed neither ship's resources during decode. In the
+subsequent movement phase FOO moved from (22,000, 26,000) to (23,200, 25,600)
+and BAR stayed at (22,222, 33,333) with its stored acceleration 77 and turn
+−0.5.
+
+The separate compiled decoder probe checked 128 blocked cases. It applied all
+32 held combinations to each ship with its death flag set to `T` and then
+`HYPERSPACE`, keeping the other bank neutral. It reset supplies and cooldowns
+before each decode and compared the flagged ship's motion, resources, visibility
+and active membership, along with active-list order and the return schedule.
+The result `(128 NIL)` records no mismatches.
+
+At cycle 132, in order, the return routine requested two draws over a full turn,
+one per coordinate range, and one in [0, 1). Injecting angles 0 and 0,
+coordinates (35,300.5, 40,200.5), and the represented death probability itself
+made BAR return alive, visible, and active at (35,300, 40,200) with velocity
+(15,000, 0). The schedule was empty and the last-return stamp was 132. The
+remaining phases could immediately move BAR to (50,300, 40,200) and raise its x
+velocity to 15,077 from stored thrust. The next decode accepted Right Top and
+debited fuel. A second, directly scheduled return at cycle 164 used a final
+draw of 0 and left BAR active and blinking with its motion controls zeroed,
+its new translational velocity intact and the countdown reassigned to 30.
+
+The guest produced matching measurements after loading the game as source and
+after compiling the same source bytes with `COMPILER:QC-FILE` and loading the
+QFASL. The interpreted driver checked the loaded function kinds before
+each pass. The compiler warned about local bindings of `PI` and the use of
+`PROCESS-PRESET`. Compilation and the measured cases completed.
+
+### Automatic restart on System 303
+
+The asynchronous probe entered through `SPACEWAR:SPACEWAR` from the top-level
+Lisp Listener. It forwarded `INIT`, `DECODE-BITS`, and `GAME-EXPIRE` to the
+real compiled functions, with temporary hooks to inject a fixture and record
+the cycle and object state. Two separate left Super presses passed the
+original introduction and the introduction after automatic restart.
+
+At the first cycle's decode, the fixture set both ships' fuel and ammunition to
+zero, sent BAR into hyperspace with a forced due cycle of 1,000, and added a
+torpedo with deadline 4 at (25,000, 59,000). The real game loop retained the
+torpedo and left the countdown unset through cycle 4. At cycle 5 expiry
+removed it and exhaustion set the countdown to 30. The loop reached decode
+and expiry through cycle 34, with countdown 1, and reentered `INIT` with
+countdown 0 before any decode on cycle 35.
+
+At cycle 34 the hook also supplied a visible synthetic torpedo at the same
+position with two references to it on the free stack. Reinitialization kept
+the window, hid the old active blinkers, cleared the pending hyperspace return
+and countdown, and retained one free entry per test torpedo. After the second
+Super press it installed new FOO and BAR objects with 500 fuel, 40 shots, zero
+velocity, and cooldown timestamps of −512. The first decode of the new match
+had cycle 0. The probe froze there for capture, then called `STOP-SPACEWAR`
+and restored the hooks. The guest reported no remaining run reasons and all
+three active blinkers hidden.
+
+**Follow-up artifacts.** The fixture names below are relative to the FILE
+bridge's scratch `probe` directory. They identify the local harness payloads.
+
+| File | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `transitions.lisp` | 7,896 | `1602f2c68d56c9ba600a3038462240c4dbaf75a81f86fc93fbe6155bbd49e55f` |
+| `swar-copy.qfasl` | 21,390 | `0c86bbfb23ffe5ff963da68b0aebb8e37c535fa92a29e1649a80bb04d3d411d7` |
+| `source-final.txt` | 2,550 | `38ed17e47947b591d1560b0eb2e8ad1fbc1a03b15e88a56884911a70562291fc` |
+| `compiled-final.txt` | 2,602 | `faf011c7d1a844b1282ddcdbb3245aa30da780b859ef9f370c142cd345cdd3b1` |
+| `blocked.lisp` | 1,277 | `8356ecf65a597c941a8dc87ae7741614277288773b74d39465ed78fb25a76ca5` |
+| `blocked.qfasl` | 1,850 | `fbc46c569fa1d7df5335654d1dcfe74d5734216962dbcfbf34a5cdf6756a3648` |
+| `blocked.txt` | 10 | `4bea216ecf5acf0c8ac4a77cce91714a55fa5ad54c82a1b6f2fe4c74a8df974f` |
+| `restart.lisp` | 3,494 | `07d2cdb73c8ce39650cf0b2e001262724d936f30ba598503a31262406ff74068` |
+| `restart.txt` | 1,473 | `eabf5bc049e6dd56bc312482b10f81b5f5572bf2becec0596d03a2fb3933f3f4` |
+
+Private 768 × 963 captures from session `spacewar-transitions-20261206`,
+generation 1, document the action boundaries. The existing reviewed playfield
+image shows the same viewport and the two ship roles.
+
+| Capture | State | PNG SHA-256 | RGB SHA-256 |
+| --- | --- | --- | --- |
+| `0030-compiled-result` | Compiled game returned from the transition fixture | `5485d30d9a1b84570f584c1cddfc0279553932bdbd04ef62c8db841ba68ff139` | `efebd31526ef633300270d63e465b33e3c616ea06c4b3a2f7596a36ce33156f5` |
+| `0033-restart-gate` | Introduction after countdown expiry, before the second Super press | `9268f51789d5e61b928d33e7e5721b121bf30d24242d71e36ae82d9c52c65d04` | `87ddbeef05474f1b4abd6b03222e58276914ee11d80b0d6fe2b09d87dbdbbb53` |
+| `0034-restarted-field` | New match frozen on cycle zero | `32ca5e82a9085965862cf9a15e5eecd4f5ad5b54d36fd3cdd1e68ab267b09df9` | `8ebe79cfe549fc20fe3f746126b7923b8c0fd7a4144a4e4a9d53d4d0a96e1fe2` |
+
+The ordered host commands are recorded in the private `actions.log` (SHA-256
+`4db35b357c35e5850e2dd07b4d824a9dc45ef4c7f4041182d8db587401746a8e`).
+The exclusive session cold-booted the 269,562,880-byte System 303-0 disk.
+The base before and after and the private disk at start had SHA-256
+`4e2ddb91e0f71b70fcc80aff1a8484594251f4765d7f94a5b429b64cca136a00`.
+The stopped private disk hashed to
+`bb16e46ad81decfe1efe691d36b6aa4ce3fd4ffb82474365de3520989d397cb5`.
+The start and execution-time emulator hashes in `run.json` were both
+`c1fbc3d7fe0122a9cd76988897f01703030354701db67be360aebd23ad9b946f`.
+The public archive pins, private System/site/Chaos tree hashes at copy and start,
+private microcode and symbol file hashes, and toolchain versions match the
+[D23 run identity table](../compiled-objects-qfasl-relocation-and-unfasl.md#a-complete-ship-inspection-through-the-local-file-bridge).
+Fossil revision fields at public start and private copy are null for these
+archives. The final 6,880-byte run record has SHA-256
+`1434bd487722840ba7740798c3a7a74a092f0b8bf894666cb695c14e109d6c69`.
+It records exit status 0 for usim and Xvfb, `forced_stop=false` and
+`state_may_be_incomplete=false`.
 
 ### Capture and session identity
 
