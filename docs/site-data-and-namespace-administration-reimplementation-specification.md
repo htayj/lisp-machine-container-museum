@@ -3,7 +3,7 @@ type: Reimplementation Specification
 title: Site data and Namespace administration
 description: Release-specific contracts for CADR login and site tables, the later LMI Site Data Editor, and Genera Namespace editing in the XL1200 8.3 and Open Genera 8.5 profiles.
 tags: [reimplementation, mit-cadr, lm-3, genera, namespace, site-administration]
-timestamp: 2026-12-06T15:53:14-05:00
+timestamp: 2026-12-06T15:58:11-05:00
 ---
 
 # Site data and Namespace administration
@@ -52,6 +52,12 @@ C303 login first logs out, resolves the pathname host, runs login initialization
 | Point / Save / Compile / Load Site Files | Point changes the SYS context after confirmation and loads translations. Save confirms and writes site, locations and host inputs. Compile translates HOSTS and builds the three loadable products. Load installs the compiled data, resets local Chaos address and runs site initialization. Each command has its own effect boundary. |
 
 An edit abort unwinds to the command loop. The source applies individual property changes before consolidation. Reconstruction MUST preserve this ordering and distinguish a partially modified database from unchanged external files. Batch rollback across all site files would be an added design guarantee. The field and operation inventories include Parameters, the chooser settings and series-8 representation changes. [LMI commands](mit-cadr/site-data-login-and-site-editor.md#complete-command-menu)
+
+### The earlier Release 2.0 SITED prompt
+
+LMI’s 1985 *Editing Lambda Site Files*, preserved in the Release 2.0 binder, documents a command-oriented SITED before the later TV frame. Procedure C starts it from Lisp with `(sited)`. At its own prompt `readfiles` imports the site data, `interactive` allows edits, `checkinfo` checks the configuration, `writefiles` emits the new files, and `quit` leaves the program. Help describes the available commands. The manual describes reentry after an abort with the database intact. When a host lacks a pretty name, its worked example offers a proposed default and lets the operator decline and return to editing. This is a documented checker for Release 2.0. The commented-out checker in the later graphical source belongs to another implementation.
+
+For this profile, distinguish writing the files, compiling and loading them into the running Lisp, and selecting a saved band that retains the changes on boot. The printed workflow explicitly warns that loading alone changes the current environment temporarily. The manual identifies Release 2 as its target. Manuals specifically matching the 110 and 123 graphical editor revisions remain unidentified. The inspected binder is 26,261,122 bytes, SHA-256 `f0140adfa0c8fdefa83794f512c24e5790ff2e2113ec55d08d1f2a57e406d32b`. [LMI overview, printed pp. 1–2](https://bitsavers.trailing-edge.com/pdf/lmi/LMI_Docs/RELEASE_NOTES.pdf#page=191) · [Validation and writing, printed pp. 19–20](https://bitsavers.trailing-edge.com/pdf/lmi/LMI_Docs/RELEASE_NOTES.pdf#page=209) · [Procedure C, printed pp. 27–31](https://bitsavers.trailing-edge.com/pdf/lmi/LMI_Docs/RELEASE_NOTES.pdf#page=217)
 
 ## Genera architecture and state transitions
 
