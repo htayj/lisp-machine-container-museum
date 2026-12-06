@@ -3,7 +3,7 @@ type: Editorial Guide
 title: CADR and Genera interface style guide
 description: Evidence-grounded visual, typographic, interaction, and web implementation guidance for recreating MIT CADR and Symbolics Genera interface styles without importing a generic retro aesthetic.
 tags: [mit-cadr, lm-3, genera, interface-design, web-design, typography, dynamic-windows, tv]
-timestamp: 2026-07-26T14:31:35-04:00
+timestamp: 2026-12-06T09:27:36-05:00
 ---
 
 # CADR and Genera interface style guide
@@ -1151,8 +1151,9 @@ questions therefore remain limitations rather than silently guessed constants.
 - Measure a representative set of CADR and Genera windows to produce
   release-specific decoration token tables without treating application-specific
   values as global defaults.
-- Reach the Genera Stipple Editor and Set Screen Options in the isolated world to
-  observe pattern-menu order and live phase.
+- Observe pattern-menu order and live phase in Set Screen Options and a usable
+  Stipple Editor. On Color CLIM, selecting Stipple Editor reached a debugger
+  during SAMPLE redisplay. [Recorded Stipple Editor diagnostic](bitmap-stipple-and-raster-paint-editors-reimplementation-specification.md#preserved-runtime-oracles-and-image-specific-reuse)
 - Capture a public System 46 runtime separately from the System 303 restoration
   baseline to make visual release differences explicit.
 - Extend the completed Chromium checks to other browser engines and Canvas paths
