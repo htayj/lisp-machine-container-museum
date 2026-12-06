@@ -3,7 +3,7 @@ type: Reimplementation Specification
 title: ZMail and mail composition reimplementation specification
 description: A release-bounded reconstruction contract for the MIT CADR and Genera ZMail readers, their ZWEI composition modes, message and collection state, storage formats, complete input trees, transport boundary, failures, visuals, and conformance tests.
 tags: [lisp-machine, mit-cadr, lm-3, genera, zmail, mail, zwei, dynamic-windows, reimplementation, specification]
-timestamp: 2026-07-19T18:44:32-04:00
+timestamp: 2026-12-06T14:07:01-05:00
 ---
 
 # ZMail and mail composition reimplementation specification
@@ -59,7 +59,7 @@ named feature closure or adapter is selected.
 | `C303-RUN` | CADR Xvfb harness | System `303-0` menu entry, missing resident flavor, attempted load boundary, and clean stop | a running ZMail frame or populated mailbox |
 | `G85-SRC` | licensed local System 452.1 / Zmail 442.0 source | exact selected source-profile behavior, tables, registrations, object protocols, defaults, and failure order | redistribution permission, configured-site behavior, or function-level identity with the preserved world |
 | `G8-MAN` | public Genera 8 *Editing and Mail* manual | contemporary user terminology, workflows, and command descriptions | every 8.5 source delta or runtime fact |
-| `G85-RUN` | isolated Genera harness | live empty reader, 20-cell menu, 21-item auxiliary menu, site failure, distinct Zmacs Mail mode, and capture geometry | delivery, populated-message behavior, every menu predicate, or physical Symbolics keyboard identity |
+| `G85-RUN` | isolated Genera harness | empty and populated reader, stock binding census, subject ties, partial mapped Delete, synthetic file I/O, 20-cell menu, 21-item auxiliary menu, site failure, distinct Zmacs Mail mode, and capture geometry | all transport paths, every menu predicate, or physical Symbolics keyboard identity |
 | `INTERP` | stated reconstruction interpretation | a portable semantic choice supported by named evidence | a historical fact |
 | `TODO-RUNTIME-*` | named oracle gap | an exact test still required | permission to guess |
 
@@ -1106,6 +1106,30 @@ its eleven Control-X leaves fall through the empty message child and then the mo
 child. Complete effective enumeration therefore includes the pinned D05 parent and
 live site/user changes; a list of D08 local cells alone is not a conformance result.
 
+A stock System 452.22 lookup census evaluated 19,008 cells across six resident
+tables inside Zmail. For each table, enumerate character codes 0–191 with modifier
+values 0–15 and three pointer buttons with modifier values 0–31. Count a cell
+when the resident `COMMAND-LOOKUP` returns a non-NIL value. Count case aliases
+individually. These are table lookup results before command-loop normalization,
+pane selection and procedural input readers.
+
+| Table | Bound keyboard cells | Bound pointer cells | Prefix closures | NIL cells |
+| --- | ---: | ---: | ---: | ---: |
+| Reader | 123 | 1 | 1 | 3044 |
+| Reader Control-X | 11 | 0 | 0 | 3157 |
+| Editing Message | 458 | 3 | 1 | 2707 |
+| Editing Message Control-X | 168 | 0 | 0 | 3000 |
+| Reply | 460 | 3 | 1 | 2705 |
+| Reply Control-X | 206 | 0 | 0 | 2962 |
+
+The eleven reader child cells resolve to the eight commands inventoried above.
+Unmodified codes 66/98, 75/107 and 77/109 are the paired B, K and M leaves.
+With modifier value 1, codes 66, 70, 82 and 83 resolve to List Sequences,
+Edit Mail File, Examine Mail File and Save Mail File, respectively. Code 102
+with that same modifier resolves to Edit File. Every other cell in this child
+returned NIL. The [run record](genera/zmail.md#stock-zmail-synthetic-corpus)
+identifies the guest-generated lookup transcript.
+
 Zmail Help on `?`/Help accepts a key, menu item or `*`. Star sorts the command-name
 association list in place and documents all. Character lookup uses the active Zmail
 table and reports undefined input. Selecting Extended Command prompts for a command.
@@ -1115,9 +1139,12 @@ main/Other/Map and prints at most four key paths, falling back to Meta-X. Generi
 self-documentation mechanics belong to D07; this app-owned traversal is D08. G85
 prints a post-report prompt saying that Space removes the display and another
 character or command-menu click executes a command. The application body contains
-no second input read; it runs inside a relative typeout-window wrapper. Exact event
-reading, dismissal and forwarding therefore remain
-`TODO-RUNTIME-ZM-G85-HELP-FORWARD` rather than a source-closed MUST. C303 has no
+no second input read; it runs inside a relative typeout-window wrapper. The stock reader dismissed the report on Space without moving the current
+row. Pressing P after the Next report ran Previous, as shown by its diagnostic
+when all preceding messages were deleted. A left click on the main Next cell
+also dismissed the report in an empty reader. Dispatch of a menu choice with a
+distinguishable successful effect and unrelated compound events remain
+`TODO-RUNTIME-ZM-G85-HELP-FORWARD`. C303 has no
 corresponding post-report prompt.
 
 ### Numeric arguments, repeat and unbound behavior
@@ -1676,12 +1703,16 @@ A filter evaluation MUST:
 4. preserve source order unless a selected sort follows; and
 5. return a temporary collection or summary selection with stable message identity.
 
-Map Over takes that result and applies the chosen command in order. Delete, Undelete,
+Map Over dispatches the chosen command over the selected population in order. Delete, Undelete,
 Type, Find String, Keywords, Unkeywords, Move, Forward, Redistribute, Reply,
 Concatenate and the profile-specific additions remain distinct command adapters.
 Commands which require one message versus a population MUST validate that distinction
-before mutation. Exact continue/stop behavior after an injected mid-map command error
-is `TODO-RUNTIME-ZM-C303-MAP-FAILURE` and `TODO-RUNTIME-ZM-G85-MAP-FAILURE`; a port
+before mutation. The stock mapped Delete adapter interleaves predicate evaluation and mutation. With
+candidates in traversal order 2, 4, 1, 3, 5, a predicate that returns true twice
+and signals on its third call leaves 2 and 4 deleted. It visits neither 3 nor 5 and
+propagates the condition to the caller. The current message stays 5. Do not precompute
+the entire match set for this path. Exact continuation for other adapters and for a
+failure inside the mutation itself remains `TODO-RUNTIME-ZM-C303-MAP-FAILURE` and `TODO-RUNTIME-ZM-G85-MAP-FAILURE`; a port
 MUST declare its interim policy rather than claiming `L3` fidelity.
 
 Named-command behavior is not inferred from labels. Every one of the 86 C303 and
@@ -1700,8 +1731,12 @@ that limitation before claiming a clean save. Keyword-list editing changes the
 available vocabulary separately from applying a keyword.
 
 Sort computes keys from parsed fields and changes sequence order while preserving
-current message identity. Equal keys MUST use the selected release's stable/tie
-ordering; where not runtime-verified, exact tie order remains
+current message identity. For the stock Subject key, start with identities 1–5 and subjects Pear, Apple,
+Pear, Apple, Pear. Ascending MUST produce 2,4,1,3,5 and descending from that
+result MUST produce 1,3,5,2,4. A second ascending sort restored the first
+ascending result. Both directions preserved order within each group and the
+current message stayed 5 throughout. For other keys and releases, the remaining
+obligation is
 `TODO-RUNTIME-ZM-SORT-TIES`.
 
 Reference operations build conversation membership from message identifiers and
@@ -2641,6 +2676,8 @@ expected observation for a historical hang test, never an unbounded test-runner 
 | `ZM-FILTER-01` | typed predicates over frozen multi-sequence universe | each candidate evaluated in stable source order with only required parses |
 | `ZM-FUP-C303-01` | run the incorporated C303 filter/universe/Profile suite and inert option enumerator | filter and universe grammars, strict defects, persistence/update order and all 69 active declaration tuples match exactly |
 | `ZM-FUP-G85-01` | run the incorporated G85 filter/universe/Profile suite and inert option enumerator | filter and universe grammars, persistence/update order and all 81 textual forms match; exactly 80 are active and the block-commented form remains inactive |
+| `ZM-G85-STOCK-MAP-01` | after the ascending Subject sort, signal on the third Delete predicate call | visit 2,4,1 and propagate the condition, leaving only 2 and 4 deleted and current identity 5 |
+| `ZM-G85-STOCK-SORT-01` | alternate Pear and Apple across five identities, then sort forward, backward and forward by Subject | orders 24135, 13524, 24135 with identity 5 current throughout |
 | `ZM-MAP-01` | every map command plus injected failure after item N | completed effects and stop/continue oracle are explicit; no whole-map rollback claim |
 | `ZM-REF-01` | missing/duplicate/cyclic identifiers and mutation | conversation result/diagnostics exact; relevant edits invalidate index |
 | `ZM-DUP-01` | G85 duplicate deletion | only source-listed Answered/Filed/Forwarded/Sent/Keywords/Redirected state merges |
@@ -2795,22 +2832,25 @@ defines the open runtime work that gates a selected `L3` claim.
   null-start failure, records the exact condition and partial cleanup, and tests
   whether any outer wrapper enforces the adjacent zero-message source comment. Text
   remains excluded from the supported reparsable-format chooser either way.
-- `TODO-RUNTIME-ZM-G85-HELP-FORWARD` reserves the relative typeout wrapper's exact
-  Space, ordinary-key, command-menu and unrelated-compound-event behavior after the
-  source-visible Help prompt; the application body itself performs no second read.
+- `TODO-RUNTIME-ZM-G85-HELP-FORWARD` reserves successful menu dispatch after Help and unrelated
+  compound events. Space dismissal and ordinary-key forwarding are verified.
 - `TODO-RUNTIME-ZM-C303-MAP-FAILURE` and `TODO-RUNTIME-ZM-G85-MAP-FAILURE` reserve
-  exact continuation after an operation fails midway through Map Over.
-- `TODO-RUNTIME-ZM-SORT-TIES` reserves equal-key ordering where source/runtime proof
-  is incomplete.
+  other mid-map failures, including an error in the per-message operation. The
+  stock filtering-error case for mapped Delete is verified above.
+- `TODO-RUNTIME-ZM-SORT-TIES` reserves other sort keys and releases. The stock
+  Subject key preserved within-group order in both directions.
 - `TODO-RUNTIME-ZM-G85-KBIN-BYTES` reserves exact licensed KBIN representation,
-  reparse/upgrade and damaged-input behavior. It does not authorize publication.
-- Exact runtime arbitrary-format menu membership for G85 Directory and Text remains
-  open even though their source registration is closed.
-- Populated G85 summary/message rendering, calendar/reminder layouts, filter and
+  reparse/upgrade and damaged-input behavior. The stock two-message version-16
+  round trip and both recognition boundaries are verified in the format companion.
+- The stock arbitrary-format chooser for a Unix pathname offered Babyl, Directory,
+  KBin, Rmail, Tenex and Unix in display order. Unix was the default. With the Compute option enabled, Compute appeared
+  between Babyl and Directory and the prompt showed no named default.
+- The [stock five-message reader](genera/zmail.md#stock-zmail-synthetic-corpus) verifies populated summary rows, current message and deletion markers. Calendar/reminder layouts, filter and
   universe task frames, profile editor, typed presentation applicability and all
   site/patch overlays remain source-only until the named probes run.
-- The ambiguous G85 nonzero `Control-X M` probe does not prove retained-buffer
-  reselection. Source behavior remains specified; runtime confirmation is open.
+- A marked stock Zmacs draft survived Quit and explicit reselection by buffer
+  name. Nonzero prefix delivery to the Mail command remains open. The tested
+  `Control-U 1 Control-X M` sequence opened a fresh blank buffer.
 - The System 303 maintained source, ZMail 50/System 94 manual and 303-0 band are
   separate profiles. No exact original release manifest connecting all three is
   claimed.

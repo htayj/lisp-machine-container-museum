@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: Zmail and mail composition in Symbolics Genera
 description: Source-, manual-, help-, and runtime-grounded study of Genera 8.5 Zmail, its reader, composition editors, storage formats, transport boundary, and background work.
 tags: [genera, zmail, mail, zwei, application, source-code, runtime]
-timestamp: 2026-12-06T09:28:29-05:00
+timestamp: 2026-12-06T14:07:01-05:00
 ---
 
 # Zmail and mail composition in Symbolics Genera
@@ -332,8 +332,7 @@ buffer representations:
 This is a source/manual difference, not proof that all seven appeared in every
 runtime menu or were equally portable. In particular, the arbitrary-format
 chooser filters out representations whose `mail-file-reparsable` predicate is
-false, so Text is deliberately absent even though it is registered. The isolated
-runtime did not open that chooser, so the exact live menu still remains a `TODO`.
+false, so Text is deliberately absent even though it is registered. Stock Genera displayed the choices in this order for a Unix mailbox on DIS-EMB-HOST: Babyl, Directory, KBin, Rmail, Tenex and Unix. The prompt defaulted to Unix. With the optional Compute entry enabled, Compute appeared between Babyl and Directory and the prompt showed no named default. See the [synthetic corpus run](#stock-zmail-synthetic-corpus).
 Directory and Text are storage representations; neither is a network transport.
 
 Format capabilities differ. Source methods decide which file options and
@@ -369,6 +368,122 @@ and a status line identifying the Unix mail format. Its PNG SHA-256 is
 `cf4809abb95c4a6aa330e4d9d1affaac38664fff4565ac5a87b9a6dcd1dd0347`.
 The capture remains private pending image review. This exercises file access
 and mail parsing. The separate SMTP test below covers delivery and reply.
+
+### Stock Zmail synthetic corpus
+
+On 2026-12-06 the stock System 452.22 reader opened five synthetic messages
+over the private NFSv2 service. Start a fresh stock world with application media,
+log in locally without an init file, and open `DIS-EMB-HOST:/work/ties.mbox` as
+in the one-message example above. Reuse the example’s envelope, Date, From and To lines verbatim. Alternate the
+subjects Pear, Apple, Pear, Apple, Pear. After Subject, insert
+`Message-ID: <fixture-N@museum.example>`, one blank line, and
+`Body marker N.` followed by two LF bytes. Substitute the decimal numbers 1
+through 5 and concatenate the five records (1,002 bytes). Wait for five summary rows before
+entering probes through the reader's `X Break` command. A visible empty reader
+during background loading is too early to snapshot its sequence.
+
+* At message 5, `N` reported the end. `D` added the summary's D marker and
+  the mode line's deleted status while keeping message 5 selected. `U` cleared
+  both indicators and kept the same body on screen.
+* Guest lookup over six keyboard and mouse tables gave the [resident binding
+  census](../zmail-and-mail-composition-reimplementation-specification.md#genera-numeric-prefix-help-and-unbound-details).
+  In Zmacs, `Control-X M` opened Mail-1. After typing a unique marker in To
+  and quitting with `Control-]`, `Control-U 1 Control-X M` opened a blank
+  Mail-2. A separate Alt-left + 1 sequence also opened Mail-2. These observations
+  distinguish new-buffer selection from reuse. The raw gestures alone do not
+  establish the numeric argument that reached the Lisp command. In generation 9,
+  quitting a modified Mail-1 and explicitly selecting `*Mail-1*` with
+  `Control-X B` restored the same draft marker in Text Mail mode. The draft
+  therefore survived Quit in the editor.
+* After foreground I/O completion, the probe retained the five original message
+  objects, sorted by Subject three times, and invoked Delete's associated map
+  function with a predicate that signalled on visit three. The [sort and map
+  contracts](../zmail-and-mail-composition-reimplementation-specification.md#search-filters-and-universes)
+  give the object order and partial deletion result. After the Help report for
+  Next, `P` reached Previous and reported that no previous undeleted message
+  remained. Space after a fresh report restored the message display at the
+  same row.
+* Six explicit writers saved the first two source messages. A fresh world
+  read those files before a later run tested both KBIN signature byte orders
+  and changed only the Tenex status-line years. The [format comparison](../zmail-mail-file-format-semantics.md#stock-g85-write-and-cold-readback)
+  records exact output identities and readback results. Both arbitrary-format
+  chooser variants were exercised through the resident chooser in the reader's
+  break context.
+
+The private harness session was `stock-zmail-corpus-20261206`. The X client
+`Genera on DIS-LOCAL-HOST`, ID 4194310, was 1200 × 900 at (72,55). Bubblewrap
+isolated user, mounts, PID, IPC, hostname and network, with a read-only Guix
+store, private writable runtime, and authenticated MIT-SHM-disabled Xvfb.
+Only the private work export held the synthetic corpus. There was no external
+route or SMTP peer. Guix revision `230aa373f315f247852ee07dff34146e9b480aec`
+supplied Python 3.11.14, Xvfb 21.1.21, Bubblewrap 0.11.0, GCC 15.2.0 and
+xdotool 3.20211022.1. The RFC 868 responder exited successfully.
+
+| Runtime input | SHA-256 |
+| --- | --- |
+| Base and private VLOD | `a8ee5e86cc7e322f7385af3e0cd579d7650d4dcfc3ce328acbf8b25515dd0672` |
+| Debugger | `2db918cfe8f35f52c7ff4b7695b0ecd3bb85e41a3327ea5a94874edf05edb54a` |
+| Stock VLM | `9f5e18d5770f973879716182b6856ef5a8ee9d3b2bb907476ea0cf35986aa4c7` |
+| ifconfig preload | `f45f45461622975996ab41138f64bb84a4b17c51fba0dbb649208914898c26b7` |
+| X compatibility preload | `acd71dbcb948f05b7fd2730b2b4706c08f16f46d792bd9aa6aa64370e855e4b1` |
+| RFC 868 responder | `cc3a2274149c5593b52e6608d732d4048518c766134df5e0f018746ad5cf98bb` |
+| VLM configuration | `5ce6509f5adf2cf2d054d34eb4ba777ce462285b8cd9b01bc071bf819139e086` |
+
+| Private corpus or guest result | SHA-256 |
+| --- | --- |
+| `ties.mbox` | `84dd3394ba6d14de5bd13a653e77ee38e9dea58fefa690e1013afba6356251d8` |
+| `tables.txt` | `4afefc80050dd581e4c24dcdb894ede459a8b755f28ebc88316a709901efc57b` |
+| `orders-four.txt` | `527f82b4b3f2af379d9113f6116d84c12e4116f6f92a19d37ac35a10971bde40` |
+| `formats-four.txt` | `53fc2ed535c55b06e81b1bd212babd83f81d9d167c518e25cb2e0cfb6128a9bf` |
+| `limits.txt` | `192515764124726a1ca79c78e485339085fe8267add554b9f958c0ad8db24998` |
+
+| Generation | Actions log SHA-256 | Final run record SHA-256 | Shutdown stages¹ |
+| ---: | --- | --- | --- |
+| 1 | `31f771ebad5d92850bedbff874825290f5e8fe1cbb6ecbbc75d5b133a6b9a630` | `4af616ae218714ca05d2c9fa430e31a9b07de454a63674e6361e6d867f133032` | no / no / no / no / no / no |
+| 2 | `5e9d7ee74ce88eb12ac9aab07c8a8de4f13e62e726b59cb362d1612e91c3e3a9` | `9410c1c62f438f4cd7c7ff73f888d8c9d65b842c5e4b7e50b7ab02d0112d1c25` | yes / yes / no / yes / no / no |
+| 3 | `c079c14c2650bed7fae9c72716c3d12e3f4139d6144d210b3cc2ca2ad0215e4f` | `d9ac92178f21f316da3e1079f78d6319051f0c8268e5355b0dbb3285f1173a22` | yes / yes / no / yes / no / no |
+| 4 | `76b1b39a9fee62fcf0b47a7534df2ecbfddc6dda074d8e06d72639f5fa121e09` | `f74d953ef99106d4b1a4f0bfae720942bc3146acea01931e154de2cc2458db4e` | yes / yes / no / yes / no / no |
+| 5 | `cb1b571f4835989545f457f5fc2be1afd197b140296639fa19f275d4a82a0efc` | `5682aa68ccc8025b0aed333f072c09222cb8efb23cf5e29c13ddd09037553fda` | yes / yes / no / yes / no / no |
+| 6 | `f6a5c8822a1c127f34087b28a7523ff31c57acb9d7b70eb5c2f37792cec441f8` | `5c17a3052ad9505eaa4941ee2a3ae9833315c59aa15cd60e58cd60b99d756b0a` | no / no / no / no / no / no |
+| 7 | `3c5d520b1abeadae72d229c50f4747ced60109dfee593d09a783a3848baade31` | `08ed8ea08b62c68f0f37792c3f386cbf59e812be35a21ab659b9a45baf2fb1b4` | yes / yes / no / yes / no / no |
+| 8 | `f0bf9b08a5da6e651275d4b6ab328f2cd4c0157f3faabee06af682858f3ffb1f` | `23a382543e1ef1583aeb914f98bc01934fdc8b847b0e6b920112faf3af3e79a9` | no / no / no / no / no / no |
+| 9 | `149082e9ec85af59ba1d2637c50e1a5cf6b73be84032d48428aef206dd0cc9af` | `1385ff596154fa2f655b54d6612e56f31d45fa2ee4e1358266793bf9e72229bb` | yes / yes / yes / yes / yes / no |
+
+¹ Columns within each stage cell record prompt observed, confirmation sent,
+confirmation accepted, cleanup progress observed, forced after confirmed stall
+and orderly host shutdown, in that order. Every
+generation ended forced with potentially incomplete guest state. Base and
+private VLOD hashes matched at stop. Guest save/checkpoint status is unknown.
+
+Generation 1 exercised N/D/U. Generation 2 produced the table census and marked
+draft. Generation 3 displayed the chooser. Generation 4 produced the complete
+sort, map, writer and keyboard Help observations. Generation 5 performed the
+cold readbacks and alternate draft gesture. Generation 7 tested recognition
+limits, Tenex dates and the Compute chooser. Generation 9 checked a left click
+on Next after Help and explicit draft reselection. With no current message,
+the click dismissed the report. Interrupted attempts supply no
+additional behavioral claims.
+
+Selected private captures have the following identities. The generation's
+paired input intents and outcomes are in its action log. These new captures
+remain local pending individual image review.
+
+| Generation / capture | PNG SHA-256 | Pixel SHA-256 |
+| --- | --- | --- |
+| 1 / 0002-next | `57bb65e64fabe73af7277fd2c18c3952279c064167ad85aa51bd625875bae902` | `7e0076651c2fe62ef21c06b674af242d6855d106ab24233140810ef903488f44` |
+| 1 / 0003-deleted | `55a8ae820b8719a48d4b4dffd0b52b1a4669727c8b862df21aec5115722aea9f` | `8c52169af761c58ab05ef351832cbe30451e62217014b9fcb6289a4bdd97082b` |
+| 1 / 0004-undelete | `ebff18560f71f40e05b7a7a2e4acc61a3677429f42cef152d126e77208b1009b` | `9f0ba9bf456235e0fdb9f8e21e3de16c87f1180add1d2ab907b947c43024e63c` |
+| 2 / 0008-draft | `cebc11ae26c5fc2f4b39f072c06c662d828ca89ee9f7da855165c35da58e5f88` | `eda5cb6d98495ac521aa4ac81019050da5dbe7d24569697b8d8a6b52612834c4` |
+| 5 / 0022-meta-draft | `ec82e6d2eb534fc367817290b2f45e53877e6ffe9d2fdd1b6c437036e79c04a3` | `e3d76bcd2096e84a4255f4ff676fb86cbd52764e08abafd4c2af51db255d6b07` |
+| 5 / 0023-zero-draft | `e96dbb0d79cee2e15e95a14b85ae57ee3d24b689fa92adfd66ab3d31997dd69f` | `24abd221830579231a8a182856d22eb871a709383cb4788e2fb290fe144a58ff` |
+| 2 / 0009-resumed | `d5f32fae20973dcdcd1a924b8bee0699c4cebe0a8a9029e4e395719f19358301` | `ca7b081c6bb89b65abef55b73ae3930ac6ea60fbbb436a280de51d3b9c5290fc` |
+| 3 / 0012-chooser | `06f654f5b55b1fa8c33b1e065875839c128966ef157c9450e0ab5c7fa86f0d8c` | `e59b10cce547ae219636d0bd392545205091f77ee813dbf5b837d4bab6f91ce5` |
+| 4 / 0016-help-n | `c4bc5d81f785cf321a128419750b04ae5d8e4a29c88ae6f112cc5531e2328869` | `1d1b7c4c008ca8de3650a3c483d8e26eac24cf77e7e17caf987504147c261b0d` |
+| 4 / 0017-forwarded-p | `f7c939ac239f79402622533b06eff6c60b0df836fd7c82f2a6a4c2b0b566c7e3` | `9b49eb2d42827600b10e99851939432c9f65a8ee9f77e869a7e0c02fddff6c74` |
+| 4 / 0018-dismissed | `c4a6aef99df41636a3596e93403fe018cf11199cf20b0a76c9d6dafa1c9374d6` | `3c8cf7a362b4ff356c03014eb854ef89c211b9d95854e1229d4a92237b225128` |
+| 7 / 0025-compute | `effb45e82612e098e959036886bb88477a7f6dc525e0d9a00b052ca6f12d1cbb` | `2f0346f90c3a80cea99f4d7068339065e976382199c6f370edfd84f24414b364` |
+| 9 / 0032-next-nine | `a10dd5cdd12d3544dc6c70c29fad0321179b0da5420c592b67ca46ecb6860c0b` | `cadb3594fe446e6ff3d7d723b6642bc6847ef9eb82bb7b2e33327330495b0f38` |
+| 9 / 0034-selected-nine | `7912551120bd49331c55aa7f1fa0cd334802f00c094bafee749f9c446409259c` | `4f98b57f633e5a0213338617e215cf583010174f44b4d25fe05eb670bbbcde44` |
 
 ### Private SMTP delivery and reply
 
@@ -610,8 +725,7 @@ this context. `Control-]`, one of the source-defined Mail-mode quit bindings,
 returned to Fundamental mode. The editor then told the user that a numeric
 argument to `Control-X M` could continue. A subsequent `Control-U 1 Control-X M`
 probe displayed a fresh `*Mail-2*` rather than proving reselection of `*Mail-1*`.
-The source semantics are clear, but the exact prefix/retained-buffer runtime
-path remains a `TODO` rather than being “confirmed” from this ambiguous probe.
+The [synthetic corpus run](#stock-zmail-synthetic-corpus) repeated this sequence with a marked draft. The second buffer was blank. Retention and selection are distinct questions here.
 
 ### Published runtime screenshots
 

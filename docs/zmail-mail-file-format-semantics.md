@@ -2,7 +2,7 @@
 type: specification
 title: Zmail mail-file format semantics
 description: Exact release-bounded parser, serializer, recognition, option, property, failure, and conformance contracts for the System 303 and Genera 8.5 Zmail mail-file adapters.
-timestamp: 2026-07-19T18:44:32-04:00
+timestamp: 2026-12-06T14:07:01-05:00
 ---
 
 # Zmail mail-file format semantics
@@ -99,14 +99,14 @@ record.
 | --- | --- |
 | `FMT-L1` | message and option data model; deterministic adapter dispatch; no external file mutation |
 | `FMT-L2-C303` | exact C303 Rmail, Babyl, Tenex, Unix and VMS semantics, the source-visible unsupported Text-load path, host selection, and the public logical-fixture obligations below |
-| `FMT-L2-G85-TEXT` | exact G85 Babyl, Rmail, Tenex, Unix, Directory and Text semantics; locally verified G85 serializer hashes are allowed but not published |
+| `FMT-L2-G85-TEXT` | exact G85 Babyl, Rmail, Tenex, Unix, Directory and Text semantics; synthetic writer results may be identified by size and digest |
 | `FMT-L2-G85-KBIN` | all G85 text semantics plus exact KBIN recognition, decoding, encoding, upgrade and failure behavior against local licensed fixtures |
 | `FMT-L3-RUNTIME` | selected `FMT-L2` plus preserved-world comparison and timing-visible background I/O behavior |
 
 `FMT-L2-G85-TEXT` may register KBIN as unavailable. It MUST NOT expose an in-memory
 stub under the historical name. `FMT-L2-G85-KBIN` remains blocked by
-`TODO-RUNTIME-ZM-G85-KBIN-BYTES` until exact licensed byte fixtures can be exercised
-locally without entering the repository.
+`TODO-RUNTIME-ZM-G85-KBIN-BYTES` until local comparisons cover upgrades, property representations and
+failure boundaries as well as the current-format round trip.
 
 ## Common abstract data model
 
@@ -910,12 +910,58 @@ and publishes at every nonblank logical line. Both releases nevertheless declare
 non-reparsable, so neither result should be advertised as a supported interchange
 format.
 
+## Stock G85 write and cold readback
+
+Stock System 452.22 wrote the same two synthetic messages to six new files on
+the private NFSv2 export. With Append selected, add the original first and
+second messages to each new buffer, then call `SAVE-MAIL-FILE` with Force.
+The writer-side sequence count was two in every case. Cold boot again, open
+each file in the foreground with its writer's explicit flavor, and inspect the
+sequence count, Subject, Message-ID and Deleted property. Explicit selection
+isolates adapter behavior from pathname format guessing. The [corpus run
+record](genera/zmail.md#stock-zmail-synthetic-corpus) identifies both generations.
+
+| Format | Bytes | Writer output SHA-256 | Fresh readback |
+| --- | ---: | --- | --- |
+| Babyl | 452 | `2a4a88ced4c0e77c8221cd66d2bf835ce13a34dbc19a96a7abd4a5b544406c4d` | Two, Pear then Apple |
+| KBin | 2048 | `d1ad1c5d824a617c999dae785580a3863d60b32a70f5c9d8e300c71b66ee2108` | Two, Pear then Apple |
+| Rmail | 335 | `8189e7496e8f74766e495507e0feee6aead1586b33c455d478c46c6e3fede282` | Two, Pear then Apple |
+| Unix | 433 | `7e4ca5283e7613cff578ebaa425d84e3e98512e634eabefc6bc363066e3549bb` | Two, Pear then Apple |
+| Tenex | 405 | `e00370144df73d233a4cab2053e15985a0f9731013499883003fe07aaf5e36e8` | One, Pear |
+| Text | 235 | `374133c54b77e3625e3ec1a9d8549e42ca8ee6c8b1d5d9da7c63ff80dcd01918` | One, Pear, Message-ID absent |
+
+Both messages in each two-message result retained their distinct original
+Message-IDs. Every returned message reported Deleted as NIL. The two source
+messages had different deletion states after the mapped Delete probe. The test
+crosses both the destination's Add Msg operation and its writer, so it cannot
+attribute a lost status solely to serialization.
+
+The Tenex output contains two status lines. It encoded the 2026 year as
+`126` on both. The declared counts, 168 and 169, each equal the physical
+message length plus one extra unit for each of seven LF terminators. This
+fixture distinguishes successful writing of two records from recognition of
+both on readback. On three independent copies, changing only the two status-line
+years to `26`, `96` or `2026` restored two messages in Pear, Apple order.
+The original three-digit spelling is sufficient to reproduce this failure on
+the private Unix host. The forced Text read establishes a single parsed message
+even though the output contains both bodies.
+
 ## G85 KBIN boundary
 
 KBIN is a 16-bit preparsed representation with its own element type, saving state,
 opcode/version signature, loader, writer and upgrade behavior. The exact eight-file
 implementation is part of the declared historical build closure, but licensed byte
 sequences and recovered message content cannot be committed here.
+
+The stock writer produced a 2,048-byte version-16 file for the two-message
+fixture above. Its first two words decode in little-endian order. On separately
+generated four-byte character streams, the Unix pathname's KBIN recognition
+method accepted encoded versions 4, 15, 16, 17, 80, 81, 115 and 116 with
+either word byte order. It returned NIL for 3 and 117 in both orders. All twenty
+probes left the stream position at zero. Thus the inclusive recognition bounds
+for this world are 4 and 116 (current version plus 100 decimal). Recognition
+alone makes no claim that a future-version payload can be loaded. Only the
+complete version-16 file received the cold readback test.
 
 A strict KBIN claim therefore requires a local oracle record containing:
 
@@ -1166,7 +1212,8 @@ whose message is malformed.
 ## Known unknowns and nonclaims
 
 - `TODO-RUNTIME-ZM-G85-KBIN-BYTES`: exact licensed KBIN opcode stream, version upgrade,
-  property representation and error boundaries need local synthetic-oracle closure.
+  property representation and error boundaries need further local fixtures. The
+  two-message writer and current-format cold readback are verified above.
 - `TODO-RUNTIME-ZM-G85-FORMATS`: source behavior has not yet been exhaustively
   compared with each resident format method in the preserved Genera 8.5 world.
 - `TODO-RUNTIME-ZM-C303-FORMATS`: the available System 303 band does not presently
