@@ -3,7 +3,7 @@ type: Historical Article
 title: Texas Instruments Explorer machines, software and a working Explorer I boot
 description: An isolated Meroko boot of Explorer release 4.1+, a disk and application tape inventory, and separate evidence for the Explorer II and MicroExplorer.
 tags: [lisp-machine, ti-explorer, meroko, preservation, nlmenu]
-timestamp: 2026-12-06T14:47:43-05:00
+timestamp: 2026-12-06T14:56:05-05:00
 ---
 
 # Texas Instruments Explorer machines, software and a working Explorer I boot
@@ -68,7 +68,7 @@ The 1987 cartridge images contain implementation files as well as installation m
 | --- | --- | --- |
 | NLMenu, 2537113-0001B | 38 files. Eighteen LISP, fifteen XLD, two SYSTEM, one TRANSLATIONS, one GRAMMAR and one LEXICON. Includes the site locator for the NLMenu–RTMS interface, grammar compiler, linguist's workbench, lexicographer and Parts and Suppliers example. | `a8f9bf0c619a7a877b957775cba3d3391b58b2d4627b4431cdf635b50e0d12dd` |
 | Relational Table Management System, 2537112-0001B | 66 files. Thirty-six LISP, twenty-eight XLD, one TRANSLATIONS and one SYSTEM. Named source/compiled pairs cover database and relation definition, attachment and detachment, and AVL trees. | `3917c3d8dc9be4384832d3240ebcd9adfd5ab3ad6cc94300595d20c5c9f1814a` |
-| Grasper, 2537115-0001B | 39 files. Twenty LISP, seventeen XLD, one TRANSLATIONS and one SYSTEM. The directory includes creation, binding, edge, access-macro and destruction modules. Boot and application dispatch on this release remain unverified. | `a241fd91946f5da86b7a4041b0b1bbee174450192ac61b14ed88d93c14916fda` |
+| Grasper, 2537115-0001B | 39 files. Twenty LISP, seventeen XLD, one TRANSLATIONS and one SYSTEM. The directory includes creation, binding, edge, access-macro and destruction modules. All 17 compiled modules loaded on Explorer 4.1+, where the graph API created and enumerated a node. | `a241fd91946f5da86b7a4041b0b1bbee174450192ac61b14ed88d93c14916fda` |
 
 **What NLMenu did.** An application designer supplied a grammar, lexicon and screen description. A user built a sentence from menu choices, and translations mapped it into the application's language. TI describes grammar-testing tools, a lexicographer and generation of database interfaces. The release 2.0 installation guide distinguishes the object kit from the source/object kit. The 3.0 tape supplies independent evidence for the example grammar, lexicon and executable modules. The inspected June 1985 manual and 2.0 installation guide have SHA-256 `dd66737255ab743499bf62249f9345a8dbf709c356238eef065f71b8e5e2f86f` and `9149b0e743ac153884147dca97eb5ba862da43df86e1b02df3414c25fa42fc7f` respectively. [NLMenu user’s guide](https://bitsavers.org/pdf/ti/explorer/2243202-0001_NatLMenu_Jun85.pdf) · [NLMenu 2.0 installation guide](https://bitsavers.org/pdf/ti/explorer/2249971-9901A_NatLMenu2.0.pdf)
 
@@ -106,7 +106,20 @@ The save first returned NIL when the target directory did not exist. We repeated
 
 Private sessions `dbprobe6` and `dbprobe7` used the same Meroko executable and isolated display described in the figure record. Initial FIL1 disk SHA-256 `1d87ab8630a410ce606f4daed70fc6fba4d9d718442b39fa65ac6d4cc5730a57`. The disk supplied to the second boot had SHA-256 `35ee1194748ede5f9d87ae44006084f1b66c1a20cc348522a14aee12461cd324`. The save and readback PNGs have SHA-256 `47964b33453da74dfb3bc37cfd24ea12a4a683c675db38f83f8492a71bf3e8e5` and `d385225db6ca8a81baa124bff972f3a648ef965e3b8eb461309b04c2c9a201f4`. Both host sessions stopped after the application returned to the Listener. [Operator instructions](../containers/ti-explorer/README.md#try-the-native-rtms-database)
 
+## Running Grasper on the Explorer
+
 **Grasper has a different data model.** The 3.0 cartridge's STARTER-KIT constructs a universe and five spaces for persistent and seasonal facts about a tree. It gives nodes membership in different spaces and uses typed, directed edges to distinguish composition from color. CREATION returns an existing node when it already belongs to the space, adds the existing node to another space when needed, and creates it when the universe has no such node. On the cold 4.1+ disk the Listener returned NIL for `(find-package "GSP")`, a package object for RTMS, and T for the RTMS retrieval function. The Grasper example is source evidence from its own cartridge. [TI application cartridges](https://bitsavers.org/bits/TI/Explorer/cartridge_tapes/)
+
+In a fresh 4.1+ boot we created the GSP and FASD packages defined by the 3.0 system declaration, then loaded all 17 original XLD modules from the private MUSEUM directory. Each load returned a Lisp Machine pathname. The final module was GLOBAL. At Lisp Listener 1 the following forms returned, in order, a universe, a space, a node, and a one-element list containing the node with the same printed identity.
+
+```lisp
+(setq museum-graph (make-instance 'gsp::universe :name "Museum"))
+(send museum-graph :cus "Collection")
+(send museum-graph :cun "Explorer" "Collection")
+(send museum-graph :sun "Collection")
+```
+
+The 1987 LMFL headers count XLD lengths in **16-bit elements**. For example GRASPER-MACROS declares 4,096 elements, occupying 8,192 octets after removing tape framing. Our first trial copied only 4,096 octets and trapped in the loader. Restoring the complete binary resolved that failure. The verified run `grasper-execution` used local Meroko with SDL/Xvfb and private copies of the guest disks. The host ended the emulator after the query capture. Its 1024 × 864 PNG has SHA-256 `d3a212e7dd322b0ecd4221ea00b5eaa4e572a77bc56775fdad145cdec99815e3`. The ZIP identity is in the cartridge table above. [Original Grasper cartridge](https://bitsavers.trailing-edge.com/bits/TI/Explorer/cartridge_tapes/2537115-0001B_grasper_3.0_1987.zip)
 
 **Zeta-C provides another independent software lead.** Scott Burson's October 2003 release message identifies the sources as public domain and points to `zcdefs.lisp`. The 253,581-byte archive (SHA-256 `93bf3af3b68bac907bfda0501674487483f9fcf5c1faaeeda232f15cc9b7027e`) includes a Yacc grammar, tokenizer, C library, manual source and separate editor integration files. The system definition selects an Explorer compiled-file type and the LMI/TI editor module. A build on the 4.1+ disk remains to be demonstrated. [Release message](https://bitsavers.org/bits/TI/Explorer/zeta-c/ZETA-C-PD_releaseMail.txt) · [Source archive](https://bitsavers.org/bits/TI/Explorer/zeta-c/ZETA-C-PD.tgz)
 
