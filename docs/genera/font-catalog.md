@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: Genera 8.5 resident font catalog
 description: Evidence-graded inventory of all 89 distinct fonts resident in the inspected Genera 8.5 base world, with unknown application uses left as TODO.
 tags: [genera, open-genera, fonts, catalog, preservation]
-timestamp: 2026-07-26T10:15:00-04:00
+timestamp: 2026-12-06T09:25:19-05:00
 ---
 
 # Genera 8.5 resident font catalog
@@ -43,18 +43,18 @@ mapping and matching font-selection source establish that role.
 | --- | --- | --- | --- | --- |
 | `40VR` | TODO | `TODO` | The distributed color-demo `DRAW-DATE` function selects `FONTS:40VR` to render the current date; this was not observed as an active base-world style mapping. | `B` |
 | `5X5` | FIX/UPPERCASE/VERY-SMALL | `A` | TODO | `TODO` |
-| `BIGFNT` | FIX/ROMAN/VERY-LARGE | `A` | TODO | `TODO` |
+| `BIGFNT` | FIX/ROMAN/VERY-LARGE | `A` | Graphics Toolkit labels the submenu of non-text fonts with BIGFNT. | `B` |
 | `BIGFNTB` | FIX/BOLD/VERY-LARGE | `A` | TODO | `TODO` |
 | `BIGFNTBI` | FIX/BOLD-ITALIC/VERY-LARGE | `A` | TODO | `TODO` |
 | `BIGFNTI` | FIX/ITALIC/VERY-LARGE | `A` | TODO | `TODO` |
 | `BOXFONT` | Stand-in font for undefined styles on the standard and symbol character sets. | `A+B` | TODO | `TODO` |
-| `CPTFONT` | World default font and FIX/ROMAN/NORMAL screen-style font; also bound as `TV:*DEFAULT-FONT*`. | `A` | TODO | `TODO` |
-| `CPTFONTB` | FIX/BOLD-EXTENDED/NORMAL | `A` | TODO | `TODO` |
+| `CPTFONT` | World default font and FIX/ROMAN/NORMAL screen-style font; also bound as `TV:*DEFAULT-FONT*`. | `A` | Graphics Toolkit uses CPTFONT for the echoed response to a text menu item. | `B` |
+| `CPTFONTB` | FIX/BOLD-EXTENDED/NORMAL | `A` | Graphics Toolkit defaults the font of a monochrome command menu item to CPTFONTB. | `B` |
 | `CPTFONTBI` | FIX/BOLD-ITALIC/NORMAL | `A` | TODO | `TODO` |
 | `CPTFONTC` | FIX/CONDENSED/NORMAL | `A` | TODO | `TODO` |
-| `CPTFONTCB` | FIX/BOLD/NORMAL | `A` | TODO | `TODO` |
+| `CPTFONTCB` | FIX/BOLD/NORMAL | `A` | Graphics Toolkit sets CPTFONTCB on paging menu items whose action differs from :DISPLAY. | `B` |
 | `CPTFONTCC` | FIX/EXTRA-CONDENSED/NORMAL | `A` | TODO | `TODO` |
-| `CPTFONTI` | FIX/ITALIC/NORMAL | `A` | TODO | `TODO` |
+| `CPTFONTI` | FIX/ITALIC/NORMAL | `A` | Graphics Toolkit defaults the label of a monochrome base menu item to CPTFONTI. | `B` |
 | `DUTCH14` | DUTCH/ROMAN/LARGE | `A` | TODO | `TODO` |
 | `DUTCH14B` | DUTCH/BOLD/LARGE | `A` | TODO | `TODO` |
 | `DUTCH14BI` | DUTCH/BOLD-ITALIC/LARGE | `A` | TODO | `TODO` |
@@ -69,15 +69,15 @@ mapping and matching font-selection source establish that role.
 | `EUREX21I` | EUREX/ITALIC/VERY-LARGE | `A` | TODO | `TODO` |
 | `EUREX24I` | EUREX/ITALIC/HUGE | `A` | TODO | `TODO` |
 | `HIPPO10` | GREEK/SMALLBODY for FIX, CENTURYSCHOOLBOOK-BODY, and SANS-SERIF-BODY. | `A` | TODO | `TODO` |
-| `HIPPO12` | GREEK at NORMAL, SMALL, LARGE, and title sizes for FIX and body families; also DEVICE-FONT/HIPPO12/NORMAL. | `A` | TODO | `TODO` |
-| `HL10` | SWISS/ROMAN, CONDENSED, and CONDENSED-CAPS at SMALL. | `A` | TODO | `TODO` |
+| `HIPPO12` | GREEK at NORMAL, SMALL, LARGE, and title sizes for FIX and body families; also DEVICE-FONT/HIPPO12/NORMAL. | `A` | NSage’s window output device selects HIPPO12 for the em dash. | `B` |
+| `HL10` | SWISS/ROMAN, CONDENSED, and CONDENSED-CAPS at SMALL. | `A` | Graphics Toolkit selects HL10 for the save and load choices in its library menu. | `B` |
 | `HL10B` | SWISS/BOLD, BOLD-EXTENDED, and BOLD-CONDENSED-CAPS at SMALL. | `A` | TODO | `TODO` |
 | `HL10BI` | SWISS/BOLD-ITALIC/SMALL | `A` | TODO | `TODO` |
 | `HL10I` | SWISS/ITALIC/SMALL | `A` | TODO | `TODO` |
 | `HL12` | SWISS/ROMAN/NORMAL | `A` | TODO | `TODO` |
 | `HL12B` | SWISS/BOLD/NORMAL | `A` | TODO | `TODO` |
 | `HL12BI` | SWISS/BOLD-ITALIC/NORMAL | `A` | TODO | `TODO` |
-| `HL12I` | SWISS/ITALIC/NORMAL | `A` | TODO | `TODO` |
+| `HL12I` | SWISS/ITALIC/NORMAL | `A` | Zmail’s filter processor assigns HL12I to the NOT-PROCESSED entry when constructing its selection menu. | `B` |
 | `HL14` | SWISS/ROMAN and CONDENSED at LARGE. | `A` | TODO | `TODO` |
 | `HL14B` | SWISS/BOLD and BOLD-EXTENDED at LARGE. | `A` | TODO | `TODO` |
 | `HL14BI` | SWISS/BOLD-ITALIC/LARGE | `A` | TODO | `TODO` |
@@ -92,7 +92,7 @@ mapping and matching font-selection source establish that role.
 | `JESS13` | JESS/ROMAN/NORMAL | `A` | TODO | `TODO` |
 | `JESS13B` | JESS/BOLD/NORMAL | `A` | TODO | `TODO` |
 | `JESS13I` | JESS/ITALIC/NORMAL | `A` | TODO | `TODO` |
-| `JESS14` | JESS/ROMAN/LARGE | `A` | TODO | `TODO` |
+| `JESS14` | JESS/ROMAN/LARGE | `A` | The default branch of the TV mouse confirmation function sets its Yes and No choices in JESS14. | `B` |
 | `JESS14B` | JESS/BOLD/LARGE | `A` | TODO | `TODO` |
 | `JESS14I` | JESS/ITALIC/LARGE | `A` | TODO | `TODO` |
 | `MATH10` | MATH/SMALLBODY for FIX, CENTURYSCHOOLBOOK-BODY, and SANS-SERIF-BODY. | `A` | TODO | `TODO` |
@@ -101,8 +101,8 @@ mapping and matching font-selection source establish that role.
 | `MEDFNTB` | FIX/BOLD/LARGE | `A` | TODO | `TODO` |
 | `MEDFNTBI` | FIX/BOLD-ITALIC/LARGE | `A` | TODO | `TODO` |
 | `MEDFNTI` | FIX/ITALIC/LARGE | `A` | TODO | `TODO` |
-| `MOUSE` | FIX/ROMAN/NORMAL for the mouse character set. | `A+B` | TODO | `TODO` |
-| `NARROW` | FIX/ROMAN/NORMAL for the arrow character set. | `A+B` | TODO | `TODO` |
+| `MOUSE` | FIX/ROMAN/NORMAL for the mouse character set. | `A+B` | The Screen Editor measures and draws the directional arrow in an exit target with MOUSE. | `B` |
+| `NARROW` | FIX/ROMAN/NORMAL for the arrow character set. | `A+B` | The TV choice-window mixin selects NARROW for its default current-item mark. | `B` |
 | `SWISS12-CCAPS` | SWISS/CONDENSED-CAPS/NORMAL | `A` | TODO | `TODO` |
 | `SWISS12B-CCAPS` | SWISS/BOLD-CONDENSED-CAPS/NORMAL | `A` | TODO | `TODO` |
 | `SWISS20` | SWISS/ROMAN/VERY-LARGE | `A` | TODO | `TODO` |
@@ -110,8 +110,8 @@ mapping and matching font-selection source establish that role.
 | `SWISS20BI` | SWISS/BOLD-ITALIC/VERY-LARGE | `A` | TODO | `TODO` |
 | `SWISS20I` | SWISS/ITALIC/VERY-LARGE | `A` | TODO | `TODO` |
 | `SYMBOL10` | SYMBOL/SMALLBODY for FIX, CENTURYSCHOOLBOOK-BODY, and SANS-SERIF-BODY. | `A` | TODO | `TODO` |
-| `SYMBOL12` | Symbol character set and SYMBOL faces at normal, small, large, and title sizes across FIX and body families; also SWISS/ROMAN/NORMAL. | `A+B` | TODO | `TODO` |
-| `TINY` | FIX/ROMAN, ITALIC, BOLD, and BOLD-ITALIC at TINY. | `A` | TODO | `TODO` |
+| `SYMBOL12` | Symbol character set and SYMBOL faces at normal, small, large, and title sizes across FIX and body families; also SWISS/ROMAN/NORMAL. | `A+B` | NSage’s window output device selects SYMBOL12 for its paragraph and limited-paragraph signs. | `B` |
+| `TINY` | FIX/ROMAN, ITALIC, BOLD, and BOLD-ITALIC at TINY. | `A` | The Hollerith Editor draws its small card numbers with TINY. | `B` |
 | `TR10` | DUTCH/ROMAN/SMALL | `A` | TODO | `TODO` |
 | `TR10B` | DUTCH/BOLD/SMALL | `A` | TODO | `TODO` |
 | `TR10BI` | DUTCH/BOLD-ITALIC/SMALL | `A` | TODO | `TODO` |
@@ -124,11 +124,11 @@ mapping and matching font-selection source establish that role.
 | `TR8B` | DUTCH/BOLD/VERY-SMALL | `A` | TODO | `TODO` |
 | `TR8BI` | DUTCH/BOLD-ITALIC/VERY-SMALL | `A` | TODO | `TODO` |
 | `TR8I` | DUTCH/ITALIC/VERY-SMALL | `A` | TODO | `TODO` |
-| `TVFONT` | FIX/ROMAN, CONDENSED, and EXTRA-CONDENSED at SMALL. | `A` | TODO | `TODO` |
-| `TVFONTB` | FIX/BOLD-EXTENDED/SMALL | `A` | TODO | `TODO` |
+| `TVFONT` | FIX/ROMAN, CONDENSED, and EXTRA-CONDENSED at SMALL. | `A` | The Hollerith Editor draws the typed character above its punched column with TVFONT. | `B` |
+| `TVFONTB` | FIX/BOLD-EXTENDED/SMALL | `A` | Graphics Toolkit labels its scrolling group’s up and down controls with TVFONTB. | `B` |
 | `TVFONTBI` | FIX/BOLD-ITALIC/SMALL | `A` | TODO | `TODO` |
 | `TVFONTCB` | FIX/BOLD/SMALL | `A` | TODO | `TODO` |
-| `TVFONTI` | FIX/ITALIC/SMALL | `A` | TODO | `TODO` |
+| `TVFONTI` | FIX/ITALIC/SMALL | `A` | Graphics Toolkit uses TVFONTI for the choice to create a project in its project menu. | `B` |
 | `VT100` | TODO | `TODO` | The ANSI terminal simulator selects `FONTS:VT100` as its alternate graphic character set for VT100-compatible terminal handling. | `A+B` |
 
 ## Specimen sheets
@@ -189,4 +189,17 @@ by artifact-relative path, without quotation or redistribution:
 - `sys.sct/color/demo/testpat.lisp.~36~` for `DRAW-DATE` and `40VR`; and
 - `sys.sct/sys/sysdcl.lisp.~1059~` for system font declarations.
 
-Last verified: 2026-07-16.
+The following application call sites were checked on 2026-12-06 in the 8.5
+release tree. Each grade B entry describes the operation that selects the font.
+Whether the corresponding application ran in the stock VLOD is a separate
+runtime question. Paths are relative to `sys.sct/`.
+
+| Source | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `color/graphics-toolkit/menu-items.lisp.~225~` | 143924 | `077dca8895731f6ea2e04a27df97d9efc69e7c014b17b19b5e7c02cdc7327265` |
+| `demo/hcedit.lisp.~4011~` | 12687 | `1fb43a7c57bcf8d87ab873c42eac5371d8595a1571dffa219bd0dccefd377bb4` |
+| `zmail/rule.lisp.~1504~` | 13078 | `c8916147921c14b21980568ec589935b7cb9197ca01cbb9908bd1a6b8d25b09c` |
+| `window/sysmen.lisp.~250~` | 52798 | `2f54fdb15335fc7f9f9f5c47a03f1ad2a5803d86787267949825f23853363f4c` |
+| `window/scred.lisp.~181~` | 94187 | `d0756bb5102789ad748a08bb1087166c9e13f071ec233adbeca1730107d1e542` |
+| `window/choice.lisp.~304~` | 141498 | `39402085e534848c418a451f307df4072d4dc4cbce4ad98685aed0d45995e635` |
+| `nsage/devices.lisp.~115~` | 19156 | `580e3e20e46aca2364ab3eb45afa6c91269dee426653e45ccfc0dfc662b924d2` |
