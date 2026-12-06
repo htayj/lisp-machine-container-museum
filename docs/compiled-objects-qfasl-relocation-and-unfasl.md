@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: Compiled objects, QFASL, relocation, and UNFASL
 description: A source and runtime dossier on CADR QFASL and QFASL-REL, Genera L-BIN, their inspection tools, load-time effects, and realistic source-recovery limits.
 tags: [mit-cadr, lm-3, genera, qfasl, rel, l-bin, unfasl, unbin, compiled-code, preservation]
-timestamp: 2026-07-19T18:44:32-04:00
+timestamp: 2026-12-06T08:24:27-05:00
 ---
 
 # Compiled objects, QFASL, relocation, and UNFASL
@@ -121,7 +121,7 @@ changes prove that the common magic number alone is not a compatibility guarante
 | 28 | `MICRO-CODE-SYMBOL` | `UNUSED10` |
 | 29 | `MICRO-TO-MICRO-LINK` | `UNUSED11` |
 | 30 | `MISC-ENTRY` | `UNUSED12` |
-| 36 | `UNUSED` | `CHARACTER` |
+| 37 | `UNUSED` | `CHARACTER` |
 | 52–55 | absent | `RATIONAL`, `COMPLEX`, `LARGE-INDEX`, `STOREIN-SYMBOL-CELL` |
 
 The retired entries reflect an earlier path for linking PDP-10-style microcode
@@ -215,8 +215,7 @@ System 303 exposes two user-callable entry points:
 (si:unfasl-print input-file &key verbose terse)
 ```
 
-`UNFASL-FILE` writes a textual description and defaults the output pathname to the
-input name with type `UNFASL`. `UNFASL-PRINT` writes the description to the current
+`UNFASL-FILE` writes a textual description. It merges the supplied output pathname against the input and then sets its type to `UNFASL`, even if the supplied pathname had a different type. `UNFASL-PRINT` writes the description to the current
 output stream. Both default the input type to `QFASL`, verify the two magic units,
 reinitialize the table at each whack, and accept `verbose` and `terse` controls.
 

@@ -2,7 +2,7 @@
 type: Reimplementation Specification
 title: Compiled objects, QFASL, relocation, and UNFASL reimplementation specification
 description: Release-specific contracts for decoding CADR loader groups, fixing up LM-3 REL sections, inspecting compiled functions, and interpreting Genera L-BIN commands.
-timestamp: 2026-12-06T08:19:00-05:00
+timestamp: 2026-12-06T08:24:27-05:00
 ---
 
 # Compiled objects, QFASL, relocation, and UNFASL reimplementation specification
@@ -49,7 +49,7 @@ Each cell lists consecutive names in increasing **decimal** slot order, omitting
 | 40 | UNUSED3, UNUSED4, UNUSED5, UNUSED6, STRING, STOREIN-ARRAY-LEADER, INITIALIZE-NUMERIC-ARRAY, REMOTE-VARIABLE |
 | 48 | PACKAGE-SYMBOL, EVAL1, FILE-PROPERTY-LIST, REL-FILE, RATIONAL, COMPLEX, LARGE-INDEX, STOREIN-SYMBOL-CELL |
 
-For S46 replace 12 with UNUSED7, 26–30 with MAKE-MICRO-CODE-ENTRY, SAVE-ENTRY-POINT, MICRO-CODE-SYMBOL, MICRO-TO-MICRO-LINK and MISC-ENTRY respectively, and 37 with UNUSED. Stop after 51. Both pinned vectors put INITIALIZE-ARRAY at 36. Counting from zero corrects the dossier's placement of the character substitution at 36. A defined slot describes a dispatch position. Historical backend support must be checked separately.
+For S46 replace 12 with UNUSED7, 26–30 with MAKE-MICRO-CODE-ENTRY, SAVE-ENTRY-POINT, MICRO-CODE-SYMBOL, MICRO-TO-MICRO-LINK and MISC-ENTRY respectively, and 37 with UNUSED. Stop after 51. Both pinned vectors put INITIALIZE-ARRAY at 36. Slot numbers in this table start at zero. A defined slot describes a dispatch position. Historical backend support must be checked separately.
 
 ### Object construction, compiled frames and effects
 
