@@ -3,7 +3,7 @@ type: Historical Article
 title: Joshua rule and inference environment
 description: A source-, manual-, help-, and runtime-grounded guide to the optional Symbolics Joshua expert-system environment, its rule engine, truth maintenance, object model, tools, and Jericho demonstrations.
 tags: [lisp-machine, genera, joshua, jericho, expert-system, rete, truth-maintenance, zmacs]
-timestamp: 2026-12-06T08:37:48-05:00
+timestamp: 2026-12-06T12:55:17-05:00
 ---
 
 # Joshua rule and inference environment
@@ -561,8 +561,7 @@ History**; these are usually secret rather than ordinary demo controls.
 
 Other modules include “I'm My Own Grandpa” and TMS examples, and the media contains
 expository example files. Presence in Jericho does not make each one a separately
-licensed commercial product. D60 will inventory each example's own controls and
-runtime behavior when the optional system can be safely loaded.
+licensed commercial product. The [Jericho examples inventory](product-and-programming-examples.md#joshua-and-jericho-examples) records the individual controls, panes and expected results. The stock-world grandparent query below independently verifies a non-graphical Jericho example.
 
 ## Files, compiled forms, and persistence
 
@@ -781,8 +780,7 @@ original analysis are evidence-only. The public manuals are linked rather than c
 - **TODO:** exercise Joshua mode, its special characters, `Super-Meta-D`, and the
   trace-prompt host-key mappings.
 - **TODO:** capture a graphical Joshua or Jericho tool in addition to the verified inference result.
-- **TODO (D60):** document each example's own commands, panes, inputs, expected
-  reasoning result, and example-specific rights/provenance.
+- Compare each graphical example's observed state with the [per-example source findings](product-and-programming-examples.md#joshua-and-jericho-examples) and [release-specific comparison cases](genera/product-and-programming-examples-reimplementation-specification.md).
 - **Open question:** determine the exact historical relationship among the LM-3
   Joshua/Jericho Distribution 1.0 banners and the inspected Joshua 237/Jericho 237
   media without treating a banner as source lineage.
