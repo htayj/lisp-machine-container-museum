@@ -3,7 +3,7 @@ type: Reimplementation Specification
 title: MIT CADR System 303 macroinstruction and microarchitecture reimplementation specification
 description: A source-grounded contract for the System 303 16-bit Lisp macroinstruction interpreter and the 48-bit CADR microinstruction engine, with explicit System 46 and usim comparison profiles.
 tags: [mit-cadr, lm-3, system-303, instruction-set, microcode, emulator, reimplementation]
-timestamp: 2026-07-27T09:42:00-04:00
+timestamp: 2026-12-06T10:48:00-05:00
 ---
 
 # MIT CADR System 303 macroinstruction and microarchitecture reimplementation specification
@@ -222,8 +222,9 @@ pop.
 MISC uses primary opcode `15`. The SUBOP extension contributes the high bit of the
 ten-bit MISC opcode. The normative operation inventory is every active `DEFMIC`
 form in System 303 `l/sys/cold/defmic.lisp`, including aliases, argument lists,
-compiler eligibility, and destination constraints. There are 407 active forms;
-aliases can share an opcode and therefore MUST NOT be counted as distinct encodings.
+compiler eligibility, and the separate destination constraints. The file has 407
+main-table declarations plus 32 numbered declarations for the count encodings.
+Together the 439 forms occupy 429 distinct slots.
 
 The decoder also MUST implement these encoded families before generic symbol lookup:
 
@@ -239,7 +240,69 @@ Each MISC routine's public contract is its `DEFMIC` argument list and result
 destination. Its exact `M303/C1` behavior is the reachable System 303 microcode entry
 and helpers, including tag dispatch, memory cycles, faults, errors, bindings, and
 multiple-value effects. This normative incorporation prevents a short prose summary
-from silently weakening 407 operations.
+from silently weakening the microcode contract.
+
+### System 46 and System 303 declaration delta
+
+The two profiles declare 286 and 429 distinct MISC opcodes respectively. All 286
+System 46 slots still have a declaration in System 303, but some acquire a different
+operation. At octal `337`, for example, System 46 declares `XSTORE` with two
+arguments and System 303 declares `PDL-WORD` with one. Even when the underlying
+instruction name survives, callers can gain another spelling. At `347`, System 303
+adds `SYMBOL-NAME` alongside `GET-PNAME`. An argument-name edit alone also counts
+as a changed declaration. At `327`, both profiles declare two-argument `RPLACA`.
+
+| Declaration comparison | Slots (decimal count) | Octal coverage |
+| --- | ---: | --- |
+| Absent in both files | 595 | 000–177, 240–241, 407, 564, 713, 1043–1077, 1117–1777 |
+| System 303 only | 143 | 300–302, 305–307, 333–336, 372, 374, 405, 435–441, 453–455, 460–461, 467, 506, 511, 523–525, 540, 542, 566, 655, 657, 677, 705–712, 714–1042, 1100–1116 |
+| Both, with a declaration change | 50 | 312, 320–321, 324, 327–330, 332, 337, 344–345, 347, 360, 364–371, 373, 375, 403, 406, 411–414, 431, 433–434, 442, 447, 452, 464–466, 470, 505, 510, 546, 551, 554, 577–600, 604, 614, 635, 641, 644, 650, 652 |
+| Both, identical declarations | 236 | All remaining slots through 1777 |
+| System 46 only | 0 | None |
+
+A hole here means that neither file has a literal `DEFMIC` at that slot.
+The separate low-range assembler properties matter when decoding instructions.
+For example, System 46 assigns `LIST-IN-AREA` the assembler value `100`,
+where System 303 assigns `ASETI` that value. Microcode behavior, including
+faults and destinations, requires the entry and dispatch evidence for the
+selected release. [System 46 DEFMIC 69](https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/lispm/defmic.69), [System 303 DEFMIC](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=cold/defmic.lisp).
+
+**Reproduce the declaration comparison.** Run the Python 3 listing with
+`src/lispm/defmic.69` (22,475 bytes) and `cold/defmic.lisp` (29,353 bytes)
+as its two arguments. It prints one tab-separated row per opcode in ascending
+octal order. Within each release column it preserves source order, dotted
+function/instruction names, argument lists and both flags. A dash marks an empty
+slot. The final optional flag defaults to NIL. The LF-terminated output has
+SHA-256 `a07282b634b706f9ff259de5bfd845632656443ea47724e298f0d22df75266fe`.
+An independent read of the declarations with an octal Lisp reader on 2026-12-06
+agreed on the number of forms in each slot, including the multiline
+`%COLOR-TRANSFORM` declaration and the lowercase System 303 entries.
+
+```python
+import hashlib
+import re
+import sys
+from pathlib import Path
+
+def declarations(path, digest):
+    data = Path(path).read_bytes()
+    assert hashlib.sha256(data).hexdigest() == digest
+    source = re.sub(r";[^\n]*", "", data.decode("latin1")).upper()
+    slots = [[] for _ in range(1024)]
+    field = r"(?:\([^()]*\)|[^()\s]+)"
+    pattern = rf"\(DEFMIC\s+({field})\s+([0-7]+)\s+({field})\s+([^()\s]+)(?:\s+([^()\s]+))?\s*\)"
+    for match in re.finditer(pattern, source):
+        name, opcode, args, function, suppress = match.groups()
+        entry = " ".join(f"{name} {args} {function} {suppress or 'NIL'}".split())
+        slots[int(opcode, 8)].append(entry)
+    assert sum(map(len, slots)) == len(re.findall(r"\(DEFMIC\s", source))
+    return slots
+
+old = declarations(sys.argv[1], "80510b1f535be4c72a846b583fa081af7b135c20769330b1d475eb0e01285f57")
+new = declarations(sys.argv[2], "b06d43b2212bb1b82af24c83044217a3b61ec352dcd1e9e8dcb416c7152f321e")
+for code, (before, after) in enumerate(zip(old, new)):
+    print(f"{code:04o}", " | ".join(before) or "-", " | ".join(after) or "-", sep="\t")
+```
 
 ## Macroarchitectural state
 
@@ -432,8 +495,6 @@ trace, and final state. The runtime harness provenance rules in repository
 
 - `TODO-HARDWARE`: compare control-store traces against a physical CADR rather than
   only `usim`.
-- `TODO-MISC-DIFF`: generate a checked opcode-by-opcode System 46/System 303 MISC
-  delta, preserving aliases and holes.
 - `TODO-FAULT-CORPUS`: close every tag-dispatch and memory-cycle fault branch for all
   active MISC routines.
 - `TODO-TIMING`: document only timing that software or device interfaces can observe;
