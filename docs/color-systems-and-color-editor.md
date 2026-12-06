@@ -3,7 +3,7 @@ type: Historical Article
 title: Color systems, the Genera Color Editor, and CADR color experiments
 description: An evidence-bounded guide to indexed and direct color, the complete Genera Color Editor and Color Palette interaction surfaces, and the distinct MIT CADR color mechanisms and experiments.
 tags: [genera, mit-cadr, lm-3, color, color-editor, color-palette, graphics, preservation]
-timestamp: 2026-07-18T09:32:00-04:00
+timestamp: 2026-12-06T08:34:31-05:00
 ---
 
 # Color systems, the Genera Color Editor, and CADR color experiments
@@ -261,7 +261,8 @@ characters to **sh-L** and **sh-R**. They are not additional undocumented comman
 | Rows | Choose Grays, Colors, Dark Colors, Desat Colors, or Delete, then choose Row 1, 2, 3, or 4. |
 | Edit | Invoke `COLOR:EDIT-COLOR` on the selected color and replace the selection with a successful result. |
 | Libr | Open the library menu below. |
-| Abort | Return `NIL`; the wrapper restores the original input object's RGB values if necessary. |
+| Abort box | End selection without committing the specimen. The color loop returns its initial target, which may be an existing color object or NIL. |
+| Palette window deexposed | Queue a cancel event. Consuming it returns NIL, so the wrapper restores the original RGB values of a supplied target. |
 
 | Library item | Effect |
 | --- | --- |
