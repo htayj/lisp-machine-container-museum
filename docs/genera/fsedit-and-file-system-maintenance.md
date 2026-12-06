@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: FSEdit and File System Maintenance in Symbolics Genera
 description: A rights-conscious, manual- and artifact-grounded dossier on Genera FSEdit, the four File System Maintenance menu levels, LMFS salvage, partitions, and destructive-operation boundaries.
 tags: [genera, fsedit, fsmaint, lmfs, salvage, file-system, preservation]
-timestamp: 2026-12-06T13:29:05-05:00
+timestamp: 2026-12-06T15:52:30-05:00
 ---
 
 # FSEdit and File System Maintenance in Symbolics Genera
@@ -44,6 +44,7 @@ inventories, and original analysis.
 | --- | ---: | --- | --- |
 | doc/installed-440/fsed/fsed1.sab.~27~ | 42,970 | b9efac9a9abb05018fc05ae1c33a75c632019d2e0c02a21364a278bd08b21b32 | FSEdit gestures, commands, variables, and display format |
 | doc/installed-440/site/site1.sab.~53~ | 293,406 | 827915f0be3b308e7988af80ed53020b2928afcd6910aaeb1979bf59277a5728 | File System Maintenance framework and 33 menu labels |
+| doc/installed-440/file/file2.sab.~27~ | 36,113 | 9d0d59bec39b87e2171b421db0aa706bed800fba446374803b10b2f96f74f6a0 | LMFS directory pathname syntax |
 | doc/installed-440/file/file7.sab.~59~ | 97,800 | 68be53ced439bdffe36310ada5bc5152b9bbcbe40a7271f54bf7455827104b18 | free records, LMFS Salvager, properties, and links |
 | doc/installed-440/file/file8.sab.~34~ | 20,745 | 79325ecbd99b6271806207dfd08ad96f5fdcfdaecead44bedd0bdb4f02e9f810 | LMFS organization and operations |
 | doc/installed-440/file/file9.sab.~35~ | 5,097 | 33b2c4b75b0a44479ece416f84040da24e8b2df56ea37dc8b0190f87d18a5fd6 | local LMFS maintenance entry points |
@@ -532,6 +533,172 @@ The private session `xl-fs-d18-bindings` started from a copy of the cache sessio
 | Control-Help in Lisp Interaction | `e862b94702ac6bca5bd65c2ab09ae497142eb01702cde40a58cdd65e52121622` |
 
 After those captures the host job exited with status 137 during a separate Listener query. It recorded no guest halt or emulator exit status. The action log hashes to `3bbd3c424d10733064a4dfc5441f08e2c6ce3631e02c71fce4807b98b5c54fac` and the possibly incomplete final overlay to `b79a5fbe5f076bb88a65bb15e1c2287d874a909b3fe3d2609d795cc809205033`. A retry, `xl-fs-d18-keymap`, started from another copy of the same halted overlay and also exited 137 before capturing a query result. Its action log and possibly incomplete overlay hash to `56061cbd1bc9285756102d8b36efa4ced26cd01884b9696cf6113cf16b47eef7` and `8d4aefbbd5bc84d0e5738ae8b6e54ded4eca015c04bcd9679bd6934006896355`. A final scripted replay, `xl-fs-d18-dispatch`, exited 137 before its first application input or capture. Its overlay still matched the starting hash. The termination cause is unknown. Enumerating the loaded tree-pane methods and tracing their dispatch remains open.
+
+### Native LMFS directory deletion, retention and versions
+
+The Genera 8.3 fat-init XL1200 distinguishes a deleted directory row, a
+directory that can be traversed, and a file version retired by generation
+retention. This run used a fresh overlay and a new subtree
+`XL1200:>d17d18probe>`. A Listener probe of the exact base directory entry
+returned NIL before creation. The base contained empty directories `empty`
+and `retain`, and `full` contained a single new file, `leaf.text.1`.
+
+**Deleted directories.** In Tree Edit Any on the synthetic base, Middle on
+`empty` followed by Left at the confirmation soft-deleted
+`empty.directory.1`. The row stayed in place with D. Right showed the
+closed-directory menu in its usual order, with Undelete replacing Delete.
+Open was still offered. Selecting it displayed a deleted-directory error,
+inserted no children and waited for a character to dismiss the message.
+The same delete gesture on `full.directory.1` reached confirmation and
+then failed because the directory was nonempty. A subsequent
+`fs:directory-list` of `*.directory.*` excluded `empty` by default and
+included its exact version with `:deleted T` when called with `:deleted`.
+`full` was live in both listings and an exact probe still resolved its leaf.
+Returning with Select F and pressing Middle on the deleted `empty` row
+cleared the D immediately. The ordinary Listener listing then returned
+the restored `empty.directory.1`.
+
+The nonempty check also counted a soft-deleted child. The Listener deleted
+`full>leaf.text.1`. The ordinary child listing then had no rows, while
+the deleted-aware listing showed the leaf with `:deleted T`. Deleting
+`full.directory.1` still signalled nonempty. After Abort,
+`fs:expunge-directory` on `XL1200:>d17d18probe>full>*.*.*` returned
+1 and NIL, the deleted-aware child listing had no rows, and a retry
+successfully soft-deleted the directory. Physical record reclamation
+was outside the scope of the probe.
+
+Create Directory reused the deleted empty directory's name and left
+one live version 1 in both listings. A second fresh overlay repeated
+this case under `XL1200:>d17d18recreate>marked>`. After setting an
+author marker and default retention count 7, the author and creation
+date stayed visible through soft deletion. Creating the directory
+again yielded a sole live `marked.directory.1` in the deleted-aware
+listing, with author Museum, creation date 16 seconds later and
+default count NIL. This establishes new-entry metadata at the same
+pathname. The allocation identity of the directory record was not
+inspected.
+
+**Generation retention.** In `retain`, set
+`:default-generation-retention-count` to 2 via
+`fs:change-file-properties` on `retain.directory.1`. Write and close
+`g.text.1` and `g.text.2`, each containing its own pathname as a line.
+Both carried `:generation-retention-count 2`. Set the directory default
+to zero, then open explicit version 4 for output and write a line. The
+new entry inherited 2. An ordinary listing still showed 2 and 1, and
+`newest` still resolved to 2. A deleted-aware listing also showed
+version 4 with `:open-for-writing T` and no deleted flag.
+
+Successful close made 4 the newest, kept 2 live and marked 1 deleted.
+Clearing 1's `:deleted` property restored its original payload. With
+1, 2 and 4 live, writing and closing 7 kept 7 and 4 live and marked 2
+and 1 deleted. Opening 10, writing a line and closing with `:abort T`
+left the same live and deleted sets, including no entry for 10 in the
+deleted-aware listing. As a zero-default control, a new name
+`z.text` kept both explicitly written versions 1 and 4 live, with
+retention reported as NIL on both.
+
+The installed Help witness `file8.sab.~34~` describes automatic
+soft deletion on successful close and inheritance of the highest
+existing version's count. It also describes deleting versions at
+or below the new version number minus the count. That arithmetic
+would delete 2 on close of 4 and 4 on close of 7. The native run
+preserved each. The sparse-version results are consistent with
+counting existing entries in descending version order. Protection,
+preexisting-deleted entries and out-of-order closes still need
+independent probes before generalizing that model.
+
+**Directory versions.** Parsing `full.directory.2` preserved numeric
+version 2 in the pathname object. An exact probe of that entry returned
+NIL. Exact version 1 and `newest` both resolved to
+`full.directory.1`, and the wildcard directory entry listing showed
+only 1. The `:pathname-as-directory` conversions of both numbered
+forms compared equal and yielded `XL1200:>d17d18probe>full>`.
+Converting the resulting child pathname's parent back to a file
+pathname with `:directory-pathname-as-file` produced
+`full.directory.1`.
+
+Renaming a separate new directory `vers.directory.1` to
+`vers.directory.2` reported a destination collision naming version 1.
+Abort left version 1 present. After adding a marker file, renaming to
+the unused stem `moved.directory.2` succeeded. The Listener returned
+the requested destination, the old truename and
+`moved.directory.1` as the new truename, in that order. A listing
+confirmed version 1, an exact probe of version 2 returned NIL, and
+the marker resolved under `moved>`. Syntax, entry lookup, and rename
+therefore have distinct
+observable version handling on this profile. The installed pathname
+Help `file2.sab.~27~` describes native directory entries as
+`directory.1`. The distributed pathname source shows the conversion
+in `:pathname-as-directory` and the constant version in
+`:directory-pathname-as-file`. These results are specific to G83-XL.
+[D17's separate LMFILE versioned-tree profile](../file-systems-dired-facing-operations-and-file-service-reimplementation-specification.md#hierarchical-lfs-and-lmfile)
+
+**Runtime record.** Session `xl-lmfs-d17-d18-20261206`, generation 1,
+booted the read-only 3,072,000,000-byte `boot0.vhd` and
+`Genera-8-3-fat-init.ilod.1` with 8 MW and an initially absent
+`scratch.ovl`. The base disk hash was
+`75b2f2daf0a483092b18cfe73c275899c13338006ebea989cd3b0beb81117758`
+before and after the run. The [pinned XL1200 emulator, core, PROM and world
+identities](preservation-media-cross-check.md#booting-the-default-world-and-exercising-its-listener)
+match the prior XL1200 runs. The standalone emulator used SDL X11 and
+Bubblewrap 0.12.0 with private namespaces, a read-only disk mount, and a
+private writable session. Xvfb 21.1.24 ran without TCP and its live
+extension list showed XTEST and omitted MIT-SHM. The console captured
+xdotool 4.20260303.1 input. ImageMagick 7.1.2-35 captured the private
+1280 × 1024 Xvfb root containing the XL1200 workbench and console.
+
+Starting with FEP Hello and Boot, the ordered sequence was local login
+as Museum on XL1200, fixture creation in the Listener, Select F and
+Tree Edit Any, Empty delete and Open, Full delete with live leaf,
+Select L for the native listing and retention cases, the directory
+conversion and rename cases, Select F for Empty undelete, then Select L
+for the deleted-child, scoped expunge and recreate cases. The action
+ledger hashes to
+`c82c6614742f9e1a2b42d2bd1069b7908212371e2d910fec3cf1fed318675704`.
+The host job ended with status 143 after the captures, before guest
+halt. No emulator exit status was recorded by the private driver. The
+possibly incomplete overlay was 1,792,912 bytes and hashes to
+`740fdbe657a772cc552c6cd85b799dba54d68a23e87ef7215e3f86e03b62f46f`.
+The observations describe the running system before host termination.
+They do not establish persistence across restart.
+
+| Private capture | PNG SHA-256 | Decoded 8-bit sRGB SHA-256 |
+| --- | --- | --- |
+| `empty-deleted.png` | `b07becd39713f29b462c7a364e47aed099525beee38d3123ce9c1c1a2d342124` | `ab8c3948d8a8162a44f97a7183c46fc114a55d13dddff9e86924c956e52b29c4` |
+| `empty-menu.png` | `a98c8d8ef26fb6fec94ce7d93efc1cf683a2cc78f6f62a79336bd365dc7b31e7` | `b253375a472d72de7aaf77af84871f8b73da22cd479a1622c6a541a05d5e5517` |
+| `deleted-open.png` | `a552153f40a199952c56a34eb87fc444ed18dae06ff94733de895a834a182643` | `9b9adf8d843150a2c948ca7980d0f3cc2a137f1c5ce13084f2fc5b2a32e5efd6` |
+| `full-delete-result.png` | `e49b8aa7924ebf6ad633913e38e56a250bce6140181df7a9f8f46f5d01e7441e` | `6dbcaf6fcb4c38a43e1584b2799885a8883b4a6dc90840af99598c2ede9619f0` |
+| `deleted-listing.png` | `dad62d983992443090ce5d7980820833d015500909bac26dd0ed05ad6d2dfa6b` | `e595dc9421b90ab4c87c709f508fb7d11bd7783c981f8226c8da63767a0f4a5d` |
+| `empty-undelete.png` | `189510f9f72d4fc435878ac033f49baf7e1b7c4e6390b985614397211d897036` | `a1730c1470745a25ee242fdddbf52b35b47d232e69a222985201cfc79b480c50` |
+| `deleted-child-delete.png` | `c3664d3d8fffaeef3e10da755485b43da5b521520df130016ddf88f32d42c2e5` | `764ef9a50cc27ab567af5a7bd943c70f2ee8abfb34c10cca1235a1a78a83ef06` |
+| `expunge-child.png` | `7e40b6b4e61017dfcde46eb23124073d184d380e5298955719e42d51e006f54b` | `2aefd28070349dc4408fd34905e8560850424607989cb7aa29ac50f52300b93d` |
+| `retention-open.png` | `beeb188af4e2127f0e55b1fd92074f224b51c6f3aa50005acf050654fe0ad78e` | `eb6992a6e298867a25b2420911f4956c327377c734e4812699fb86b8708c0ef1` |
+| `retention-closed.png` | `e2a683373faabccd772fbbe26426f51e1e4d2127ba6d9cccb3ecaa08645e6714` | `42cbf60db821dbe7840b11fd3567b978369a4141ab3c0de878fadf5d8ddaf820` |
+| `retention-gap-abort.png` | `caf0877144f5ea52b6bdd5070086a70ff97fd9e7c8c9bdcc9e84803b348d12cc` | `7e8bad2599187204455921115bf8003822be264f933cfed98176c0907dff99ae` |
+| `directory-rename.png` | `1ff67a6d2a658cde33fcc0a0bc9c7f91c596f62e6cba1f4a6950a20a7b0ead0a` | `1c999ee3709a8417f9f76d038af09d7024df9c79cc7a943f01ff6dc04d3fdcd9` |
+| `directory-moved.png` | `b3611a1a14a99f8e8bd5dcb114bdba12175a354742916b5a061e698ae73f795f` | `a497147d570c570411a85a417eef0a6db30b9d30519e271bebddaa54bcc0afb7` |
+| `recreate-directory.png` | `3d61dd561f1037991e30a484df7f1b2fb48a5f6a2b6c6edb72d8e6294c5b10c6` | `6f94cd275517b809cb51b3522b645aa9495f29a3fdf7ca2c5ac8084a3ba67d64` |
+
+Session `xl-lmfs-d17-d18-recreate-20261206`, generation 1, used the same
+base, world, PROM, core and Xvfb configuration with a second fresh overlay.
+Halt Machine and Yes reached the FEP Command prompt before host SIGTERM.
+The emulator exited 0. The action ledger SHA-256 is
+`76a6829b60e031aa5422e2c1f499aadaf66865b813d8b89f3903ef1e32942481`.
+The 186,776-byte overlay SHA-256 is
+`bd8c96e7be5fbe048000adc10b09cbcb9d251e90b65e2e0a7226ba50b6eb9d73`.
+The base disk and host artifact digests matched again after shutdown.
+
+| Private capture | PNG SHA-256 | Decoded 8-bit sRGB SHA-256 |
+| --- | --- | --- |
+| `recreate-metadata.png` | `d44832cd7f458bfdfbc0659338c253c1f20868a81086f235b456a2a16812dd8d` | `d0dec4378e920b4705a89ef51dbc8732b259bf975dfb31bb37b7b54fb8a30562` |
+| `halt-fep.png` | `0d6ba09c5630980f3c547482436fb68203b754260b1ae6acc66874d6e62b0b19` | `4957cfccecc3021b7d9f6538ae5bf47a26e5519442794d8739555c3e68cfa588` |
+
+Screenshot TODO: any published image of these states needs a
+capture-specific review and a minimal crop. The complete private
+captures include the emulator chrome and, in the Listener, unrelated
+transcript lines and transient debugger values. The existing reviewed
+[directory-menu crop](../assets/genera-screenshots/index.md#xl1200-fsedit-directory-menu)
+documents the earlier live-directory case.
 
 ### Nested maintenance panels on the XL1200
 
