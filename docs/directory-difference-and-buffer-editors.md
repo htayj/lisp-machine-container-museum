@@ -3,7 +3,7 @@ type: Historical Article
 title: Directory, difference, and buffer editors on CADR and Genera
 description: An implementation, command, and runtime study of Dired, BDired, Edit Buffers, List Buffers, Kill Or Save Buffers, and Compare Directories from MIT System 46 through LM-3 System 303 and Genera 8.5.
 tags: [mit-cadr, lm-3, genera, zwei, zmacs, dired, bdired, buffers, compare-directories]
-timestamp: 2026-12-06T14:29:56-05:00
+timestamp: 2026-12-06T15:01:48-05:00
 ---
 
 # Directory, difference, and buffer editors on CADR and Genera
@@ -323,6 +323,10 @@ leave a detached or retargeted buffer. The selected `KILL-BUFFER` accepts but ig
 its no-save parameter, so Edit Buffers can still prompt to save a modified buffer
 even after `N` clears the file-I/O column. Earlier per-row and per-column effects
 survive a later error.
+
+## A menu invocation on System 32.2
+
+On July 23, 1980, William Kornfeld reported selecting Kill Or Save Buffers from the menu on CADR4 and asking it to kill one buffer. The operation reached `KILL-BUFFER` and failed on its argument count. Mike McMahon attributed that to Kornfeld’s local redefinition of the editor primitive. Daniel Weinreb relayed the explanation to INFO-ZWEI. The report establishes a menu route and attempted operation in System 32.2. Reproducing a stock failure or reconstructing the later System 46 menu would require other evidence. In September Henry Lieberman requested a compile choice in the same interface. That message documents a proposed addition. [Original report](https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/nzwei/bugs.bugs#L2220-L2227) · [Follow-up](https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/nzwei/bugs.bugs#L2157-L2182) · [Compile proposal](https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/nzwei/bugs.bugs#L944-L951)
 
 ## System 303 List Buffers and Kill Or Save Buffers
 

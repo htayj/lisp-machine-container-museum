@@ -3,7 +3,7 @@ type: Reimplementation Specification
 title: Directory, difference, and buffer editors reimplementation specification
 description: A release-bounded reconstruction contract for Dired, BDired, Edit Buffers, List Buffers, Kill Or Save Buffers, and Compare Directories in MIT System 46, LM-3 System 303, and Genera 8.5.
 tags: [lisp-machine, mit-cadr, lm-3, genera, zwei, zmacs, dired, bdired, buffers, compare-directories, reimplementation, specification]
-timestamp: 2026-12-06T14:49:02-05:00
+timestamp: 2026-12-06T15:01:48-05:00
 ---
 
 # Directory, difference, and buffer editors reimplementation specification
@@ -620,7 +620,9 @@ For Genera `C-X D`:
 The System 303 source has the same three-way current-file entry shape. Entry through
 standalone Lisp Dired composes Dired mode directly over Standard rather than Zmacs.
 
-### Complete System 46 Dired local table
+#The [July 1980 System 32.2 incident](directory-difference-and-buffer-editors.md#a-menu-invocation-on-system-322) independently establishes a menu entry and an attempted one-buffer kill on CADR4. Its locally redefined `KILL-BUFFER` produced an arity failure. The report adds a historical witness to the command name while leaving the System 46 implementation body and binding tree open.
+
+## Complete System 46 Dired local table
 
 The constructor has exactly 30 cells: 20 direct cells and ten lowercase aliases.
 
