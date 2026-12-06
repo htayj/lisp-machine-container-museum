@@ -3,7 +3,7 @@ type: Historical Article
 title: The Genera HACKS demonstration suite
 description: A source-, descriptor-, manual-, and runtime-bounded guide to all 18 Genera HACKS demonstrations, their visible behavior, controls, implementation, and historical boundaries.
 tags: [genera, open-genera, hacks, demonstrations, graphics, sound, preservation]
-timestamp: 2026-07-26T14:31:35-04:00
+timestamp: 2026-12-06T07:48:47-05:00
 ---
 
 # The Genera HACKS demonstration suite
@@ -22,13 +22,7 @@ LM-3 implementations as substitutes. The longer cross-generation histories of
 [LEXIPHAGE](../mit-cadr/lexiphage.md) remain in their dedicated articles and are
 linked rather than repeated here.
 
-The inspected source and descriptor media establish the complete intended suite,
-but the preserved base world cannot currently run it. A fresh isolated session found
-no loaded `Hacks` system, no function-bound HACKS entry points, and no loaded
-demonstration definitions. Looking up the default descriptor directory reached the
-unconfigured-site login path. Consequently, the visible descriptions below are
-implementation findings, not claims of observed pixels, except where the runtime
-boundary is stated explicitly.
+The stock world needs the private release to load Hacks 440. With that media mounted, the Abacus accepted a number and the Multiple Hollerith Editor displayed a punched card. Other demonstrations below are described from their implementations unless a runtime observation is identified.
 
 ## Evidence and release boundaries
 
@@ -138,6 +132,14 @@ products remain ignored local artifacts.
 ten-column abacus and a small listener-like command pane. Each decimal digit is
 represented by one upper five-bead decision and one lower zero-through-four bead
 position. The window object is retained and reused on later invocations.
+
+### Abacus on Open Genera 8.5
+
+After setting up private release access, enter `Load System Hacks` and evaluate `(hacks::abacus)`. This TV application pairs a ten-column bead display with a numeric input pane. Entering 42 followed by Space sets the register. The two rightmost columns visibly encode the tens and units.
+
+![The Abacus displays the researcher-entered value 42 as four raised lower beads in the tens column and two in the units column](../assets/genera-screenshots/abacus-value-42.png)
+
+*Runtime observation. The Abacus displays the researcher-entered value 42 as four raised lower beads in the tens column and two in the units column.*
 
 ### Complete controls
 
@@ -355,6 +357,14 @@ marked as an IBM 5081, prints the entered characters across its top, and places
 rectangular holes in the appropriate row positions. After each nonblank card it
 shifts the previous screen image five pixels left and twenty pixels upward, then
 draws the next card, producing a visible stack.
+
+### Multiple Hollerith Editor on Open Genera 8.5
+
+The TV card editor converts keyboard input into a punched-card image one column at a time. The implementation uppercases input, supports rubbing out the last column and ends multi-card entry on a blank card. With Hacks 440 loaded, the test launched the editor in its own process using `(process:process-run-function "Museum card" (lambda () (sleep 2) (hacks:edit-multiple-cards)))`. Typing MUSEUM produced punch marks at the left of the card.
+
+![The cut corner orients the simulated card](../assets/genera-screenshots/hollerith-card-input.png)
+
+*Runtime observation. The cut corner orients the simulated card. Punch marks occupy the leading columns after typing MUSEUM.*
 
 ### Complete controls and accepted input
 
@@ -669,28 +679,27 @@ different HACKS release, or a physical Symbolics console behaved identically.
 The target is one complete bounded runtime animation for every descriptor: actual
 invocation, enough ordinary operation to establish its visible behavior and controls,
 and the real stop or exit. A still, two unrelated endpoint frames, or descriptor
-prose is not a runtime animation. The present Genera 8.5 world cannot load HACKS 440,
-so none of the following rows is represented as recorded.
+prose is not a runtime animation. The later stills establish individual application states. Complete launch-to-exit animations remain unrecorded.
 
 | Descriptor | Recording status | Complete interval once the media is reachable |
 | --- | --- | --- |
-| ABACUS | Blocked: HACKS media absent | Open, exercise mouse editing, exit |
-| BIRDS | Blocked: HACKS media absent | Launch, retain representative animation and controls, stop |
-| CROCK | Blocked: HACKS media absent | Launch, retain clock update and chime boundary with auditable audio, exit |
-| DIGITAL-CROCK | Blocked: HACKS media absent | Launch, retain display update and noon/midnight boundary, exit |
-| ESCHER | Blocked: HACKS media absent | Launch, retain the complete selected demonstration interval, stop |
-| GODEL | Blocked: HACKS media absent | Launch, retain its distinct selected demonstration interval, stop |
-| HACKS | Blocked: HACKS media absent | Open legacy menu, demonstrate filtering and one safe dispatch, quit |
-| HOLLERITH-EDITOR | Blocked: HACKS media absent | Open, perform one reversible researcher-owned card edit, exit |
-| LEXIPHAGE | Blocked: HACKS media absent | Run over researcher-owned text, retain consumption, stop |
-| LIFE | Blocked: HACKS media absent | Run a source-defined or researcher-owned seed through generations, stop |
-| MUNCHING-SQUARES | Blocked: HACKS media absent | Launch, demonstrate controls and several phase changes, stop |
+| ABACUS | Animation unrecorded | Open, exercise mouse editing, exit |
+| BIRDS | Animation unrecorded | Launch, retain representative animation and controls, stop |
+| CROCK | Animation unrecorded | Launch, retain clock update and chime boundary with auditable audio, exit |
+| DIGITAL-CROCK | Animation unrecorded | Launch, retain display update and noon/midnight boundary, exit |
+| ESCHER | Animation unrecorded | Launch, retain the complete selected demonstration interval, stop |
+| GODEL | Animation unrecorded | Launch, retain its distinct selected demonstration interval, stop |
+| HACKS | Animation unrecorded | Open legacy menu, demonstrate filtering and one safe dispatch, quit |
+| HOLLERITH-EDITOR | Animation unrecorded | Open, perform one reversible researcher-owned card edit, exit |
+| LEXIPHAGE | Animation unrecorded | Run over researcher-owned text, retain consumption, stop |
+| LIFE | Animation unrecorded | Run a source-defined or researcher-owned seed through generations, stop |
+| MUNCHING-SQUARES | Animation unrecorded | Launch, demonstrate controls and several phase changes, stop |
 | MUNCHING-TUNES | Blocked: media and audio fixture absent | Launch, retain visible controls and auditable sound, stop |
-| QIX | Blocked: HACKS media absent | Invoke, retain evolving trail, use actual any-character stop, return |
-| ROTATE | Blocked: HACKS media absent | Rotate a rights-compatible input through a complete representative cycle, stop |
-| SPLINES | Blocked: HACKS media absent | Launch, retain evolving splines, stop |
-| TV-BUG | Blocked: HACKS media absent | Launch, retain motion, stop |
-| WORM | Blocked: HACKS media absent | Launch, retain motion and user control, stop |
+| QIX | Animation unrecorded | Invoke, retain evolving trail, use actual any-character stop, return |
+| ROTATE | Animation unrecorded | Rotate a rights-compatible input through a complete representative cycle, stop |
+| SPLINES | Animation unrecorded | Launch, retain evolving splines, stop |
+| TV-BUG | Animation unrecorded | Launch, retain motion, stop |
+| WORM | Animation unrecorded | Launch, retain motion and user control, stop |
 | ZOWIE | Blocked: media and audio fixture absent | Run a bounded complete note-string example with auditable audio, stop |
 
 The tracked recorder/curator accepts only raw material from one coherent local
@@ -720,13 +729,7 @@ log count 2 and action-log hash
 `e892f6ba4ae0b79481c449401212c0c6ca8712f68394d9dae4eb6fa14af3f550`.
 It is retained only in the ignored session tree.
 
-No screenshot is published on this page. The captures show a generic Dynamic Lisp
-Listener and a site-login prompt, not one of the programs documented here; publishing
-one would be decorative rather than evidence of HACKS behavior. The exact blocker is
-the absent loadable system plus inaccessible `SYS:SITE` descriptor path. A future
-capture requires a disposable, isolated, rights-compatible way to expose the exact
-licensed HACKS media to the guest, followed by an image-specific review under the
-[screenshot publication policy](../screenshot-publication-rights-review.md).
+The earlier base-world Listener and login captures remain private. The published application states above were obtained in a later media-enabled session.
 
 Shutdown reached the VLM prompt, sent and accepted confirmation, and observed cleanup
 progress, then encountered the known cleanup stall and required bounded force. The

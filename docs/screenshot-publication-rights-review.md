@@ -3,7 +3,7 @@ type: Rights Review
 title: Publishing runtime screenshots for museum documentation
 description: Capture-specific U.S. copyright review and publication policy for CADR and Genera runtime screenshots used as historical evidence.
 tags: [screenshots, copyright, fair-use, preservation, cadr, genera]
-timestamp: 2026-12-06T07:46:23-05:00
+timestamp: 2026-12-06T07:48:47-05:00
 ---
 
 # Publishing runtime screenshots for museum documentation
@@ -890,3 +890,5 @@ These crops support historical analysis of how individual applications operate o
 | [Select Key Selector](assets/genera-screenshots/select-key-selector-assignments.png) | Twelve bindings appear on the right. File Server and Keyboard Control appear among the activities on the left without assigned keys. |
 | [Keyboard Control](assets/genera-screenshots/keyboard-control-console-check.png) | The Listener reports that Keyboard Control cannot use this unrecognized keyboard. The configuration frame was unreachable on this VLM console. |
 | [File Server](assets/genera-screenshots/file-server-idle-status.png) | The idle dashboard reports No Shutdown scheduled beside the three shutdown controls. Its log and error panes contain no entries. |
+| [Abacus](assets/genera-screenshots/abacus-value-42.png) | The Abacus displays the researcher-entered value 42 as four raised lower beads in the tens column and two in the units column. |
+| [Multiple Hollerith Editor](assets/genera-screenshots/hollerith-card-input.png) | The cut corner orients the simulated card. Punch marks occupy the leading columns after typing MUSEUM. |

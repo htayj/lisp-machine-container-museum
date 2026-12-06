@@ -1304,3 +1304,34 @@ The idle dashboard reports No Shutdown scheduled beside the three shutdown contr
 - Generation 31, `0144-survey-File-Server`, 2026-12-06T12:43:23+00:00. Action log through record 24, SHA-256 `ab95a001a8f3e910cfd2ac7c90abb01a3a5fb084881d7c2994684ff351ab7f23`.
 - Raw PNG `c9f8e0071b3ad1a977e965cc2181d22cc7f0103f09047938f82ed3d3ca4506d7`, RGB `350d0dcd0df99b7d11ea0f8beb29c1ba01a5654d630a952786ba2159c17538ec`.
 - Crop `716x206+0+403`, PNG `a4db7009daa14634d0d4b37e04013ad9bfbb6cf5286c53a045df0d634e9d3c7d`, RGB `637fdab1c608d4853d3fe6ca872dca1d01288235b2f0b9a75b1e52512ba92662`.
+
+**Generation 35 runtime.** Private VLM under Bubblewrap, private network with NFSv2, no external route, MIT-SHM disabled. Main window 1200 × 900 at (72, 55). Guix channel `230aa373f315f247852ee07dff34146e9b480aec`, Python 3.11.14. Final status `forced-stopped`, forced stop `True`, confirmed-stall flag `True`.
+
+- Base VLOD `a8ee5e86cc7e322f7385af3e0cd579d7650d4dcfc3ce328acbf8b25515dd0672`
+- Private VLOD `a8ee5e86cc7e322f7385af3e0cd579d7650d4dcfc3ce328acbf8b25515dd0672`
+- Debugger `2db918cfe8f35f52c7ff4b7695b0ecd3bb85e41a3327ea5a94874edf05edb54a`
+- vlm_sha256_at_exec `9f5e18d5770f973879716182b6856ef5a8ee9d3b2bb907476ea0cf35986aa4c7`
+- config_sha256_at_exec `5ce6509f5adf2cf2d054d34eb4ba777ce462285b8cd9b01bc071bf819139e086`
+- ifconfig_preload_sha256_at_exec `f45f45461622975996ab41138f64bb84a4b17c51fba0dbb649208914898c26b7`
+- x_compatibility_preload_sha256_at_exec `acd71dbcb948f05b7fd2730b2b4706c08f16f46d792bd9aa6aa64370e855e4b1`
+- time_server_sha256_at_exec `cc3a2274149c5593b52e6608d732d4048518c766134df5e0f018746ad5cf98bb`
+
+### Abacus
+
+[Published crop](abacus-value-42.png) · [Application overview](../../genera/genera-hacks-demonstration-suite.md#abacus-on-open-genera-85)
+
+The Abacus displays the researcher-entered value 42 as four raised lower beads in the tens column and two in the units column. Implementation evidence: `demo/abacus.lisp.~4011~`.
+
+- Generation 35, `0154-abacus-value`, 2026-12-06T12:46:51+00:00. Action log through record 24, SHA-256 `65c0f4f5fbb54d94bbacf610e59158aa7341be4e31c332615d6a58985ecf8b61`.
+- Raw PNG `10c11c3f00bc94974f146e96ef3fafd610ce74cd63d6219b097bdb4e1665a445`, RGB `8f888d2a975f4144e81a56895bbfa0d42bac58fa279637c5c54dfa91b7e93d5b`.
+- Crop `577x316+64+65`, PNG `962bf21ae911631f93dd19b388161aa3466970b7f498c92201051e61df9a653f`, RGB `bb615e339de01420043edd2ebb94120f1ddf4971e9d26c6c9e2d4bdf65494256`.
+
+### Multiple Hollerith Editor
+
+[Published crop](hollerith-card-input.png) · [Application overview](../../genera/genera-hacks-demonstration-suite.md#multiple-hollerith-editor-on-open-genera-85)
+
+The cut corner orients the simulated card. Punch marks occupy the leading columns after typing MUSEUM. Implementation evidence: `demo/hcedit.lisp.~4011~`.
+
+- Generation 35, `0153-punched-museum`, 2026-12-06T12:46:41+00:00. Action log through record 12, SHA-256 `ea8d39e9e64afb6bde73e4df3e2e896c683b0eed4ab06a8a66670acefe5c6898`.
+- Raw PNG `ebe2631f3a7d73bd1192cdf159be73f113a546c8fc1da440f36ae4892a5ec420`, RGB `152579ae11dcc6a76bbc9b132afe14282667c8307fa88a064da997db59bacd71`.
+- Crop `779x221+0+284`, PNG `a0a946e283ef0a3a37eb7f245bc0e19c0083b3fd535fe1d6e79c178d1217f4b2`, RGB `f6340969771a0f13a2a8040df96f6db58b37f4545486e8df812879f7831be85f`.

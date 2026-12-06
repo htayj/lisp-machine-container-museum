@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: Software areas, applications, and programs in the inspected Genera 8.5 environment
 description: Evidence-bounded catalog of interactive programs, command areas, release systems, optional products, services, and demonstrations present in the inspected Open Genera media and world.
 tags: [genera, open-genera, applications, software-catalog, preservation]
-timestamp: 2026-12-06T05:35:00-05:00
+timestamp: 2026-12-06T07:48:47-05:00
 ---
 
 # Software areas, applications, and programs in the inspected Genera 8.5 environment
@@ -722,7 +722,7 @@ separate implementation, control, option, lineage, and runtime-boundary study.
 | `ESCHER` | Animated XOR line-segment pattern. |
 | `GODEL` | Visualizes the motion algorithm used by Escher. |
 | `HACKS` | Demonstration chooser/umbrella entry. |
-| `HOLLERITH-EDITOR` | Named Hollerith editing demonstration; exact user purpose remains a runtime **TODO**. |
+| `HOLLERITH-EDITOR` | The [Multiple Hollerith Editor](genera-hacks-demonstration-suite.md#multiple-hollerith-editor-on-open-genera-85) displayed a simulated punched card after keyboard input. |
 | `LEXIPHAGE` | Animates a moving mouth consuming displayed text. |
 | `LIFE` | Conway-style cellular-automaton demonstration. |
 | `MUNCHING-SQUARES` | Classic arithmetic/XOR display pattern. |
