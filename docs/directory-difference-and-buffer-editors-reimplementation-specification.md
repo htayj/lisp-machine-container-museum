@@ -3,7 +3,7 @@ type: Reimplementation Specification
 title: Directory, difference, and buffer editors reimplementation specification
 description: A release-bounded reconstruction contract for Dired, BDired, Edit Buffers, List Buffers, Kill Or Save Buffers, and Compare Directories in MIT System 46, LM-3 System 303, and Genera 8.5.
 tags: [lisp-machine, mit-cadr, lm-3, genera, zwei, zmacs, dired, bdired, buffers, compare-directories, reimplementation, specification]
-timestamp: 2026-12-06T15:01:48-05:00
+timestamp: 2026-12-06T15:18:00-05:00
 ---
 
 # Directory, difference, and buffer editors reimplementation specification
@@ -36,8 +36,8 @@ metadata directory comparison; and the release-specific defects named below.
 The strongest claim is **semantic compatibility** for the closed source profiles
 and source-present members; `DB-C46-HOSTED` remains explicitly partial. Observable
 behavioral compatibility is claimed only for the exercised
-System 303 and Genera Edit Buffers paths and the stock Genera Dired and Compare
-Directories observations in the runtime record below. System 303 populated Dired and BDired remain runtime oracles.
+System 303 Dired, BDired, and Edit Buffers paths and the stock Genera Edit
+Buffers, Dired, and Compare Directories observations in the runtime records below.
 
 This document does not claim:
 
@@ -72,7 +72,7 @@ it is not an attribution to the historical implementation.
 | `C46-SRC` | Public System 46 source | Source-visible Dired table, data parsing, actions, order, defaults, and failures | A runnable compatible band or later Zmacs behavior |
 | `C46-QF` | Public System 46 `dired.qfasl` | Compiled Dired module presence and exact artifact identity; symbol/constant corroboration only where independently decoded | Original function bodies, the unresolved `$` command body, or source-to-artifact identity |
 | `C303-SRC` | Maintained LM-3 source | Source-visible Dired, BDired, and buffer-manager behavior at the pinned check-in | That every historical CADR used this revision |
-| `C303-RUN` | Isolated `System 303-0` harness session | Exact exercised Edit Buffers pixels, marks, unmark defect, and shutdown result | Configured Dired/BDired behavior or every command leaf |
+| `C303-RUN` | Isolated `System 303-0` harness sessions | Edit Buffers marks and unmark defect; Dired listing, mark, menu and deletion; BDired comparison, marks, Help and Abort | Every command leaf, undelete-capable hosts, or committed BDired transfers |
 | `G85-SRC` | Licensed Genera 8.5 source inspected locally | Source-visible data models, command tables, presentations, transactions, and failures in exact hashed files | Redistribution permission or source-to-world build identity |
 | `G85-RUN` | Isolated Genera 8.5 harness sessions | Exercised List Buffers, Edit Buffers, Dired and Compare Directories states and input paths | Unexercised file operations, other pointer targets, or orderly VLM shutdown |
 | `MIT-MAN` | Contemporary MIT operator/editor documentation | Intended System 46 interaction and surrounding TV/ZWEI conventions | Exhaustive System 303 behavior |
@@ -128,8 +128,8 @@ independent:
 | --- | --- | --- | --- |
 | C46 standalone Dired | Source `L2` | No compatible band | Every visible and external-effect path |
 | C46 hosted Dired/buffer managers | Partial; local Dired body only | No compatible band | Zmacs parent and buffer-manager implementation |
-| C303 Dired | Source `L2` | Entry reached only as an unconfigured login path | Populated view, menus, confirm/effect paths |
-| C303 BDired | Source `L2` | No | Two disposable directories and transfer paths |
+| C303 Dired | Source `L2` | Local FILE listing, keyboard marking and unmarking, row-menu Delete, mode Help, decline and confirmed deletion | Named mode menu, remaining row actions, backend failure and undelete |
+| C303 BDired | Source `L2` | Two directory sections, initial `T`, unmark, remark, mode Help and no-transfer Abort | Inherited pointer menu and committed transfer paths |
 | C303 Edit Buffers | `L2` | Entry, visible marks, Rubout, `U` defect, Abort exit | Every file-I/O and kill effect |
 | C303 List/Kill Or Save | Source `L2` | No D06-specific run | Typeout item hits, choice defaults, ordered effects |
 | G85 Dired | Source `L2` | Stock local comtabs, menu, Help, numeric entry, copy, rename, confirmed deletion, no-printer continuation and standalone edit refusal | Retention-capable backend, internal restoration beyond visible rows |
@@ -714,7 +714,7 @@ Mouse-3-1 over a file row
 ├─ Rename
 ├─ Copy
 ├─ Subdirectory
-├─ Undelete / Cancel
+├─ Undelete/Cancel
 ├─ Change Properties
 ├─ Edit File
 ├─ View File
@@ -2115,18 +2115,40 @@ Selected private captures identify the states used above. The existing reviewed 
 | 1 / 0066 | clean-standalone | `a2436fa329f912b63147d35811c8f2adbdb5300311b9822f2828d81234642c51` | `e0eeb55bda490e43581c613c09761852526f076667acb009fa2dcdcd313d6178` |
 | 2 / 0069 | directory-prompt | `5bc00383ac721d1124b532bc3461b25248015bcc8bf1d2639a5376d89263a8dc` | `e1a29b5deb5dee9094650d7f3e32218cfb2c46ed4b2ed39ab2cda7e94ec910fa` |
 
+### System 303 local Chaos FILE runtime record
+
+`C303-RUN` closes the populated-view, row-menu staging, and single-file delete
+probe for Dired and the two-directory comparison and Abort probe for BDired.
+
+- Dired on the synthetic Unix directory used pathname input
+  `LOCAL-BRIDGE:/dired-fixture/`. For an ordinary live row, `d` put `D` in its
+  mark column and `u` cleared it. In the one-file deletion transaction, `q`
+  displayed the selected pathname and the `Q`/`Y`/`N` query. `n` restored
+  the view with the mark and host bytes intact. `x` then reopened the query.
+  `y` removed that row while leaving Dired active, and the host verified the
+  single removal and both surviving file hashes.
+- The twelve-action Dired row menu opened for `solo.txt` after positioning the
+  guest pointer over that file. Selecting **Delete** put `D` in its mark column.
+  The file still matched its host hash. `u` cleared the mark. Help then `m`
+  selected the mode-specific documentation.
+- BDired displayed the common file in each directory section and the one-sided
+  file only in the first section. It marked just the one-sided row `T` on
+  entry. With point on the row, `u` cleared `T` and `t` restored it. Help
+  then `m` opened the mode documentation. CADR Abort returned to Dired with
+  the prospective target still missing and all original bytes intact.
+
+Both generation-1 sessions stopped cleanly with an unchanged public base. The
+article records the fixture checks, input sequences, archive and executable
+provenance, and hashes of the private captures.
+[System 303 Dired and BDired run records](directory-difference-and-buffer-editors.md#system-303-dired-and-bdired-on-the-local-chaos-file-bridge)
+
 ### Screenshot boundaries for the remaining applications
 
-No login prompt is a substitute for a populated Dired view. No Edit Buffers frame is
-a substitute for BDired, List Buffers' row menu, Kill Or Save Buffers' chooser, or
-Compare Directories. The original CADR attempt stopped at an unconfigured
-ED-FILE login. On the media-enabled Color CLIM increment, Genera Dired
-displayed two files in the synthetic directory. [Observed listing](directory-difference-and-buffer-editors.md#zmacs-dired-on-open-genera-85)
+The System 303 populated Dired listing, row menu, confirmation, and BDired
+transfer view are captured privately. The Dired named mode menu and BDired
+inherited pointer menu remain runtime obligations. The stock Genera run has
+its own Dired listing, menu and confirmation evidence.
 
-- `TODO-VIS-DIRED-C303` requires a populated disposable listing.
-  Local Help, the fixed menu and confirmation still need direct comparison on C303.
-  Stock G85 exercised those paths on three disposable files.
-- `TODO-VIS-BDIRED` requires two disposable directories and a visible transfer view;
 - `TODO-VIS-LIST-C303` requires a typeout row hit and seven-item menu;
 - `TODO-VIS-KOS-C303` and `TODO-VIS-KOS-G85` require synthetic buffers and an
   aborted choice transaction;
@@ -2276,6 +2298,8 @@ private-state integrity result.
 | `DB-D23` | G85/`L2` | pass a negative explicit generation-retention value to the instrumented backend | exact downstream result closes `TODO-G85-GENERATION-NEGATIVE` without inference |
 | `DB-D24` | G85/`L1` | sort synthetic rows by all ten directions with missing/link/byte/block/random metadata and existing/absent switches; cross signed walker boundaries and deleted rows | comparator sentinels, operand reversal, switch reconstruction, sorted-name property, point/error state, and delete/undelete classification match |
 | `DB-D25` | C303/`L2` | invoke `>` at the start/middle/end of contiguous same-name/type groups followed by a different file, nonfile, terminal, or nil successor | listing-order last-row selection and patch-defined pre-termination successor failure match exactly |
+| `DB-D26` | C303/`L2` | replay the local FILE listing with two ordinary files; mark and unmark by key, stage Delete from the row menu, decline through `q`, then confirm through `x` | staging and decline preserve file bytes; accepted deletion removes only the selected file and row while Dired stays active |
+| `DB-D27` | C303/`L2` | compare the synthetic directories containing two files versus just their common file; clear and restore the initial `T`; invoke mode Help and Abort | common file appears in both sections without `T`; unmatched file alone is initially marked; Abort exits with prospective destination absent and original host files intact |
 
 ### Buffer-manager tests
 
@@ -2370,8 +2394,11 @@ the harness invoked neither Save World nor a checkpoint, and both remain unknown
 | Obligation | Setup and action | Discriminating outcomes | Claim closed |
 | --- | --- | --- | --- |
 | `TODO-C46-ZMACS` | acquire lawful matching source/QFASL or run a matching band; dump buffer commands | exact body/tree versus metadata-only names | C46 List/Kill semantics and host parent |
-| `TODO-C303-DIRED` | disposable local file service; populated listing, menu, confirm-only exit | source match or band delta | C303 Dired visible/effective behavior |
-| `TODO-C303-BDIRED` | two disposable directories with one safe difference; Abort before transfer | actual view, initial T, menu/Help | BDired runtime/UI |
+| C303 Dired, observed (`TODO-C303-DIRED` closed for `DB-D26`) | local FILE listing, keyboard and row-menu staging, decline and confirm | mark survives decline; accepted deletion removes one host file and keeps Dired active | populated listing, row-menu Delete dispatch, single-file transaction |
+| C303 BDired, observed (`TODO-C303-BDIRED` comparison and Abort paths, `DB-D27`) | two disposable directories with one one-sided file, `u`, `t`, mode Help and Abort | initial `T`, visible mark changes, Help, then no host transfer | populated comparison and Abort |
+| `TODO-C303-DIRED-MODE-MENU` | open the named mode menu on a disposable, populated directory and select a sort | shown order and changed row order | named menu dispatch beyond the observed row menu |
+| `TODO-C303-BDIRED-MENU` | right-single-click a valid BDired row with verified guest pointer position | inherited Zmacs menu or resident dispatch delta | BDired effective pointer path |
+| `TODO-C303-BDIRED-TRANSFER` | act on a disposable one-sided comparison with `Q` and check the host; exercise `DB-D17` for failures | resulting destination data and ordered partial effects | committed transfer behavior |
 | `TODO-C303-LIST` | synthetic buffers; List, row left/right hits | exact order/menu and live typeout behavior | C303 List runtime |
 | `TODO-C303-KOS` | synthetic buffers; default/C-U/C-U-C-U; pointer Abort | choice defaults and implications | C303 chooser runtime |
 | `TODO-C303-NEWEST-EDGE` | run the synthetic `DB-D25` boundary matrix in the preserved band and identify the resident patched command | patch behavior or loaded-band delta | source-to-band confirmation, not source ambiguity |
@@ -2392,8 +2419,9 @@ the harness invoked neither Save World nor a checkpoint, and both remain unknown
   metadata. Its buffer managers are not reconstructed from System 303.
 - No preserved matching System 46 band has exercised Dired.
 - System 303 source-to-band and Genera source-to-world identities are unproved.
-- System 303 Dired and BDired still require a disposable CADR file service. The
-  stock Genera private NFS service exercised the Dired workflows recorded here.
+- The System 303 local FILE witness covers ordinary files and the single delete
+  case above. Undelete-capable hosts, batch failures, and committed BDired
+  transfers remain open.
 - Live Help prose, site variables, printers, file-server capabilities, and patches
   may differ from selected source defaults.
 - System 303 `>` patch residency, Genera negative generation-retention backend

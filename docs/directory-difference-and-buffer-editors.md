@@ -3,7 +3,7 @@ type: Historical Article
 title: Directory, difference, and buffer editors on CADR and Genera
 description: An implementation, command, and runtime study of Dired, BDired, Edit Buffers, List Buffers, Kill Or Save Buffers, and Compare Directories from MIT System 46 through LM-3 System 303 and Genera 8.5.
 tags: [mit-cadr, lm-3, genera, zwei, zmacs, dired, bdired, buffers, compare-directories]
-timestamp: 2026-12-06T15:01:48-05:00
+timestamp: 2026-12-06T15:18:00-05:00
 ---
 
 # Directory, difference, and buffer editors on CADR and Genera
@@ -30,7 +30,7 @@ This article separates three evidence boundaries:
 | Boundary | Evidence used | What it establishes |
 | --- | --- | --- |
 | MIT CADR System 46 | Public source snapshot and operator documentation at commit `8e978d7d1704096a63edd4386a3b8326a2e584af` | The early implementation and complete local Dired table |
-| LM-3 System 303 | Maintained public Fossil tree at check-in `4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91`, plus a fresh System 303 run | Later Dired, BDired, Edit Buffers, and one observed implementation defect |
+| LM-3 System 303 | Maintained public Fossil tree at check-in `4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91`, plus isolated System 303-0 runs | Dired staging and deletion, BDired comparison and Abort, and the Edit Buffers unmark defect |
 | Symbolics Genera 8.5 | Licensed local source, Genera 8 manuals, and an isolated Open Genera runtime observation | The later specialized editors; no licensed source or extracted data is reproduced |
 
 The editor substrates and global bindings are documented separately in
@@ -609,9 +609,9 @@ Three visible conclusions were established:
 
 - Dired prompted with the default `ED-FILE: WILD` and then attempted an ED-FILE
   login. This preserved world has no configured credentials or file-service session,
-  so a populated Dired listing was not reached. `Abort` left a modified special
-  buffer prompt, which was declined. Full Dired and BDired filesystem workflows
-  remain runtime `TODO`s requiring a disposable, deliberately configured service.
+  so a populated listing was unavailable in that run. `Abort` left a modified
+  special buffer prompt, which was declined. The later local-bridge runs below
+  supplied the directory service.
 - Edit Buffers displayed `*Buffer-2*` and `*Buffer-1*`, with a mode line identifying
   the read-only Edit-Buffers mode and its `End`/`Abort` choices. Lowercase `d` visibly
   produced the implementation's `K` kill mark; `Rubout` canceled it.
@@ -623,6 +623,86 @@ initial-state capture embedded above passed the exact-use publication review. Th
 later raw frame that visibly contains the combined marks and partial unmark remains
 local; the tracked defect claim is instead grounded in the source, linked runtime
 actions, and observation record. No ignored build path is linked from this article.
+
+## System 303 Dired and BDired on the local Chaos FILE bridge
+
+System 303-0 Dired displayed a populated directory, staged deletion from both keyboard
+and row menu, and removed one confirmed file from the host fixture. BDired displayed
+both directory sections, seeded a transfer mark for a one-sided file, and discarded
+the pending transfer on Abort. These are runtime observations on December 6, 2026.
+
+- In session `dired-c303-20261206`, enter Zmacs with System-E, then Meta-X Dired
+  followed by `LOCAL-BRIDGE:/dired-fixture/`. The bridge accepted its synthetic
+  `LISPM` identity in the login dialogue with the non-secret placeholder `LOCAL`.
+  The read-only Dired view showed the `BRIDGE:` header and version 1 rows
+  for `drop.txt` and `keep.txt`. Lowercase `d` marked `drop.txt` with `D`.
+  Lowercase `u` cleared that mark.
+- Before deleting the file, enter Meta-X BDired and give
+  `LOCAL-BRIDGE:/dired-fixture/` and `LOCAL-BRIDGE:/dired-peer/` in that order.
+  The first section showed both names, the second only `keep.txt`. Only
+  `drop.txt` had an initial `T`. Help followed by `m` displayed the
+  balance editor's mode help. After dismissing Help with Space, Meta-< and two
+  Control-Ns positioned point on the first file row. Lowercase `u` cleared the
+  mark. Returning to that row with the same motion and typing `t` restored it.
+  Host Page Up delivered CADR Abort and returned to Dired. All three original
+  host files matched their initial hashes and `dired-peer/drop.txt` was absent.
+- In Dired, select `drop.txt` with the same keyboard motion, then type `d q`.
+  The prompt listed only `drop.txt` and offered `Q`, `Y`, and `N`.
+  Lowercase `n` returned to Dired with the mark still visible and all host
+  hashes intact. Lowercase `x` reopened the confirmation. Lowercase `y`
+  removed the row while leaving Dired active. A host check found `drop.txt`
+  absent and both `keep.txt` files unchanged. Each surviving file still had
+  SHA-256 `ee86603c1f353bbc7174dbc6a554d7b090ff4b67bae2be9505e339167153e76c`.
+- In session `dired-c303-menu-20261206`, open
+  `LOCAL-BRIDGE:/dired-menu/` in Dired on the same band. After initializing the
+  guest clock in the Listener and returning to Zmacs, use Meta-Escape, enter
+  `(tv:mouse-warp 90 37)`, and press End to evaluate it. This positioned the
+  guest pointer on `solo.txt` after direct host moves had failed to open its row
+  menu. Press and release host button 3 without moving. The menu was headed
+  `solo.txt` and displayed the twelve row actions. Move to `(90, 24)` and
+  press and release host button 1 on **Delete**. The row acquired a `D`,
+  and the host file hash was unchanged. Lowercase `u` cleared the mark.
+  Help followed by `m` also displayed Dired's mode help in this run.
+
+Both sessions were generation 1, cold booted from the same 269,562,880-byte public
+System 303-0 disk. The Listener in the menu session identified System 303.0,
+ZWEI 129.0, and microcode 323. The base before and after each run and both
+private disks at start had SHA-256
+`4e2ddb91e0f71b70fcc80aff1a8484594251f4765d7f94a5b429b64cca136a00`.
+Both private disks after shutdown hashed to
+`bb16e46ad81decfe1efe691d36b6aa4ce3fd4ffb82474365de3520989d397cb5`.
+The source archive pins, current-at-start and private-at-copy null Fossil fields,
+private tree and machine hashes, and Nix toolchain match the linked D23 fixture.
+The local `dired.lisp` and `bdired.lisp` bytes also match the pinned source
+digests below. For each session, `usim_sha256_at_start` and the run-record-only
+`usim_sha256_at_exec` both equal
+`c1fbc3d7fe0122a9cd76988897f01703030354701db67be360aebd23ad9b946f`.
+Both guests and both Xvfb servers exited zero. Each run recorded
+`forced_stop=false` and `state_may_be_incomplete=false`, and the supervisors,
+emulators and Xvfb processes were gone after shutdown.
+[D23 archive revisions, hashes, and toolchain](compiled-objects-qfasl-relocation-and-unfasl.md#a-complete-ship-inspection-through-the-local-file-bridge)
+
+The captures show the 768 × 963 `LOCAL-CADR [running]` window. These raw frames
+remain private with their sidecars, action logs, and host fixture checks.
+
+| Session | Capture | PNG SHA-256 | RGB pixel SHA-256 |
+| --- | --- | --- | --- |
+| `dired-c303-20261206` | `0004-populated.png` | `20524c8ba58e461d84eb0e4a65fdf39a03b4d4b184ec9471ffae86657add3531` | `6694e2a71ba32a5c34c33906b36af32d0f8e6ec3a11936c13507b4daf7b5aec8` |
+| `dired-c303-20261206` | `0005-key-mark.png` | `92e417acef2a59c98417149e5f692fcac79c116fdfdbde2d78c9b14b7e7a4681` | `d4c548becce54f295ac483cd5345cf30fc4b082cee90780d44dc5fe85a049a3a` |
+| `dired-c303-20261206` | `0007-key-unmark.png` | `2e36a07495968f6b1679b4d7458c08f58ccad75bec4f35f55efe569d3e91e52b` | `552074f08f08c7140a2be5e3d313c5cf5db649a8bfb461f4310132da12115f55` |
+| `dired-c303-20261206` | `0017-bdired-view.png` | `bc86e3c407922af7701b996e459c11b4cbaca6786a2e4865a3d691b178cd4f87` | `cafb788646295f91b235e7eed5a7757693935258b0bfffe4a7360882cec3cc85` |
+| `dired-c303-20261206` | `0021-bdired-mode-help.png` | `b36ac56b5a37b369c064f739dc6134aec1a0c229e69874c80305c32f46ebccc0` | `7597f1223b4ad5d3c28d3ab9bcf2da7dec6619cb33d2949770d38187faaa18ca` |
+| `dired-c303-20261206` | `0027-bdired-cleared.png` | `f86bc8bd2bef947949bc748c591583bc7fa96383afc50fb722872771f70a6e0e` | `8c3df14ee1f4e8a89286231f822673c2d9c971f4f9fcf89f6a90de934b98d3fb` |
+| `dired-c303-20261206` | `0028-bdired-restored.png` | `40ecb3ba3e9bbaea55be8d9beda967d6653f4363e7bdf391b5efa3487381e0f9` | `b0fbf9fcdcd1d25283082764f628184ce05ff459e2560226b2a2020c7607e26e` |
+| `dired-c303-20261206` | `0030-bdired-abort.png` | `ddcd93fd6af226fa33b0b736178d8c6e072e7873847a5ea809d9f6a7baeab974` | `bf11bfd3242dfe83a586f4ae05f285969e458809a3d1b64a79aeb3030dced5b7` |
+| `dired-c303-20261206` | `0031-dired-confirm-decline.png` | `b0f4fb8974d247db24c776c09c38a46e5acdcf07d80ae7680f8fb4ff667bf9ea` | `652142ca93e12d05070ad2aaf2cbfaf7fe74186cbadd4fd01893a13c1ccbd835` |
+| `dired-c303-20261206` | `0032-dired-declined.png` | `5e7d2c85f74afb51907ab47f8503aa575e5b6866496577deb4bf930d6ccc9ae5` | `974d7e6470642ec762b4a521daf759dd5eca4294e4ad0531cf1589ccd8a0d814` |
+| `dired-c303-20261206` | `0036-dired-confirm-execute.png` | `b70dbc7c19194cfa1dc13dbc5cd4e5d28c722f3c853cb0ec8c5835633b5a2a33` | `0fd3d697442dd2ca53601aa82bf06ee20e55c891c83b8d4f824aa0faca4dbea1` |
+| `dired-c303-20261206` | `0037-dired-executed.png` | `13e21e58a34e33fc0f9e7fd8ba1e605888525582534708b371ab3c21dab0f587` | `332184b7f20e62f143799e3d93ef57a2f3b55eaa73ac47f44affd43d6177cff8` |
+| `dired-c303-menu-20261206` | `0006-dired-mode-help.png` | `03ce67ec59c25a3153114b1b8bcdf0857ca42d80ba34aec1ee2029999e76d207` | `ac41fb93a1621c0e945bbc7548fe33bf0f1f22026052ac73ffb5de435cb6e2e2` |
+| `dired-c303-menu-20261206` | `0017-menu-after-warp.png` | `130132d3ef547da48c2a64b79f8532db8000fcc816eb33876d6237494e4a5347` | `603c84cfa627dc54ae7e9c56dab2e0547b49508d6283735a2030821966e6c1f3` |
+| `dired-c303-menu-20261206` | `0020-menu-marked.png` | `5cda5b156dcd839c2485dd743473cdc52422b25dcabadcdc065272a8954c874a` | `ce2b88f446416d827e46abd82b70636e7b1b782110f55a291bcf0dc520df8f77` |
+| `dired-c303-menu-20261206` | `0021-menu-then-key-unmarked.png` | `f4ecff774081943b124be393c77c62ff72bb7d74402dc6b31ef3122382ceeede` | `d92300e5b45ce516b840e9bc6fbd3ddf3978395b4fdedf9da5d93f1457090ca7` |
 
 ## Source findings the manuals do not make obvious
 
@@ -709,16 +789,16 @@ identifies the stock observations independently of the reviewed Color CLIM image
 
 ## Preservation and open questions
 
-- Complete a safe System 303 Dired and BDired runtime study against a disposable
-  local file service. Do not enter credentials into a preserved public session.
+- Exercise BDired's inherited pointer menu and confirmed transfers, and Dired's
+  named sort menu and backend failure paths. The local bridge runs verified the
+  populated views, Dired's row-menu staging and confirmed deletion, and BDired's
+  transfer marks, mode Help, and Abort.
 - Exercise System 303 and Genera List Buffers with an exact semantic row hit, and
   exercise both Kill Or Save chooser variants using disposable synthetic buffers;
   abort before any unwanted action.
 - Exercise the interactive Compare Directories sort chooser. The stock test selected
   all six view values through the native presentation replay protocol.
 - Test the buffer chooser’s Kill-plus-Hardcopy source-order edge with a disposable buffer.
-- A Dired login prompt is not a substitute for a populated listing and should not be
-  published decoratively.
 
 ## Sources
 
