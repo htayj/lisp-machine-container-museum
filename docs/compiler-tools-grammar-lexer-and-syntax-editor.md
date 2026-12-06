@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: Compiler Tools, grammars, lexers, and the Syntax Editor in Genera
 description: An evidence-graded study of the shared Symbolics foreign-language compiler substrate, context-free grammar and parser packages, lexer, and syntax-directed Zmacs editing framework.
 tags: [genera, compiler-tools, parser, lexer, syntax-editor, zmacs, symbolics-c, symbolics-pascal, preservation]
-timestamp: 2026-07-18T10:02:00-04:00
+timestamp: 2026-12-06T09:31:53-05:00
 ---
 
 # Compiler Tools, grammars, lexers, and the Syntax Editor in Genera
@@ -770,9 +770,13 @@ retroactively assigned to System 46. CADR still had syntax-aware Lisp editing an
 finite-state readers; those are functional ancestors or parallels at a broad
 problem-domain level, not proof of direct subsystem lineage.
 
-The LM-3 fossil should be checked separately for intermediate names or designs.
-Until that search is complete, this page does not claim the exact first release or
-lineage of CTS, CFG, or the Syntax Editor.
+The LM-3 archive preserves a dated Symbolics witness. An August 28, 1987
+report from a 3620 running Genera 7.1 with Pascal 25.3 identifies the
+executing ZWEI comment-scanning function with Syntax Editor Support patch
+18-9. That dates the named support layer to at least 1987 and documents
+its use while editing Zmail text. The message does not establish a System 303
+implementation, the first release, or the versions of CTS, CFG and Lexer.
+[Contemporary report in the pinned LM-3 archive](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=doc/bug.lispm)
 
 ## Preservation and recovery implications
 
@@ -799,9 +803,9 @@ lineage of CTS, CFG, or the Syntax Editor.
 
 ## Open questions
 
-- TODO: load the licensed language systems in a throwaway world only after a
-  reproducible, read-only guest media mount is available, then exercise the common
-  commands in both C and Pascal modes.
+- Exercise common Syntax Editor commands in C and Pascal buffers. Generation 18
+  compiled and executed programs in both languages using private release media.
+  The outstanding evidence is an editor interaction. [Client fixtures and recorded results](symbolics-c-fortran-and-pascal-environments.md#running-c-440-on-stock-85)
 - TODO: determine the exact source syntax accepted by the lexer regular-expression
   compiler and CFG/LBE declarations without reconstructing or publishing licensed
   grammar source.
@@ -811,8 +815,8 @@ lineage of CTS, CFG, or the Syntax Editor.
   sectionization, including multi-line comments and strings.
 - TODO: record which common commands are exported for ordinary users and which are
   internal diagnostics in a loaded Syntax Editor Support world.
-- TODO: inspect LM-3 fossils for an intermediate CTS, CFG, lexer, or syntax-editor
-  lineage before making a first-release claim.
+- Date the first releases of CTS, CFG, Lexer and Syntax Editor Support from
+  contemporary release notices or versioned distributions.
 - TODO: capture and review a small, substantive syntax-template or error-navigation
   screenshot if a loaded language world becomes available.
 
