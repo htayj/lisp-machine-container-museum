@@ -1223,6 +1223,18 @@ Source `xl-animation3/boot-33`, 1280 × 1024. The independent XL1200 emulator en
 | --- | --- | --- |
 | `778x205+365+545` | `03d0d538772dd1563b5ea73adc935a473bb669134ed58ddfd7f8ba3f22994470` / `a9bac60eaab4066234aea902260a01aa04306e14a298adfcd35652a09914f12a` | `eb1a0911540d3f59dbc270b145ad0f6d09837d7ecf780e4c8064a15154a55740` / `a1d04ddebbeb19ca23cf09a79af9f007e818a48dd132b3dabb1ebc6c5ee84877` |
 
+### XL1200 File System Maintenance
+
+[xl1200-file-system-maintenance.png](xl1200-file-system-maintenance.png) · [Application analysis](../../genera/fsedit-and-file-system-maintenance.md#runtime-and-screenshot-status) · [World, disk, emulator and shutdown](../../genera/preservation-media-cross-check.md#census-of-the-mounted-xl1200-filesystem)
+
+Private Xvfb root `xl-fs-inventory/boot-157.png`, 1280 × 1024, December 6, 2026 at 16:08:02 UTC. After the filesystem census, F1 then F sent Select F. The crop shows only the eight initial controls. Select L returned to the Listener. The guest acknowledged Halt Machine before host termination.
+
+| Crop | Raw PNG / RGB | Published PNG / RGB |
+| --- | --- | --- |
+| `1024x38+128+106` | `1e0102991c672ecf7a5b4c5980c07501327bcc4ce24837af3a19eb2727832186` / `97476d5487218f27cd9cac181c3f87987e9efa7e81335eac9c0f165f5ff7e2f6` | `3c9bbf46da51fe013a62e84b41d45ee78376f23be2fb95d5a796aed9893b181a` / `323c71b8a8431293fd26037290190339f88470b39bf4bc94bbf9d449e87535cd` |
+
+Credit Symbolics and the respective rights holders. No endorsement is implied. The image is excluded from the project licenses. [Specific publication review](../../screenshot-publication-rights-review.md#xl1200-maintenance-menu)
+
 ### Runtime identities for these crops
 
 Each VLM capture used the private Xvfb main window. The per-capture action digests above identify the input history. The run and sidecar retain window selection, toolchain versions, private mount and network configuration, and observed X and time-service checks. Base and private world hashes below are their start-of-run identities.

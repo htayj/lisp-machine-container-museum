@@ -3,7 +3,7 @@ type: Rights Review
 title: Publishing runtime screenshots for museum documentation
 description: Capture-specific U.S. copyright review and publication policy for CADR and Genera runtime screenshots used as historical evidence.
 tags: [screenshots, copyright, fair-use, preservation, cadr, genera]
-timestamp: 2026-12-06T11:11:44-05:00
+timestamp: 2026-12-06T11:13:00-05:00
 ---
 
 # Publishing runtime screenshots for museum documentation
@@ -878,6 +878,10 @@ The December 6 review considered each crop below for the specific educational us
 | [Namespace Editor save confirmation](assets/genera-screenshots/namespace-curator-save.png) | The Namespace Editor confirms that the primary saved CURATOR in MUSEUM. The separate cold-boot lookup verifies persistence. |
 | [Zmail delivery to CURATOR](assets/genera-screenshots/zmail-delivered-message.png) | Zmail reads one message from CURATOR’s private Unix mailbox. The synthetic subject and body carry the tag sent over SMTP. |
 | [S-Record options file](assets/genera-screenshots/s-record-options-file-error.png) | The cropped file-error menu identifies the failed application lookup and available recovery choices. |
+
+## XL1200 maintenance menu
+
+The [maintenance dossier](genera/fsedit-and-file-system-maintenance.md#runtime-and-screenshot-status) uses one [menu crop](assets/genera-screenshots/xl1200-file-system-maintenance.png) to document the 8.3 launch route and compare its controls with the manual and the stock 8.5 registry. Its purpose is historical analysis. The work is a distributed proprietary interface, and the visible content consists of short functional control labels. Two rows from the initial frame suffice to establish membership, grouping and order. The crop excludes the desktop, file listings and user data. Those two rows cannot substitute for the program, its documentation or the disk. This use supports a U.S. fair-use conclusion under section 107. No contrary term was identified for this use. Symbolics and the respective rights holders retain their rights. No endorsement or project license applies. [Provenance](assets/genera-screenshots/index.md#xl1200-file-system-maintenance)
 
 ## Additional Genera applications
 

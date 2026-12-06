@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: FSEdit and File System Maintenance in Symbolics Genera
 description: A rights-conscious, manual- and artifact-grounded dossier on Genera FSEdit, the four File System Maintenance menu levels, LMFS salvage, partitions, and destructive-operation boundaries.
 tags: [genera, fsedit, fsmaint, lmfs, salvage, file-system, preservation]
-timestamp: 2026-12-06T09:28:29-05:00
+timestamp: 2026-12-06T11:13:00-05:00
 ---
 
 # FSEdit and File System Maintenance in Symbolics Genera
@@ -472,8 +472,13 @@ FSEdit itself requires a world with the LMFS implementation and matching FEP
 partition files. A private NFS workspace supplies file access but lacks this
 local filesystem implementation.
 
-On an identified LMFS-capable system with a disposable hierarchy, capture
-the initial Lisp pane, one FSEdit tree, an object-sensitive Right menu,
+On the XL1200 fat-init Genera 8.3 world, Select F opened the maintenance frame from the Listener. Its initial pane was labeled Lisp Interaction Window. Tree Edit Root, Any and home dir were already available. Local LMFS Operations was the entry to the next menu. Select L returned to the Listener. The mounted hierarchy and the separate 8.5 selector result explain why the same documented gesture produced different outcomes. [XL1200 disk and session](preservation-media-cross-check.md#census-of-the-mounted-xl1200-filesystem)
+
+![Eight initial File System Maintenance controls in two rows on the XL1200](../assets/genera-screenshots/xl1200-file-system-maintenance.png)
+
+*Runtime observation on Genera 8.3. The first row offers three tree-entry commands and Lisp Window. The second offers Refresh Display, Help, Exit and Local LMFS Operations.* [Capture and rights record](../assets/genera-screenshots/index.md#xl1200-file-system-maintenance)
+
+On a disposable hierarchy, capture one FSEdit tree, an object-sensitive Right menu,
 and the four menu levels without invoking maintenance actions. Verify
 Left/Middle/Right behavior only on disposable objects. Record all
 harness hashes and shutdown flags, then select only the minimum

@@ -3,7 +3,7 @@ type: Reimplementation Specification
 title: Disk labels, packs, salvage, and file-system maintenance
 description: Release-specific contracts for CADR disk-label editing, partition copying, LMFILE mount and recovery, and the documented Genera FSEdit and LMFS maintenance interfaces.
 tags: [reimplementation, mit-cadr, lm-3, genera, lmfile, lmfs, salvage]
-timestamp: 2026-12-06T08:18:13-05:00
+timestamp: 2026-12-06T11:13:00-05:00
 ---
 
 # Disk labels, packs, salvage, and file-system maintenance
@@ -135,11 +135,11 @@ The surviving substrate evidence is limited. The FSEdit variables and tree-edit 
 
 The manual's two-event route can be tested before reaching an editor. In the stock world, the selector pairs E with Editor and then I with Inspector in its ordered list. F has no pairing. A separate Lisp registry evaluation found twelve assignments and no File System Maintenance activity. This constrains launcher conformance even when the entire maintenance backend is absent. The VLM release excludes LMFS, so copying the stock world and attaching scratch storage alone would not enable a maintenance-frame test. [Registry observation](genera/activities-and-system-menu.md#select-key-selector-on-open-genera-85) · [Application enablement evidence](genera/application-enablement-roadmap.md)
 
-The reviewed selector capture documents the launch registry. A matched CADR session with a disposable nonboot unit and a Genera world with LMFS remain necessary to capture the two maintenance interfaces. [Selector capture provenance](assets/genera-screenshots/index.md#select-key-selector)
+The reviewed selector capture documents the launch registry. In the separate XL1200 Genera 8.3 fat-init world, Select F reached the initial maintenance frame with eight commands above a Lisp Interaction pane. Select L returned to the Listener. Tree and nested-menu dispatch remain open, as does a matched CADR session with a disposable nonboot unit. [8.3 frame and capture](genera/fsedit-and-file-system-maintenance.md#runtime-and-screenshot-status) [Selector capture provenance](assets/genera-screenshots/index.md#select-key-selector)
 
 ## Conformance tests and preserved-system comparison
 
-Use disposable in-memory devices for model tests. Record the profile, initial header and map words, ordered operation and I/O traces, query answers, returned state and final block differences. Compare exact words for labels and maps, symbolic paths for objects and menu leaves, and the first divergent transition for failures. These are acceptance cases for a replacement. Only the stock registry result above has runtime evidence here. Static enumeration at the pinned revisions found 15 S46 and 19 L303 function or alias names under the dispatch prefix.
+Use disposable in-memory devices for model tests. Record the profile, initial header and map words, ordered operation and I/O traces, query answers, returned state and final block differences. Compare exact words for labels and maps, symbolic paths for objects and menu leaves, and the first divergent transition for failures. These are acceptance cases for a replacement. The stock registry and XL1200 initial menu have runtime witnesses above. Static enumeration at the pinned revisions found 15 S46 and 19 L303 function or alias names under the dispatch prefix.
 
 | Case | Fixture and action | Expected discriminator |
 | --- | --- | --- |
@@ -160,7 +160,7 @@ Use disposable in-memory devices for model tests. Record the profile, initial he
 
 - **TODO-RUNTIME-DLEDIT.** Boot System 303-0 with two identified private units containing same-named partitions and distinct comments. Open the nonboot unit, read, navigate, invoke Control-D, inspect Help, abort a prompted edit, then End without writing. Compare the description against the two comments, inventory the effective handlers, and select a label image for separate review. A matched S46 band is needed to compare its own entry and Ctrl-E prompt behavior.
 - **TODO-RUNTIME-PACK.** Use a separately generated scratch FILE partition. Exercise v1/v2 extent decoding, startup with a dirty uninitialized root, clean state 2, and repeat the orphan and duplicate-pointer cases. Compare header/map writes and reported pathnames. For map growth with pages-per-block greater than one, measure the addresses of successive map copies. The maintained helper advances by its loop index in pages after scaling the starting block. Multi-page behavior needs its own fixture.
-- **TODO-RUNTIME-FSEDIT.** Identify a licensed LMFS-capable world and matching FEP partition set, record identities, and exercise the menu-closure matrix on synthetic objects. Capture the first tree and its filtered menu before any maintenance action. Determine effective modifier handling, accelerators, pane dispatch and actual frame flavor. The stock VLM is only the entry-availability control.
+- **TODO-RUNTIME-FSEDIT.** Using the identified XL1200 world and a fresh overlay, exercise the menu-closure matrix on synthetic objects. Capture the first tree and its filtered menu before any maintenance action. Determine effective modifier handling, accelerators, pane dispatch and actual frame flavor. The stock VLM is only the entry-availability control.
 - **TODO-RUNTIME-SALVAGER.** On a separate disposable LMFS with known hierarchy, preserve an immutable baseline and external log. Compare records after a report/check, a map rebuild and explicit repatriation. Compare final directory reachability and all payload checksums, including entries whose directory record was replaced. Interrupted-write behavior and any stronger losslessness guarantee remain open.
 
 For each preserved comparison use the [CADR harness](mit-cadr/cadr-computer-use-harness.md) or [Genera harness](genera/genera-computer-use-harness.md) with its full provenance record. Keep immutable media separate, hash private inputs before and after, and record the exact generation, toolchain, machine executable at execution, ordered input, output, screenshots and shutdown stages. Record a forced stop and possible incomplete state explicitly. A pixel match cannot validate a disk write. Publish semantic traces and reviewed crops while keeping licensed source, Help, disk and world bytes local.
