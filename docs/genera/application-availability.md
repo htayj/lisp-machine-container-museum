@@ -3,7 +3,7 @@ type: Preservation Note
 title: Genera application availability in the museum
 description: What runs in the museum's Open Genera 8.5 world, which products have loadable media, what the separate XL1200 disk adds, and which implementations remain unidentified.
 tags: [genera, open-genera, applications, preservation, xl1200]
-timestamp: 2026-12-06T07:03:22-05:00
+timestamp: 2026-12-06T07:07:16-05:00
 ---
 
 # Genera application availability in the museum
@@ -27,7 +27,7 @@ The [application enablement roadmap](application-enablement-roadmap.md) gives th
 | Stock Document Examiner, Frame-Up, Notifications | Searched documentation, split a layout and completed it in Frame-Up, and inspected a synthetic notification. | Each observation covers the named operation. |
 | Stock Zmail, Converse, Namespace Editor | Opened the mail reader, conversation buffer, and namespace editor. | Mail transport, peer chat, and administration of a populated site still require configured services. |
 | Other stock activities | Terminal, Flavor Examiner, Distribute Systems, and Restore Distribution appear in the live activity registry. | Registration alone cannot establish a successful remote login, distribution build, or restore. File System Maintenance has neither an activity entry nor the expected Select-F binding in this world. |
-| CLIM increment | Ran a researcher-written CLIM 72 frame with drawing output and an interactor. | Loaded CLIM Demo 72 and moved tile 15 through its direct puzzle entry. The general chooser trapped on NIL coordinates. Compiled the five tutorial puzzle stages, moved two tiles in stage five, and exited. |
+| CLIM increment | Ran a researcher-written CLIM 72 frame with drawing output and an interactor. | Loaded CLIM Demo 72 and moved tile 15 through its direct puzzle entry. The general chooser trapped on NIL coordinates. Compiled the five tutorial puzzle stages, moved two tiles in stage five, and exited. Both least-squares stages plotted three input points on separate cold boots. |
 | Color and Color CLIM increments | Observed the Color and Images systems loaded. Color CLIM also has CLIM 72 loaded. | A color-screen session and an Images workflow remain untested locally. Color Demo was unloaded. |
 | Who Calls increment | Verified all-callers mode and recovered the expected caller of a known system function. | The database is specific to this saved profile. |
 

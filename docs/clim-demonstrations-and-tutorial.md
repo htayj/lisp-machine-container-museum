@@ -3,7 +3,7 @@ type: Historical Article
 title: CLIM 2 demonstrations and tutorial programs on Genera
 description: A manual-, source-, media-, and runtime-bounded guide to every CLIM Demo, CLIM Tutorial frame, and CLIM test-suite program shipped with the inspected Genera 8.5 media.
 tags: [genera, clim, clim-2, demonstrations, tutorial, applications, preservation]
-timestamp: 2026-12-06T06:45:00-05:00
+timestamp: 2026-12-06T07:07:16-05:00
 ---
 
 # CLIM 2 demonstrations and tutorial programs on Genera
@@ -26,7 +26,7 @@ The implementations could not be launched in the preserved base world. The
 December audit verified that the CLIM and Color CLIM increments boot with
 CLIM 72 and the native Genera port. Both Listener queries returned `NIL` for
 loaded CLIM Demo and CLIM Tutorial. The private media profile subsequently loaded CLIM Demo 72 and
-ran its 15 Puzzle. The Demo and Tutorial puzzle sections record moves made in the running frames. [Incremental-world runtime
+ran its 15 Puzzle. Both Tutorial least-squares versions also opened and plotted points on separate cold boots. The Demo and Tutorial puzzle sections record moves made in the running frames. [Incremental-world runtime
 results](genera/preservation-media-cross-check.md#what-booted-in-the-museum)
 
 ## Scope, evidence, and interaction conventions
@@ -843,6 +843,30 @@ factorization. The curve menu offers Linear, Quadratic, and Cubic; a fit require
 enough points, then displays an equation and correlation. Points, fits, and axis
 settings are volatile; neither stage reads or writes a data file.
 
+**Running the two stages.** Start the CLIM increment with private application media.
+With SYS set up, compile the selected source into the workspace using the
+`:compile-tutorial` feature described in the puzzle section. Use one stage
+per cold boot. For example, to run stage one after compiling it, evaluate
+the following forms in the Listener. For stage two, change the filename to
+`least-squares-2.vbin`. Both files register the frame in package `LSQ-DEMO`.
+
+```lisp
+(load "DIS-EMB-HOST:/work/least-squares-1.vbin")
+(clim:run-frame-top-level
+ (clim:make-application-frame 'lsq-demo::lsq
+                              :left 80 :top 70 :width 750 :height 560))
+```
+
+Session `roadmap-clim-apps` exercised stage one in generation 3 and stage
+two in generation 4. Each started with empty axes. In each, primary clicks
+at window coordinates (300, 480), (450, 360), and (600, 240) added three
+visible points. Stage one exposed Set Axis Ranges. Stage two offered Zoom In,
+Zoom Out, and Options. The graph captures are `0031-lsq-edit-1` (PNG SHA-256
+`b6f225b92959041317b712f2e2bba7cd1f32a000c4248b177de3b5ecd69cd6e9`) and
+`0037-lsq-edit-2` (`4c245c7c4e217df1b1e5c898ef8469b01e08476567a840d3c47f37ac8c7c9030`).
+The private images await publication review. Neither run established a fitted
+equation. Both runs required forced cleanup after the confirmed shutdown stall.
+
 ### First source stage
 
 | Command or gesture | Effect |
@@ -866,8 +890,7 @@ Source inspection exposes three first-stage defects not stated in the tutorial:
 - `Switch Display` enables or disables `com-zoom-in` and `com-zoom-out`, but this
   source stage defines neither command.
 
-These are strong source findings, but they remain runtime TODOs because the frame
-could not be launched.
+The graph test exercised point creation. The range predicate, deletion, and layout-switch behavior still need targeted runtime checks.
 
 ### Second source stage
 
@@ -896,9 +919,7 @@ defects.
 
 Dependencies are CLIM Tutorial, accepting-values, presentations, transformations,
 incremental redisplay, formatted tables, and numeric linear algebra. Safety impact
-is volatile computation only. **Screenshot/runtime TODO:** separately capture
-stage 1 and stage 2 so replacement definitions are not confused, and verify every
-source defect in an unsaved CLIM world; currently blocked.
+is volatile computation only. **Screenshot/runtime TODO:** verify fitting, tabular editing, and the source-visible defects in each stage.
 
 ## Tic-Tac-Toe
 
