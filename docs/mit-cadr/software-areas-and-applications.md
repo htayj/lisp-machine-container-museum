@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: Software areas and applications on the MIT CADR and LM-3
 description: A release-bounded census of user applications, programming tools, services, subsystems, engineering utilities, games, and demos in public System 46 and maintained System 303 materials.
 tags: [mit-cadr, lm-3, applications, software-catalog, preservation]
-timestamp: 2026-07-18T13:16:09-04:00
+timestamp: 2026-12-06T09:30:42-05:00
 ---
 
 # Software areas and applications on the MIT CADR and LM-3
@@ -394,9 +394,26 @@ hardware/data dependencies work under emulation.
 | MUNCH, Munching Tunes, Organ, and Lexiphage | Present together in System 46 `lmio1/hacks`; the maintained tree splits them among `MUNCH`, `ORGAN`, and `OHACKS`. See [MUNCH](munch.md) and [LEXIPHAGE](lexiphage.md). |
 | Paint / NPaint | `46-source`; also retained as extra `303-source`; see graphics table. |
 | GEB | System 46 preserves source and/or QFASL material; active System 303 `HACKS` component. |
-| `LMDEMO QFASL` | Compiled System 46 demo bundle of unresolved exact contents: `46-artifact`, `uncertain`. |
-| `PICT QFASL` | Compiled-only System 46 procedural graphics program: `46-artifact`, `uncertain` start procedure. |
+| `LMDEMO QFASL` | Compiled System 46 demonstration driver. Its globalized entry is `DEMO`. The four named parts and their dependencies are identified below. |
+| `PICT QFASL` | Compiled System 46 picture-window package. Its window creation menu offers Picture, then Cycle, Warp or Polygon. |
 | `SCANIN CWH3` | Data input for the `SCAN` display, not itself an application. The associated executable source is not recovered in the snapshot. |
+
+### What the System 46 demo binaries install
+
+`LMDEMO QFASL` defines `DEMO` in `SYSTEM-INTERNALS` and ends with a form that globalizes that name. Its compiled function frame contains four one-element lists naming the demonstrations. The accompanying tape directory resolves three logical inputs that are still identifiable today. [LMDEMO binary](https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/lmdemo/lmdemo.qfasl) · [Tape directory](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=doc/lmtape.text&ln=1394-1409)
+
+| Part | Evidence in the binary and tape directory |
+| --- | --- |
+| `DEMO-INTRODUCTION` | Title, text and picture windows. The frame names the `CIRCLE` picture generator and both MC and AI pathnames for the introduction. The directory maps the logical introduction to [INTRO BASIC](https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/lmdemo/intro.basic), a prose introduction to the machine. |
+| `MACSYMA-DEMO` | A Macsyma Listener, the scripted input and a version-string check. The package's Help describes the need for a Macsyma band. The directory maps the input to [MACSYM BASIC](https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/lmdemo/macsym.basic), a series of algebra problems. |
+| `SCAN-DEMO` | The optional setup prompt calls `SETUP-SCAN-DEMO`. The directory distinguishes the SCAN program, listed on backup tape GFR5, from the [scanned page](visual-assets-inventory.md#standalone-system-46-pictures) it reads. |
+| `WARP-AND-MUSIC-DEMO` | Two picture-window names, `RANDOM-WARP`, `PLAY-STRING` and encoded music strings. A load form checks for `PLAY-STRING` and names the ORGAN module. |
+
+The driver's Help says that left/top or Space advances a step, middle restarts the current demonstration, and right/bottom advances to the next demonstration. Help or `?` requests instructions. These are bindings described by the compiled Help. Live input delivery and the actual sequence with a particular band remain untested.
+
+`PICT QFASL` builds a Picture entry for the window creation menu. The submenu's three literal actions call `CREATE-PICTURE-WINDOW` with `RANDOM-CYCLE`, `RANDOM-WARP` or `POLY-CYCLE`, respectively. Polygon also supplies an explicit `NIL` third argument. The demo driver's separate load form checks for `CIRCLE` before trying to load PICT. This identifies two distinct ways into the picture package. [PICT binary](https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/lmdemo/pict.qfasl)
+
+**Reproducing the binary observation.** Use the System 46 revision pinned above. LMDEMO is 12,009 bytes, SHA-256 `4b363572c96919173993020cb30b654846f2199ab879b32be7563dff309771fc`. PICT is 9,773 bytes, SHA-256 `441432ea110f2e14a646053f62611976a79c55e30647278feb43d6a013527dbc`. Decode evacuated words using [the museum unpacker](../../scripts/extract-cadr-qfasl-fonts.py). Walk the resulting 16-bit units from the two-unit magic through END-OF-FILE, retaining list elements, table references and boxed frame constants. Read EVAL forms and function-cell stores as data. LMDEMO contains 14 compiled function-cell stores, including the one for DEMO at zero-based unit 4785, followed by the GLOBALIZE form at 4804. PICT contains 22. Its menu construction forms appear at 1189 and 1330. The files occupy 4,808 and 3,918 units respectively, including one final zero pad in PICT. No Lisp form or machine instruction was executed. David Moon's July 1980 request to port the directory to the new window system explains why a later band is a poor test of these entries. [Opcode table](https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/lispm/qdefs.328#L190-L207) · [Loader's frame and function-cell formats](https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/lispm/qfasl.281#L440-L506) · [Moon's porting request](https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/lmdoc/bug.lispm1#L196-L203)
 
 ## Complete maintained-tree named-system census
 
@@ -431,7 +448,7 @@ implementation directories on an `OZ` host which are not in the preserved checko
 
 | Declared name | What the local declaration establishes | Status |
 | --- | --- | --- |
-| `AMORD` | An external package with `TMS`, `NNMORD`, functions, and rules modules. Its user-facing purpose is **TODO** without the implementation. | `external`, `uncertain` |
+| `AMORD` | The researchers described AMORD as a problem-solving system in which control decisions and their data dependencies can themselves be represented and reasoned about. The maintained site declaration names TMS, NNMORD, functions and rules under an external OZ directory. | Historical purpose established. The installed revision and its behavior require the missing modules. [1977 research paper](https://doi.org/10.1145/800228.806940) · [Site declaration](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=site/amord.system) |
 | `SPICE-PLOT` | An external `SPICE` package with structure, window, SPICE parser, plotting, and random-support modules. | `external`; implementation and runtime behavior absent |
 
 Six additional site files register external system-definition paths without
@@ -498,12 +515,8 @@ Important snapshot differences include:
 - **SUDS remains data-only here.** Drawings and plot streams survive, and DPLT prints
   plot data, but this audit found no complete runnable SUDS drawing editor in either
   bounded software set.
-- **TODO:** identify the precise contents/start procedure of System 46 `LMDEMO QFASL`
-  and `PICT QFASL` without executing untrusted compiled code.
-- **TODO:** exercise Trace, Editing Lisp Listener, Dired, BDired, FED, Converse,
-  Spacewar, and Paint through the harness; extend ZMail runtime
-  work only after loading its optional frame into a disposable band;
-  publish only individually reviewed screenshots used as scholarly evidence.
+- A matching old-window-system band, demo files and Macsyma band are still needed to observe the driver and Picture menu. The optional SCAN program has a tape-directory reference to GFR5.
+- System 303 already produced a [Trace and Step transcript](../trace-stepper-breakpoints-and-call-analysis.md#lm-3-system-303-runtime) and a [Spacewar playfield](spacewar-on-the-lisp-machine.md). The [Dired run](../directory-difference-and-buffer-editors.md#fresh-system-303-runtime-observations) reached the file-host login, the [FED run](../fed-and-font-editor-generations.md#system-303-0) reached its unavailable load host, and [Converse](converse-direct-messaging-bindings-and-semantics.md) failed during source initialization. Open work includes a populated Dired and BDired fixture, compatible FED, Converse and ZMail loads, game-key delivery, and Editing Lisp Listener and Paint sessions.
 
 ## Reproducing the census
 
@@ -550,4 +563,4 @@ lead until its declaring or consuming context established a role.
   [fonts](font-usage-audit.md), and
   [runtime harness observations](cadr-computer-use-harness.md#current-schema-cold-boot-observations).
 
-Last verified: 2026-07-18.
+Original audit verified 2026-07-18. Rechecked the compiled demo entries, AMORD, and the linked System 303 observations on 2026-12-06.
