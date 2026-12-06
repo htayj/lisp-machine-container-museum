@@ -3,7 +3,7 @@ type: Historical Article
 title: Texas Instruments Explorer machines, software and a working Explorer I boot
 description: An isolated Meroko boot of Explorer release 4.1+, a disk and application tape inventory, and separate evidence for the Explorer II and MicroExplorer.
 tags: [lisp-machine, ti-explorer, meroko, preservation, nlmenu]
-timestamp: 2026-12-06T14:35:38-05:00
+timestamp: 2026-12-06T14:39:35-05:00
 ---
 
 # Texas Instruments Explorer machines, software and a working Explorer I boot
@@ -146,6 +146,23 @@ We changed the physical portion of the mapping from `NLMENU;` to `MUSEUM;`, wher
 **Execute returned to the Parts-and-Suppliers frame.** A separate cold boot of Explorer 4.1+ used the same two selection messages and sent `:HANDLE-EXECUTE NIL NIL` in place of Display Translation. A left click chose Parts-and-Suppliers. At 52 seconds the display showed “QUERY: Find parts” followed by “Execution Completed.” The same output remained at 97 seconds, with no relation heading, rows or tuple count. This establishes that the native NLMenu 3.3 handler reached its completion message. Whether NLMenu can submit this example to RTMS and return its rows remains open. The separate RTMS Listener experiment above gives a positive control for a populated relation.
 
 The private run `nlexecute5` used Meroko SHA-256 `4b5058aa8cf292598bb8a6203e5ddca7f33634102f02ea13117c2bff4d0862e6` with local SDL/Xvfb, the verified sample disks, and no grammar cache write. The 52- and 97-second 1024 × 864 captures have PNG SHA-256 `8573a0fb533503af5d52cc37d12ec5783f6e13c60432c7d120a2cc5ab1c00141` and `8b89dea140d633ac72e85f9fcae5a0effb8fe5af59e143b20026f374a1ceaa6d`. The host ended the emulator after the last capture. [Launcher and probe forms](../containers/ti-explorer/README.md)
+
+## Which manuals shipped with Visidoc?
+
+The two Visidoc cartridges preserve the chapter files and a compiled name-service component for each release. The most conspicuous addition in 6.0 is a 25-file X manual, numbered 1–24 with Appendix A. The Lisp Reference also gained chapter 30. Of the 114 chapter pathnames shared with 4.1, 43 retain identical file contents and 71 changed. The running Explorer 4.1+ herald identifies its resident Visidoc as version 5.0. The table describes the two cartridges independently of that herald. [1988 cartridge](https://bitsavers.trailing-edge.com/bits/TI/Explorer/cartridge_tapes/2549303-0001A_visidoc_4.1_1988.zip) · [1989 cartridge](https://bitsavers.trailing-edge.com/bits/TI/Explorer/cartridge_tapes/2537110-0003F_visidoc_6.0_1989.zip)
+
+| File group | 4.1 | 6.0 |
+| --- | ---: | ---: |
+| Tools | 37 | 37 |
+| Lisp Reference | 30 | 31 |
+| Windows | 21 | 21 |
+| I/O | 12 | 12 |
+| Network | 10 | 10 |
+| Zmacs | 4 | 4 |
+| X | 0 | 25 |
+| Name-service server (XLD) | 1 | 1 |
+
+To reproduce the comparison, verify ZIP SHA-256 `9520da3763b4ed42dac6327c90de1344c195101fabd9fe4d4fe2a4685ba89fd8` for 4.1 and `9ad3e64f134ed90c73231d67642007ea6e490ca5ee88e924833b5ccedee8a947` for 6.0. Walk the length-framed records in each TAP member. Within each tape file read the LMFL header, skip its second metadata record, concatenate the data records and trim to the header’s length in bytes. Compare those bytes by directory, name and type. Both walks consumed all files and found one release-specific `VISIDOC-SERVER` binary under NAME-SERVICE.
 
 For a clean installation comparison, Bitsavers separately lists bootable 4.1 and 6.0 cartridges, system source for 3.0, 4.1 and 6.0, Visidoc and diagnostics. Unlambda exposes selected compiler, disk I/O, kernel, memory-management and microcode sources for lower-level questions. The release and model matter before comparing any of these results with the MIT CADR and Genera collections. [TI cartridges](https://bitsavers.org/bits/TI/Explorer/cartridge_tapes/) · [Selected Explorer system sources](https://www.unlambda.com/lispm/explorer-source/)
 
