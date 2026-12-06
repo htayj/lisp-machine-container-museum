@@ -3,7 +3,7 @@ type: Historical Article
 title: The Genera HACKS demonstration suite
 description: A source-, descriptor-, manual-, and runtime-bounded guide to all 18 Genera HACKS demonstrations, their visible behavior, controls, implementation, and historical boundaries.
 tags: [genera, open-genera, hacks, demonstrations, graphics, sound, preservation]
-timestamp: 2026-12-06T09:33:58-05:00
+timestamp: 2026-12-06T16:13:00-05:00
 ---
 
 # The Genera HACKS demonstration suite
@@ -22,7 +22,7 @@ LM-3 implementations as substitutes. The longer cross-generation histories of
 [LEXIPHAGE](../mit-cadr/lexiphage.md) remain in their dedicated articles and are
 linked rather than repeated here.
 
-The stock world needs the private release to load Hacks 440. With that media mounted, the Abacus accepted a number and the Multiple Hollerith Editor displayed a punched card. Other demonstrations below are described from their implementations unless a runtime observation is identified.
+The stock world needs the private release to load Hacks 440. With that media mounted, the Abacus accepted a number, the Multiple Hollerith Editor displayed a punched card, and Worm responded to its base-9 controls on the stock X console. TV-Bug's drawing depended on Xvfb depth. Runtime observations are identified below.
 
 ## Evidence and release boundaries
 
@@ -34,6 +34,7 @@ The stock world needs the private release to load Hacks 440. With that media mou
 | Maintained LM-3 source | Same-named older modules and entry points, including Abacus, the clocks, GEB patterns, Hollerith editor, Munch, Lexiphage, Life, Qix, Rotate, Splines, TV Bug, and Worm. | Fossil check-in `4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91`; a maintained restoration tree, not a date for the Genera code. |
 | Isolated Open Genera runtime | The system and descriptor registry are absent from the fresh base world; the default site lookup is not usable without site configuration. | Session `d58-hacks-20260718`, generation 1. No HACKS application window was reached in this session. |
 | Stock world with private release media | Abacus and Multiple Hollerith Editor accepted synthetic input after loading Hacks 440. | Session `roadmap-apps`, generation 35. The two captures below record those application states. |
+| Stock world with private release media | Worm drew and responded to its controls. TV-Bug reached different drawing paths at 24-bit and 8-bit depth. | Session `hacks-tvbug-worm-20261206`, generations 1 and 2. [Run identities and captures](#tv-bug-and-worm-runtime-provenance) |
 
 The release directory marks 440 as both the released and latest HACKS version. Its
 component directory was written on 30 September 1997 in an Open Genera 2.0 / Genera
@@ -614,13 +615,35 @@ the entire window.
 | Input/state | Effect |
 | --- | --- |
 | `End` | Documented stop. |
-| any character | Actual polling condition; terminates and XOR-erases the remaining creature. |
-| creature reaches the top | Ends automatically and erases the final frame. |
+| any character | The source polls for a pending character, then XORs the current frame again to erase it. |
+| creature reaches the top | The source exits the loop and uses the same final XOR. |
 
 The four embedded rasters are meaningful visual assets, not a font file. They remain
 inside licensed source and are neither extracted nor tracked here. Maintained LM-3
 source has the same TV Bug family, but its historical default delay differs; the
 modern descriptor's 10000 is the Genera default.
+
+### TV-Bug on the stock X console
+
+**Runtime observation.** At 24-bit depth, `Run Demonstration TV-BUG :Show Instructions No`
+drew a recognizable outline near the bottom of the Listener, then entered the
+debugger before any upward motion was captured. `XLIB:PUT-IMAGE` had a 32 × 33
+depth-24 Z image and rejected 32 where the error listed only 8. In the shipped
+CLX image source, the corresponding upload conversion dispatches on the X pixmap
+format's bits per pixel and supplies only an eight-bit case.
+
+At 8-bit depth, `Run Demonstration TV-BUG :Show Instructions No :Specify Options Yes`
+opened a dialog with **Slowness** and **Window**. Typing a replacement Slowness
+after clicking its value, pressing Return, and clicking **Done** launched the
+demonstration in the default **Selected-Window**. A trial at 1,000,000 completed
+after `x`. A trial at 3,000,000 in the cleared synthetic Listener completed after
+physical End (X keycode `115`). Both inputs arrived during motion. The 32-pixel-wide
+multicolored strip extended upward and remained on screen after the prompt returned.
+In the physical End trial its upper edge moved from row 733 before the key to row
+719 on return, with the lower edge still at row 792. A separate no-key run at the
+default Slowness returned on its own and left a strip extending up to row 66.
+The expected clean sprite motion and XOR erasure remain unverified on this X
+console. [Run identities and captures](#tv-bug-and-worm-runtime-provenance)
 
 ## WORM
 
@@ -649,8 +672,27 @@ in the descriptor prose.
 Digits `0` through `8` accumulate a prefix. The command reminder remains visible in
 the window and the title shows the current generation in base 9. The six walkers are
 coroutines implemented as stack groups, not independent host threads. Maintained
-LM-3 source preserves the same Worm/terdragon family; exact pixel results still need
-a Genera runtime capture.
+LM-3 source preserves the same Worm/terdragon family.
+
+### Worm on the stock X console
+
+**Runtime observation.** At 24-bit depth, `Run Demonstration WORM :Show Instructions No`
+opened a blank white drawing area at generation 0 with the commands along the bottom.
+The following keys used lower-case letters through XTEST. Generation labels are
+transcribed in base 9.
+
+| Input | Visible result |
+| --- | --- |
+| `10n` | Generation `10` (9 decimal). A small dithered path appeared on the left. |
+| `20r` | Generation `20` (18 decimal). The path extended upward. |
+| `3s` | Generation `30` (27 decimal), the next multiple of 3³. The path extended left. |
+| `500n` | Generation `530` (432 decimal). The compact path grew into a larger dithered form. |
+| `p`, then `x` | The title asked for a character to stop while solid black and dithered regions grew. After `x`, the title returned to a generation label, `3444` in this run, and the plot included a third, striped region. |
+| Harness `end` alias (`KP_End`) | The window remained open at `3444`. |
+| Physical End (X keycode `115`, keysym `End` on this Xvfb) | The window closed and the Listener reported completion. |
+
+The paused captures before and after the keypad attempts have the same plot.
+The running generation reached before `x` depends on input timing. [Run identities and captures](#tv-bug-and-worm-runtime-provenance)
 
 ## ZOWIE
 
@@ -717,8 +759,8 @@ prose is not a runtime animation. The later stills establish individual applicat
 | QIX | Animation unrecorded | Invoke, retain evolving trail, use actual any-character stop, return |
 | ROTATE | Animation unrecorded | Rotate a rights-compatible input through a complete representative cycle, stop |
 | SPLINES | Animation unrecorded | Launch, retain evolving splines, stop |
-| TV-BUG | Animation unrecorded | Launch, retain motion, stop |
-| WORM | Animation unrecorded | Launch, retain motion and user control, stop |
+| TV-BUG | Ordered stills record launch, damaged raster updates, and stop | Record clean motion and erasure on a compatible display |
+| WORM | Ordered stills record launch, plot changes, pause, and exit | Record the continuous interaction |
 | ZOWIE | Private media available; an auditable audio path is still needed | Run a bounded complete note-string example with auditable audio, stop |
 
 The tracked recorder/curator accepts only raw material from one coherent local
@@ -772,9 +814,96 @@ Generation 4 also checked the console's actual predicates. Its `X-SCREEN::X-REAL
 
 The captures use the stock world and harness identified in the [Munching Squares evidence catalog](../assets/genera-screenshots/index.md#munching-squares-on-stock-open-genera). Generation 4's archived run record still says running. Its shutdown prompt, confirmation sent and cleanup progress were recorded, but the final stop and world comparison are unknown. Generation 5 recorded the prompt, sent confirmation, observed cleanup and required forced termination. Confirmation acceptance and orderly shutdown were false. The private world was unchanged. Guest save and checkpoint status remain unknown for both runs.
 
+### TV-Bug and Worm runtime provenance
+
+The local session `hacks-tvbug-worm-20261206` used the stock Open Genera 2.0 /
+Genera 8.5 world, the public Linux VLM from `snap4`, and private Hacks 440 release
+media. Each cold boot used the [private release setup](application-enablement-roadmap.md#1-give-one-private-85-guest-access-to-the-release),
+disabled More processing, translated `SYS` to the release tree, and ran
+`Load System Hacks`. The workspace consisted of the demo's own canvas and the
+Listener, cleared before the synthetic End and automatic-stop trials. The private
+`/work` export began empty.
+
+In generation 1, the Worm inputs were `10n`, `20r`, `3s`, `500n`, `p`, `x`, two
+`KP_End` presses, and X keycode `115`. The default TV-Bug descriptor run followed.
+Earlier direct `HACKS:TVBUG` calls had already returned before the test keys
+arrived. In generation 2, the 1,000,000 trial used left clicks relative to the
+client at (118, 40) on Slowness and (33, 80) on Done, followed by `x`. The 3,000,000
+trial used (118, 70) and (33, 107), followed by keycode `115`. The no-key trial
+ran with descriptor defaults. Positions in the dialog depend on where it opens.
+
+Both generations captured the main client, `Genera on DIS-LOCAL-HOST` (XID
+`0x400006`, 1200 × 900 at (72, 55) on X screen 0). Generation 1 used a 1440 × 1100
+Xvfb screen at depth 24 and generation 2 used the same geometry at depth 8.
+The Guix channel was `230aa373f315f247852ee07dff34146e9b480aec` with Guix 1.5.0,
+Python 3.11.14, GCC 15.2.0, Xorg server 21.1.21, Bubblewrap 0.11.0, xdotool
+3.20211022.1, and ImageMagick 6.9.13-5. The VLM ran in the harness's separate
+user, mount, network, PID, IPC, and hostname namespaces with a read-only Guix
+store, exact X socket, and private writable runtime. Xvfb verified MIT-SHM
+absent and the harness verified both X relay substitutions. The private TAP
+had no default or external route. The only file peer was the private release
+and workspace NFS service. Each boot recorded a validated RFC 868 exchange and
+a successful responder exit. [Harness and record fields](genera-computer-use-harness.md#per-generation-provenance)
+
+| Input or execution artifact | SHA-256 in both generations |
+| --- | --- |
+| Open Genera archive, `opengenera2.tar.bz2` (206,213,430 bytes) | `89fb3e76b91d612834f565834dea950b603acf8f9dbacacdd0b1c3c284a2d36e` |
+| Base and private `Genera-8-5.vlod` (54,804,480 bytes) | `a8ee5e86cc7e322f7385af3e0cd579d7650d4dcfc3ce328acbf8b25515dd0672` |
+| Base and private `VLM_debugger` (346,880 bytes) | `2db918cfe8f35f52c7ff4b7695b0ecd3bb85e41a3327ea5a94874edf05edb54a` |
+| Base and private `genera` (1,533,760 bytes) | `9f5e18d5770f973879716182b6856ef5a8ee9d3b2bb907476ea0cf35986aa4c7` |
+| Private ifconfig preload | `f45f45461622975996ab41138f64bb84a4b17c51fba0dbb649208914898c26b7` |
+| Private X11 compatibility preload | `acd71dbcb948f05b7fd2730b2b4706c08f16f46d792bd9aa6aa64370e855e4b1` |
+| Private RFC 868 responder | `cc3a2274149c5593b52e6608d732d4048518c766134df5e0f018746ad5cf98bb` |
+| Private VLM configuration | `5ce6509f5adf2cf2d054d34eb4ba777ce462285b8cd9b01bc071bf819139e086` |
+| Guix manifest | `3adae999bbe420182f22adc2499fcc82449a46eaf580a362de9c0e718fa6b37d` |
+| Python harness | `bd6540604ef65d745c229ac6dbee36a336316c1f9a76dc42f96c99774a75e21c` |
+| `SYS:DEMO;DLWHAK.VBIN.4` (9,120 bytes) | `061cc84c756ca0574d8a0a7dedad8fa2a0f0225b59d572f702676383981e41bd` |
+| `SYS:DEMO;WORM.VBIN.4` (5,334 bytes) | `2656d334d1a63aa0a936fa8845015c3a1d5b7f021cd5387415cfcdf5179e9856` |
+| `SYS:DEMO;WORM.BFD.2` (436 bytes) | `a7a377e8c84b6aa5715901ab0b68ebd2d6c49a5dc7837cc220adeeea3815330f` |
+| `SYS:X11;CLX;IMAGE.5005` (103,915 bytes) | `c158e1d67bde0686223f96f84a9b204177d2bd3f2c2ab4438ea26a0fccf584e5` |
+
+| Generation | Action records at stop | Final action log SHA-256 | RFC 868 exchange evidence SHA-256 |
+| --- | ---: | --- | --- |
+| 1 | 44 | `8f563a6ad2f89d1bdb27f2a3023f1eb20a93d079d5b982d2ef91a0d6c48785bc` | `9ba358416fac88ac52f4dc0edadea36b42db4685e13da40390847c7907ffd8be` |
+| 2 | 34 | `b3463e687806efb349f2d443376c57695d8db668f99ba551681d9f28f6d49e1a` | `1060bb5501b443239e57a6baa1b4fe09e7d9919d80cde7a5ff6392ed84d4760b` |
+
+Both generations observed the shutdown prompt, sent and accepted confirmation,
+and recorded cleanup progress before the VLM stalled. The harness then forced
+termination. The final status was `forced-stopped` with `forced_stop`,
+`vlm_forced_stop`, `forced_after_confirmed_shutdown_stall`, and
+`state_may_be_incomplete` true and `orderly_vlm_host_shutdown` false. Both base
+and private world hashes still matched the starting VLOD. In-guest save and
+checkpoint status remain unknown. The harness created no host checkpoint.
+
+The following 1200 × 900 stills and their sidecars remain in the ignored session
+tree. The captures were used for pixel comparison and remain local pending
+capture-specific publication review.
+
+| Capture | Generation | Action records | PNG SHA-256 | RGB SHA-256 |
+| --- | ---: | ---: | --- | --- |
+| `0011-worm-open` | 1 | 22 | `e79ff249eedcb818c4b0bc987ec6a6f1168d78bd984233fe6e61c668bc115880` | `301327f6ebee0ec7854e59cec767b557940d330602df674dc20faf6d5f9388d2` |
+| `0012-worm-n` | 1 | 24 | `4947439e08b4256776d66abeca14e33db45d1b9057f9b9bf3a19b586f347cfb7` | `925310850aaa421702c3cbf4b7c778cb7b22050b68f521757b9a801053fa7065` |
+| `0013-worm-r` | 1 | 26 | `8671c9ad7a1c8c656a43046ce3e25540465781cbd759ddf6bdf406e342752b32` | `8d270be0edb1adeb6faa04216b59f098c7988e05c444df3203cece022d946d7c` |
+| `0014-worm-s` | 1 | 28 | `b24510835f521da8d2fe2b753762a2e991b950e13a06a00121dc1a802f4eea3a` | `75e3aaa4ca91a947fb6398c69fed8a24a8e3b4c34d161c3273e4871c46556f5f` |
+| `0015-worm-large-n` | 1 | 30 | `c0c02b6e9d593aca9a01e8075b68dbed6592d7bb9f23f4d286df98af290ae387` | `99a6a48f074ac64104e205e669645d179f3af895982aa2fd57e44c52692e63ac` |
+| `0016-worm-p` | 1 | 32 | `4f56edf5618e7d4d83264b7c705ee2f09e55b23c664da37359d6caa8577e225a` | `3cf0b348f5d76aaf78ff2f5e0a8d67f7accb3e4cd92207b0fc2d1acd947e49e8` |
+| `0017-worm-x` | 1 | 34 | `186126ad6091d38c0d5ba1705d6e01bbb03cddc12d94887b02a9dd217315fec2` | `e3435a4626bc99904c309db3cf88125d5888ba8ece6b4c67130639d0be2b1f17` |
+| `0018-worm-end` | 1 | 36 | `c18492190fd4d8391b9b7006beaaddeb0e5b7a9ad9fb642f616da5b3d5f7e156` | `19feaaeac1795d73b78b505837950bf19ff3fa71303e8d89c0bfd7cae233dd6b` |
+| `0021-worm-keycode115` | 1 | 40 | `ef6db362568d3a9944a8ff562c0d4d9bac5542df3ea0c99d72e979bdc8293ed0` | `020d1f299d3619c0dfbee9d7c543c28955738bf7eef5b71cada81937f5748293` |
+| `0022-tv-descriptor` | 1 | 42 | `58e2171509e32e125df0f8f9664612d7d35ca7b4b5a9173d5ba142ac2a3d8599` | `54e19d0c8290d4e933d362e434158e42542f17941053a2f1db9de1ec265d47b5` |
+| `0027-tv-slow-option` | 2 | 14 | `72ff368085ce965e8933ffab0bfa107a2dd574cbbe7116b3bcc080277cc60382` | `e318365e9c11c88657789484f69aca050af2afdd5f009b0981f6eaccefd411f3` |
+| `0030-tv-8-move-c` | 2 | 16 | `78caf068591061e34a95089e7b6d506f63996bc663483bb6303ad7df75f27222` | `c91bcfef470d8f32e31aa53d0a515f771ad0c2d009bdb1de24b1ece43087aa2f` |
+| `0031-tv-8-after-x` | 2 | 18 | `622ea52c68c0ecd1eb12acb181501c90ee60dd02d03dd68b8b0cd41c40563327` | `6edb17804d7f4634bfe1833709174861d2fe68eff991fe784709e9e194266c78` |
+| `0034-tv-synthetic-option` | 2 | 26 | `34a5455c647e124f0432c23368db2f9cad47f1f614b7c381c292e6927658a3e8` | `5e686b418c122665ebcc374e035c092a4494db5cc916278b0483d6b9cd7556a1` |
+| `0036-tv-synthetic-motion-b` | 2 | 28 | `617e6a5c3255f07bd93a72ccaae8fc0c5a6e12404095dbc25c1363cf2d05e8b6` | `d51b5a85786e613af4e429bcc0dd5f60f33f1bf720ffc9800fe441ce91aa9667` |
+| `0037-tv-synthetic-end` | 2 | 30 | `270b493aae3f4883738a95bb92ca3c360f2e48ef41b713a85db9b97bf08b94b2` | `496b1a9ef9b80e33966443d2a9b3be386f42d1ed73c86e8d1b42e7ddcbad37da` |
+| `0038-tv-auto-before` | 2 | 32 | `eff5bc8ffdc41effdb9b8342b4d4de1da2d84d0988f840006279b15b26e81399` | `170134746ef565e810a0c7c76d1e532b475d2b6ae9b8e530c753c81e5415e06d` |
+| `0039-tv-auto-complete` | 2 | 34 | `c6f097d25d4335a3e9cbf72514851698d47d41215a06517552cc15c0f9123f95` | `496c2f5de3ca9f3ca9347906519f1b423430b4e3210eca79953abd36b6d631ea` |
+
 ## Open questions and next runtime work
 
 - Compare the Munching Squares descriptor on a local, array-backed screen with the recorded X-console refusal.
+- Find a stock display path that reproduces clean TV-Bug motion and the final XOR erase.
 - Exercise the digital clock's noon/midnight chime edge instead of resolving it from
   code inspection alone.
 - Confirm whether all “any character” exits behave as the source indicates through
