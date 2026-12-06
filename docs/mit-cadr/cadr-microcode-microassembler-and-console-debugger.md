@@ -3,7 +3,7 @@ type: Architecture Note
 title: CADR microcode, microassembler, and console debugger
 description: A source-grounded guide to the CADR microcode build pipeline, incremental microassembly, microload artifacts, and the complete release-bounded console-debugger interface.
 tags: [mit-cadr, lm-3, microcode, microassembler, console-debugger, preservation]
-timestamp: 2026-12-06T09:26:21-05:00
+timestamp: 2026-12-06T13:11:23-05:00
 ---
 
 # CADR microcode, microassembler, and console debugger
@@ -103,6 +103,38 @@ modules:
 `UC-PUP` appears as a commented-out component. That is evidence of a contemplated or
 older Pup layer, not evidence that the maintained System 303 `UCODE` build includes
 it.
+
+### Comparing the split sources with UCADR.694
+
+The 23 maintained files contain 22,830 nonblank lines. Of these, 14,313 occur byte-for-byte somewhere in UCADR.694. For example, the stack-group module preserves a 199-line run starting at its line 94 and monolith line 16,298. Arithmetic preserves a 195-line run, but it also defines a ratio constructor absent from the monolith. The newer entry takes two stack arguments and writes the numerator and denominator into a newly allocated extended-number object. The comparison therefore exposes both source movement and a specific change in the machine operations available to Lisp. [Stack-group module](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9&name=ucadr%2Fuc-stack-groups.lisp&ln=94-292) · [Ratio constructor](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9&name=ucadr%2Fuc-arith.lisp&ln=1290-1317) · [System 46 monolith](https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/lcadr/ucadr.694)
+
+Read the unsuffixed module files in the order above and concatenate their literal bytes. The result is 1,031,804 bytes, SHA-256 `92ce1c5e3560420422e85e917f171373dd871c67f8d702788a4c0069fc746eb8`. Split each input at LF only. For the nonblank counts, discard whitespace-only lines and count each remaining module occurrence once if the monolith contains that exact byte string. The longest run includes comments, whitespace and blank lines and must be contiguous in both inputs. The start columns are one-based line numbers. Shared lines can recur in unrelated routines, so these figures measure textual continuity only.
+
+| Module | Nonblank | Exact lines found | Longest exact run | Module start | Monolith start |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| UC-PARAMETERS | 2024 | 1469 | 80 | 363 | 267 |
+| UC-CADR | 218 | 159 | 49 | 136 | 8271 |
+| UC-MACROCODE | 718 | 546 | 82 | 4 | 2366 |
+| UC-CALL-RETURN | 2838 | 1369 | 47 | 3008 | 8835 |
+| UC-STORAGE-ALLOCATION | 1512 | 1215 | 182 | 380 | 3033 |
+| UC-FCTNS | 2110 | 918 | 49 | 1334 | 7910 |
+| UC-ARRAY | 1725 | 671 | 36 | 1105 | 7193 |
+| UC-LOGICAL | 408 | 305 | 113 | 209 | 10302 |
+| UC-ARITH | 3729 | 2900 | 195 | 646 | 9643 |
+| UC-STRING | 326 | 156 | 26 | 265 | 10177 |
+| UC-TRANSPORTER | 507 | 359 | 51 | 231 | 12935 |
+| UC-STACK-CLOSURE | 697 | 86 | 3 | 250 | 7399 |
+| UC-METER | 259 | 93 | 36 | 203 | 15268 |
+| UC-HACKS | 705 | 592 | 87 | 641 | 9158 |
+| UC-TV | 702 | 623 | 72 | 537 | 13702 |
+| UC-TRACK-MOUSE | 300 | 26 | 2 | 127 | 6943 |
+| UC-PAGE-FAULT | 1472 | 1015 | 83 | 1487 | 16122 |
+| UC-DISK | 383 | 290 | 51 | 301 | 15619 |
+| UC-INTERRUPT | 318 | 185 | 32 | 4 | 2584 |
+| UC-CHAOS | 207 | 182 | 96 | 62 | 15890 |
+| UC-STACK-GROUPS | 475 | 453 | 199 | 94 | 16298 |
+| UC-COLD-DISK | 935 | 442 | 120 | 5 | 16709 |
+| UC-MC | 262 | 259 | 108 | 109 | 5946 |
 
 ## How `CONS-LAP` represents microinstructions
 
@@ -429,8 +461,7 @@ rights review. Until then, visible layout and live command behavior remain an ex
   then test deposit, stepping, and breakpoint behavior on known synthetic words.
 - Determine from change history why the maintained System 303 descriptor table dropped
   `_I` while its introductory comment retained it, and why Control-T was disabled.
-- Compare the split System 303 microcode modules byte-for-byte with the final monolithic
-  System 46 source to distinguish refactoring from functional changes.
+- Match individual assembled control words across relocated routines to separate address changes from instruction changes. The line comparison above identifies exact source runs and the independently added ratio constructor.
 - The compiler session ran microcode 323 and its private symbol file matches the published `ucadr.sym.323` digest. The preserved 323 MCR, LOCS and TBL are also individually identified. Which exact MCR bytes were loaded from the disk partition, and which error table did the band use? [Artifact identities](cadr-microcode-microassembler-and-console-debugger-reimplementation-specification.md#artifact-identities-and-instruction-comparison) · [Compiler session provenance](../assets/mit-cadr-screenshots/index.md#runtime-and-compiler-session)
 
 ## Local artifact records
