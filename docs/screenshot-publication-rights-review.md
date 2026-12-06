@@ -3,7 +3,7 @@ type: Rights Review
 title: Publishing runtime screenshots for museum documentation
 description: Capture-specific U.S. copyright review and publication policy for CADR and Genera runtime screenshots used as historical evidence.
 tags: [screenshots, copyright, fair-use, preservation, cadr, genera]
-timestamp: 2026-12-06T08:42:37-05:00
+timestamp: 2026-12-06T08:43:34-05:00
 ---
 
 # Publishing runtime screenshots for museum documentation
@@ -1023,3 +1023,7 @@ These specifications reuse individually reviewed runtime stills for comparison w
 - [D43 — NS electronic-design family reimplementation specification](ns-electronic-design-family-reimplementation-specification.md) uses the [reviewed still](assets/genera-screenshots/schematic-ns-interaction-error.png). Its observable evidence is described by the specification: The NS command menu offers Edit Schematic above an interaction-pane debugger with a Chaos-address restart.
 
 - [D42 — Macsyma 421 on Open Genera 8.5](macsyma-421-reimplementation-specification.md) uses the [reviewed still](assets/genera-screenshots/macsyma-password-prompt.png). Its observable evidence is described by the specification: Version 421.45 banner and notice that this machine needs a Macsyma password.
+
+- [D45 — Network transports and protocol architecture on System 46, System 303 and Genera 8.5](network-transports-and-protocol-architecture-reimplementation-specification.md) uses the [reviewed still](assets/mit-cadr-screenshots/network-service-registry.png). Its observable evidence is described by the specification: System 303 Listener showing the Chaos contact registry and the result of checking six function cells.
+
+- [D45 — Network transports and protocol architecture on System 46, System 303 and Genera 8.5](network-transports-and-protocol-architecture-reimplementation-specification.md) uses the [reviewed still](assets/genera-screenshots/network-service-registry-disabled.png). Its observable evidence is described by the specification: Genera Listener reporting 47 service registrations and the enablement state of selected services.

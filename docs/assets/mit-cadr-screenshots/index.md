@@ -680,3 +680,5 @@ and [the D03 Screen Editor and Frame-Up specification](../../screen-editor-and-f
 - [D23 — Compiled objects, QFASL, relocation, and UNFASL reimplementation specification](../../compiled-objects-qfasl-relocation-and-unfasl-reimplementation-specification.md) uses [Two ship outlines and the central sun on the live System 303 Spacewar playfield after loading the maintained SHIP QFASL](spacewar-game.png) as a runtime witness.
 
 - [D33 — Color systems and Color Editor reimplementation specification](../../color-systems-and-color-editor-reimplementation-specification.md) uses [System 303 Windows column with Create through Set Mouse Screen and no Color Window entry](system-menu.png) as a runtime witness.
+
+- [D45 — Network transports and protocol architecture on System 46, System 303 and Genera 8.5](../../network-transports-and-protocol-architecture-reimplementation-specification.md) uses [System 303 Listener showing the Chaos contact registry and the result of checking six function cells](network-service-registry.png) as a runtime witness.

@@ -3,7 +3,7 @@ type: Coverage Index
 title: Reimplementation specification coverage
 description: The finite D01-D60 worklist for release-bounded, implementation-ready specifications of the CADR, LM-3, and Genera software areas documented by this museum.
 tags: [lisp-machine, mit-cadr, lm-3, genera, reimplementation, specification, coverage]
-timestamp: 2026-12-06T08:42:37-05:00
+timestamp: 2026-12-06T08:43:34-05:00
 ---
 
 # Reimplementation specification coverage
@@ -104,7 +104,7 @@ profiles without treating those implementation milestones as application dossier
 | D42 | Macsyma 421 | Partial | [Macsyma 421](macsyma-421-reimplementation-specification.md) |
 | D43 | NS electronic-design family | Partial | [NS electronic-design family](ns-electronic-design-family-reimplementation-specification.md) |
 | D44 | CLOE development and runtime environment | Partial | [CLOE development and runtime environment](cloe-development-and-runtime-reimplementation-specification.md) |
-| D45 | Network transports and protocol architecture | Planned | — |
+| D45 | Network transports and protocol architecture | Specified | [Network transports and protocol architecture](network-transports-and-protocol-architecture-reimplementation-specification.md) |
 | D46 | Network services and site utilities | Planned | — |
 | D47 | RPC, embedding, UX, and Macintosh integration | Planned | — |
 | D48 | CLX, remote X screens, and X server facilities | Planned | — |

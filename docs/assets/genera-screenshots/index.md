@@ -1574,3 +1574,5 @@ The empty run history appears above the six command choices and first-run prompt
 - [D43 — NS electronic-design family reimplementation specification](../../ns-electronic-design-family-reimplementation-specification.md) uses [The NS command menu offers Edit Schematic above an interaction-pane debugger with a Chaos-address restart.](schematic-ns-interaction-error.png) as a runtime witness.
 
 - [D42 — Macsyma 421 on Open Genera 8.5](../../macsyma-421-reimplementation-specification.md) uses [Version 421.45 banner and notice that this machine needs a Macsyma password](macsyma-password-prompt.png) as a runtime witness.
+
+- [D45 — Network transports and protocol architecture on System 46, System 303 and Genera 8.5](../../network-transports-and-protocol-architecture-reimplementation-specification.md) uses [Genera Listener reporting 47 service registrations and the enablement state of selected services](network-service-registry-disabled.png) as a runtime witness.
