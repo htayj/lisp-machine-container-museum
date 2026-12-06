@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: Tape systems and the Tape Utility Frame
 description: A release-bounded, source- and runtime-grounded dossier on MIT System 46 tape evidence, the restored LMI Tape and TFrame systems in LM-3 System 303, and Symbolics Genera 8.5 tape facilities.
 tags: [mit-cadr, lm-3, lmi, genera, tape, tframe, rtape, tar, carry-tape, preservation]
-timestamp: 2026-07-18T07:29:39-04:00
+timestamp: 2026-12-06T09:44:16-05:00
 ---
 
 # Tape systems and the Tape Utility Frame
@@ -1029,7 +1029,9 @@ application's visible behavior. They therefore fail the repository's
 minimum-necessary-evidence criterion for this article even though a limited runtime
 screenshot can in principle be published on a documented fair-use basis.
 
-**Screenshot TODO:** reach `FEP-Tape` or another genuinely visible tape frame in a
+Generation 31 displayed the Distribute Systems and Restore Distribution frames. [Observed operator frames and controls](tape-systems-and-tape-utility-frame-reimplementation-specification.md#genera-operator-bindings-and-observed-states)
+
+**Screenshot TODO:** reach the distinct `FEP-Tape` activity in a
 fresh, hash-identified world without operating media; capture only the empty initial
 frame and a non-destructive menu state; then perform an image-specific four-factor
 review under [the screenshot publication policy](screenshot-publication-rights-review.md).
