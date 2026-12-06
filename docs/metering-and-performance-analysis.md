@@ -3,7 +3,7 @@ type: Historical Article
 title: Metering and Performance Analysis on Lisp Machines
 description: A release-bounded, source- and manual-grounded comparison of MIT CADR counters and page tracing, LM-3 event metering, and the layered Symbolics Genera performance tools.
 tags: [lisp-machine, mit-cadr, lm-3, genera, metering, performance, page-trace, pc-metering]
-timestamp: 2026-12-06T09:44:16-05:00
+timestamp: 2026-12-06T13:21:16-05:00
 ---
 
 # Metering and Performance Analysis on Lisp Machines
@@ -763,7 +763,7 @@ Its expanded 269,562,880 bytes hash to
 `4e2ddb91e0f71b70fcc80aff1a8484594251f4765d7f94a5b429b64cca136a00`.
 The museum disk hashes to
 `bb16e46ad81decfe1efe691d36b6aa4ce3fd4ffb82474365de3520989d397cb5`.
-Only the label comparison transfers between those disk identities.
+The clean UNFASL guest run produced the second disk identity from a private copy of the first. All 444 changed bytes lie in LBA 1, so every partition extent, including the [selected microload](mit-cadr/cadr-microcode-microassembler-and-console-debugger-reimplementation-specification.md#selected-disk-microload-and-resident-error-table), compares equal. [Disk comparison](compiled-objects-qfasl-relocation-and-unfasl.md)
 [Public compressed disk](https://tumbleweed.nu/system-303-0-release/disk-sys-303-0.img.gz) · [M4 LBA-0 controller read](mit-cadr/cadr-boot-media-controller-reimplementation-specification.md#conformance-matrix)
 
 ## What is established, inferred, and still open

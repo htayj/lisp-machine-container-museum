@@ -3,7 +3,7 @@ type: Reimplementation Specification
 title: CADR microcode, microassembler, and console debugger reimplementation specification
 description: A System 303 contract for assembling control-store words, reading microload 323 and its symbols, and interpreting the CC hardware console on a local register model.
 tags: [mit-cadr, lm-3, microcode, microassembler, console-debugger, reimplementation]
-timestamp: 2026-12-06T08:44:37-05:00
+timestamp: 2026-12-06T13:21:16-05:00
 ---
 
 # CADR microcode, microassembler, and console debugger reimplementation specification
@@ -76,6 +76,15 @@ SYM is an octal Lisp-readable token stream. Read marker −4 and one assembler s
 | ucadr.tbl.323 | 24889 | `2011a5fb25d712be973b4d5084c90ac9a3737c43423b73a6ac3f11eb9db1fea0` |
 
 UC-MACROCODE uses MODULO 4 immediately before QMLP. SYM places QMLP at I:164, OPDTB at D:2300 and A-MAIN-DISPATCH at A:533. MCR slots 164 through 167 contain respectively hexadecimal `0800000781a6`, `0000a8065018`, `3000644c0cb7` and `015b00681028`. The third word is the dispatch with execute-next. Its error-table entry is at 166 even though the following microinstruction pushes a return address. Moving the annotation one word forward breaks the debugger's interpretation. [Microcode source](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=ucadr/uc-macrocode.lisp) · [Release artifacts](https://tumbleweed.nu/r/sys/dir?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=ubin)
+
+### Selected disk microload and resident error table
+
+The public System 303-0 disk and the museum disk both select MCR1. The current microload name occupies bytes 24–27 of the label. Its descriptor at byte 520 names MCR1, starts at block 17 and spans 148 blocks of 1,024 bytes. The identifier reads UCADR 323. Both disk extents have SHA-256 `5e1fd85286afdb2345bb1fe079b0f715be951743f98ff8b6e252e7300557360e`. The first 116,736 bytes hash to `7d34ccaa3c39168a3814e2e64b01d402e1d1ad2653dcb105b49630753afe7d46`. Exchange the two halfwords of every four-byte group in that prefix. The result matches the entire published MCR 323 file in the table above. The final 34,816 bytes of the extent are zero. The two whole-disk identities and the circumstances of the LBA 1 change are recorded in the [UNFASL session](../compiled-objects-qfasl-relocation-and-unfasl.md).
+
+The error table also has a direct guest comparison. In System 303-0 session `tv-oracles` generation 1, the resident version was 323 and the table held 704 entries. In the EH package with input radix 8, the probe read the two top-level forms from the identified TBL file as data and compared the literal list with the resident value. EQUAL returned T, with no differing index. In decimal the first entry starts at 27 with BAD-INTERNAL-MEMORY-SELECTOR-ARG, the last at 11,688 with WRONG-SG-STATE. This establishes the contents present in the guest. Recovering the historical act of loading them would require a trace from the original build.
+
+The comparison report SHA-256 is `670cf93832272c450182d6cace21f2f36e8558c9684718d1916a6f517eb60633`. Final capture `0082-resident-table-final`, 768 × 963, has PNG SHA-256 `45fe4fca2fdd270e2de0b38a55971af4e6f716766cab51c1a98d651269e0ca1a` and decoded pixel SHA-256 `c8ce2de4306280b3e33717e01cb637e1d1acafded76080e8c67bf61283c672ba`. The recorded start and execution-time emulator hashes agree at `c1fbc3d7fe0122a9cd76988897f01703030354701db67be360aebd23ad9b946f`. Both processes exited zero, with forced stop and possibly incomplete flags false. The display and machine evidence belong to the [native TV probe session](tv-window-system-reimplementation-specification.md#native-probes-on-system-303-0-december-2026).
+
 
 ## Module lifecycle, failure and recovery
 

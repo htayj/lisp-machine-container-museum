@@ -3,7 +3,7 @@ type: Architecture Note
 title: CADR microcode, microassembler, and console debugger
 description: A source-grounded guide to the CADR microcode build pipeline, incremental microassembly, microload artifacts, and the complete release-bounded console-debugger interface.
 tags: [mit-cadr, lm-3, microcode, microassembler, console-debugger, preservation]
-timestamp: 2026-12-06T13:11:23-05:00
+timestamp: 2026-12-06T13:21:16-05:00
 ---
 
 # CADR microcode, microassembler, and console debugger
@@ -437,6 +437,8 @@ memory, followed by read-only address/format probes and an image-specific screen
 rights review. Until then, visible layout and live command behavior remain an explicit
 `TODO`, not inferred runtime fact.
 
+The selected MCR1 disk payload matches the published version 323 MCR after halfword conversion. In a separate System 303-0 session all 704 resident error records matched the released error table. [Disk and guest comparisons](cadr-microcode-microassembler-and-console-debugger-reimplementation-specification.md#selected-disk-microload-and-resident-error-table)
+
 ## Preservation implications
 
 - Preserve the microcode sources *and* their ordering. A flat concatenation loses the
@@ -462,7 +464,7 @@ rights review. Until then, visible layout and live command behavior remain an ex
 - Determine from change history why the maintained System 303 descriptor table dropped
   `_I` while its introductory comment retained it, and why Control-T was disabled.
 - Match individual assembled control words across relocated routines to separate address changes from instruction changes. The line comparison above identifies exact source runs and the independently added ratio constructor.
-- The compiler session ran microcode 323 and its private symbol file matches the published `ucadr.sym.323` digest. The preserved 323 MCR, LOCS and TBL are also individually identified. Which exact MCR bytes were loaded from the disk partition, and which error table did the band use? [Artifact identities](cadr-microcode-microassembler-and-console-debugger-reimplementation-specification.md#artifact-identities-and-instruction-comparison) · [Compiler session provenance](../assets/mit-cadr-screenshots/index.md#runtime-and-compiler-session)
+
 
 ## Local artifact records
 
