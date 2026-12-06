@@ -3,7 +3,7 @@ type: Historical Article
 title: Joshua rule and inference environment
 description: A source-, manual-, help-, and runtime-grounded guide to the optional Symbolics Joshua expert-system environment, its rule engine, truth maintenance, object model, tools, and Jericho demonstrations.
 tags: [lisp-machine, genera, joshua, jericho, expert-system, rete, truth-maintenance, zmacs]
-timestamp: 2026-12-06T07:41:06-05:00
+timestamp: 2026-12-06T08:37:48-05:00
 ---
 
 # Joshua rule and inference environment
@@ -464,8 +464,8 @@ the ordinary `Help` command. Source also qualifies two commands:
 | Abort | accelerator only | abort the traced execution from the prompt; Abort during command entry returns to the prompt instead |
 | Return or `Control-S` | Step | continue one selected event |
 | Line or `Control-L` | Leap | leap with numeric argument when supplied, otherwise depth offset 0 |
-| Up-arrow character | Leap | depth offset +1 |
-| Down-arrow character | Leap | depth offset -1 |
+| Right Arrow (octal 31) | Leap | depth offset +1 |
+| Left Arrow (octal 30) | Leap | depth offset -1 |
 | Help | Help | show brief command help |
 
 The named Lisp-machine `Line`, arrow, and Help characters are the source-level key

@@ -3,7 +3,7 @@ type: Reimplementation Specification
 title: Joshua rule and inference environment reimplementation specification
 description: Behavioral contracts for Joshua 237.3 inference, truth maintenance, rule scheduling and tool dispatch, with the Jericho 237 Listener result as a runtime oracle.
 tags: [genera, joshua, jericho, inference, reimplementation]
-timestamp: 2026-12-06T08:32:54-05:00
+timestamp: 2026-12-06T08:37:48-05:00
 ---
 
 # Joshua rule and inference environment reimplementation specification
@@ -70,7 +70,7 @@ The following named dossier sections are normative for the Tools overlay, subjec
 | Trace prompt, ready for a command | Abort | Exit traced execution. Abort during command entry or execution returns to the trace prompt. |
 | Trace prompt | Return or Control-S | Step clears the leap filter and resumes to the next selected event. |
 | Trace prompt | Line or Control-L | Leap by the explicit numeric depth offset, default zero. Numeric input supplies the offset once. |
-| Trace prompt | Right Arrow (octal 31) or Left Arrow (octal 30) | Leap by +1 or −1 respectively. S embeds bytes 0x19 and 0x18 in the character literals. The standard set in `sys2/character-sets.lisp.~66~` names these horizontal arrows. This corrects the dossier's Up/Down labels. |
+| Trace prompt | Right Arrow (octal 31) or Left Arrow (octal 30) | Leap by +1 or −1 respectively. S embeds bytes 0x19 and 0x18 in the character literals. The standard set in `sys2/character-sets.lisp.~66~` names these horizontal arrows. |
 | Trace prompt | Help | Brief command-name help. Named Help accepts Brief or Detailed. |
 | Trace prompt, Leap | Next selected event at depth d | For offset ≤ 0 resume when d ≤ starting depth + offset. For positive offset resume when d ≥ starting depth + offset. Filter intervening events and count skipped events. |
 | Zmacs, named-command dispatch | Joshua Mode, Create Initial Joshua Attribute List, Show Rule Documentation | Enter the Lisp-derived mode, insert/reparse Joshua attributes with package JU, or resolve a rule topic and display Sage. Super-Meta-D directly invokes the documentation command via the standard Zmacs comtab, including outside Joshua mode unless shadowed. Numeric input does not select a different output device in the body. |
