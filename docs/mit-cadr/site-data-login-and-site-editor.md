@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: Login, site data, host tables, and the later Site Data Editor
 description: A release-bounded study of MIT Lisp Machine login and site configuration from hand-maintained System 46 tables through the maintained LM-3 SITE system and later LMI Site Data Editor.
 tags: [mit-cadr, lm-3, login, site-data, host-table, site-editor, preservation]
-timestamp: 2026-07-18T07:04:33-04:00
+timestamp: 2026-12-06T14:11:43-05:00
 ---
 
 # Login, site data, host tables, and the later Site Data Editor
@@ -90,6 +90,12 @@ Editor in the public System 46 snapshot. Administration means editing and
 loading Lisp tables. Later terminology must not be projected backward: a
 System 46 host alias is not a Genera Namespace `Host` object, and its location
 alist is not yet the later site database.
+
+## When the site files appeared
+
+The March 3, 1981 System 65.0 release announcement explicitly replaces CHSTBL with an automatically generated HSTTBL and a separate LMLOCS. On June 22 the System 70.4 release announcement explains that LOGIN gets its default host from the machine association kept alongside each physical location in LMLOCS. [System 65 release](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9&name=doc%2Finfo.lispm1&ln=1473-1482) · [Host-table change](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9&name=doc%2Finfo.lispm1&ln=1539-1545) · [System 70.4 login](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9&name=doc%2Finfo.lispm1&ln=576-601)
+
+System 72 announced a further site-configuration reorganization on July 31, 1981. The announcement describes its scope without naming the declaration. On December 21 Mike McMahon answered a question specifically about 78.20. He said that DEFSITE had become active, each file could declare one site, and the files had moved to SYS:SITE. This dates the transition from an already existing passive declaration. System 88 later documented a single MAKE-SYSTEM operation to recompile site files including the host table. The earliest release containing the earlier passive DEFSITE alongside both host files remains unverified. [System 72 announcement](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9&name=doc%2Finfo.lispm1&ln=477-483) · [78.20 correspondence](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9&name=doc%2Fbug.lispm9&ln=6464-6479) · [System 88 build instructions](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9&name=doc%2Fsys88.msg&ln=491-495)
 
 ## Maintained System 303: the `SITE` build pipeline
 
@@ -323,8 +329,7 @@ claims above are source claims and the lack of a screenshot is explicit.
 
 ## Open questions
 
-- TODO: identify the first historical release in which `DEFSITE`, `LMLOCS`, and
-  the generated `HSTTBL` pipeline shipped together.
+- TODO: identify the earliest passive DEFSITE shipped with the generated HSTTBL and LMLOCS. The two host files date to System 65.0 and the active declaration to the 78.20 transition.
 - TODO: locate the matching Site Data Editor manuals for LMI System 110 and
   Gigamos System 123, then compare their documented menu to this exact source.
 - TODO: establish the keyboard name represented by raw character code 6 on each
