@@ -3,7 +3,7 @@ type: Historical Article
 title: Texas Instruments Explorer machines, software and a working Explorer I boot
 description: An isolated Meroko boot of Explorer release 4.1+, a disk and application tape inventory, and separate evidence for the Explorer II and MicroExplorer.
 tags: [lisp-machine, ti-explorer, meroko, preservation, nlmenu]
-timestamp: 2026-12-06T15:20:39-05:00
+timestamp: 2026-12-06T15:24:26-05:00
 ---
 
 # Texas Instruments Explorer machines, software and a working Explorer I boot
@@ -199,9 +199,11 @@ We changed the physical portion of the mapping from `NLMENU;` to `MUSEUM;`, wher
 
 *Runtime observation.* The selected sentence and generated SQL remain visible together after the parser updates its output pane. The screenshot establishes the translation independently of the example vocabulary recovered from tape. [Capture provenance](assets/ti-explorer-screenshots/index.md#find-parts-translation)
 
-**Execute returned to the Parts-and-Suppliers frame.** A separate cold boot of Explorer 4.1+ used the same two selection messages and sent `:HANDLE-EXECUTE NIL NIL` in place of Display Translation. A left click chose Parts-and-Suppliers. At 52 seconds the display showed “QUERY: Find parts” followed by “Execution Completed.” The same output remained at 97 seconds, with no relation heading, rows or tuple count. This establishes that the native NLMenu 3.3 handler reached its completion message. Whether NLMenu can submit this example to RTMS and return its rows remains open. The separate RTMS Listener experiment above gives a positive control for a populated relation.
+**Execute returned to the Parts-and-Suppliers frame.** A separate cold boot of Explorer 4.1+ used the same two selection messages and sent `:HANDLE-EXECUTE NIL NIL` in place of Display Translation. A left click chose Parts-and-Suppliers. At 52 seconds the display showed “QUERY: Find parts” followed by “Execution Completed.” The same output remained at 97 seconds, with no relation heading, rows or tuple count. This establishes that the native NLMenu 3.3 handler reached its completion message. A subsequent probe identified what this example gives the evaluator. The separate RTMS Listener experiment above gives a positive control for a populated relation.
 
 The private run `nlexecute5` used Meroko SHA-256 `4b5058aa8cf292598bb8a6203e5ddca7f33634102f02ea13117c2bff4d0862e6` with local SDL/Xvfb, the verified sample disks, and no grammar cache write. The 52- and 97-second 1024 × 864 captures have PNG SHA-256 `8573a0fb533503af5d52cc37d12ec5783f6e13c60432c7d120a2cc5ab1c00141` and `8b89dea140d633ac72e85f9fcae5a0effb8fe5af59e143b20026f374a1ceaa6d`. The host ended the emulator after the last capture. [Launcher and probe forms](../containers/ti-explorer/README.md)
+
+**Why Execute printed no rows.** In a fresh 4.1+ run, a session-local probe called the stock Execute method on the same selection, then inspected the sole selected parse. It passed the target through the guest’s `MAYBE-EVAL` and both `TRANSLATION-CONVERT` passes, in the order used by the 3.0 method. The result was the Lisp **string** `"(Select * from PART)"`. The guest returned T for both `STRINGP` and equality between the result of evaluating that string and the string itself. In the 3.0 source the Execute method evaluates the converted target, discards the resulting value and prints the completion message. That explains the observed result without needing an empty or missing PART relation. Running an interface whose grammar emits a callable RTMS operation is a separate test. The private run `nl-execute-type` used the same emulator and restored sample as above. Its 1,024 × 864 result PNG has SHA-256 `a6d38bb67bb53c4ad0153f9b0b740e5b88dbc561fdfb099850280b515545493a`. [NLMenu 3.0 distribution, NLMENU.LISP and Parts-and-Suppliers lexicon](https://bitsavers.trailing-edge.com/bits/TI/Explorer/cartridge_tapes/2537113-0001B_NLMenu_3.0_1987.zip)
 
 CMU also reported Garnet 1.2 running on Explorer Common Lisp. The release notes and six sets of source distinguish that historical report from the later Garnet 2.2 port and its CLX requirements. [Garnet on TI Explorer](lisp-machine-preservation-web.md#garnet-on-ti-explorer)
 
