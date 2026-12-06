@@ -3,7 +3,7 @@ type: Research Guide
 title: The Lisp-machine preservation web
 description: A linked field guide from Hamburg's Symbolics exhibition to original developers, software distributions, emulator projects, technical manuals, and neighboring Lisp-machine collections.
 tags: [lisp-machine, preservation, genera, mit-cadr, ti-explorer, interlisp, bibliography]
-timestamp: 2026-12-06T15:42:01-05:00
+timestamp: 2026-12-06T15:43:15-05:00
 ---
 
 # The Lisp-machine preservation web
@@ -33,6 +33,8 @@ Read each row from left to right. A mirror or modern continuation is identified 
 | --- | ---: | --- |
 | [Original ew.tgz](https://www.cs.cmu.edu/afs/cs.cmu.edu/project/ai-repository/ai/lang/lisp/gui/ew/original/) | 684,524 | `24d1f4278622b7778de2aa49d5f4dcde74dee47507ac090ac23385534ccee53c` |
 | [Goodwill ew.tgz](https://www.cs.cmu.edu/afs/cs.cmu.edu/project/ai-repository/ai/lang/lisp/gui/ew/goodwill/) | 273,634 | `c5c586eca64a2ff747083404fe8c4714b34c7787d410e8412b960da6f70fb13b` |
+
+**ImagCalc has an identifiable successor with surviving source.** Hamburg's exhibit links SRI's Cartographic Modeling Environment (CME). SRI's own F3D/FREEDIUS repository names Image-Calc, CME and IUE as predecessors and describes the portable Lisp, C++ and OpenGL system. Its interface source preserves descriptions of the ImagCalc top-level menu, factor-of-two zoom, histogram and horizontal and vertical slices. The latter three can be compared directly to Hamburg's illustrated commands. A polynomial-transform source declares its historical system as 3DIUS in disabled file metadata and credits 3DIUS, ImagCalc and CME in the file notice. The surviving source establishes lineage and command vocabulary. The original Genera loader, version and binary remain unidentified. [Hamburg exhibit](https://www.chai.uni-hamburg.de/~moeller/symbolics-info/imagcalc.html) · [SRI project history](https://github.com/SRI-CSL/f3d/blob/93285f582198bfbab33ca96ff71efda539b1bec7/README.md) · [Interface command descriptions](https://github.com/SRI-CSL/f3d/blob/93285f582198bfbab33ca96ff71efda539b1bec7/f3d-tk/basic-gui/ui-classes.lisp#L613-L646) · [Historical file metadata](https://github.com/SRI-CSL/f3d/blob/93285f582198bfbab33ca96ff71efda539b1bec7/f3d-core/transforms/polynomial-transforms.lisp#L5-L39)
 
 **SNePS 2.1 preserves three graphics paths.** The main system definition, `system.lisp` lines 237–249, includes the XGinseng top-level entry and selects ten additional Ginseng files under the Explorer feature. The Explorer entry in `ginseng/ds.lisp` creates a numbered graph window with saved bits. The separate ten-file `ginseng/symbolics/` directory supplies a TV/Flavors graph window. Its SNePS command calls the internal Ginseng entry, which selects the window and starts a mouse-driver process on first creation. The command then deselects the window. The inspected main system definition contains no load sequence for that Symbolics directory. XGinseng has a separate loader that requests Garnet's KR, Opal, Interactors, Aggregadgets and Debug components, plus text buttons and a scrolling window. The release README reports testing XGinseng with Garnet 2.1. These are archive and loader findings. Running the Symbolics window on Genera 8.5 remains open. [CMU distribution archive](https://www.cs.cmu.edu/afs/cs.cmu.edu/project/ai-repository/ai/areas/kr/systems/sneps/rel_1400.tgz) · [Release README](https://www.cs.cmu.edu/afs/cs.cmu.edu/project/ai-repository/ai/areas/kr/systems/sneps/readme.txt)
 
