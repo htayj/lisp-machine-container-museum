@@ -3,7 +3,7 @@ type: Coverage Index
 title: Reimplementation specification coverage
 description: The finite D01-D60 worklist for release-bounded, implementation-ready specifications of the CADR, LM-3, and Genera software areas documented by this museum.
 tags: [lisp-machine, mit-cadr, lm-3, genera, reimplementation, specification, coverage]
-timestamp: 2026-12-06T08:28:25-05:00
+timestamp: 2026-12-06T08:29:27-05:00
 ---
 
 # Reimplementation specification coverage
@@ -84,7 +84,7 @@ profiles without treating those implementation milestones as application dossier
 | D22 | Lisp runtime, compiler, and development environment | Specified | [Lisp runtime, compiler, and development environment](lisp-runtime-compiler-and-development-environment-reimplementation-specification.md) |
 | D23 | Compiled objects, QFASL, relocation, and UNFASL | Partial | [Compiled objects, QFASL, relocation, and UNFASL](compiled-objects-qfasl-relocation-and-unfasl-reimplementation-specification.md) |
 | D24 | System construction, patches, worlds, bands, and distribution | Specified | [System construction, patches, worlds, bands, and distribution](system-construction-patches-worlds-bands-and-distribution-reimplementation-specification.md) |
-| D25 | Source comparison, Compare/Merge, and version control | Planned | — |
+| D25 | Source comparison, Compare/Merge, and version control | Partial | [Source comparison, Compare/Merge, and version control](source-comparison-compare-merge-and-version-control-reimplementation-specification.md) |
 | D26 | Formatting, spelling, and text-production utilities | Specified | [Formatting, spelling, and text-production utilities](formatting-spelling-and-text-production-utilities-reimplementation-specification.md) |
 | D27 | Mathematical and numeric facilities | Specified | [Mathematical and numeric facilities](mathematical-and-numeric-facilities-reimplementation-specification.md) |
 | D28 | Dynamic Windows and presentation-based interaction | Specified | [Genera Dynamic Windows](genera/dynamic-windows-reimplementation-specification.md) |

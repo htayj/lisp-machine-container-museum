@@ -1546,3 +1546,5 @@ The empty run history appears above the six command choices and first-run prompt
 - [D31 — Bitmap, stipple, and raster paint editors — reimplementation specification](../../bitmap-stipple-and-raster-paint-editors-reimplementation-specification.md) uses [Blank working grid above Bitmap Editor drawing, transform and gray controls](genera-bitmap-drawing-controls.png) as a runtime witness.
 
 - [D31 — Bitmap, stipple, and raster paint editors — reimplementation specification](../../bitmap-stipple-and-raster-paint-editors-reimplementation-specification.md) uses [Stipple Editor debugger offers the restart that skips SAMPLE pane redisplay](genera-stipple-sample-diagnostic.png) as a runtime witness.
+
+- [D25 — Source Comparison, Compare/Merge, and Version Control Reimplementation Specification](../../source-comparison-compare-merge-and-version-control-reimplementation-specification.md) uses [Two stacked Genera Zmacs editing windows with a separate buffer selected below](zmacs-two-window-layout.png) as a runtime witness.
