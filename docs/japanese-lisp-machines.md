@@ -3,7 +3,7 @@ type: Historical Article
 title: Japanese Lisp machines, TAO and the surviving ELIS environment
 description: A guide to Japanese Lisp-machine lineages and surviving software evidence, the ZEN and KANZEN editing environment, the Celis emulator, and offline runs of UtiLisp and Prolog/KR on an emulated mainframe.
 tags: [lisp-machine, japan, elis, tao, preservation]
-timestamp: 2026-12-06T15:35:46-05:00
+timestamp: 2026-12-06T15:59:41-05:00
 ---
 
 # Japanese Lisp machines, TAO and the surviving ELIS environment
@@ -52,6 +52,27 @@ NK3 shared the Interdata 8/32’s memory, I/O and operating system. The paper de
 Takeuchi’s contest report supplies shared test inputs for all three preservation leads. Its ALPS/I entry gives 6,500 ms for `TARAI-3` and notes that `TARAI-5` aborted, possibly because of a hardware error. That historical result documents a machine run independently of the later NK3 and Kobe timing tables. [Takeuchi’s contest report, pp. 2, 22 and 28](https://ipsj.ixsq.nii.ac.jp/records/31560)
 
 Last verified: 2026-12-06. The public catalogs and papers checked here supplied partial instruction behavior and transcribable source. A bootable system for any of the three machines remains unverified.
+
+## Osaka EVLIS and its parallel Lisp compiler
+
+Osaka’s 1985 EVAL II paper documents both sides of the machine. A 4 MHz Z80A with 64 KB of local memory handled files, Lisp I/O and microcode loading. It passed a list to EVAL II through shared memory and received the result in a mailbox. A 40-bit memory word held two 20-bit halves, CAR and CDR. The processor could follow a list pointer while its ALU did other work. Its writable control store held 8K 48-bit words including parity. A branch bit selected whether to execute the instruction already fetched. A 16-bit diagnostic counter incremented on marked microinstructions and stopped the clock on overflow. These are reproducible constraints on a future emulator. A Z80 emulator alone supplies only the front-end processor. [Maegawa et al., hardware configuration, pp. 122–125](https://ipsj.ixsq.nii.ac.jp/record/59873/files/IPSJ-JIP0802005.pdf#page=2)
+
+The 1986 parallel compiler paper reports **two installed EVAL II processors** in its measured configuration, eight memory banks totaling 32K words, and a shared FIFO of work awaiting a processor. Its Lisp compiler created a parent frame and child frames for parallel argument evaluation. A finished child supplied its value to the parent. The compiler distinguished omitted parallelization instructions, which left evaluation sequential, from explicit argument groups and priorities. The authors still described automatic management of side effects as work in progress. [Compiler design, pp. 483–484](https://ipsj.ixsq.nii.ac.jp/record/114044/files/KJ00001330850.pdf)
+
+| Published workload | Single-processor compiler | Parallel compiler |
+| --- | ---: | ---: |
+| Tarai-5 | 1,630.3 ms | 1,026.0 ms |
+| List-Tarai-4 | 188.1 ms | 110.3 ms |
+| Fibb(20) | 126.9 ms | 64.2 ms |
+| Srev-6 | 14.3 ms | 10.7 ms |
+
+These are the authors’ timings for one choice of parallelization, with EVAL II at a 100 ns period and main memory at 61 ns. The paper says neither compiler applied microcode-level optimization. This table provides an execution target if a compiler and control store are recovered. The inspected PDFs have SHA-256 `3a574073d87a654d1677b5fa4307cecb56c41404630c5bc00f25b3669bd55fad` (processor) and `6e8bc6f1897539d8af32060be37365e34d1f72b0518010313a98dae4de8bf983` (compiler). [Original measurements, table 1](https://ipsj.ixsq.nii.ac.jp/record/114044/files/KJ00001330850.pdf#page=2)
+
+## NEC LIME and the compiled UtiLisp calling convention
+
+NEC Software Kobe’s 1989 compiler paper traces LIME to its CHI-II Prolog processor. Compiled UtiLisp used argument registers. Of 32 registers, the compiler reserved four and supported up to 28 ordinary compiled arguments. The variable-arity built-ins could take further arguments through the control stack. The interpreter passed arguments through the binding stack. This distinction matters for comparing the LIME implementation with the [hosted UtiLisp demonstrations](#a-working-utilisp-interpreter-and-its-relationship-to-facom-α). [Koshimae et al., implementation and compiler passes, p. 871](https://ipsj.ixsq.nii.ac.jp/record/116509/files/KJ00001333252.pdf#page=1)
+
+The authors also measured a file-local declaration that let the linker resolve calls directly. LIST-TARAI-4 fell from 208 to 194 ms and NREV-30 from 6.2 to 5.4 ms. Their separate compiled benchmark table gives TAK-18-12-6 at 268 ms and STRING-TARAI-4 at 431 ms. The tests used a 200 ns clock and excluded garbage-collection time from that benchmark table. The scan has SHA-256 `bb9fa5aae685309c60f0876483cc58581c5dfcd5cf297488a5d1df6c85de93f7`. The paper identifies a compiler and measurable behavior. Its source, load image and instruction-level emulator remain acquisition targets. [Local-function comparison and benchmark conditions, p. 872](https://ipsj.ixsq.nii.ac.jp/record/116509/files/KJ00001333252.pdf#page=2)
 
 ## Why FLATS paired hashing hardware with a multiplier
 
