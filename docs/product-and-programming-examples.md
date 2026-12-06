@@ -3,7 +3,7 @@ type: Historical Article
 title: Product and programming examples in Genera
 description: A source-, manual-, catalog-, and runtime-grounded guide to the core Genera, Joshua, Statice, Color, and CL-HTTP example programs in the inspected Open Genera media.
 tags: [lisp-machine, genera, examples, dynamic-windows, joshua, jericho, statice, color, cl-http]
-timestamp: 2026-12-06T08:20:43-05:00
+timestamp: 2026-12-06T09:31:53-05:00
 ---
 
 # Product and programming examples in Genera
@@ -698,8 +698,8 @@ exact Browser, server, backup, and schema boundaries are documented in the
 test patterns and the like.” Its declaration serially loads `test-patterns`,
 `testpat`, `hacks`, `mirror`, `spheres-demo`, `fog`, `fog-figures`, `aos-hacks`, and
 `curve`. `mirror` and `fog-figures` are support/data modules; the other seven files
-register 47 literal menu entries, including a duplicated **Clear Window** in two
-lists and one conditionally installed copyright-stamp test.
+contain 47 textual registration forms. One is commented out, one depends on
+the site, and **Clear Window** occurs in two categories.
 
 The system adds **Color Demo** to the System Menu and a global **Demonstrate Color**
 command. That command optionally forces a new screen or accepts an existing color
@@ -853,13 +853,13 @@ Neither tree is silently used as source for the licensed Genera examples above.
 
 ## Runtime and screenshot status
 
-The existing Genera harness sessions provide a consistent negative baseline:
+The disconnected base-world probes and subsequent media-enabled runs used different starting states.
 
 | Collection | Existing runtime evidence | What it does and does not prove |
 | --- | --- | --- |
 | Core `examples` | No dedicated example was loaded. Static inspection found a distribution-only source system and no same-named installed system directory. | Source interfaces are established; frame registration, Select collisions, and visible behavior are not. |
-| Joshua/Jericho | Session `d40-joshua-registration-20260718` found the principal packages absent and system lookup unresolved in the disconnected base world. | Does not prove the licensed optional product cannot be loaded. |
-| Statice | Session `d41-statice-20260718` found six packages and seven loaded systems absent. | Does not validate DBFS, a sample schema, or `books`. |
+| Joshua/Jericho | The stock guest loaded Joshua 237.3 and Jericho 237 from private media. Two cold boots returned `GRAMPS:ME` for the grandparent query. | Frame controls and the other examples need their own tests. [Recorded inputs and results](joshua-rule-and-inference-environment.md#run-the-supplied-grandparent-example) |
+| Statice | The media-enabled 8.5 Browser opened before database selection. On the separate XL1200 8.3 disk, a new bank account survived a second cold boot. | Books on 8.5 still needs a database and page service. [Browser and bank profiles](statice-persistent-object-and-database-environment.md#opening-statice-browser-on-open-genera-85) |
 | Color | Session `d33-color-systems-20260718` found 24-bit X depth but no registered Color screen or editor entry point; disconnected loading failed. | X depth alone does not establish Color Demo map/overlay behavior. |
 | CL-HTTP | Session `d49-cl-http-readonly-20260718` found the principal systems and packages absent and started no service. | Does not test an endpoint or browser. |
 
@@ -867,14 +867,12 @@ The negative Listener captures remain in ignored session trees. None shows an ex
 application, so publishing one here would be decorative evidence of absence. No
 runtime screenshot is published on this page.
 
-**TODO — core application captures:** create a private source bridge that exposes
-only the selected licensed file to a disposable isolated world; load one example at a
-time; first exercise the calculator, employee editor, Life, and the two Accepting
+**TODO — core application captures:** use the [private application-media profile](genera/application-enablement-roadmap.md#1-give-one-private-85-guest-access-to-the-release) and load one example at a time; first exercise the calculator, employee editor, Life, and the two Accepting
 Values frames; record the effective Select `A` behavior; and capture only the states
 needed to support the resulting observations.
 
-**TODO — optional products:** load Jericho, Statice, Color Demo, and a minimal CL-HTTP
-subset separately, never in one omnibus session. Give Statice an invented disposable
+**TODO — optional products:** exercise a graphical Jericho demo after the verified load and
+test each remaining product in its own session. Give Statice an invented disposable
 DBFS schema and records; give CL-HTTP only a loopback client and harmless selected
 export; give Color a verified Color screen/map path; and keep Joshua facts confined to
 the private world. Do not run printer, FEP audio, file-server initialization,
