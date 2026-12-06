@@ -3,7 +3,7 @@ type: Rights Review
 title: Publishing runtime screenshots for museum documentation
 description: Capture-specific U.S. copyright review and publication policy for CADR and Genera runtime screenshots used as historical evidence.
 tags: [screenshots, copyright, fair-use, preservation, cadr, genera]
-timestamp: 2026-12-06T13:54:04-05:00
+timestamp: 2026-12-06T15:29:30-05:00
 ---
 
 # Publishing runtime screenshots for museum documentation
@@ -1163,3 +1163,7 @@ The [tape study](tape-systems-and-tape-utility-frame.md#compiling-tframe-on-syst
 ## System 303 Munch at octal 4021
 
 The [Munch comparison](munch-and-munching-squares-reimplementation-specification.md#runtime-evidence-and-screenshot-coverage) uses one crop to show how digit entry affects the numeric, plot and switch panes of a running release. The interface contains graphical expression, including four rendered digits and the switches. The plot is the procedural result of the recorded inputs. One contiguous rectangle keeps the three displays in register and omits the entire Help pane, Listener and system status. It contains no reusable glyph collection or interaction sequence. A single state provides little substitute for the demo, font or manual. These factors support U.S. fair use beside the named analysis. The inspected holdings reveal no contrary term specific to this use. Credit the original CADR and LM-3 contributors and respective rights holders. No endorsement or project license grant applies to the pixels.
+
+## Explorer 6.0 compiler result
+
+The [711 × 124 Listener crop](assets/ti-explorer-screenshots/release-6-compiled-function.png) documents the distinction between reaching a boot herald and executing newly compiled Lisp on a recovered TI release. Its purpose is historical and technical scholarship, with the emulator changes and comparison runs described beside it. The underlying commercial software has expressive elements. This crop consists of functional prompts, researcher-authored input and brief computed answers. One contiguous rectangle is enough to show the definition, compilation, predicate and application together. It omits the desktop, logo, menus and boot sequence. It cannot substitute for the world, compiler, fonts or documentation. The guest displayed a restricted-rights notice, and the project identified no separate term governing this limited screenshot use in the materials inspected. On balance, the museum relies on U.S. fair use for this specific publication. Credit Texas Instruments and the respective rights holders. The crop is outside the repository licenses and implies no endorsement. [Provenance](assets/ti-explorer-screenshots/index.md#release-6-compiled-function)

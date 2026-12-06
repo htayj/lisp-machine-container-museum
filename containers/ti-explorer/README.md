@@ -41,6 +41,27 @@ podman run --rm --name museum-explorer-41 --network none \
 
 Open `"$state41/display.sock"` with vncviewer. The herald shows **Explorer System Release 4.1**. At Lisp Listener 1, `(+ 19 23)` returns `42`. Later boots can use the prepared state alone. [Cartridge and disk evidence](../../docs/ti-explorer.md#the-release-41-bootable-cartridge)
 
+## Boot the 1989 Release 6.0 cartridge world
+
+Add the [bootable Release 6.0 ZIP](https://bitsavers.trailing-edge.com/bits/TI/Explorer/cartridge_tapes/2537110-0001F_bootable_6.0_1989.zip) to the same read-only media directory as the two Meroko archives. Rebuild the container image from this checkout. Use a new state directory. This profile compiles Meroko with the 6.0 CPU changes and installs microcode 602 and the 6.0 load band from the tape.
+
+```sh
+state60="$HOME/.local/share/museum-explorer-release60"
+mkdir -p -m 700 "$state60"
+podman run --rm --name museum-explorer-60 --network none \
+  -v "$media:/media:ro" -v "$state60:/state" localhost/museum/ti-explorer --release-6.0
+```
+
+Connect vncviewer to `"$state60/display.sock"`. Wait for the stand-alone startup question. Dismiss a background notification with Space if it covers the question. Answer **No** when asked whether to make the choice the default for a disk-saved version of the band. Wait for Lisp Listener 1. These three forms produced `(T 81)` on the verified image.
+
+```lisp
+(defun museum-square (n) (* n n))
+(compile 'museum-square)
+(list (compiled-function-p (symbol-function 'museum-square)) (museum-square 9))
+```
+
+Stop the emulator with `podman stop museum-explorer-60`. Later cold boots can use just the state directory. [Processor evidence, original emulator stops and successful 6.0 run](../../docs/ti-explorer.md#the-release-60-bootable-cartridge)
+
 ## Restore the Parts-and-Suppliers example
 
 The recovered world's default NLMenu installation points to a historical remote host. For the chooser alone, use the translation in the [Explorer study](../../docs/ti-explorer.md#what-to-investigate-on-the-recovered-machine). To load the example's actual grammar and lexicon, obtain TI's [NLMenu 3.0 distribution ZIP](https://bitsavers.trailing-edge.com/bits/TI/Explorer/cartridge_tapes/2537113-0001B_NLMenu_3.0_1987.zip). This procedure was tested with Python 3.11 or later and the 4.1+ Explorer state above.

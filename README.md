@@ -5,7 +5,7 @@ This repo launches two Lisp Machine environments in Guix containers:
 - `CADR / LM-3`: fully public, based on the LM-3 upstream Fossil repos
 - `Open Genera`: requires your own purchased `opengenera2.tar.bz2`
 
-A separate [TI Explorer I container](containers/ti-explorer/README.md) boots the three-disk Explorer 4.1+ workstation and opens a private graphical console. It uses Podman on Linux and runs independently of Guix.
+A separate [TI Explorer I container](containers/ti-explorer/README.md) boots the three-disk Explorer 4.1+ workstation or the 1988 Release 4.1 and 1989 Release 6.0 cartridge worlds, each with a private graphical console. It uses Podman on Linux and runs independently of Guix.
 
 The [Explorer II E3 diagnostic](containers/explorer-ii-e3/README.md) loads the N928 band and traces its first compiled call.
 

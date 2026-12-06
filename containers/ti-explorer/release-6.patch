@@ -1,0 +1,24 @@
+--- a/raven_cpu.c
++++ b/raven_cpu.c
+@@ -2490,5 +2490,12 @@
+   case 037: // MBD-MD-Start-Write-Unmapped
+     {
+-      if(Memory_Busy > 0 && (LCbus_Request&0x1)==0){ logmsg("CPU: MD CLOBBER PROTECTION STOP 7\n"); cpu_die_rq=1; }
++      if (Memory_Busy > 0 && (LCbus_Request & 1) == 0) {
++        if (Memory_Busy == 1 && LCbus_acknowledge && !LCbus_error) {
++          lcbus_io_stall();
++        } else {
++          logmsg("CPU: MD CLOBBER PROTECTION STOP 7\n");
++          cpu_die_rq = 1;
++        }
++      }
+       MDregister = Obus; // Load VMA
+ cached_lv1 = vm_lv1_map[ldb(Obus,12,13)];
+@@ -2747,3 +2754,7 @@
+   }
++  /* A stacked word is 20 bits; the control-store address is 14 bits.
++     The Release 6 boot uses bit 19 on its delayed return. */
++  if ((loc_ctr_nxt & ~0x3fff) == 0x80000)
++    loc_ctr_nxt &= 0x3fff;
+   if(loc_ctr_nxt != -1 && loc_ctr_nxt&0xFFFF8000){
+     logmsgf("UNKNOWN HI BITS IN PC-NXT (0x%lX)\n",loc_ctr_nxt);
