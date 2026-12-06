@@ -1538,3 +1538,5 @@ The empty run history appears above the six command choices and first-run prompt
 - [D24 — System construction, patches, worlds, bands, and distribution](../../system-construction-patches-worlds-bands-and-distribution-reimplementation-specification.md) uses [Restore Distribution with Initialize Restoration and Perform Restoration controls and an empty Files to Restore area](restore-distribution-initial.png) as a runtime witness.
 
 - [D29 — CLIM 2 on Genera reimplementation specification](../../clim-2-on-genera-reimplementation-specification.md) uses [A thin outlined rectangle encloses CLIM 72 in the application pane, above a separate interactor showing command prompts.](clim-native-frame.png) as a runtime witness.
+
+- [D30 — FED and Font Editor generations reimplementation specification](../../fed-and-font-editor-generations-reimplementation-specification.md) uses [Font Editor's blank grid beside Draw points, Edit font, Rename Char and Save Char controls](genera-font-editor-controls.png) as a runtime witness.
