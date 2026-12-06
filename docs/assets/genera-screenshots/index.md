@@ -1417,3 +1417,13 @@ Dired lists catalog.txt and observations.txt in the private example directory. I
 - roadmap-color-clim, generation 2, `0001-survey-dired`, 2026-12-06T12:55:21+00:00. Action log through record 8, SHA-256 `8588aec4c51f26c763457a988d474381dc5b4e81c439fd7abbc73c0ce0c6a103`.
 - Raw PNG `bbd32fbaad0e830a247c1582dffc174d8476237b360fc0c82052833c7a5d0520`, RGB `dcb0566c244f2e71a953398286ecacff30355c6a82344b9ac5172e929db44c64`.
 - Crop `785x81+0+0`, PNG `92b5edead163b2c95cd8b679153c9838a8a1169f571db3ca59b8b15c7d6daa87`, RGB `4e2ada0885247cd2966547c50ee6bce913b1627d4460796df37a78cb17601177`.
+
+### Bitmap Editor
+
+[Published crop](genera-bitmap-drawing-controls.png) · [Application overview](../../bitmap-stipple-and-raster-paint-editors.md#bitmap-editor-on-open-genera-85)
+
+The lower edge of the blank raster sits above drawing, transform and gray-plane controls. Implementation evidence: `bitmap-editor/bitmap-editor.lisp.~284~`.
+
+- roadmap-color-clim, generation 2, `0005-survey-Bitmap-Editor`, 2026-12-06T12:55:53+00:00. Action log through record 18, SHA-256 `6ef1717e6bf9a2b0131647d75513622effe17890e1866ca77450bff1c1d41d6a`.
+- Raw PNG `c5cb5081c0aba10d0b10a7199a4a708dd10a4d5d23133b680303efa894566288`, RGB `e3bdaf8b8e7f81d28e41d28679f4471a7306e0c9cbba676bcd37d48c5f6c8bd4`.
+- Crop `1200x150+0+660`, PNG `c1ed9a8ecc25b586186f8809a4a36b485d67952c80f941745d3a2173824a9ed6`, RGB `60e190fe4e0f39ec0e71d7927b1c686ac42bebd58c9e7b6760fc5d295afa6266`.

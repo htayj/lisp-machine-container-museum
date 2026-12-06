@@ -3,7 +3,7 @@ type: Historical Article
 title: Bitmap, stipple, and raster paint editors on CADR and Genera
 description: A source-, help-, and runtime-grounded guide to MIT PAINT and NPAINT and the Symbolics Genera Bitmap and Stipple editors, including their complete local controls, data models, workflows, formats, limitations, and preservation status.
 tags: [lisp-machine, mit-cadr, lm-3, genera, paint, bitmap-editor, stipple-editor, raster-graphics]
-timestamp: 2026-07-18T08:51:05-04:00
+timestamp: 2026-12-06T07:57:18-05:00
 ---
 
 # Bitmap, stipple, and raster paint editors on CADR and Genera
@@ -726,6 +726,14 @@ The source audit adds or corrects the following points:
     register pane.
 12. Stipple `Save` makes a live tiled object; durable Lisp-source export exists
     only as an unexposed utility.
+
+### Bitmap Editor on Open Genera 8.5
+
+On Color CLIM with the release tree mounted, enter `Load System Graphic-Editing`, then `Load System Bitmap-Editor` and `Select Activity Bitmap Editor`. Graphic Editing 441 establishes the undo package, and Bitmap Editor 441 loads its raster, stipple and font modules. On stock 8.5, reversing the order encountered a missing UNDO-PROGRAM package. Even with Graphic Editing loaded first, stock encountered the missing Images command IMAGES:COM-READ-IMAGE-FILE. On Color CLIM the command loop opened with Draw points selected. File round trips remain unverified.
+
+![The lower edge of the blank raster sits above drawing, transform and gray-plane controls](assets/genera-screenshots/genera-bitmap-drawing-controls.png)
+
+*Runtime observation. The lower edge of the blank raster sits above drawing, transform and gray-plane controls.*
 
 ## Preservation and reconstruction guidance
 

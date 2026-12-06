@@ -3,7 +3,7 @@ type: Preservation Note
 title: Genera application availability in the museum
 description: What runs in the museum's Open Genera 8.5 world, which products have loadable media, what the separate XL1200 disk adds, and which implementations remain unidentified.
 tags: [genera, open-genera, applications, preservation, xl1200]
-timestamp: 2026-12-06T07:57:14-05:00
+timestamp: 2026-12-06T07:57:18-05:00
 ---
 
 # Genera application availability in the museum
@@ -72,6 +72,8 @@ profile. [Stock harness operation](../../README.md#genera-headless-computer-use-
 - [CLIM Plot Demo](../clim-demonstrations-and-tutorial.md#clim-plot-demo-on-open-genera-85) — The city plot appears above the graph options and their source data table.
 
 - [Zmacs Dired](../directory-difference-and-buffer-editors.md#zmacs-dired-on-open-genera-85) — Dired lists catalog.txt and observations.txt in the private example directory.
+
+- [Bitmap Editor](../bitmap-stipple-and-raster-paint-editors.md#bitmap-editor-on-open-genera-85) — The lower edge of the blank raster sits above drawing, transform and gray-plane controls.
 
 ## Which products do we have files for?
 
