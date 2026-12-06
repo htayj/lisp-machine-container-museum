@@ -3,7 +3,7 @@ type: Preservation Note
 title: Genera application availability in the museum
 description: What runs in the museum's Open Genera 8.5 world, which products have loadable media, what the separate XL1200 disk adds, and which implementations remain unidentified.
 tags: [genera, open-genera, applications, preservation, xl1200]
-timestamp: 2026-12-06T06:53:00-05:00
+timestamp: 2026-12-06T06:53:30-05:00
 ---
 
 # Genera application availability in the museum
@@ -66,7 +66,9 @@ dependency is available. [Release file counts](preservation-media-cross-check.md
 The museum verified the disk, its default Genera 8.3 world, the separate Flavors
 Statice world, and the three-file Genera 8.1.1 animation chain offline. Application
 behavior in this table comes from the MiSTer maintainer. The museum also booted the layered 8.3 world on the software XL1200
-emulator with an 8 MW configuration and verified the Joshua grandparent result.
+emulator with an 8 MW configuration, verified the Joshua grandparent result,
+and recovered a new Statice bank account after restarting the emulator.
+[Statice transaction and restart](../statice-persistent-object-and-database-environment.md#a-persistent-statice-account-on-the-xl1200-disk)
 [Local boot procedure and observed versions](preservation-media-cross-check.md#booting-the-default-world-and-exercising-its-listener)
 
 | Profile | Upstream evidence |

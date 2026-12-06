@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: Statice persistent object and database environment
 description: Source-, manual-, Help-, and artifact-grounded study of Symbolics Statice, its persistent object model, DBFS storage and server, Browser, commands, maintenance, transactions, and recovery.
 tags: [genera, statice, database, persistent-objects, dbfs, application, source-code, preservation]
-timestamp: 2026-07-18T10:30:05-04:00
+timestamp: 2026-12-06T06:53:30-05:00
 ---
 
 # Statice persistent object and database environment
@@ -884,6 +884,35 @@ the run supplies load-state evidence only.
   and schema, test commit/abort and crash recovery before schema update, and
   preserve every pre-operation disk/volume identity.  Destructive maintenance
   commands must never be exercised against the purchased base media.
+
+## A persistent Statice account on the XL1200 disk
+
+The [private XL1200 boot](genera/preservation-media-cross-check.md#booting-the-default-world-and-exercising-its-listener)
+supplies a working Statice bank example on Genera 8.3. In the 8 MW fat-init
+world, enter each form separately at the Listener on a new disk overlay.
+
+```lisp
+(in-package "STATICE-USER")
+(load "xl1200:>lispm>bank.lisp")
+(bank-accounts)
+(make-new-account "Museum" 10)
+(bank-accounts)
+```
+
+The initial list had three accounts. Creation returned an ACCOUNT entity handle,
+and the next query included `("Museum" 10)`. After `Halt Machine`, confirmation,
+and return to the FEP, a second emulator process booted the same world and
+overlay. Loading the example and calling `bank-accounts` again returned the
+four accounts, including the new one. The second process executed no creation
+form. This exercises the supplied schema, transaction and disk persistence.
+The 8.5 NFS workspace serves ordinary files; this experiment used the 8.3 disk's
+configured Statice storage.
+
+The private `xl-bank` captures `bank-23` and `reopen-24` have PNG SHA-256
+`b7b0f40e4c0b26c9c57cf931872fa56a039e3da1248f4f4d9bd4aa5b2691353d` and
+`748b65961a4e7e3834cc6afd051fc1ba9649c8d8f6f8009394ed09c71cd7525d`. The delta file
+before the second boot had SHA-256 `12f7496e401ecd7d02b4638f11f3e6113fb6820148f7ceaca579a38f32a33ef4`.
+Both captures remain private pending image review.
 
 ## Open questions
 
