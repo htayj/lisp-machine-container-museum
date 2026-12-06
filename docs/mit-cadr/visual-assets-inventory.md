@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: Visual assets in the MIT CADR and LM-3 software
 description: An evidence-graded inventory of stored pictures, graphical fonts, paint patterns, hardware drawings, and procedural imagery in public CADR and LM-3 sources.
 tags: [mit-cadr, lm-3, graphics, visual-assets, preservation]
-timestamp: 2026-12-06T13:00:34-05:00
+timestamp: 2026-12-06T13:08:40-05:00
 ---
 
 # Visual assets in the MIT CADR and LM-3 software
@@ -101,6 +101,8 @@ and one final cut record. Its 125,498 black pixels occupy a 1,270 by 1,695 bound
 box. The reconstructed content is page 3 of a mathematics text explaining binomial
 coefficients and Pascal's Triangle. Its title, author, publisher, and copyright
 status remain **TODO**.
+
+The file inventory dates the named SCANIN artifact to October 14, 1979. It also lists both 10LEAF files on June 19, 1978, with POINTS preceding QFASL by just over three minutes. These dates bound the search for the original pictures. The listing gives neither a book title nor a photographer. [SCANIN entry](https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/moon/wall.3#L207) · [10LEAF entries](https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/moon/wall.3#L503-L504)
 
 The PNG translates that bounding box to an origin of `(0, 0)` and omits the blank
 coordinate space around it. `catalog.json` retains the original line range, cut
@@ -303,8 +305,7 @@ Reading the decks in order, the TV pair has 2,373 matching wires and the memory 
 
 - [`lispm1/figs.texsq1`](https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/lispm1/figs.texsq1)
   is a 9,179-byte ASCII file containing two named coordinate
-  sets, `LH24` and `RH24`, with 382 and 385 points. Its consumer and intended visual
-  role remain **TODO**. SHA-256:
+  sets, `LH24` and `RH24`, with 382 and 385 distinct points. They occupy adjacent fields. The left field spans x = 12–511, the right x = 512–1012, and both span y = 264–762. One strip is an exact quarter-turn copy. Take every left point with x ≥ 314 and map (x, y) to (1274 − y, x − 50). The 153 results equal the entire set of right points with y ≤ 461. Applying the same transformation to the other 229 left points gives no further matches. This supplies an exact check on a reconstruction of both fields. The [file inventory](https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/moon/wall.2#L272) dates the artifact to August 25, 1980. Its consumer and the intended purpose of the shared strip remain unknown. SHA-256:
   `4906646490f0d6776b43e2723aeb096d6f6a36994bdbfcc6ff713fd2fd655d01`.
 - [`lmwind/flavor.pictur`](https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/lmwind/flavor.pictur)
   is a 726-byte spatial ASCII diagram of window flavor
