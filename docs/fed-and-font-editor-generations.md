@@ -3,7 +3,7 @@ type: Historical Article
 title: FED and the Font Editor generations
 description: A source-, help-, and runtime-grounded guide to the bitmap font editors preserved across MIT CADR, LM-3 System 303, and Symbolics Genera materials.
 tags: [lisp-machine, mit-cadr, lm-3, genera, fed, font-editor, bitmap-editor]
-timestamp: 2026-12-06T14:14:45-05:00
+timestamp: 2026-12-06T14:30:26-05:00
 ---
 
 # FED and the Font Editor generations
@@ -741,6 +741,8 @@ The legacy action ledger has SHA-256 `f439d7564e9d3788751182f4646fca07e2fb01f8d4
 The licensed 8.5 package declaration, `sys/pkgdcl.lisp.~1343~` (SHA-256 `48a2dc4950a21bcfd99444883911875f13f2c16ee75e96beff88dd5111ee4709`), still exports LOAD-FONT-FROM-SYM and bitmap/font conversion operations from FED. A package can survive after an activity changes, so this does not identify an 8.5 launcher. An earlier June 1982 announcement also identifies a separate Symbolics Font Editor document due to be made available at MIT. Its contents and edition were not attached. [Documentation announcement](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=doc/info.lispm2&ln=268-291)
 
 ### Historical FED source generations
+
+The Unix source tree distributed with System 78.48 supplies an intermediate comparison. Its `tree/lmwin/fed.lisp` is 59,890 bytes, SHA-256 `197274a11b07c97cd33dc7a7b12e35925a5de4298660fb8e2bf4d81ac37b608a`. The entry point creates a half-screen-height window on first use and reuses it on later calls. Lines 435–468 lay out a command menu and a separate prompt window sharing the input buffer. Draw mode starts at XOR. The who-line describes the middle button cycling Draw, Erase and Flip. In this source X selects COM-SET-X. The maintained 303 binary instead dispatched X to COM-EXCHANGE-PLANES in the measured guest. The 78.48 listing’s gray-point primitive draws a temporary XOR marker while picking endpoints. That use is insufficient evidence for an independently editable gray plane. These are observations of the distributed source member. [78.48 source archive](https://www.unlambda.com/download/cadr/src-tree-78.48.tar.gz) · [Compiled System 303 controls](mit-cadr/software-areas-and-applications.md#running-the-system-303-font-editor-through-the-local-file-bridge)
 
 The earliest numbered FED copy in the pinned LM-3 window directory,
 `fed.lisp.194`, already implements the gray plane, register clicks and
