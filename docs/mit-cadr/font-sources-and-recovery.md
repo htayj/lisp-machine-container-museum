@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: MIT CADR font sources and recovery
 description: Source-first recovery of the public MIT CADR bitmap fonts into inspectable BDF files and font-sheet images.
 tags: [mit-cadr, fonts, source-recovery, preservation]
-timestamp: 2026-12-06T09:29:41-05:00
+timestamp: 2026-12-06T09:42:36-05:00
 ---
 
 # MIT CADR font sources and recovery
@@ -226,9 +226,9 @@ Font names and glyph appearance are not evidence of purpose. The complete
 bug reports, load declarations, editor metadata, and binary document output for
 every logical name.
 
-It establishes direct executable roles for 15 of the 88 source-backed names,
+It establishes direct executable roles for 17 of the 88 source-backed names (15 in source and two in the compiled demo),
 qualified printer/document roles for three, and contemporary documented roles for
-three. For the other 67, the source and document scan establishes only
+three. For the other 65, the audit establishes only
 reported use without a role, standard loading, source compilation, or source
 survival. The audit also treats all 17 QFASL-only names separately: System 46 source
 establishes roles for `MEDFNB` and `SHIP`, while maintained LM-3 System 303 source

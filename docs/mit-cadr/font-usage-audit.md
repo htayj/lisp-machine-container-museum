@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: MIT CADR font usage audit
 description: Evidence-graded uses and explicit unknowns for every source-backed and compiled-only font in System 46, with bounded LM-3 cross-checks.
 tags: [mit-cadr, fonts, source-analysis, user-interface, preservation]
-timestamp: 2026-12-06T09:29:41-05:00
+timestamp: 2026-12-06T09:42:36-05:00
 ---
 
 # MIT CADR font usage audit
@@ -13,8 +13,7 @@ timestamp: 2026-12-06T09:29:41-05:00
 The pinned System 46 source snapshot does **not** establish a purpose for every
 recovered font. It does, however, support a complete evidence-graded audit:
 
-- 15 of the 88 source-backed logical names are selected by executable CADR Lisp
-  code for an identifiable screen or application role;
+- 17 of the 88 source-backed names have executable consumers: 15 in Lisp source and two in the compiled System 46 demonstration driver;
 - three names are demonstrably selected by XGP or Dover document workflows, but
   the name match does not prove that those printer resources contain the same
   raster data as the recovered CADR screen-font sources;
@@ -22,10 +21,10 @@ recovered font. It does, however, support a complete evidence-graded audit:
   report, without a surviving executable selection site;
 - one was reported as frequently used, but the report gives no purpose;
 - six are loaded by the standard `FONTS` package without an identified consumer;
-- 45 occur only in the source-archive compilation list, and 15 only as recoverable
+- 43 occur only in the source-archive compilation list, and 15 only as recoverable
   source representations.
 
-In the source and document catalog, 21 source-backed names have a specific, evidence-supported role and 67 have
+Across source, compiled programs and documents, 23 source-backed names have a specific, evidence-supported role and 65 have
 an explicit **TODO: no application purpose established**. “No purpose established”
 does not mean “never used”: font names could be entered interactively, constructed
 dynamically, or referenced only from compiled programs absent from this tree.
@@ -172,7 +171,7 @@ consumer that establishes a purpose:
 
 ### Present only in the source-build list
 
-These 45 names occur in the AST archive compilation list, but no standard load or
+These 43 names occur in the AST archive compilation list, but no standard load or
 application role was identified:
 
 | Font | Font | Font | Font |
@@ -183,14 +182,14 @@ application role was identified:
 | `GACH10` | `GACH12` | `GATES3` | `GATS3A` |
 | `HIP10A` | `HIPO10` | `HL14` | `HL18` |
 | `HL7I` | `HL8` | `HL8B` | `MAT10A` |
-| `MATH16` | `MUSC10` | `NONM` | `NONS` |
+| `MATH16` | `MUSC10` | | |
 | `PLNK16` | `PRNT10` | `SMT10` | `SMT10A` |
 | `SMT14` | `SMT14A` | `ST10` | `ST6` |
 | `ST8` | `TNTO14` | `TNTOB` | `TONTO` |
 | `TR10` | `TR10B` | `TR12` | `TR12B` |
 | `TR14` | `TR18` |  |  |
 
-For the source scan these are build-list entries. Two also occur in the compiled System 46 demonstration driver. At zero-based 16-bit units 206 and 254 of `LMDEMO QFASL`, guarded load forms request NONS and NONM from MC or AI when the corresponding FONTS symbol is unbound. The compiled `DEMO-INTRODUCTION` frame at unit 2002 references NONS together with its introduction text window. The `MACSYMA-DEMO` frame at 2583 references NONM together with its title window. This identifies application consumers for both fonts. The selected raster variants and visible rendering still need a matching world. [Binary identity and inspection method](software-areas-and-applications.md#what-the-system-46-demo-binaries-install)
+Two additional build-list entries have identifiable consumers in the compiled System 46 demonstration driver. At zero-based 16-bit units 206 and 254 of `LMDEMO QFASL`, guarded load forms request NONS and NONM from MC or AI when the corresponding FONTS symbol is unbound. The compiled `DEMO-INTRODUCTION` frame at unit 2002 references NONS together with its introduction text window. The `MACSYMA-DEMO` frame at 2583 references NONM together with its title window. This identifies application consumers for both fonts. The selected raster variants and visible rendering still need a matching world. [Binary identity and inspection method](software-areas-and-applications.md#what-the-system-46-demo-binaries-install)
 
 ### Present only as recoverable source
 

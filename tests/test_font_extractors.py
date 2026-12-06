@@ -734,13 +734,13 @@ class TrackedCadrCatalogTests(unittest.TestCase):
                 for status in usage_catalog["status_definitions"]
             },
             {
-                "direct-runtime": 15,
+                "direct-runtime": 17,
                 "cross-version-direct-runtime": 0,
                 "document-output-name-match": 3,
                 "documented-use": 3,
                 "reported-use-no-purpose": 1,
                 "standard-load-no-purpose": 6,
-                "source-build-only": 45,
+                "source-build-only": 43,
                 "source-only": 15,
                 "compiled-inventory-only": 0,
             },

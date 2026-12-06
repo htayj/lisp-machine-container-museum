@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "audit_date": "2026-07-17",
+  "audit_date": "2026-12-06",
   "source_repository": "https://github.com/mietek/mit-cadr-system-software",
   "source_revision": "8e978d7d1704096a63edd4386a3b8326a2e584af",
   "supplemental_sources": [
@@ -206,8 +206,20 @@
       ]
     },
     "MUSC10": {"status": "source-build-only", "purpose": "TODO"},
-    "NONM": {"status": "source-build-only", "purpose": "TODO"},
-    "NONS": {"status": "source-build-only", "purpose": "TODO"},
+    "NONM": {
+      "status": "direct-runtime",
+      "purpose": "Title window in the compiled System 46 MACSYMA-DEMO. The exact raster variant remains unidentified.",
+      "evidence": [
+        {"path": "src/lmdemo/lmdemo.qfasl", "sha256": "4b363572c96919173993020cb30b654846f2199ab879b32be7563dff309771fc", "offsets_16bit_units": [254, 2583], "url": "https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/lmdemo/lmdemo.qfasl"}
+      ]
+    },
+    "NONS": {
+      "status": "direct-runtime",
+      "purpose": "Introduction text window in the compiled System 46 DEMO-INTRODUCTION. The exact raster variant remains unidentified.",
+      "evidence": [
+        {"path": "src/lmdemo/lmdemo.qfasl", "sha256": "4b363572c96919173993020cb30b654846f2199ab879b32be7563dff309771fc", "offsets_16bit_units": [206, 2002], "url": "https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/lmdemo/lmdemo.qfasl"}
+      ]
+    },
     "PLNK16": {"status": "source-build-only", "purpose": "TODO"},
     "PRNT10": {"status": "source-build-only", "purpose": "TODO"},
     "PRONTO": {"status": "source-only", "purpose": "TODO"},
