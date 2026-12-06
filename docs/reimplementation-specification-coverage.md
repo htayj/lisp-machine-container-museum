@@ -3,7 +3,7 @@ type: Coverage Index
 title: Reimplementation specification coverage
 description: The finite D01-D60 worklist for release-bounded, implementation-ready specifications of the CADR, LM-3, and Genera software areas documented by this museum.
 tags: [lisp-machine, mit-cadr, lm-3, genera, reimplementation, specification, coverage]
-timestamp: 2026-12-06T08:22:25-05:00
+timestamp: 2026-12-06T08:23:50-05:00
 ---
 
 # Reimplementation specification coverage
@@ -82,7 +82,7 @@ profiles without treating those implementation milestones as application dossier
 | D20 | Site data and Namespace administration | Specified | [Site data and Namespace administration](site-data-and-namespace-administration-reimplementation-specification.md) |
 | D21 | Background services and operations dashboards | Specified | [Background services and operations dashboards](background-services-and-operations-dashboards-reimplementation-specification.md) |
 | D22 | Lisp runtime, compiler, and development environment | Specified | [Lisp runtime, compiler, and development environment](lisp-runtime-compiler-and-development-environment-reimplementation-specification.md) |
-| D23 | Compiled objects, QFASL, relocation, and UNFASL | Planned | — |
+| D23 | Compiled objects, QFASL, relocation, and UNFASL | Partial | [Compiled objects, QFASL, relocation, and UNFASL](compiled-objects-qfasl-relocation-and-unfasl-reimplementation-specification.md) |
 | D24 | System construction, patches, worlds, bands, and distribution | Planned | — |
 | D25 | Source comparison, Compare/Merge, and version control | Planned | — |
 | D26 | Formatting, spelling, and text-production utilities | Planned | — |

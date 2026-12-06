@@ -676,3 +676,5 @@ and [the D03 Screen Editor and Frame-Up specification](../../screen-editor-and-f
 - [D22 — Lisp runtime, compiler, and development environment reimplementation specification](../../lisp-runtime-compiler-and-development-environment-reimplementation-specification.md) uses [System 303 Listener shows 81, WHEN expanded to COND and the three CADR instructions that square the argument.](compiler-macroexpand-disassembly.png) as a runtime witness.
 
 - [D57 — CADR HACKS, display, sound, and novelty suite reimplementation specification](../../cadr-hacks-display-sound-and-novelty-suite-reimplementation-specification.md) uses [Monochrome trail of overlapping QIX segments across the System 303 Listener during a direct call](qix-live.png) as a runtime witness.
+
+- [D23 — Compiled objects, QFASL, relocation, and UNFASL reimplementation specification](../../compiled-objects-qfasl-relocation-and-unfasl-reimplementation-specification.md) uses [Two ship outlines and the central sun on the live System 303 Spacewar playfield after loading the maintained SHIP QFASL](spacewar-game.png) as a runtime witness.
