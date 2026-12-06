@@ -1520,3 +1520,7 @@ The empty run history appears above the six command choices and first-run prompt
 - [D20 — Site data and Namespace administration](../../site-data-and-namespace-administration-reimplementation-specification.md) uses [The empty Namespace Editor has a large object pane, a No Object title and thirteen menu labels beside the command prompt.](namespace-editor-empty.png) as a runtime witness.
 
 - [D20 — Site data and Namespace administration](../../site-data-and-namespace-administration-reimplementation-specification.md) uses [The Namespace Editor identifies CURATOR in MUSEUM and reports a primary save after the operator answered Yes.](namespace-curator-save.png) as a runtime witness.
+
+- [D59 — CLIM demonstrations and tutorial reimplementation specification](../../clim-demonstrations-and-tutorial-reimplementation-specification.md) uses [Tutorial Puzzle 5 after selecting tile 14, with the gap between 13 and 14](clim-tutorial-puzzle-move.png) as a runtime witness.
+
+- [D59 — CLIM demonstrations and tutorial reimplementation specification](../../clim-demonstrations-and-tutorial-reimplementation-specification.md) uses [Thinkadot frame with the left chute outlined and the left exit marked](clim-demo-thinkadot.png) as a runtime witness.

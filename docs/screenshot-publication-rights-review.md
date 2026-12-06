@@ -3,7 +3,7 @@ type: Rights Review
 title: Publishing runtime screenshots for museum documentation
 description: Capture-specific U.S. copyright review and publication policy for CADR and Genera runtime screenshots used as historical evidence.
 tags: [screenshots, copyright, fair-use, preservation, cadr, genera]
-timestamp: 2026-12-06T08:19:10-05:00
+timestamp: 2026-12-06T08:20:12-05:00
 ---
 
 # Publishing runtime screenshots for museum documentation
@@ -963,3 +963,7 @@ These specifications reuse individually reviewed runtime stills for comparison w
 - [D20 — Site data and Namespace administration](site-data-and-namespace-administration-reimplementation-specification.md) uses the [reviewed still](assets/genera-screenshots/namespace-editor-empty.png). Its observable evidence is described by the specification: The empty Namespace Editor has a large object pane, a No Object title and thirteen menu labels beside the command prompt.
 
 - [D20 — Site data and Namespace administration](site-data-and-namespace-administration-reimplementation-specification.md) uses the [reviewed still](assets/genera-screenshots/namespace-curator-save.png). Its observable evidence is described by the specification: The Namespace Editor identifies CURATOR in MUSEUM and reports a primary save after the operator answered Yes.
+
+- [D59 — CLIM demonstrations and tutorial reimplementation specification](clim-demonstrations-and-tutorial-reimplementation-specification.md) uses the [reviewed still](assets/genera-screenshots/clim-tutorial-puzzle-move.png). Its observable evidence is described by the specification: Tutorial Puzzle 5 after selecting tile 14, with the gap between 13 and 14.
+
+- [D59 — CLIM demonstrations and tutorial reimplementation specification](clim-demonstrations-and-tutorial-reimplementation-specification.md) uses the [reviewed still](assets/genera-screenshots/clim-demo-thinkadot.png). Its observable evidence is described by the specification: Thinkadot frame with the left chute outlined and the left exit marked.

@@ -363,6 +363,7 @@ machine-readable metadata layer while retaining ordinary Markdown as the source.
 - [D20 — Site data and Namespace administration](site-data-and-namespace-administration-reimplementation-specification.md)
 - [D21 — Background services and operations dashboards reimplementation specification](background-services-and-operations-dashboards-reimplementation-specification.md)
 - [D22 — Lisp runtime, compiler, and development environment reimplementation specification](lisp-runtime-compiler-and-development-environment-reimplementation-specification.md)
+- [D59 — CLIM demonstrations and tutorial reimplementation specification](clim-demonstrations-and-tutorial-reimplementation-specification.md)
   defines separately selectable System 46, maintained System 303, Genera selected-
   source/manual, and Genera 8.5 runtime profiles, with complete effective input trees
   through its normative [CADR](mit-cadr/supdup-telnet-bindings-and-protocol-semantics.md)
