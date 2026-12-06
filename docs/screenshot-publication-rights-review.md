@@ -3,7 +3,7 @@ type: Rights Review
 title: Publishing runtime screenshots for museum documentation
 description: Capture-specific U.S. copyright review and publication policy for CADR and Genera runtime screenshots used as historical evidence.
 tags: [screenshots, copyright, fair-use, preservation, cadr, genera]
-timestamp: 2026-12-06T08:55:49-05:00
+timestamp: 2026-12-06T08:56:52-05:00
 ---
 
 # Publishing runtime screenshots for museum documentation
@@ -907,6 +907,10 @@ These crops support historical analysis of how individual applications operate o
 ## Listener pause command
 
 The [stock Open Genera pause crop](assets/genera-screenshots/vlm-halt-pause.png) supports a historical comparison of documented command behavior with the default the operator actually saw and the instruction leading to the separate Cold Load window. The image consists of functional command syntax and a brief status message. Four lines from the 1200 × 900 display suffice to establish that observation. The crop omits the rest of the session and contains no site data, extended Help, or artwork. This use supplies neither the software nor a substitute for its manual. The archive notice reserves rights and refers to a separate agreement. The inspected holdings supplied no contrary term for this use. On these four factors the museum relies on case-specific fair use. Attribution, no endorsement and repository license exclusions apply. [Capture provenance](assets/genera-screenshots/index.md#stock-open-genera-pause)
+
+## LEXIPHAGE erasure
+
+The [LEXIPHAGE crop](assets/genera-screenshots/lexiphage-eating-museum.png) documents how the Genera implementation erases a researcher-supplied word as its triangular jaws advance. The historical comparison requires the visible intersection between the mouth and the remaining suffix. The lettering and jaw shape have some expressive character. The crop retains only that intersection, the next two characters and the cleared space immediately to the left, at a single instant. It supplies neither a reusable font nor a substitute for the demonstration, manual or world. The archive notice reserves rights and cites a separate agreement absent from the inspected holdings. No contrary term was identified. The museum relies on case-specific fair use for this evidentiary purpose, with attribution, no vendor endorsement and exclusion from all repository licenses. [Capture provenance](assets/genera-screenshots/index.md#lexiphage-eating-museum)
 
 ## Reimplementation specification uses
 

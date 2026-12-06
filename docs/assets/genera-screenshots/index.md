@@ -1503,6 +1503,29 @@ The empty run history appears above the six command choices and first-run prompt
 
 The isolated VLM received a shutdown confirmation response. The harness observed neither acceptance nor cleanup progress and forced termination. Private and base world hashes matched at shutdown. Guest save and checkpoint outcomes remain unknown. Symbolics and the respective rights holders retain their rights. This use carries no vendor endorsement and is excluded from the repository licenses. [Image-specific rights review](../../screenshot-publication-rights-review.md#listener-pause-command)
 
+## LEXIPHAGE eating MUSEUM
+
+The [LEXIPHAGE still](lexiphage-eating-museum.png) shows the mouth crossing synthetic text on the [Genera HACKS page](../../genera/genera-hacks-demonstration-suite.md#lexiphage). In session `d54-word-eater`, generation 1, the operator logged in without an init file, disabled More processing, set the SYS translation, loaded Hacks from private application media, and called LEXIPHAGE first once and then sixteen times with `MUSEUM`. The six XTEST actions produced twelve intent and outcome records at capture. `0005-repeat-1` recorded the main window at 2026-12-06T13:54:51Z, XID 4194310, at (72,55). The isolated VLM used Guix revision `230aa373f315f247852ee07dff34146e9b480aec` and Python 3.11.14.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| 1200 × 900 full PNG | `8774960221da56b0185f61d1115c4d707e2b6a395647f7089e9bba75e8ac3eec` |
+| Full RGB | `24542e3104a4bab860eb04391368bb58e3b215aa1b668c8ef6e8de2eb1cc80d1` |
+| 314 × 68 crop PNG at (438,112) | `9c4f179f41d84cd8fbe43a4cba9f8bc9802e65d1d5cb7a5a0c1d2768e2c8cd0c` |
+| Cropped RGB | `4ca35b4fbf92d6ae09d208d72cb95c852810a794e9a0011218fd275455eb5d18` |
+| Input ledger at capture | `48d53e281cee0580d28d04e8df1f5c8bb6ca6e8d59188152099d2d0aa307c655` |
+| config | `5ce6509f5adf2cf2d054d34eb4ba777ce462285b8cd9b01bc071bf819139e086` |
+| debugger | `2db918cfe8f35f52c7ff4b7695b0ecd3bb85e41a3327ea5a94874edf05edb54a` |
+| ifconfig_preload | `f45f45461622975996ab41138f64bb84a4b17c51fba0dbb649208914898c26b7` |
+| sandbox_hosts | `645a9c7cd536cf84abe87ee5a2643fa82ba35e7f2dceaae59b82b9de0f44b36f` |
+| sandbox_nsswitch | `bfc6be87fadc435bad993523e78249bc43ed4c84f1ca6cb05b832d43087dc25b` |
+| time_server | `cc3a2274149c5593b52e6608d732d4048518c766134df5e0f018746ad5cf98bb` |
+| vlm | `9f5e18d5770f973879716182b6856ef5a8ee9d3b2bb907476ea0cf35986aa4c7` |
+| world | `a8ee5e86cc7e322f7385af3e0cd579d7650d4dcfc3ce328acbf8b25515dd0672` |
+| x_compatibility_preload | `acd71dbcb948f05b7fd2730b2b4706c08f16f46d792bd9aa6aa64370e855e4b1` |
+
+The harness sent a response to the shutdown prompt and observed cleanup progress. Confirmation acceptance was unverified. The host forced the stop and guest state may be incomplete. The private world hash matched the base at shutdown. Guest save and checkpoint outcomes remain unknown. Credit belongs to Symbolics and the respective rights holders. There is no vendor endorsement or repository license grant for the image. [Image-specific rights review](../../screenshot-publication-rights-review.md#lexiphage-erasure)
+
 ## Reimplementation specification uses
 
 - [D11 — Object Inspector and Presentation Inspector reimplementation specification](../../object-inspector-and-presentation-inspector-reimplementation-specification.md) uses [Genera Inspector with the synthetic nested list and vector in history and in the bottom pane, and Return visible in the standalone frame menu.](inspector-list.png) as a runtime witness.

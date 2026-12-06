@@ -3,7 +3,7 @@ type: Historical Article
 title: The Genera HACKS demonstration suite
 description: A source-, descriptor-, manual-, and runtime-bounded guide to all 18 Genera HACKS demonstrations, their visible behavior, controls, implementation, and historical boundaries.
 tags: [genera, open-genera, hacks, demonstrations, graphics, sound, preservation]
-timestamp: 2026-12-06T08:22:43-05:00
+timestamp: 2026-12-06T08:56:52-05:00
 ---
 
 # The Genera HACKS demonstration suite
@@ -409,6 +409,16 @@ The System 46 scan-line version, maintained LM-3 triangle version, Genera relati
 PDP-10 antecedent, geometry, and attribution evidence are treated in
 [LEXIPHAGE: a word-eating display hack](../mit-cadr/lexiphage.md). This page adds only
 the Genera descriptor default, restriction, and exact local implementation boundary.
+
+![A triangular mouth intersects the E of EUM with cleared space on its left.](../assets/genera-screenshots/lexiphage-eating-museum.png)
+
+**Runtime observation.** In stock Open Genera 8.5 with Hacks loaded from private
+application media, the researcher called `HACKS:LEXIPHAGE` with the word
+`MUSEUM`. During a repeat, the upper and lower jaws intersected the E. The
+remaining U and M stand to its right, and the earlier letters have disappeared.
+This single instant documents which part of the word the drawing erased. Frame
+timing and the demonstration chooser still need separate observations.
+[Capture provenance](../assets/genera-screenshots/index.md#lexiphage-eating-museum)
 
 ## LIFE
 
