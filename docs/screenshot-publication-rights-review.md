@@ -3,7 +3,7 @@ type: Rights Review
 title: Publishing runtime screenshots for museum documentation
 description: Capture-specific U.S. copyright review and publication policy for CADR and Genera runtime screenshots used as historical evidence.
 tags: [screenshots, copyright, fair-use, preservation, cadr, genera]
-timestamp: 2026-12-06T08:20:15-05:00
+timestamp: 2026-12-06T08:21:01-05:00
 ---
 
 # Publishing runtime screenshots for museum documentation
@@ -971,3 +971,5 @@ These specifications reuse individually reviewed runtime stills for comparison w
 - [D60 — Product and programming examples reimplementation specification](product-and-programming-examples-reimplementation-specification.md) uses the [reviewed still](assets/genera-screenshots/jericho-grandparent-answer.png). Its observable evidence is described by the specification: A stock Genera Listener returns the package-qualified GRAMPS:ME in the wrapped grandparent query result.
 
 - [D60 — Product and programming examples reimplementation specification](product-and-programming-examples-reimplementation-specification.md) uses the [reviewed still](assets/genera-screenshots/statice-xl1200-reopen.png). Its observable evidence is described by the specification: The XL1200 bank listing after a second boot includes the Museum account with balance 10.
+
+- [D57 — CADR HACKS, display, sound, and novelty suite reimplementation specification](cadr-hacks-display-sound-and-novelty-suite-reimplementation-specification.md) uses the [reviewed still](assets/mit-cadr-screenshots/qix-live.png). Its observable evidence is described by the specification: Monochrome trail of overlapping QIX segments across the System 303 Listener during a direct call.
