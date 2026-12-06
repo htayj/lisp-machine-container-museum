@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: Flavors, classes, CLOS, and the Flavor Examiner
 description: Source-, manual-, and runtime-grounded guide to the MIT Lisp Machine and Genera object-programming inspection tools, including complete release-bounded command inventories for CADR ZWEI, Genera Flavors, CLOS, and the Flavor Examiner.
 tags: [lisp-machine, mit-cadr, lm-3, genera, flavors, clos, flavor-examiner, programming-tools]
-timestamp: 2026-07-18T05:44:15-04:00
+timestamp: 2026-12-06T08:07:00-05:00
 ---
 
 # Flavors, classes, CLOS, and the Flavor Examiner
@@ -298,7 +298,7 @@ The first nine analysis entries invoke the Flavors commands. `Function Arguments
 and `Documentation` are general development commands reused by the frame. `Help`
 can show the Examiner overview, interface, command summary, or one command's
 documentation. `Clear Display` asks for confirmation and clears the input and all
-three output histories. Refresh exists as a program command but is not a fixed menu
+three output pane histories. The Examiner retains its separate result-region records. Refresh exists as a program command but is not a fixed menu
 entry in the inspected definition.
 
 Left-clicking a menu command inserts its ordinary form into the command-input
@@ -311,7 +311,7 @@ For a Flavors analysis command, the current result is written to the bottom-righ
 history pane. Before the next result, the old current output is copied to the
 middle-right pane and the older result to the top-right pane, including its
 presentations and viewport position. A command outside the special analysis list
-uses a typeout window instead and is not added to that three-result comparison.
+executes directly. Help participates in that three-result comparison. Show Flavor Differences executes outside it.
 
 ## Genera CLOS inspection commands
 

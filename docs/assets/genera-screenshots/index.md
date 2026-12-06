@@ -1496,3 +1496,7 @@ The empty run history appears above the six command choices and first-run prompt
 - [D12 — Error Handler and graphical debugger reimplementation specification](../../error-handler-and-graphical-debuggers-reimplementation-specification.md) uses [Genera Display Debugger after skipping history redisplay, with command buttons and backtrace on the left, proceed choices, code and frame variables on the right.](display-debugger-layout.png) as a runtime witness.
 
 - [D15 — Metering and performance analysis reimplementation specification](../../metering-and-performance-analysis-reimplementation-specification.md) uses [Metering Interface with no history entries, six menu commands, and a prompt offering Meter Form or Meter In Process](genera-metering-empty-history.png) as a runtime witness.
+
+- [D16 — Flavors, CLOS, and the Flavor Examiner reimplementation specification](../../flavors-clos-and-flavor-examiner-reimplementation-specification.md) uses [The Flavor Examiner displays Components at top right, Instance Variables in the middle and Functions below.](flavor-examiner-three-result-history.png) as a runtime witness.
+
+- [D16 — Flavors, CLOS, and the Flavor Examiner reimplementation specification](../../flavors-clos-and-flavor-examiner-reimplementation-specification.md) uses [The Dynamic Lisp Listener shows the three-class superclass result for CLOS:STANDARD-OBJECT.](clos-standard-object-superclasses.png) as a runtime witness.

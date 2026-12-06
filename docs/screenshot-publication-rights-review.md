@@ -3,7 +3,7 @@ type: Rights Review
 title: Publishing runtime screenshots for museum documentation
 description: Capture-specific U.S. copyright review and publication policy for CADR and Genera runtime screenshots used as historical evidence.
 tags: [screenshots, copyright, fair-use, preservation, cadr, genera]
-timestamp: 2026-12-06T08:09:08-05:00
+timestamp: 2026-12-06T08:09:12-05:00
 ---
 
 # Publishing runtime screenshots for museum documentation
@@ -931,3 +931,9 @@ These specifications reuse individually reviewed runtime stills for comparison w
 - [D12 — Error Handler and graphical debugger reimplementation specification](error-handler-and-graphical-debuggers-reimplementation-specification.md) uses the [reviewed still](assets/genera-screenshots/display-debugger-layout.png). Its observable evidence is described by the specification: Genera Display Debugger after skipping history redisplay, with command buttons and backtrace on the left, proceed choices, code and frame variables on the right.
 
 - [D15 — Metering and performance analysis reimplementation specification](metering-and-performance-analysis-reimplementation-specification.md) uses the [reviewed still](assets/genera-screenshots/genera-metering-empty-history.png). Its observable evidence is described by the specification: Metering Interface with no history entries, six menu commands, and a prompt offering Meter Form or Meter In Process.
+
+- [D16 — Flavors, CLOS, and the Flavor Examiner reimplementation specification](flavors-clos-and-flavor-examiner-reimplementation-specification.md) uses the [reviewed still](assets/mit-cadr-screenshots/describe-flavor-lisp-listener.png). Its observable evidence is described by the specification: System 303 Zmacs stopped at More during the structural report for TV:LISP-LISTENER.
+
+- [D16 — Flavors, CLOS, and the Flavor Examiner reimplementation specification](flavors-clos-and-flavor-examiner-reimplementation-specification.md) uses the [reviewed still](assets/genera-screenshots/flavor-examiner-three-result-history.png). Its observable evidence is described by the specification: The Flavor Examiner displays Components at top right, Instance Variables in the middle and Functions below.
+
+- [D16 — Flavors, CLOS, and the Flavor Examiner reimplementation specification](flavors-clos-and-flavor-examiner-reimplementation-specification.md) uses the [reviewed still](assets/genera-screenshots/clos-standard-object-superclasses.png). Its observable evidence is described by the specification: The Dynamic Lisp Listener shows the three-class superclass result for CLOS:STANDARD-OBJECT.

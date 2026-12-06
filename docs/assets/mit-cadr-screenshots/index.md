@@ -670,3 +670,5 @@ and [the D03 Screen Editor and Frame-Up specification](../../screen-editor-and-f
 - [D12 — Error Handler and graphical debugger reimplementation specification](../../error-handler-and-graphical-debuggers-reimplementation-specification.md) uses [System 303 EH shows the evaluator frame, its defaulted argument and the three Super choices for the synthetic error.](error-handler-dynamic-choices.png) as a runtime witness.
 
 - [D12 — Error Handler and graphical debugger reimplementation specification](../../error-handler-and-graphical-debuggers-reimplementation-specification.md) uses [System 303 graphical EH with FERROR in Inspector and history, split arguments and locals, selected stack row, fourteen commands and interactor.](window-error-handler.png) as a runtime witness.
+
+- [D16 — Flavors, CLOS, and the Flavor Examiner reimplementation specification](../../flavors-clos-and-flavor-examiner-reimplementation-specification.md) uses [System 303 Zmacs stopped at More during the structural report for TV:LISP-LISTENER.](describe-flavor-lisp-listener.png) as a runtime witness.
