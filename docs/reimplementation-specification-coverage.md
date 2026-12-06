@@ -3,7 +3,7 @@ type: Coverage Index
 title: Reimplementation specification coverage
 description: The finite D01-D60 worklist for release-bounded, implementation-ready specifications of the CADR, LM-3, and Genera software areas documented by this museum.
 tags: [lisp-machine, mit-cadr, lm-3, genera, reimplementation, specification, coverage]
-timestamp: 2026-12-06T08:34:15-05:00
+timestamp: 2026-12-06T08:34:24-05:00
 ---
 
 # Reimplementation specification coverage
@@ -93,7 +93,7 @@ profiles without treating those implementation milestones as application dossier
 | D31 | Bitmap, stipple, and raster paint editors | Specified | [Bitmap, stipple, and raster paint editors](bitmap-stipple-and-raster-paint-editors-reimplementation-specification.md) |
 | D32 | Genera Graphic Editor and structured drawing | Specified | [Genera Graphic Editor and structured drawing](genera-graphic-editor-and-structured-drawing-reimplementation-specification.md) |
 | D33 | Color systems and Color Editor | Partial | [Color systems and Color Editor](color-systems-and-color-editor-reimplementation-specification.md) |
-| D34 | Images, drawing primitives, and visual-asset substrates | Planned | — |
+| D34 | Images, drawing primitives, and visual-asset substrates | Partial | [Images, drawing primitives, and visual-asset substrates](images-drawing-primitives-and-visual-asset-substrates-reimplementation-specification.md) |
 | D35 | Hardcopy, Press, printing, and plot output | Planned | — |
 | D36 | Concordia, structured documentation, and book design | Specified | [Concordia, structured documentation, and book design](concordia-reimplementation-specification.md) |
 | D37 | Symbolics C, FORTRAN, and Pascal environments | Partial | [Symbolics C, FORTRAN, and Pascal environments](symbolics-c-fortran-and-pascal-environments-reimplementation-specification.md) |
