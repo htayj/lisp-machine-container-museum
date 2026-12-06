@@ -3,7 +3,7 @@ type: Museum Guide
 title: Lisp runtime, compiler, and development environment
 description: A source-, manual-, and runtime-grounded comparison of the MIT CADR and Symbolics Genera Lisp substrates, compiler pipelines, language contexts, storage systems, processes, and development commands.
 tags: [lisp-machine, mit-cadr, lm-3, genera, compiler, runtime, common-lisp, zetalisp]
-timestamp: 2026-12-06T08:16:44-05:00
+timestamp: 2026-12-06T15:19:20-05:00
 ---
 
 # Lisp runtime, compiler, and development environment
@@ -580,16 +580,11 @@ other screenshot.
 
 - A compatible System 46 load band is needed for direct release-specific reader,
   compiler, and disassembler observations.
-- A disposable public source file should be compiled on System 303 to compare the
-  complete `QC-FILE` warning and QFASL workflow with the manual. This run avoided
-  file writes because expression compilation was sufficient for the present claim.
-- A Genera world with a configured writable synthetic file host is needed to
-  exercise `Compile File`, saved warnings, source locators, and editor navigation
-  end to end without involving licensed source files.
+- On System 303-0, a 107-byte Lisp source compiled to an ordinary 538-byte QFASL. The paired REL attempt failed before producing a matching file. A separate TFrame run compiled 21 QFASLs and loaded all 21 on a fresh boot. Pathname defaults, phase-specific side effects, warning retention and abort/close behavior still need a recording fixture. [Scratch compiler input and output](compiled-objects-qfasl-relocation-and-unfasl.md#a-complete-ship-inspection-through-the-local-file-bridge) · [Native compile and cold reload](tape-systems-and-tape-utility-frame.md#compiling-tframe-on-system-303-0)
+- Genera's private file host has supported native C, FORTRAN and Pascal compilation, loading and execution on synthetic source. Those runs invoked the language compiler entry points. The Lisp Command Processor path still needs a test covering saved warnings, source locators and editor navigation. [Three file compiler runs](symbolics-c-fortran-and-pascal-environments.md)
 - `Show Expanded Lisp Code` should be repeated using verified Command Processor
   keyword selection gestures to compare each option against direct `MACROEXPAND-1`.
-- Compiler dispatch labels for optional languages should be tested only in worlds
-  whose installed product and license status are independently established.
+- Which Command Processor dispatch labels reach those three compilers in each loaded product profile?
 
 ## Artifact identities
 
