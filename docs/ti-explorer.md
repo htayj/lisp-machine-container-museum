@@ -1,0 +1,63 @@
+---
+type: Historical Article
+title: Texas Instruments Explorer machines, software and a working Explorer I boot
+description: An isolated Meroko boot of Explorer release 4.1+, a disk and application tape inventory, and separate evidence for the Explorer II and MicroExplorer.
+tags: [lisp-machine, ti-explorer, meroko, preservation, nlmenu]
+timestamp: 2026-12-06T09:59:00-05:00
+---
+
+# Texas Instruments Explorer machines, software and a working Explorer I boot
+
+**An Explorer I runs from the preserved Meroko materials.** On December 6, 2026 we booted a private copy of the three-disk set into Lisp Listener 1. The guest identified Explorer System Release **4.1+**, load band **LOD1** and **EXP1-UCODE 534**. We entered `(+ 19 23)` and read back `42`. The herald listed NLMenu 3.3, RTMS 7.0, NLMenu–RTMS-Interface 3.2, Graphics Editor 4.0, Tree Editor 4.0 and Visidoc 5.0. Other releases of several of these applications survive separately on distribution tapes. [Meroko project and disk downloads](https://www.unlambda.com/index.php?n=Main.Meroko) · [TI cartridge archive](https://bitsavers.org/bits/TI/Explorer/cartridge_tapes/)
+
+![Explorer release 4.1+ reporting NLMenu 3.3, RTMS 7.0, their interface 3.2 and microcode 534](assets/ti-explorer-screenshots/release-and-applications.png)
+
+*Runtime observation.* The herald identifies the versions resident together in this world. The archived application tapes below carry different release labels. [Capture provenance](assets/ti-explorer-screenshots/index.md)
+
+## Which Explorer?
+
+| Target | Machine and emulator evidence |
+| --- | --- |
+| Explorer I | TI's MIT/LMI-derived NuBus workstation. The Raven processor uses 56-bit microinstructions. Meroko emulates the processor and devices in C. Nevermore is a separate Lisp implementation that grew out of a Raven microcode disassembler. Its October 2005 release report identifies four diagnostics still failing. The museum boot used Meroko. [TI processor manual](https://bitsavers.org/pdf/ti/explorer/2243144-0001A_Ex1proc_Oct85.pdf) · [Nevermore project report](https://www.unlambda.com/index.php?n=Main.Nevermore) |
+| Explorer II | TI's MegaChip implementation uses 64-bit microinstructions. The historical E3 emulator targeted the 16-bit macroinstruction level. Its published milestone was locating and dumping the first function in a band. Unlambda lists N928.LOAD among its band images. [TI processor description](https://bitsavers.org/pdf/ti/explorer/2537187-0001_E2-proc-gen.pdf) · [E3 design and milestone](https://www.unlambda.com/lispm/) · [Band directory](https://www.unlambda.com/lispm/explorer-bands/) |
+| MicroExplorer | An Explorer II-family processor on a NuBus card hosted by a Macintosh II-family machine. Bitsavers has a separate MicroExplorer directory including 4.1, 5.0 and 6.x material and a 6.1 Toast image. The Mac host software and board environment are separate recovery dependencies. [Hardware lineage](https://www.unlambda.com/lispm/) · [MicroExplorer media](https://bitsavers.org/bits/TI/MicroExplorer/) |
+
+## Reproducing the Explorer I observation
+
+Use the June 2006 Meroko source and disk archives below. Keep the input archives immutable and unpack the three working disks into a private, writable `X1-DISKS` beside the emulator. The archived source tree contains an old symlink at that name. The June 2006 NUPI implementation opens **c2-d0**, despite the README naming c1-d0. All three archive members in the table are 112,446,208 bytes. The extra disk labeled “hacked” and the standalone extracted load band are unnecessary for this boot. [Emulator source archive](https://www.unlambda.com/download/meroko/meroko-20060610.tar.gz) · [Disk archive](https://www.unlambda.com/download/meroko/X1-DISKS-20060610.tar.gz)
+
+| Input | Bytes or disk-label evidence | SHA-256 before execution |
+| --- | --- | --- |
+| `meroko-20060610.tar.gz` | 515,741 bytes, includes source, PROMs and NVRAM | `a34269d9e12a05cd662d2605c1e5188eba3af5a27eb3dafabac5c51a4d092c98` |
+| `X1-DISKS-20060610.tar.gz` | 94,948,288 bytes, includes the three working disks and a partition utility | `2fa4a8566094dc9a57b8bc98a278b755fe29d69fad1cf301314c4bb0e4652a9a` |
+| `c0-d0.dsk` | 18 entries, including BOOT, the two MCR slots and LOD1 labeled release 4.1 for Explorer I | `933a4caa3085d05ba1d6341441e3f20c6aeea8812f50e232123cb99001954cc1` |
+| `c0-d1.dsk` | 13 entries, including FIL1 labeled LM File System | `63c28bbd7579f8d503c2b60b4c568aed24d7266a6dae270961425b2d9df48ee0` |
+| `c2-d0.dsk` | 12 entries, including PAGE and diagnostic entries for both processor families | `3ae763ec91ec7cd3627f12fa96895c865fc92ee325be5a7dd308f5a87263290e` |
+
+We read the little-endian partition table location at byte 84 of each LABL block, then checked its PRTN signature, entry count and stride in 32-bit words. The counts above are disk observations. The guest independently identified LOD1, MCR1 and FIL1 in its startup display.
+
+**Host build.** We built the archive's SDL frontend with emulator Ethernet disabled on x86-64 Linux, with the SDL 1.2 compatibility library, ncurses and GCC. The archived Makefile needs its Pentium III target flags removed and its duplicate `nubus.o` linker entry reduced to one. The local build used GNU89, `-fcommon`, `DISPLAY_SDL` and 1024 × 864 framebuffer dimensions. We used a literal format in the curses logger, bounded each reversed CPU PROM read to its 2,048 bytes, checked framebuffer word offsets before indexing, and requested a whole-surface SDL refresh when an update was pending. The unmodified PROM loop stopped in the host's checked reader. With that corrected, the old partial-update path still stopped inside SDL 1.2 compatibility code. The whole-surface refresh reached the Listener. These observations apply to this host build. The private research executable had SHA-256 `4b5058aa8cf292598bb8a6203e5ddca7f33634102f02ea13117c2bff4d0862e6`.
+
+**Guest run.** Start `meroko -n` in its private working directory with the archive's PROMs and initial NVRAM (SHA-256 `9d44e408d3c492c2f08bf3634504e9a4a39d7b1b9b0cae90faed247e4c5d715c`). We used Bubblewrap with a private network, process and mount namespace, a private Xvfb, SDL X11 output, dummy audio, no emulator Ethernet, and no guest access to the cluster. The default boot completed without selecting a load band manually. A remote time-service lookup failed and a DECnet background process reported an error. The local Listener still accepted input. The 1024 × 864 raw capture after arithmetic had SHA-256 `16fe52349fbe468e871e9f86bc41c42e1ea451242fb409065b9997793aba1156`. We terminated the emulator process after the observations. Only the FIL1 disk's hash changed in that session. The result establishes interactive execution on a disposable disk set.
+
+## Three application tapes inspected
+
+The 1987 cartridge images contain implementation files as well as installation metadata. We inspected their framed tape records without loading any restored code. For each tape file, count the first LMFL header after a tape mark and read its NAME and TYPE fields. Include the installer file in the Lisp count. The following are the **3.0 distribution** contents. The **4.1+ running world** reports its installed subsystem versions separately. [Bitsavers cartridge directory](https://bitsavers.org/bits/TI/Explorer/cartridge_tapes/)
+
+| Cartridge | What the tape contains | ZIP SHA-256 |
+| --- | --- | --- |
+| NLMenu, 2537113-0001B | 38 files. Eighteen LISP, fifteen XLD, two SYSTEM, one TRANSLATIONS, one GRAMMAR and one LEXICON. Includes the NLMenu–RTMS interface definition, grammar compiler, linguist's workbench, lexicographer and Parts and Suppliers example. | `a8f9bf0c619a7a877b957775cba3d3391b58b2d4627b4431cdf635b50e0d12dd` |
+| Relational Table Management System, 2537112-0001B | 66 files. Thirty-six LISP, twenty-eight XLD, one TRANSLATIONS and one SYSTEM. Named source/compiled pairs cover database and relation definition, attachment and detachment, and AVL trees. | `3917c3d8dc9be4384832d3240ebcd9adfd5ab3ad6cc94300595d20c5c9f1814a` |
+| Grasper, 2537115-0001B | 39 files. Twenty LISP, seventeen XLD, one TRANSLATIONS and one SYSTEM. The directory includes creation, binding, edge, access-macro and destruction modules. Boot and application dispatch on this release remain unverified. | `a241fd91946f5da86b7a4041b0b1bbee174450192ac61b14ed88d93c14916fda` |
+
+**What NLMenu did.** An application designer supplied a grammar, lexicon and screen description. A user built a sentence from menu choices, and translations mapped it into the application's language. TI describes grammar-testing tools, a lexicographer and generation of database interfaces. The release 2.0 installation guide distinguishes the object kit from the source/object kit. The 3.0 tape supplies independent evidence for the example grammar, lexicon and executable modules. The inspected June 1985 manual and 2.0 installation guide have SHA-256 `dd66737255ab743499bf62249f9345a8dbf709c356238eef065f71b8e5e2f86f` and `9149b0e743ac153884147dca97eb5ba862da43df86e1b02df3414c25fa42fc7f` respectively. [NLMenu user’s guide](https://bitsavers.org/pdf/ti/explorer/2243202-0001_NatLMenu_Jun85.pdf) · [NLMenu 2.0 installation guide](https://bitsavers.org/pdf/ti/explorer/2249971-9901A_NatLMenu2.0.pdf)
+
+**Zeta-C provides another independent software lead.** Scott Burson's October 2003 release message identifies the sources as public domain and points to `zcdefs.lisp`. The 253,581-byte archive (SHA-256 `93bf3af3b68bac907bfda0501674487483f9fcf5c1faaeeda232f15cc9b7027e`) includes a Yacc grammar, tokenizer, C library, manual source and separate editor integration files. The system definition selects an Explorer compiled-file type and the LMI/TI editor module. A build on the 4.1+ disk remains to be demonstrated. [Release message](https://bitsavers.org/bits/TI/Explorer/zeta-c/ZETA-C-PD_releaseMail.txt) · [Source archive](https://bitsavers.org/bits/TI/Explorer/zeta-c/ZETA-C-PD.tgz)
+
+## What to investigate on the recovered machine
+
+**NLMenu 3.3 startup was exercised on the 4.1+ disk.** A fresh boot returned an NLM package and true for the function binding of `NLM::SESSIONER`. Calling it brought up the guest login prompt. In a further cold boot we supplied the synthetic name `museum` and the prompt's option to skip the init file. The guest displayed “Running NLMenu” and then a Sessioner 1 process error. The screen did not identify the condition. No grammar selection or database query was observed. The raw package/entry, login and post-login capture hashes are `7ee054c849053d60bdf3d4fb9d76a06e28ae1c63d8761fe3e89bfbde911f787d`, `9e542c9a76f869d65d7060ee89b13e71a6b0f86c278f247ead8b03e173a30b8d` and `82e12713b6dd6887c86972201e1728bb9b79b64de5389332f5a5abeb67134201`. Each boot used disposable disks, isolated networking and host termination. The post-login session changed only the private FIL1 disk.
+
+The next application test is to inspect that process condition, then submit a synthetic Parts and Suppliers query and compare the choices and translation against the manual. A herald identifies the installed subsystems, while a completed query would also exercise grammar, lexicon and database access. For a clean installation comparison, Bitsavers separately lists bootable 4.1 and 6.0 cartridges, system source for 3.0, 4.1 and 6.0, Visidoc and diagnostics. Unlambda exposes selected compiler, disk I/O, kernel, memory-management and microcode sources for lower-level questions. The release and model matter before comparing any of these results with the MIT CADR and Genera collections. [TI cartridges](https://bitsavers.org/bits/TI/Explorer/cartridge_tapes/) · [Selected Explorer system sources](https://www.unlambda.com/lispm/explorer-source/)
+
+Meroko's source carries its own GPL notice. Its README treats the TI PROMs and disks separately, and the running guest displays a TI restricted-rights notice. This article publishes original findings and artifact identities. The ROMs, disks, tape payloads and full guest screens remain private.

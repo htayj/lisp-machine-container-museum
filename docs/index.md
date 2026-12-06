@@ -17,6 +17,7 @@ machine-readable metadata layer while retaining ordinary Markdown as the source.
 
 ## Collections
 
+- [Texas Instruments Explorer](ti-explorer.md) covers a working Explorer I Listener, its installed applications, and separate Explorer II and MicroExplorer materials.
 - [Japanese Lisp machines](japanese-lisp-machines.md) follows ELIS from the Hydrogen prototype to the Celis emulator, ZEN and KANZEN, alongside five other Japanese machines.
 - [Lisp-machine preservation web](lisp-machine-preservation-web.md) traces links from Hamburg to software distributions, original developers, manuals and related workstation collections.
 - [Guided tour](tour/index.md) - Linear beginner stories for learning the UI

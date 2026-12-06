@@ -3,7 +3,7 @@ type: Rights Review
 title: Publishing runtime screenshots for museum documentation
 description: Capture-specific U.S. copyright review and publication policy for CADR and Genera runtime screenshots used as historical evidence.
 tags: [screenshots, copyright, fair-use, preservation, cadr, genera]
-timestamp: 2026-12-06T09:36:20-05:00
+timestamp: 2026-12-06T10:00:30-05:00
 ---
 
 # Publishing runtime screenshots for museum documentation
@@ -1053,3 +1053,7 @@ These specifications reuse individually reviewed runtime stills for comparison w
 - [D52 — Ivory, the FEP, and Open Genera VLM implementation layers](genera/ivory-fep-and-open-genera-vlm-implementation-layers-reimplementation-specification.md) uses the [reviewed still](assets/genera-screenshots/vlm-halt-pause.png). Its observable evidence is described by the specification: Listener echoes Logout No, Shutdown No, Query No and Delay None, then directs the operator to the VLM Debugger Start command.
 
 - [D54 — LEXIPHAGE word-eater reimplementation specification](lexiphage-reimplementation-specification.md) uses the [reviewed still](assets/genera-screenshots/lexiphage-eating-museum.png). Its observable evidence is described by the specification: Open triangular jaw crossing the E of MUSEUM, with the first three letters erased and UM still visible.
+
+## Explorer I release and application versions
+
+The [herald crop](assets/ti-explorer-screenshots/release-and-applications.png) accompanies historical analysis of which subsystem versions ran together. The scholarship depends on seeing the installed names and values together, including the distinct numbers for NLMenu and its RTMS interface. The screen comes from commercial TI software. Its selected portion is a functional table of names and version numbers. One 693 × 106 crop omits the logo, site identity, notices, Listener history and remaining desktop. It cannot substitute for the applications, the disk image or their documentation. The guest's legal notice reserves copyright, identifies the Explorer trademark and sets out a U.S. government restricted-rights legend. No separate screenshot restriction was identified in the inspected materials. The museum relies on U.S. fair use for this evidentiary use. Credit Texas Instruments and the respective rights holders. The image is outside the repository licenses and carries no endorsement. [Catalog and capture identities](assets/ti-explorer-screenshots/index.md)
