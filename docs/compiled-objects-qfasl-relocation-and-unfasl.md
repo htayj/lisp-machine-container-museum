@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: Compiled objects, QFASL, relocation, and UNFASL
 description: A source and runtime dossier on CADR QFASL and QFASL-REL, Genera L-BIN, their inspection tools, load-time effects, and realistic source-recovery limits.
 tags: [mit-cadr, lm-3, genera, qfasl, rel, l-bin, unfasl, unbin, compiled-code, preservation]
-timestamp: 2026-12-06T08:24:27-05:00
+timestamp: 2026-12-06T10:49:01-05:00
 ---
 
 # Compiled objects, QFASL, relocation, and UNFASL
@@ -414,6 +414,18 @@ redistributable-format claim.
 - dead source that produced no serialized effect;
 - a unique original program when multiple programs compile to the same result.
 
+## Inspecting a compiled file before loading it
+
+From the checkout, run the [QFASL inventory reader](../scripts/inventory-cadr-qfasl.py) on a preserved file. It detects little-endian 16-bit storage or ITS evacuated PDP-10 storage, hashes the original bytes, then tries both release tables. For example:
+
+```sh
+python3 scripts/inventory-cadr-qfasl.py /path/to/src/lmdemo/lmdemo.qfasl
+```
+
+The public System 46 LMDEMO stream reaches its end at unit 4,808 under both tables. It contains 14 compiled frames, 14 function-cell stores and 23 EVAL operations. PICT reaches its end at 3,917 units with one padding unit, 22 frames and 10 EVAL operations. Both binaries use a common subset, so historical attribution comes from the source snapshot. The report counts the operations without calling EVAL or disassembling instructions embedded in a frame. [Independent inspection of the demo binaries](mit-cadr/software-areas-and-applications.md)
+
+Using the releases pinned above, the System 46 profile reached END-OF-FILE on all 240 lowercase `*.qfasl` paths under `src/`. The System 303 profile reached it on all 84 unversioned `*.qfasl` paths in the maintained source tree. This includes data files such as 20VR and the CVPTS numeric-array encoding used in 10LEAF. A completed walk establishes group boundaries for the selected profile. Loadability, table-reference validity, and which release produced the file are separate questions. A REL escape, an unrecognized layout, a computed array initialization count, and incomplete input produce a diagnostic. `--profile system303` restricts the check when provenance identifies the release.
+
 ## Preservation procedure
 
 For a newly found compiled artifact:
@@ -440,9 +452,6 @@ committing the proprietary result.
 - **TODO:** Exercise `UNFASL-PRINT` on a small public QFASL through a configured
   System 303 local or network pathname. The fresh run confirmed the entry point but
   not a complete on-machine dump.
-- **TODO:** Build a general inert QFASL inventory tool that identifies dialect and
-  lists operations without constructing objects. The font extractor is deliberately
-  narrower and should stay so.
 - **TODO:** Compare actual QFASL and REL outputs of the same small public source file
   to quantify which names, forms, and debug structures each retains.
 - **TODO:** Complete exact byte-level specifications for Genera's separate `SYS:BIN`,
