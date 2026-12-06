@@ -3,7 +3,7 @@ type: Architecture Note
 title: CADR microcode, microassembler, and console debugger
 description: A source-grounded guide to the CADR microcode build pipeline, incremental microassembly, microload artifacts, and the complete release-bounded console-debugger interface.
 tags: [mit-cadr, lm-3, microcode, microassembler, console-debugger, preservation]
-timestamp: 2026-07-27T08:38:56-04:00
+timestamp: 2026-12-06T08:45:53-05:00
 ---
 
 # CADR microcode, microassembler, and console debugger
@@ -305,12 +305,12 @@ commented out. `:HERE` and `:THERE` still choose which console path `:P` uses.
 ### All System 303 colon commands
 
 The audit found 44 unique colon commands across the released System 303 debugger
-modules. `:/?` derives its own listing by scanning the live `CC-COLON-CMD` properties,
+modules. Type colon followed by question mark (`:?`) for Help. The slash in the Lisp source escapes the question mark. The command derives its own listing by scanning the live `CC-COLON-CMD` properties,
 so this is the same namespace the program intends to expose.
 
 | Command | Behavior and argument |
 | --- | --- |
-| `:/?` | Print the installed colon-command names. |
+| `:?` | Print the installed colon-command names. |
 | `:AREAS` | Enumerate active areas, region chains, origins, lengths, free and GC pointers, representation, and space type. |
 | `:AREA` | Identify the area containing the prefix or last value. |
 | `:ATOM name` | Find a remote symbol in an explicit or current package and show its value, function, property list, and package cells. |

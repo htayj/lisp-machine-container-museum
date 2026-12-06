@@ -3,7 +3,7 @@ type: Museum Guide
 title: CLX, remote X screens, and X server facilities on Genera
 description: An evidence-bounded guide to Genera's CLX implementation, X Remote Screen client, historical X11 Server, X documentation, CLX-CLIM port, controls, defaults, release boundaries, and relationship to the museum harness.
 tags: [genera, open-genera, clx, x11, remote-screen, x-server, clim, preservation]
-timestamp: 2026-07-18T11:26:39-04:00
+timestamp: 2026-12-06T08:45:53-05:00
 ---
 
 # CLX, remote X screens, and X server facilities on Genera
@@ -387,8 +387,7 @@ resources:
 | `cursorForeground`, `cursorBackground` | Pointer colors |
 
 Compatible color is not a generic “color display” flag. The source enables it
-only if requested and an 8-bit pseudo-color visual is available. Otherwise it
-falls back to the root visual and default colormap.
+only if requested and an 8-bit pseudo-color visual is available. In the ordinary branch, root depth one or two selects a StaticGray visual if available. At depths three and four the code tries StaticColor. Those choices create a colormap. If neither applies, it uses the root visual and default colormap.
 
 ### Screen reuse and loss of connection
 
