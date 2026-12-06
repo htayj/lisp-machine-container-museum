@@ -3,7 +3,7 @@ type: Rights Review
 title: Publishing runtime screenshots for museum documentation
 description: Capture-specific U.S. copyright review and publication policy for CADR and Genera runtime screenshots used as historical evidence.
 tags: [screenshots, copyright, fair-use, preservation, cadr, genera]
-timestamp: 2026-12-06T08:27:46-05:00
+timestamp: 2026-12-06T08:28:25-05:00
 ---
 
 # Publishing runtime screenshots for museum documentation
@@ -989,3 +989,7 @@ These specifications reuse individually reviewed runtime stills for comparison w
 - [D30 — FED and Font Editor generations reimplementation specification](fed-and-font-editor-generations-reimplementation-specification.md) uses the [reviewed still](assets/genera-screenshots/genera-font-editor-controls.png). Its observable evidence is described by the specification: Font Editor's blank grid beside Draw points, Edit font, Rename Char and Save Char controls.
 
 - [D26 — Formatting, spelling, and text-production utilities reimplementation specification](formatting-spelling-and-text-production-utilities-reimplementation-specification.md) uses the [reviewed still](assets/genera-screenshots/zmacs-character-style-prompt.png). Its observable evidence is described by the specification: Genera Zmacs shows the character-style question beneath the edited text, with NIL.NIL.NIL as the default.
+
+- [D31 — Bitmap, stipple, and raster paint editors — reimplementation specification](bitmap-stipple-and-raster-paint-editors-reimplementation-specification.md) uses the [reviewed still](assets/genera-screenshots/genera-bitmap-drawing-controls.png). Its observable evidence is described by the specification: Blank working grid above Bitmap Editor drawing, transform and gray controls.
+
+- [D31 — Bitmap, stipple, and raster paint editors — reimplementation specification](bitmap-stipple-and-raster-paint-editors-reimplementation-specification.md) uses the [reviewed still](assets/genera-screenshots/genera-stipple-sample-diagnostic.png). Its observable evidence is described by the specification: Stipple Editor debugger offers the restart that skips SAMPLE pane redisplay.
