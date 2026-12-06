@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: Genera Graphic Editor and structured drawing
 description: An evidence-graded study of the Symbolics object drawing editor, its complete command and gesture surface, data model, file formats, integrations, and preservation boundary.
 tags: [genera, graphic-editor, concordia, dynamic-windows, structured-graphics, preservation]
-timestamp: 2026-12-06T07:57:27-05:00
+timestamp: 2026-12-06T09:27:36-05:00
 ---
 
 # Genera Graphic Editor and structured drawing
@@ -42,12 +42,9 @@ and `Convert File Format`) and still documents the separately named `Rotate Enti
 command, whose definition is commented out in the inspected source. Rotation remains
 available through `Transform Entity`.
 
-A fresh isolated Genera 8.5 harness run did not produce an editor frame. The base
-world contained none of the `GRAPHIC-EDITOR`, `GRAPHIC-INPUT`, or `UNDO-PROGRAM`
-packages, and `Select-G` made no visible change. Loading an optional licensed system
-would have required a guest-side media path that the isolated session deliberately
-did not provide. This page therefore has no published runtime screenshot and does not
-claim that source-visible menus were exercised in that world.
+The stock world lacked the editor packages. With the private release mounted on
+the Color CLIM increment, Graphic Editor 440 opened Drawing-1 with its drawing,
+selection and transform controls. [Load sequence and observed initial settings](#graphic-editor-on-open-genera-85)
 
 ## Scope and evidence notation
 
@@ -659,7 +656,7 @@ editor.
 These findings illustrate why the manual is evidence of intended use, not a complete
 behavioral specification. Conversely, an unexercised source branch is not proof of
 its rendered appearance. The unresolved physical gesture mappings and Accept Values
-joint behavior remain TODOs until the optional editor can be run.
+joint behavior still require interaction with the loaded editor.
 
 ## Runtime attempt and screenshot boundary
 
@@ -715,12 +712,8 @@ Two 1200-by-900 raw research captures remain in the ignored session tree:
 | `0002-package-query.png` | `0a1d54875bac06ed08a068774176949d198a04a08ce7f71d4f69f7dfa8c9de9c` | `d24e89d8f9a7129e7e347965f079ef88061f94a597c18c080099565166e95a95` | Listener showing `(NIL NIL NIL)`. |
 | `0003-select-g.png` | `865612be081dc8038a3572ec3d3b3b241b6f7eeb2b7201afd58490cbf85b64ce` | `15f7f9513b45b11f20b477466b982d629f92d8ece2eefdbb7afe6aa4b2090817` | Same Listener after Select-G; no Graphic Editor frame. |
 
-Neither image is published: a Listener and vendor startup screen does not evidence
-Graphic Editor's visible behavior, so copying it into the curated screenshot tree
-would add screen content without supporting this article's application claims. A
-future representative screenshot requires a safely loaded Graphic Editor frame, a
-minimal synthetic drawing, and the image-specific review in
-[Publishing runtime screenshots for museum documentation](screenshot-publication-rights-review.md).
+The two stock Listener captures remain private. The reviewed Color CLIM
+capture records the loaded frame and its initial settings. [Graphic Editor capture provenance](assets/genera-screenshots/index.md#graphic-editor)
 
 Shutdown evidence is deliberately separated. The VLM showed its shutdown prompt,
 accepted `yes`, and showed cleanup progress, then reached the already characterized
@@ -798,15 +791,10 @@ The public Concordia PDF inspected for the manual comparison is 3,121,750 bytes,
 
 ## Open questions and next preservation work
 
-- Provide the isolated world a rights-safe, read-only path to the already owned
-  optional system binaries, load exactly Graphic Editing 441 and Graphic Editor 440,
-  and repeat the Select-G test without configuring a Symbolics site.
-- Capture a minimal frame and synthetic geometry through the harness, verify actual
-  menu ordering, right-click menus, Control-Middle versus Control-Meta-Middle,
-  Control-Meta-Right translator precedence, and non-miter line-joint behavior.
-- Review only the smallest representative frame/synthetic-drawing screenshot under
-  the repository's per-image four-factor process; do not publish installed Help
-  pictures or a decorative interaction sequence.
+- Repeat Select-G with the systems loaded. The successful run used Select Activity.
+- Draw synthetic geometry and verify menu order, right-click menus, Control-Middle
+  versus Control-Meta-Middle, Control-Meta-Right translator precedence and
+  non-miter line joints. Save and reopen the drawing to check persistence.
 - Build an inert native drawing-file inspector that recognizes the version-3 dumped
   forms and whitelists `remake-drawing`/`remake-entity` data without evaluating Lisp.
 - Compare older system directories and release media to establish when the
