@@ -72,3 +72,18 @@ The stock sample startup read both restored files and compiled the lexicon, then
 ```
 
 Supply `museum t` if prompted. Choose **Parts-and-Suppliers**. The temporary definition still calls the original parser and compiler. The application took several seconds to compile and construct its panes. The study records the observed run limit. To restore the original definition in a responsive Listener, evaluate `(setf (symbol-function 'nlm::load-cfg) (symbol-function 'museum-load))`, or cold-boot the disk again.
+
+### Repeat the native translation test
+
+For the recorded **Find parts** test, enter the following additional forms before `(nlm::sessioner)` in the in-memory profile. They install a session-local test hook at entry to the actual application menu loop. Then launch Sessioner and select the sample normally. The hook calls the original selection method twice and asks the application to display its translation.
+
+```lisp
+(defun museum-pick (n p word)
+  (send n :select-item word (send (send n :window) :get-pane p)))
+(defmethod (nlm::nlmenu :before :nlmenu-loop) ()
+  (museum-pick nlm::nlm 'nlm::actions "Find")
+  (museum-pick nlm::nlm 'nlm::nouns "parts")
+  (send nlm::nlm :display-translation nil nil))
+```
+
+The output pane displayed one parse and `Select * from PART;`. This test requests translation only. The normal interactive profile omits these two forms. In the tested session Meroko later reported a microinstruction halt and master-clock stop, while TigerVNC continued to display the last screen.

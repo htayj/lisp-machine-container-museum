@@ -3,7 +3,7 @@ type: Rights Review
 title: Publishing runtime screenshots for museum documentation
 description: Capture-specific U.S. copyright review and publication policy for CADR and Genera runtime screenshots used as historical evidence.
 tags: [screenshots, copyright, fair-use, preservation, cadr, genera]
-timestamp: 2026-12-06T10:35:00-05:00
+timestamp: 2026-12-06T10:40:00-05:00
 ---
 
 # Publishing runtime screenshots for museum documentation
@@ -1065,3 +1065,7 @@ The [chooser crop](assets/ti-explorer-screenshots/nlmenu-chooser.png) documents 
 ## Explorer Parts-and-Suppliers vocabulary
 
 The [frame detail](assets/ti-explorer-screenshots/nlmenu-parts-frame.png) provides direct evidence of the relationship between the restored grammar, its vocabulary and the displayed command groups. The research use compares a working sample frame with the preceding chooser and the failed stock-cache run. TI's commercial UI has expressive layout and typography. The crop shows only three functional groups and the title. It excludes the larger expert and modifier vocabularies, example grammar text, data, desktop and other panes. These labels cannot reproduce the example or substitute for the software or manuals. The inspected guest rights notice reserves rights. We identified no separate term prohibiting this limited use and rely on US fair use. Credit Texas Instruments and respective rights holders. The image is outside the museum's licenses and carries no endorsement. [Provenance](assets/ti-explorer-screenshots/index.md#parts-and-suppliers-frame)
+
+## Explorer NLMenu translation
+
+The [translation detail](assets/ti-explorer-screenshots/nlmenu-find-parts.png) lets readers inspect the result of a controlled native parser test on restored media. The commercial UI uses distinctive type and a split between input and output. The single small crop keeps the researcher-selected input, parse count and its one-line SQL translation in their original spatial relationship. It omits other panes, any database records and the source grammar. It cannot substitute for the application, example files or manuals. The inspected TI rights notice reserves rights and we found no separate restriction on this evidentiary use. The museum relies on US fair use. Credit Texas Instruments and respective rights holders. No endorsement or license grant is implied. [Provenance](assets/ti-explorer-screenshots/index.md#find-parts-translation)

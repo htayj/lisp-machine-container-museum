@@ -3,7 +3,7 @@ type: Historical Article
 title: Texas Instruments Explorer machines, software and a working Explorer I boot
 description: An isolated Meroko boot of Explorer release 4.1+, a disk and application tape inventory, and separate evidence for the Explorer II and MicroExplorer.
 tags: [lisp-machine, ti-explorer, meroko, preservation, nlmenu]
-timestamp: 2026-12-06T10:35:00-05:00
+timestamp: 2026-12-06T10:40:00-05:00
 ---
 
 # Texas Instruments Explorer machines, software and a working Explorer I boot
@@ -99,6 +99,14 @@ We changed the physical portion of the mapping from `NLMENU;` to `MUSEUM;`, wher
 
 ![Explorer Parts-and-Suppliers interface showing commands, attributes and nouns](assets/ti-explorer-screenshots/nlmenu-parts-frame.png)
 
-*Runtime observation.* The active example distinguishes Find, Insert, Delete and Change from the selectable nouns and attributes. The full private display also contained Experts, Modifiers, Comparisons, Connectors, System Commands and an output area. A line-buffered repeat captured Meroko reporting a microinstruction halt and master-clock stop after displaying the interface, with UPC 00082. A frozen display can continue accepting VNC connections. The host trace establishes a guest execution limit, and the originating guest condition remains unidentified. [Image provenance](assets/ti-explorer-screenshots/index.md#parts-and-suppliers-frame) A herald identifies the installed subsystems, while a completed query would also exercise grammar, lexicon and database access. For a clean installation comparison, Bitsavers separately lists bootable 4.1 and 6.0 cartridges, system source for 3.0, 4.1 and 6.0, Visidoc and diagnostics. Unlambda exposes selected compiler, disk I/O, kernel, memory-management and microcode sources for lower-level questions. The release and model matter before comparing any of these results with the MIT CADR and Genera collections. [TI cartridges](https://bitsavers.org/bits/TI/Explorer/cartridge_tapes/) · [Selected Explorer system sources](https://www.unlambda.com/lispm/explorer-source/)
+*Runtime observation.* The active example distinguishes Find, Insert, Delete and Change from the selectable nouns and attributes. The full private display also contained Experts, Modifiers, Comparisons, Connectors, System Commands and an output area. A line-buffered repeat captured Meroko reporting a microinstruction halt and master-clock stop after displaying the interface, with UPC 00082. A frozen display can continue accepting VNC connections. The host trace establishes a guest execution limit, and the originating guest condition remains unidentified. [Image provenance](assets/ti-explorer-screenshots/index.md#parts-and-suppliers-frame)
+
+**The native parser translated a synthetic input.** A new cold boot repeated the in-memory cache setting. As the sample entered its menu loop, a temporary Flavors before-method sent the real application its SELECT-ITEM message for “Find” on the Actions pane and “parts” on the Nouns pane, then sent DISPLAY-TRANSLATION. The 3.0 source also routes a left-button selection to SELECT-ITEM. This particular run used method dispatch. The running 3.3 interface displayed **one parse** and **`Select * from PART;`**. The SQL result was generated inside the Explorer. We did not execute it against a populated database. The same master-clock stop followed. The reusable probe forms are in the launcher instructions.
+
+![NLMenu showing Find parts, one parse and Select star from PART](assets/ti-explorer-screenshots/nlmenu-find-parts.png)
+
+*Runtime observation.* The selected sentence and generated SQL remain visible together after the parser updates its output pane. The screenshot establishes the translation independently of the example vocabulary recovered from tape. [Capture provenance](assets/ti-explorer-screenshots/index.md#find-parts-translation)
+
+For a clean installation comparison, Bitsavers separately lists bootable 4.1 and 6.0 cartridges, system source for 3.0, 4.1 and 6.0, Visidoc and diagnostics. Unlambda exposes selected compiler, disk I/O, kernel, memory-management and microcode sources for lower-level questions. The release and model matter before comparing any of these results with the MIT CADR and Genera collections. [TI cartridges](https://bitsavers.org/bits/TI/Explorer/cartridge_tapes/) · [Selected Explorer system sources](https://www.unlambda.com/lispm/explorer-source/)
 
 Meroko's source carries its own GPL notice. Its README treats the TI PROMs and disks separately, and the running guest displays a TI restricted-rights notice. This article publishes original findings and artifact identities. The ROMs, disks, tape payloads and full guest screens remain private.
