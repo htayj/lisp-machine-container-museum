@@ -3,7 +3,7 @@ type: Historical Article
 title: Mathematical and numeric facilities on CADR and Genera
 description: A source, manual, Help, and runtime dossier on the MATH matrix package, rational and complex arithmetic, numeric interfaces, and infix readers from MIT System 46 through LM-3 System 303 and Symbolics Genera 8.5.
 tags: [mit-cadr, lm-3, genera, math, matrices, numerics, rational, complex, infix]
-timestamp: 2026-07-18T10:40:23-04:00
+timestamp: 2026-12-06T08:27:42-05:00
 ---
 
 # Mathematical and numeric facilities on CADR and Genera
@@ -121,9 +121,7 @@ Arithmetic dispatch is ordinary `+`, `-`, `*`, and division, so exact rationals 
 complex elements can participate when the surrounding numeric implementation and
 array element type permit them.
 
-The later decomposition sources avoid allocating an integer-specialized `LU` array
-when division may produce non-integers: when the input element type is a subtype of
-integer, a general element type is chosen. Optional destinations give callers
+The maintained System 303 decomposition chooses a general LU array when the input has an integer element type. Genera 8.5 MATRIX 4014 allocates a fresh LU or inverse with the storage type of the input matrix, and a new solution with that of its right-hand side. Optional destinations give callers
 allocation control but also make shape and alias rules part of the contract.
 
 ### Rank-one arrays changed meaning
@@ -133,7 +131,7 @@ The manuals' shorthand “matrix” obscures a real compatibility break:
 | Release | Rank-one interpretation in multiplication | Consequence |
 | --- | --- | --- |
 | System 46 source | A vector is treated as an `N×1` column. As the first operand it can therefore form an outer product only with a compatible `1×M` second operand; as the second operand it supports matrix-by-vector multiplication. | The implementation attempts rank-one support even though the short manual description calls the arguments two-dimensional. Later patches show that this code had vector defects. |
-| Maintained System 303 | A first-operand vector is treated as a `1×N` row; a second-operand vector is an `N×1` column. The result is a vector when the corresponding result dimension is one. | Both `vector × matrix` and `matrix × vector` take the conventional orientations. Runtime produced `(13 16)` for `#(1 2) × #2A((3 4) (5 6))`. |
+| Maintained System 303 | A first-operand vector is treated as a `1×N` row; a second-operand vector is an `N×1` column. With no destination, the result is a vector when the left operand is rank one. A rank-two left operand times a vector produces a rank-two column. | Both `vector × matrix` and `matrix × vector` take the conventional orientations. Runtime produced `(13 16)` for `#(1 2) × #2A((3 4) (5 6))`. |
 | Genera 8.5 source | A vector is again uniformly treated as an `N×1` column. | `matrix × vector` works and returns a vector. `vector × matrix` generally fails unless the second matrix has one row, in which case it is an outer product. Runtime produced `#(11 17)` for a 2×2 matrix times `#(1 2)` and rejected the reverse order. |
 
 System 303 patch 98.36 records failures on vectors and careless result-array types.
