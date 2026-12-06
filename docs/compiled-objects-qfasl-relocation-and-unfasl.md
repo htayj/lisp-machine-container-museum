@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: Compiled objects, QFASL, relocation, and UNFASL
 description: A source and runtime dossier on CADR QFASL and QFASL-REL, Genera L-BIN, their inspection tools, load-time effects, and realistic source-recovery limits.
 tags: [mit-cadr, lm-3, genera, qfasl, rel, l-bin, unfasl, unbin, compiled-code, preservation]
-timestamp: 2026-12-06T10:49:01-05:00
+timestamp: 2026-12-06T10:56:00-05:00
 ---
 
 # Compiled objects, QFASL, relocation, and UNFASL
@@ -38,7 +38,7 @@ compiled-file format.
 | MIT System 46 | Public QFASL constants, loader, dumper documentation, and early `UNFASL` at Git commit `8e978d7d1704096a63edd4386a3b8326a2e584af` | The early 52-slot loader language, 16-bit group encoding, load-time effects, and an early disassembler |
 | Maintained LM-3 System 303 | Public `QFASL`, `QFASL-REL`, `QC-FILE`, and `UNFASL` sources at Fossil check-in `4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91` | The evolved 56-slot language, selectable QFASL/REL compiler output, relocation representation, and maintained inspection interface |
 | Genera 8.5/Open Genera | Licensed `L-BIN` definitions, dumper, loader, and `UNBIN` source, inspected locally without reproducing proprietary source | The version-5 command language, architecture-specific compiled-function paths, live loader effects, and limits of `UNBIN` |
-| Empirical recovery | The repository's public 19-file CADR font recovery and a fresh System 303 run | That a restricted, non-evaluating QFASL parser can recover complete data objects, and that `SI:UNFASL-PRINT` is present in the inspected load band |
+| Empirical recovery | The repository's public 19-file CADR font recovery and two System 303 guest sessions | That a restricted, non-evaluating QFASL parser can recover complete data objects, and that the resident inspector printed the maintained SHIP file through the local FILE bridge |
 
 The word *complete* below has a precise grain. The QFASL inventory covers every
 entry in the inspected System 303 `FASL-OPS` vector and identifies every changed or
@@ -264,6 +264,80 @@ the failed pathname attempt was an error backtrace; neither visible state adds
 enough explanatory value to justify another curated image. The raw run remains
 local with its provenance.
 
+### A complete SHIP inspection through the local FILE bridge
+
+On 2026-12-06 the guest completed a listing of the 10,136-byte maintained
+`fonts/ship.qfasl` (SHA-256 `3a659de8e98c1ea337785fae1ddca3c8a9446246e3ea00cdec1db2e48e680b24`).
+The Listener banner identified Experimental System 303.0, ZWEI 129.0 and microcode 323.
+After the local `LISPM` login, the probe opened this pathname and redirected
+`*STANDARD-OUTPUT*` to a separate scratch character stream for each call.
+[Bridge pathname and login procedure](mit-cadr/cadr-computer-use-harness.md#loading-public-source-through-the-isolated-file-bridge)
+
+```lisp
+(fs:make-pathname :host "LOCAL-BRIDGE" :raw-directory '("tree" "fonts")
+                  :raw-name "ship" :raw-type "qfasl")
+```
+
+| Call on that pathname, in order | Listener result | Output bytes | SHA-256 of bridge file |
+| --- | --- | ---: | --- |
+| `SI:UNFASL-PRINT`, defaults | `T` | 17,628 | `d29616e724f20285cfaba610b990253af0e0927ab493b117eb251e8a391d6a93` |
+| `SI:UNFASL-PRINT :verbose t :terse nil` | `T` | 18,060 | `c274591a3528f1e57719e78b7a877f7082ae0a4057b17401e8617566c4ecd800` |
+| `SI:UNFASL-PRINT :verbose nil :terse t` | `T` | 14,338 | `e204f4749aedfd29ff587e1d82218b4b226123c6ba4831d34db313365aaa1b60` |
+| `SI:UNFASL-FILE`, supplied scratch `/d23/outfile.wrong` | Bridge pathname for `/d23/outfile.unfasl` | 17,628 | Same bytes as default print |
+
+All three print modes identified the input truename and reached
+`END-OF-WHACK` followed by `END-OF-FILE`. The verbose listing annotated the
+first empty string with working-table index 32. Terse reduced the number of LF
+separators from 109 to 32 while retaining both closing operations. A first default
+call returned `T`. Repeating it alongside the verbose and terse calls returned
+`(T T T)`. The fourth call returned a pathname object and created the corresponding
+Unix file.
+
+**Compiler comparison in the same guest.** A 107-byte scratch Lisp file defined
+`(defun d23-pair () (let ((x '(d23-tag 7))) (list x x)))`.
+With the file-format override enabled, `COMPILER:QC-FILE` produced a 538-byte
+ordinary QFASL. The inert System 303 inventory consumed all 269 halfwords,
+including one frame, one function-cell store and one end-of-file. With the
+REL selector enabled the guest instead entered the debugger at
+`QFASL-REL:DUMP-LAP-FSET` on an unbound `COMPILER::QC-FILE-FILE-GROUP-SYMBOL`.
+The maintained dumper reads this variable when writing the function's file
+association. After returning to the Listener with Super-E, a separate retry
+dynamically bound it to NIL. Compilation then reported a NIL package while
+reading an unqualified `T`. Neither attempt completed a REL file. The scratch
+source and ordinary output had SHA-256 `e6a7732f4af8fd390d93bd9ce5ba1d6ee2cd3771879b539e51c8db1155e52d28`
+and `42f30820fdb4a8055e583ae8bce1ab134894d444453f0dd68b6f9b6bc614b2a4`,
+respectively. [Maintained REL function writer](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=io1/reldmp.lisp&ln=220-231)
+
+**Run identity.** Xvfb session `d23-public`, generation 1, booted a private
+copy of the public 269,562,880-byte System 303-0 distribution disk. The base and
+private start SHA-256 was `4e2ddb91e0f71b70fcc80aff1a8484594251f4765d7f94a5b429b64cca136a00`.
+After shutdown the base retained that digest. The private disk now hashed to
+`bb16e46ad81decfe1efe691d36b6aa4ce3fd4ffb82474365de3520989d397cb5`,
+the *starting* digest in the July session. A byte comparison found all 444
+changed bytes in 1,024-byte block 1, which was zero throughout after this run.
+Both usim and Xvfb exited with status 0. The final 6,627-byte run record
+(SHA-256 `340ce812cad29adf44746970d44f80b6c6d36deb7604766506d1bc93dee35a61`)
+records `forced_stop=false` and `state_may_be_incomplete=false`.
+[Public distribution disk](https://tumbleweed.nu/system-303-0-release/disk-sys-303-0.img.gz)
+
+| Input or runtime witness | Identity for this run |
+| --- | --- |
+| Emulator | Upstream usim `330d8248ec2e12af071e287920e681600f75df9ffd854aada5f8a64c9adad64d`, compiled with the local Chaos FILE backend, GCC 14.4.0 and SDL 3.4.18 in release mode. Both `usim_sha256_at_start` and `usim_sha256_at_exec` in the run record equal `c1fbc3d7fe0122a9cd76988897f01703030354701db67be360aebd23ad9b946f`. |
+| System | Source archive for `4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91`. Private tree SHA-256 at copy and start `d4be27063996748b155ed64c55317fe252db96c3f153de0f9f4fcdda36827ac7`. |
+| Site | Source archive for `8f717978b458b40adf1e238aaf177f5bc54ef46881268e03b787ba57b0d30a0e`. Private tree at copy and start `748caf4149849687e01860aab3e27f5ec15e3259b22595b3c6cb1c03a26a6b4b`. |
+| Chaos | Source archive for `db2953fde68d726a605d1d1699bab6c926ef252bd4991f692bae6ee5a634764e`. Private tree at copy and start `d596d67fe8ba1fcb9b6473e2a07dedd9be40730a52cf342dab4d6d976665e13a`. |
+| Private machine files | `promh.mcr` `2c667f99f014a7130a55b255d31df02588d9396beace78abfe9325269e4ff3e6`, `promh.sym` `e9e3dd6a541511dd9541ae96b99dae19cb185d8b79fa09959f21fa52224f233d`, `ucadr.sym` `9071decf16fa8f11d7970c4662db0d6e95600fe43ec86ac41c77b37dbd7caa2a`. |
+| Host harness | Repository Python harness, Python 3.14.8, Xvfb 21.1.24, xdotool 4.20260303.1 and ImageMagick 7.1.2-35 from Nix. The archive layout had no Fossil checkout databases. Current and copy-time revision fields in the run record are null. |
+
+The 768 × 963 private captures include `0016-outfile-result` (PNG
+`afb501f69b775b7eea82535a008f1aac2e87e41ff34e14acdf65d99e6605cdaa`,
+RGB `a3fbb546d2370d442792096d74476be0419783910835501c694024c9532d4da6`)
+and `0018-compiler-result` (PNG
+`29740d9e7d5059d2bce2b1a299cde705a140c5b01abeba99ed5550f778613780`,
+RGB `159a9566bab0e2e9bb509905f880e14c2315b5e1b95df3da7fd335ce21f1a8f7`).
+They include the login dialogue or debugger history. The call results and file
+identities above supply the evidence without publishing either full screen.
+
 ## Empirical QFASL recovery: the CADR fonts
 
 The repository's [compiled CADR font recovery](mit-cadr/compiled-qfasl-font-recovery.md)
@@ -449,11 +523,8 @@ committing the proprietary result.
 
 ## Open questions and deferred work
 
-- **TODO:** Exercise `UNFASL-PRINT` on a small public QFASL through a configured
-  System 303 local or network pathname. The fresh run confirmed the entry point but
-  not a complete on-machine dump.
 - **TODO:** Compare actual QFASL and REL outputs of the same small public source file
-  to quantify which names, forms, and debug structures each retains.
+  to quantify which names, forms, and debug structures each retains. The [paired compile attempt](#a-complete-ship-inspection-through-the-local-file-bridge) produced ordinary QFASL and identified the first stock REL writer error.
 - **TODO:** Complete exact byte-level specifications for Genera's separate `SYS:BIN`,
   Zmail `KBIN`, and embedding/RPC octet-structure facilities. D08 now specifies
   KBIN's application-level integration, while its licensed byte oracle remains open.
