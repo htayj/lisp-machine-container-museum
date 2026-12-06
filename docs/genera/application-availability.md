@@ -3,7 +3,7 @@ type: Preservation Note
 title: Genera application availability in the museum
 description: What runs in the museum's Open Genera 8.5 world, which products have loadable media, what the separate XL1200 disk adds, and which implementations remain unidentified.
 tags: [genera, open-genera, applications, preservation, xl1200]
-timestamp: 2026-12-06T07:46:20-05:00
+timestamp: 2026-12-06T07:46:23-05:00
 ---
 
 # Genera application availability in the museum
@@ -54,6 +54,8 @@ profile. [Stock harness operation](../../README.md#genera-headless-computer-use-
 - [Select Key Selector](activities-and-system-menu.md#select-key-selector-on-open-genera-85) — Twelve bindings appear on the right.
 
 - [Keyboard Control](../rpc-embedding-ux-and-macintosh-integration.md#keyboard-control-on-open-genera-85) — The Listener reports that Keyboard Control cannot use this unrecognized keyboard.
+
+- [File Server](../background-services-and-operations-dashboards.md#file-server-on-open-genera-85) — The idle dashboard reports No Shutdown scheduled beside the three shutdown controls.
 
 ## Which products do we have files for?
 

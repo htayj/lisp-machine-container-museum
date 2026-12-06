@@ -1294,3 +1294,13 @@ The Listener reports that Keyboard Control cannot use this unrecognized keyboard
 - Generation 31, `0142-survey-Keyboard-Control`, 2026-12-06T12:43:09+00:00. Action log through record 16, SHA-256 `b49656199b28e96d8d06539bc05df6a49816683aff13a77025f57c67168dbe12`.
 - Raw PNG `b0b209a239d71398f622394038158e4feda564e5e603eb9b3a6e90febbaefe71`, RGB `cc7ce05ebfd25bcd1f630baadf0e628b34faed5996aae8d65ef46ff4cde89730`.
 - Crop `700x31+82+749`, PNG `f28a3ad6bca203eea310c976b43aa01f6faa8210dc668cf86b5d9a4c22e438f2`, RGB `9033a5e35ac810056de2c28c5d92013ccb7641ab95f8f70f5a61eabe7f02e9a0`.
+
+### File Server
+
+[Published crop](file-server-idle-status.png) · [Application overview](../../background-services-and-operations-dashboards.md#file-server-on-open-genera-85)
+
+The idle dashboard reports No Shutdown scheduled beside the three shutdown controls. Its log and error panes contain no entries. Implementation evidence: `io/server-util.lisp.~1532~`.
+
+- Generation 31, `0144-survey-File-Server`, 2026-12-06T12:43:23+00:00. Action log through record 24, SHA-256 `ab95a001a8f3e910cfd2ac7c90abb01a3a5fb084881d7c2994684ff351ab7f23`.
+- Raw PNG `c9f8e0071b3ad1a977e965cc2181d22cc7f0103f09047938f82ed3d3ca4506d7`, RGB `350d0dcd0df99b7d11ea0f8beb29c1ba01a5654d630a952786ba2159c17538ec`.
+- Crop `716x206+0+403`, PNG `a4db7009daa14634d0d4b37e04013ad9bfbb6cf5286c53a045df0d634e9d3c7d`, RGB `637fdab1c608d4853d3fe6ca872dca1d01288235b2f0b9a75b1e52512ba92662`.

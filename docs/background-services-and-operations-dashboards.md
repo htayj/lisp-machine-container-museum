@@ -3,7 +3,7 @@ type: Historical Article
 title: Background services and operations dashboards on CADR and Genera
 description: An implementation and interface dossier on CADR file-service processes and the Genera Mailer, Printer Spooler, Domain Server, and File Server operations programs.
 tags: [mit-cadr, lm-3, genera, services, operations, mailer, print-spooler, domain-server, file-server]
-timestamp: 2026-07-18T07:07:40-04:00
+timestamp: 2026-12-06T07:46:23-05:00
 ---
 
 # Background services and operations dashboards on CADR and Genera
@@ -628,9 +628,17 @@ must resolve the discrepancy.
 | Domain log monitor is not shown opening a file log | Licensed source | Do not claim persistent Domain log files without runtime/configuration evidence |
 | File Server Help lists two password commands absent from inspected source | Licensed source versus Help | Menu completeness is unresolved for this distribution |
 
+### File Server on Open Genera 8.5
+
+Open `Select Activity File Server` to monitor the guest file service. This Dynamic Windows dashboard separates the server log, errors and scheduled shutdown state. Its command menu offers scheduling, rescheduling and cancelling shutdown. In the media-enabled guest the log and error panes were empty. The separate NFS peer served the release to Genera during this session. Serving files from the guest remains untested.
+
+![The idle dashboard reports No Shutdown scheduled beside the three shutdown controls](assets/genera-screenshots/file-server-idle-status.png)
+
+*Runtime observation. The idle dashboard reports No Shutdown scheduled beside the three shutdown controls. Its log and error panes contain no entries.*
+
 ## Runtime status, screenshot blockers, and exact TODOs
 
-No new emulator session was started for this article. The Genera VLM slot was
+The original service survey used existing startup evidence. The Genera VLM slot was
 reserved by the coordinating documentation run, and the existing reviewed startup
 observation already establishes that the exact world is not configured for its
 local site and has servers disabled. Starting these services merely to obtain a
@@ -675,9 +683,7 @@ The required future runtime work is therefore:
    six-pane source layout, and whether password commands are supplied by runtime
    components absent from the inspected source.
 
-Until those runs exist, this page intentionally contains no screenshot. That is an
-explicit runtime/configuration blocker, not an inference that the interfaces are
-invisible or unpublishable.
+The later File Server observation above covers the idle dashboard. Service traffic, password handling and scheduled shutdown still require separate runs.
 
 ## Screenshot and preservation rights
 
