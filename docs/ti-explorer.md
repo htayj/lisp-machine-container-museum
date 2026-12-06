@@ -3,7 +3,7 @@ type: Historical Article
 title: Texas Instruments Explorer machines, software and a working Explorer I boot
 description: An isolated Meroko boot of Explorer release 4.1+, a disk and application tape inventory, and separate evidence for the Explorer II and MicroExplorer.
 tags: [lisp-machine, ti-explorer, meroko, preservation, nlmenu]
-timestamp: 2026-12-06T15:50:00-05:00
+timestamp: 2026-12-06T16:04:31-05:00
 ---
 
 # Texas Instruments Explorer machines, software and a working Explorer I boot
@@ -125,7 +125,7 @@ The 4.1+ load band can create a database and retrieve user data with its residen
 (retrieve 'rocks)
 ```
 
-Database creation initialized nine system relations, including the catalogs for relations, attributes, domains, views, storage structures and indexes. The user relation accepted both rows. RETRIEVE printed cardinality two, both string/number pairs and the name of the relation as its return value. The test used RTMS directly in the Listener. A separate pair of cold boots tested saving and reopening. Calling RTMS through the NLMenu interface remains unverified.
+Database creation initialized nine system relations, including the catalogs for relations, attributes, domains, views, storage structures and indexes. The user relation accepted both rows. RETRIEVE printed cardinality two, both string/number pairs and the name of the relation as its return value. The test used RTMS directly in the Listener. A separate pair of cold boots tested saving and reopening. A later [NLMenu Execute test](#running-an-rtms-query-from-nlmenu) reached RTMS and displayed the selected row.
 
 ![Explorer RTMS printing a two-row result with string and numeric columns](assets/ti-explorer-screenshots/rtms-retrieve.png)
 
@@ -170,7 +170,9 @@ The [offline restoration walkthrough](../containers/ti-explorer/README.md#restor
 
 The 1987 LMFL headers count XLD lengths in **16-bit elements**. For example GRASPER-MACROS declares 4,096 elements, occupying 8,192 octets after removing tape framing. Our first trial copied only 4,096 octets and trapped in the loader. Restoring the complete binary resolved that failure. The verified run `grasper-execution` used local Meroko with SDL/Xvfb and private copies of the guest disks. The host ended the emulator after the query capture. Its 1024 × 864 PNG has SHA-256 `d3a212e7dd322b0ecd4221ea00b5eaa4e572a77bc56775fdad145cdec99815e3`. The ZIP identity is in the cartridge table above. [Original Grasper cartridge](https://bitsavers.trailing-edge.com/bits/TI/Explorer/cartridge_tapes/2537115-0001B_grasper_3.0_1987.zip)
 
-**Zeta-C provides another independent software lead.** Scott Burson's October 2003 release message identifies the sources as public domain and points to `zcdefs.lisp`. The 253,581-byte archive (SHA-256 `93bf3af3b68bac907bfda0501674487483f9fcf5c1faaeeda232f15cc9b7027e`) includes a Yacc grammar, tokenizer, C library, manual source and separate editor integration files. The system definition selects an Explorer compiled-file type and the LMI/TI editor module. A build on the 4.1+ disk remains to be demonstrated. [Release message](https://bitsavers.org/bits/TI/Explorer/zeta-c/ZETA-C-PD_releaseMail.txt) · [Source archive](https://bitsavers.org/bits/TI/Explorer/zeta-c/ZETA-C-PD.tgz)
+**Zeta-C provides another independent software lead.** Scott Burson's October 2003 release message identifies the sources as public domain and points to `zcdefs.lisp`. The 253,581-byte archive (SHA-256 `93bf3af3b68bac907bfda0501674487483f9fcf5c1faaeeda232f15cc9b7027e`) includes a Yacc grammar, tokenizer, C library, manual source and separate editor integration files. The system definition selects an Explorer compiled-file type and the LMI/TI editor module. The manual selects TI Explorer Release 2.0 as its target. A build on the 4.1+ disk remains to be demonstrated. [Release message](https://bitsavers.org/bits/TI/Explorer/zeta-c/ZETA-C-PD_releaseMail.txt) · [Source archive](https://bitsavers.org/bits/TI/Explorer/zeta-c/ZETA-C-PD.tgz)
+
+The 2003 archive preserves both the tokenizer and the parser in two forms. The system definition starts from their preparsed Lisp files to bootstrap compilation of the C originals. The Explorer initialization has a separate prerequisite. Before creating the CPARSE and ZCLIB packages, `zcinit.lisp` explicitly loads `ZETA-C:SOURCE;EXPLORER-2-PATCHES` to correct package creation. The TI branch in `zcdefs.lisp` also selects that module. The distributed tar archive contains the Genera 7.2 patch file and omits the named Explorer file. A second source tree at the pinned revision has the same two references and likewise lacks the patch file. A faithful Explorer 2.0 build therefore calls for locating that patch. Whether 4.1+ already implements its correction needs a separate test. [Released source archive](https://bitsavers.trailing-edge.com/bits/TI/Explorer/zeta-c/ZETA-C-PD.tgz) · [Initialization in the later tree](https://github.com/navoj/clisp-c/blob/217eb93293c21fe74843dc3b17ef50e31cc6b241/zcinit.lisp)
 
 ## What to investigate on the recovered machine
 
