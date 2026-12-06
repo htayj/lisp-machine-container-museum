@@ -3,7 +3,7 @@ type: Historical Article
 title: CLIM 2 demonstrations and tutorial programs on Genera
 description: A manual-, source-, media-, and runtime-bounded guide to every CLIM Demo, CLIM Tutorial frame, and CLIM test-suite program shipped with the inspected Genera 8.5 media.
 tags: [genera, clim, clim-2, demonstrations, tutorial, applications, preservation]
-timestamp: 2026-12-06T06:42:00-05:00
+timestamp: 2026-12-06T06:45:00-05:00
 ---
 
 # CLIM 2 demonstrations and tutorial programs on Genera
@@ -26,7 +26,7 @@ The implementations could not be launched in the preserved base world. The
 December audit verified that the CLIM and Color CLIM increments boot with
 CLIM 72 and the native Genera port. Both Listener queries returned `NIL` for
 loaded CLIM Demo and CLIM Tutorial. The private media profile subsequently loaded CLIM Demo 72 and
-ran its 15 Puzzle. The puzzle section records the observed move. [Incremental-world runtime
+ran its 15 Puzzle. The Demo and Tutorial puzzle sections record moves made in the running frames. [Incremental-world runtime
 results](genera/preservation-media-cross-check.md#what-booted-in-the-museum)
 
 ## Scope, evidence, and interaction conventions
@@ -773,6 +773,38 @@ difference. Currently blocked.
 
 ## fifteen-puzzle-5
 
+**Run on Genera 8.5.** Use the CLIM world and the private media profile. After
+setting SYS as in the roadmap, compile into the session workspace. The following
+loop reproduces the five-stage build. At the expected presentation-type
+redefinition prompts for successive `PUZZLE-PIECE` definitions, press P to proceed.
+
+```lisp
+(let ((*features* (cons :compile-tutorial *features*)))
+  (dolist (name '("puzzle-1" "puzzle-2" "puzzle-3" "puzzle-4" "puzzle-5"))
+    (let ((source (format nil "SYS:CLIM;REL-2;TUTORIAL;~A.LISP.NEWEST" name))
+          (binary (format nil "DIS-EMB-HOST:/work/~A.vbin" name)))
+      (compile-file source :output-file binary)
+      (load binary))))
+(clim:run-frame-top-level
+ (clim:make-application-frame 'clim-user::fifteen-puzzle-5
+                              :left 150 :top 100 :width 320 :height 240))
+```
+
+The default frame width clipped the board. With the explicit dimensions above,
+clicking tile 14 shifted both 14 and 15 right, changing the bottom row from
+`13 14 15 _` to `13 _ 14 15`. Exit returned NIL to the caller. Session
+`roadmap-clim-apps`, generation 2, records the initial board, move, and return in
+private captures `0022-step`, `0024-step`, and `0026-step`. The move PNG has
+SHA-256 `7621270dbcd4e02b4a37e3efaf3c5cef0a6d7637fa3569c62b4230bbb199a5a6`.
+Raw images await publication review. Shutdown required force after the usual
+confirmed stall. This run exercised individually compiled tutorial modules.
+
+The two least-squares sources compiled to separate workspace files. Loading
+stage two over stage one stopped because the existing `DELETE-DATA-POINT`
+generic function accepted two required arguments and the new definition added
+`&KEY DUMMY`. Use separate cold sessions when comparing the stages. The puzzle
+frame was exercised from that debugger, and exited back to it.
+
 `fifteen-puzzle-5` is the completed tutorial progression. It keeps stage 4's
 `updating-output` structure and adds a translator tester that calls the same
 move-path calculation used by the command. Only pieces sharing the gap's row or
@@ -795,7 +827,7 @@ five source files. Stage 5 depends on CLIM Tutorial, presentations,
 `updating-output`, incremental redisplay, a translator tester, and presentation
 input; safety impact is confined to volatile puzzle state. **Screenshot/runtime
 TODO:** capture pointer sensitivity over
-one legal and one illegal cell once CLIM is runnable; currently blocked.
+one legal and one illegal cell for comparison.
 
 ## lsq
 
