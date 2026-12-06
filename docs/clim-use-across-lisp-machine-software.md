@@ -3,7 +3,7 @@ type: Museum Catalog
 title: How CLIM was used across the CADR and Genera software catalogs
 description: A source-grounded audit of whether and how each of the sixty canonical Lisp-machine software dossiers used CLIM, provided a CLIM port or compatibility hook, used Dynamic Windows instead, or predates CLIM entirely.
 tags: [lisp-machine, mit-cadr, lm-3, genera, clim, dynamic-windows, applications, user-interface]
-timestamp: 2026-07-19T12:23:53-04:00
+timestamp: 2026-12-06T12:55:17-05:00
 ---
 
 # How CLIM was used across the CADR and Genera software catalogs
@@ -54,7 +54,7 @@ audit used these identified corpora:
 | MIT CADR System 46 | [Public source snapshot at Git commit `8e978d7`](https://github.com/mietek/mit-cadr-system-software/tree/8e978d7d1704096a63edd4386a3b8326a2e584af/src); CLIM did not yet exist, so the audit identifies the actual TV, EINE/ZWEI, stream, or non-UI mechanism rather than performing a meaningless name search alone. |
 | Maintained LM-3 | [Public Fossil check-in `4df393c`](https://tumbleweed.nu/r/lm-3/info/4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91); used to cross-check later CADR-lineage interfaces without projecting Genera facilities backward. |
 | Genera 8.5 media | Licensed `sys.sct` tree of 5,075 files from the identified 206,213,430-byte Open Genera archive; inspected locally and described only in original prose. No source or decoded proprietary payload is reproduced here. |
-| Runtime | The isolated base Genera world did not have the CLIM package, feature, or system loaded. Existing screenshots therefore establish Dynamic Windows or other native visible states, not CLIM execution. Optional CLIM applications remain explicit runtime TODOs. |
+| Runtime | The isolated base Genera world did not have the CLIM package, feature, or system loaded. The separate CLIM increment ran native CLIM frames and the media-loaded D59 applications. The [Demo and Tutorial runs](clim-demonstrations-and-tutorial.md#runtime-record-and-screenshot-decision) identify the world and input for each observed frame. |
 
 The source pass checked system declarations and package context before interpreting
 surface macro names. It searched for CLIM application frames, commands, command
@@ -248,8 +248,7 @@ not CLIM.** CADR/LM-3 metering records counters, events, and page traces and emi
 TV/ZWEI reports. Genera's optional Metering Interface is directly defined as a
 Dynamic Windows framework with native panes, presentation types, commands, and
 Accepting Values (`sys.sct/metering/interface/mi.lisp.~229~`). No CLIM client form
-or dependency occurs in that UI. The optional system's current runtime load blocker
-does not weaken the direct source-level classification.
+or dependency occurs in that UI. On the Color CLIM increment, the Metering frame opened with an empty history. Its implementation remains a Dynamic Windows client on that world. [Metering evidence](metering-and-performance-analysis.md)
 
 ### D16 — Flavors, CLOS, and Flavor Examiner
 
@@ -691,8 +690,7 @@ Scigraph, Thinkadot, five tutorial puzzles, least-squares examples, and Tic-Tac-
 They exercise presentations, translators, commands, stream panes, input editing,
 formatted output, drawing/media, custom and updating output records, incremental
 redisplay, gadgets, dialogs, and Genera activity/port integration. The tests extend
-coverage to provider conformance. Runtime screenshots remain blocked until the
-optional CLIM systems can be loaded into an isolated museum world.
+coverage to provider conformance. The CLIM increment ran the Address Book, CAD Demo, Listener, Plot, puzzle and Thinkadot. The [stage comparison](genera/clim-demonstrations-and-tutorial-reimplementation-specification.md#comparing-the-first-four-tutorial-stages-on-the-clim-increment) records how the observed controls changed across the first four tutorial stages.
 
 ### D60 — Product and programming examples
 
@@ -770,9 +768,7 @@ locally inspected files, and no file contents are reproduced.
 - Keep D28 Dynamic Windows, D29 CLIM, D58 HACKS, and D59 CLIM-Demo as separate
   catalog entities. Their coexistence is historically more informative than a false
   unified-GUI narrative.
-- When optional CLIM loading becomes possible, capture a small representative set of
-  actual D59 frames through the isolated Genera harness. Until then, retain the
-  runtime `TODO`; a Dynamic Windows look-alike is not substitute evidence.
+- Use the [D59 capture records](clim-demonstrations-and-tutorial.md#runtime-record-and-screenshot-decision) for claims about demo behavior. Use the [remaining runtime probes](genera/clim-demonstrations-and-tutorial-reimplementation-specification.md#known-unknowns-and-remaining-closure-probes) for unexercised frames and controls.
 - Locate and rights-check the absent CLOE runtime/port source and the external or
   omitted `HTTP:CLIM` tree before promoting either from documented/open-question
   status to an implementation claim.
@@ -796,4 +792,4 @@ locally inspected files, and no file contents are reproduced.
   consulted for the semantic distinction among ports, sheets, streams, media,
   output records, presentations, commands, frames, panes, and gadgets.
 
-Last verified: 2026-07-18.
+The source survey dates from July 2026. Runtime references were checked December 6, 2026.
