@@ -3,7 +3,7 @@ type: Historical Article
 title: Texas Instruments Explorer machines, software and a working Explorer I boot
 description: An isolated Meroko boot of Explorer release 4.1+, a disk and application tape inventory, and separate evidence for the Explorer II and MicroExplorer.
 tags: [lisp-machine, ti-explorer, meroko, preservation, nlmenu]
-timestamp: 2026-12-06T15:11:23-05:00
+timestamp: 2026-12-06T15:16:11-05:00
 ---
 
 # Texas Instruments Explorer machines, software and a working Explorer I boot
@@ -49,6 +49,26 @@ Read `REL4-1;UBIN;EXP1-UCODE.MCR.534` as 16-bit LMFL elements. The 217,088 paylo
 The 534 CRASH and TBL files identify themselves as version 1026 in octal, the same version expressed in another radix. Their 8-bit payload lengths are 16,750 and 35,908 octets respectively. The two files describe different conditions. Meroko’s observed instruction halt and the displayed microprogram counter alone do not identify a matching condition. For Explorer II the same cartridge instead gives octal 464 in both tables, or version 308 decimal.
 
 The 6.0 archive also illustrates a preservation trap. The file named *system source tape* contains just five LMFL members, comprising the installer and four HELP text files on bug reporting and the Zmacs Z-to-C conversion. We counted the headers after tape marks and verified the paired 512-octet framing lengths. This archive by itself cannot supply an entire 6.0 source tree. Its ZIP SHA-256 is `d4ac5d26a79fc96a7e118ff0231934ae88beb2585198beae59e8ef70ef6bbac9`. [TI 6.0 source cartridge](https://bitsavers.trailing-edge.com/bits/TI/Explorer/cartridge_tapes/2537110-0002F_system_source_tape_6.0_1989.zip)
+
+## The Release 4.1 bootable cartridge
+
+The 1988 bootable cartridge carries a separate **Release 4.1 load band** and both machine families’ microcode. To reproduce the inventory, extract `19021914.tap` from the ZIP, validate each 512-byte record against its leading and trailing little-endian length, and concatenate the data. Three zero-length tape marks follow the 51,032 data records. The ZIP, TAP and concatenated payload have SHA-256 digests `87edb817009161993b37540478c14d802b8885947f4d78ce31e257a592a8e723`, `96dd6dab392918ed0fa646a2ae9b82486d4d48c3ce6ff24293745f2d2d8d15ca` and `95ecf254167c53d7ea123c66e1c77a0760ee44ed5f913e72099015c68ebb42b1`. [TI bootable Release 4.1 cartridge](https://bitsavers.trailing-edge.com/bits/TI/Explorer/cartridge_tapes/2537110-0001E_bootable_4.1_1988.zip)
+
+The LABL points to the PRTN table at block 2. Read its seven 48-byte entries from byte 64 of that block. Starts and lengths below count 1,024-byte blocks. The end of LOD1 coincides with the end of the cartridge payload.
+
+| Entry | Start | Length | Label comment |
+| --- | ---: | ---: | --- |
+| BOOT | 3 | 64 | MENUBOOT 39 |
+| BOOT | 67 | 64 | BOOT 38 |
+| PRIM | 131 | 64 | PRIM 39 |
+| CFG1 | 195 | 17 | Initialized:05/01/87 16:53:52 |
+| MCRA | 212 | 300 | EXP1-UCODE 534 |
+| MCRB | 512 | 300 | EXP2-UCODE 308 |
+| LOD1 | 812 | 24,704 | Release 4.1 - 6/2 |
+
+**Explorer I and Explorer II use different comparisons for these artifacts.** All 300 blocks of MCRA match each Meroko MCR slot, including padding. The 217,088-byte Explorer I MCR on the separate source cartridge matches after exchanging halfwords as described above. The 246,784-byte Explorer II MCR on that same source cartridge already matches the beginning of MCRB in its original byte order. LOD1 on the bootable tape has SHA-256 `99164a9181351af1a3016503443396f0b74aa73010c7ec21fa538e69c9be2573`.
+
+**The cartridge world reached Lisp Listener 1.** In a private three-disk Meroko copy, we wrote the 24,704 LOD1 blocks to disk 0 starting at block 3407, then zeroed the rest of its 45,000-block allocation. The other slots kept their original contents. On cold boot, the guest reported Release 4.1, the load band comment `Release 4.1 - 6/2`, microcode 534, 8 MB physical memory and 104 MB virtual memory. Only the system release and microcode appeared in the short herald. At the prompt `(+ 19 23)` returned `42`. This checks the tape load band with the Meroko site and paging disks. It leaves the original cartridge installer sequence untested. A second run used the rebuilt rootless Podman image, fresh disks from the verified distribution and the new cartridge option. Through its private VNC socket the same expression returned 42 (PNG SHA-256 `3f1a0b61a9cd4829b4942c18780d93a940758cf1a3f7441b22ad278bb104f008`). The first private 1,024 × 864 result capture has SHA-256 `e784097dd9768538f4ca5c591b0b1c9dabe58d1bb79bcabc8c625fde1f97587f` and the Linux Meroko executable has SHA-256 `4b5058aa8cf292598bb8a6203e5ddca7f33634102f02ea13117c2bff4d0862e6`. [Boot this world in the container](../containers/ti-explorer/README.md#boot-the-1988-release-41-cartridge-world)
 
 ## Container and cold-boot file test
 
@@ -183,6 +203,8 @@ We changed the physical portion of the mapping from `NLMENU;` to `MUSEUM;`, wher
 
 The private run `nlexecute5` used Meroko SHA-256 `4b5058aa8cf292598bb8a6203e5ddca7f33634102f02ea13117c2bff4d0862e6` with local SDL/Xvfb, the verified sample disks, and no grammar cache write. The 52- and 97-second 1024 × 864 captures have PNG SHA-256 `8573a0fb533503af5d52cc37d12ec5783f6e13c60432c7d120a2cc5ab1c00141` and `8b89dea140d633ac72e85f9fcae5a0effb8fe5af59e143b20026f374a1ceaa6d`. The host ended the emulator after the last capture. [Launcher and probe forms](../containers/ti-explorer/README.md)
 
+CMU also reported Garnet 1.2 running on Explorer Common Lisp. The release notes and six sets of source distinguish that historical report from the later Garnet 2.2 port and its CLX requirements. [Garnet on TI Explorer](lisp-machine-preservation-web.md#garnet-on-ti-explorer)
+
 ## Which manuals shipped with Visidoc?
 
 The two Visidoc cartridges preserve the chapter files and a compiled name-service component for each release. The most conspicuous addition in 6.0 is a 25-file X manual, numbered 1–24 with Appendix A. The Lisp Reference also gained chapter 30. Of the 114 chapter pathnames shared with 4.1, 43 retain identical file contents and 71 changed. The running Explorer 4.1+ herald identifies its resident Visidoc as version 5.0. The table describes the two cartridges independently of that herald. [1988 cartridge](https://bitsavers.trailing-edge.com/bits/TI/Explorer/cartridge_tapes/2549303-0001A_visidoc_4.1_1988.zip) · [1989 cartridge](https://bitsavers.trailing-edge.com/bits/TI/Explorer/cartridge_tapes/2537110-0003F_visidoc_6.0_1989.zip)
@@ -203,3 +225,31 @@ To reproduce the comparison, verify ZIP SHA-256 `9520da3763b4ed42dac6327c90de134
 For a clean installation comparison, Bitsavers separately lists bootable 4.1 and 6.0 cartridges, system source for 3.0, 4.1 and 6.0, Visidoc and diagnostics. Unlambda exposes selected compiler, disk I/O, kernel, memory-management and microcode sources for lower-level questions. The release and model matter before comparing any of these results with the MIT CADR and Genera collections. [TI cartridges](https://bitsavers.org/bits/TI/Explorer/cartridge_tapes/) · [Selected Explorer system sources](https://www.unlambda.com/lispm/explorer-source/)
 
 Meroko's source carries its own GPL notice. Its README treats the TI PROMs and disks separately, and the running guest displays a TI restricted-rights notice. This article publishes original findings and artifact identities. The ROMs, disks, tape payloads and full guest screens remain private.
+
+## The Release 6.0 bootable cartridge
+
+The 1989 bootable cartridge preserves **Explorer I microcode 602, Explorer II microcode 429 and a Release 6.0 Lisp load band** in a single partitioned tape file. The three bootstrap partitions and the configuration partition are byte-for-byte identical to their counterparts on the 4.1 bootable cartridge. The separate 6.0 system source cartridge discussed above uses LMFL file framing inside its tape records. [TI bootable Release 6.0 cartridge](https://bitsavers.trailing-edge.com/bits/TI/Explorer/cartridge_tapes/2537110-0001F_bootable_6.0_1989.zip)
+
+| Artifact | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `2537110-0001F_bootable_6.0_1989.zip` | 8,954,304 | `6e0b4e9e6b56197308ac65cd9f3048718e6f23b22860b312065ae5154f0c3f67` |
+| `19021920.tap` | 27,734,732 | `94a986f34acd8db64b44047c5331201fd99885fae46c8df5a8850ca622645a23` |
+| Concatenated record data | 27,308,032 | `4b6f552bbf5cafd9a696749d674ebfa02a66a211707f8e5160c4ee111af78d57` |
+
+We verified the ZIP member CRCs and walked the TAP with Python 3.14.8. Each of the 53,336 data records has matching 32-bit little-endian length words of 512 before and after its data. Exactly three four-byte zero tape marks follow, with no trailing bytes. The bundled `19021920.log` independently reports one file with the same record count and data length.
+
+In the concatenated data, the `LABL` header’s `PTBL` descriptor at byte 80 points to block 2. The `PRTN` header there declares seven entries of 12 words each, starting at byte 64 within the block. Read the start and length as little-endian 32-bit words after each four-byte entry name. Starts and lengths count 1,024-byte blocks. The entries are contiguous from block 3 through the end of the data. The hashes cover each full extent, including any bytes beyond its logical contents.
+
+| Entry | Start | Blocks | Label comment | Extent SHA-256 |
+| --- | ---: | ---: | --- | --- |
+| BOOT | 3 | 64 | MENUBOOT 39 | `50bf377a4bbbb5d7763e1913a9eb22e2528f9d4219ad9160885ba23c173614f8` |
+| BOOT | 67 | 64 | BOOT 38 | `a3a45eab868f688cc2110d3a127174909007a641e8a285a4ca2aed37cf50dabb` |
+| PRIM | 131 | 64 | PRIM 39 | `ce1e8cf0c4e142e86c9698c486ef8e369b5b34ac15d5c696363326f496af4408` |
+| CFG1 | 195 | 17 | Initialized:05/01/87 16:53:52 | `1ccb02d80ddcd835cba116f79ec478e4cb47340850a2de5791fa1742f319b829` |
+| MCRA | 212 | 300 | EXP1-UCODE 602 | `b4cc9b7f1b2a1e4954b5ce4b1e0bbde4b70a9dfd7855fd71f18b3444ef361852` |
+| MCRB | 512 | 300 | EXP2-UCODE 429 | `944bb8eb80c6121e0d9c128f9e0d414a4ab9074f76d9a93fda0b591e03904ecf` |
+| LOD1 | 812 | 25,856 | Release 6.0 9-8-89 | `5b50e25495d48190dd0254b8e088c5c67c200ba6b9b0c65a4d2accf02cf5248d` |
+
+The embedded microcode version words at byte 12 of MCRA and byte 8 of MCRB confirm the 602 and 429 labels. As a control, the 4.1 source cartridge’s MCR files match the start of the corresponding 4.1 boot extents after a halfword exchange for Explorer I and directly for Explorer II. Applying those same comparisons to Unlambda’s separately published `ubin.tgz` gives versions **660** and **488**, consistent with the companion tables’ octal **1224** and **750**. Neither those binaries nor the 4.1 source microloads 534 and 308 match the 6.0 extents. Unlambda’s raw `exp1-ucode.mcr` is 233,472 bytes (SHA-256 `f6c3dcbb8cf11f6dd18ddb57b388572222349246872f2a2ef69d13c68dd73625`) and `exp2-ucode.mcr` is 260,096 bytes (SHA-256 `784d2ca42187e6ea2f99fa48e7d2d574ab422f045987a259eada0c33b4921393`). This inventory was verified offline on 2026-12-06. Execution of the 6.0 band remains unverified. [Unlambda microcode archive](https://www.unlambda.com/lispm/explorer-source/ubin.tgz)
+
+**Release 6.0 cold-boot trials.** In an isolated disk copy we restored the cartridge’s entire MCRA into MCR1 and its LOD1 into LOD1, updated their partition comments and zero-filled the unused load-band allocation. The unmodified Meroko CPU model halted with `MD CLOBBER PROTECTION STOP 7`, reported UPC `13306` in octal and disassembled the preceding unmapped-write instruction. A second trial also installed the cartridge’s MENUBOOT 39 and PRIM 39 into the corresponding disk entries. Both boot logs had SHA-256 `d8e609dae09ac7539317baabe886d57103c900fd4cdca7ab81dbcc322d287e39`. Neither reached the Listener. This distinguishes a reproducible emulator stop from a missing 6.0 microload. [Meroko source distribution](https://www.unlambda.com/index.php?n=Main.Meroko)

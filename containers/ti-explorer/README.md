@@ -28,6 +28,19 @@ Close open guest files before running `podman stop museum-explorer`. This termin
 
 The Linux adjustments in `meroko.patch` apply to Daniel Seagraves' Meroko source in the June 2006 archive, which includes its GNU GPL COPYING file. The build context contains the launcher and patch. The executable built at first use contains ROM data and belongs with the private state. The guest ROM and disk files have separate provenance.
 
+## Boot the 1988 Release 4.1 cartridge world
+
+Put the [bootable 4.1 ZIP](https://bitsavers.trailing-edge.com/bits/TI/Explorer/cartridge_tapes/2537110-0001E_bootable_4.1_1988.zip) beside the two Meroko archives in the media directory. Use a separate state directory. On first boot the launcher restores the cartridge’s LOD1 into the freshly unpacked private disk. Meroko supplies the matching Explorer I microcode 534, disk geometry, file system and paging disk.
+
+```sh
+state41="$HOME/.local/share/museum-explorer-release41"
+mkdir -p -m 700 "$state41"
+podman run --rm --name museum-explorer-41 --network none \
+  -v "$media:/media:ro" -v "$state41:/state" localhost/museum/ti-explorer --release-4.1
+```
+
+Open `"$state41/display.sock"` with vncviewer. The herald shows **Explorer System Release 4.1**. At Lisp Listener 1, `(+ 19 23)` returns `42`. Later boots can use the prepared state alone. [Cartridge and disk evidence](../../docs/ti-explorer.md#the-release-41-bootable-cartridge)
+
 ## Restore the Parts-and-Suppliers example
 
 The recovered world's default NLMenu installation points to a historical remote host. For the chooser alone, use the translation in the [Explorer study](../../docs/ti-explorer.md#what-to-investigate-on-the-recovered-machine). To load the example's actual grammar and lexicon, obtain TI's [NLMenu 3.0 distribution ZIP](https://bitsavers.trailing-edge.com/bits/TI/Explorer/cartridge_tapes/2537113-0001B_NLMenu_3.0_1987.zip). This procedure was tested with Python 3.11 or later and the 4.1+ Explorer state above.
