@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: Peek on the MIT Lisp Machine
 description: Source- and runtime-grounded guide to Peek's continuously updating system-status modes, keyboard commands, object action menus, and differences between System 46 and LM-3 System 303.
 tags: [mit-cadr, lm-3, peek, system-monitor, debugging, chaosnet, source-code]
-timestamp: 2026-07-18T04:36:00-04:00
+timestamp: 2026-12-06T08:12:13-05:00
 ---
 
 # Peek on the MIT Lisp Machine
@@ -38,7 +38,7 @@ The public System 46 tree is pinned at Git revision
 ### LM-3 System 303
 
 The maintained LM-3 System repository is pinned separately at Fossil check-in
-[`4df393c`](https://tumbleweed.nu/r/lm-3/info/4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91),
+[`4df393c`](https://tumbleweed.nu/r/sys/info/4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91),
 tag `system-303`.
 
 | File | Role | Bytes | SHA-256 |
@@ -428,6 +428,6 @@ Source links and pinned revisions last verified 2026-07-18.
 
 - MIT CADR System 46, [`PEEK.75`](https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/lmwin/peek.75), Peek implementation.
 - MIT CADR System 46, [`OPERAT.27`](https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/lmwind/operat.27), window-system operations manual source.
-- LM-3 System 303, [`window/peek.lisp`](https://tumbleweed.nu/r/lm-3/file/l/sys/window/peek.lisp?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91), maintained Peek framework and local modes.
-- LM-3 System 303, [`network/chaos/peekch.lisp`](https://tumbleweed.nu/r/lm-3/file/l/sys/network/chaos/peekch.lisp?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91), Chaosnet modes and interactions.
+- LM-3 System 303, [`window/peek.lisp`](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=window%2Fpeek.lisp), maintained Peek framework and local modes.
+- LM-3 System 303, [`network/chaos/peekch.lisp`](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=network%2Fchaos%2Fpeekch.lisp), Chaosnet modes and interactions.
 - Local System 303-0 Xvfb observation, session `core-env-20260718`, generation 1, 2026-07-18; raw evidence identified above.

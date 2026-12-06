@@ -3,7 +3,7 @@ type: Historical Article
 title: Metering and Performance Analysis on Lisp Machines
 description: A release-bounded, source- and manual-grounded comparison of MIT CADR counters and page tracing, LM-3 event metering, and the layered Symbolics Genera performance tools.
 tags: [lisp-machine, mit-cadr, lm-3, genera, metering, performance, page-trace, pc-metering]
-timestamp: 2026-12-06T07:58:21-05:00
+timestamp: 2026-12-06T08:12:13-05:00
 ---
 
 # Metering and Performance Analysis on Lisp Machines
@@ -78,7 +78,7 @@ brief document.
 
 The later public source is the maintained LM-3 System repository at Fossil
 check-in
-[`4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91`](https://tumbleweed.nu/r/lm-3/info/4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91),
+[`4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91`](https://tumbleweed.nu/r/sys/info/4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91),
 tag `system-303`. This is maintained restoration work, not silently treated as
 an untouched historical distribution.
 

@@ -3,7 +3,7 @@ type: Historical Article
 title: The MIT CADR Error Handler and Window Debugger
 description: Source-, manual-, and runtime-grounded study of error dispatch, stack-frame debugging, conditions, commands, breakpoints, and the graphical debugger in public System 46 and maintained LM-3 System 303.
 tags: [mit-cadr, lm-3, error-handler, debugger, conditions, window-system]
-timestamp: 2026-07-19T08:40:05-04:00
+timestamp: 2026-12-06T08:12:13-05:00
 ---
 
 # The MIT CADR Error Handler and Window Debugger
@@ -60,7 +60,7 @@ only.
 ### Maintained LM-3 System 303
 
 The maintained source is pinned at Fossil check-in
-[`4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91`](https://tumbleweed.nu/r/lm-3/info/4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91).
+[`4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91`](https://tumbleweed.nu/r/sys/info/4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91).
 Its `EH` system declaration compiles `EH`, `EHF`, `TRAP`,
 `CONDITION-FLAVORS`, `EHC`, `EHW`, and `EHBPT`. The source below and the
 runtime load band are both labelled System 303, but the maintained checkout is
@@ -589,16 +589,16 @@ Public links and revisions last verified through 2026-07-19.
 - MIT CADR,
   [Lisp Machine Manual, third edition](https://bitsavers.org/pdf/mit/cadr/chinual_3rdEd_Mar81.pdf), especially the errors and debugger chapter.
 - LM-3 System 303,
-  [`sys/sysdcl.lisp`](https://tumbleweed.nu/r/lm-3/file/l/sys/sys/sysdcl.lisp?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91),
+  [`sys/sysdcl.lisp`](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=sys%2Fsysdcl.lisp),
   `EH` system declaration.
 - LM-3 System 303,
-  [`eh/eh.lisp`](https://tumbleweed.nu/r/lm-3/file/l/sys/eh/eh.lisp?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91),
-  [`eh/ehf.lisp`](https://tumbleweed.nu/r/lm-3/file/l/sys/eh/ehf.lisp?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91),
-  [`eh/ehc.lisp`](https://tumbleweed.nu/r/lm-3/file/l/sys/eh/ehc.lisp?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91),
-  [`eh/ehw.lisp`](https://tumbleweed.nu/r/lm-3/file/l/sys/eh/ehw.lisp?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91), and
-  [`eh/ehbpt.lisp`](https://tumbleweed.nu/r/lm-3/file/l/sys/eh/ehbpt.lisp?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91), maintained implementation.
+  [`eh/eh.lisp`](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=eh%2Feh.lisp),
+  [`eh/ehf.lisp`](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=eh%2Fehf.lisp),
+  [`eh/ehc.lisp`](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=eh%2Fehc.lisp),
+  [`eh/ehw.lisp`](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=eh%2Fehw.lisp), and
+  [`eh/ehbpt.lisp`](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=eh%2Fehbpt.lisp), maintained implementation.
 - LM-3 System 303,
-  [`man/debug.text`](https://tumbleweed.nu/r/lm-3/file/l/sys/man/debug.text?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91)
+  [`man/debug.text`](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=man%2Fdebug.text)
   and
-  [`man/errors.text`](https://tumbleweed.nu/r/lm-3/file/l/sys/man/errors.text?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91),
+  [`man/errors.text`](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=man%2Ferrors.text),
   maintained manual source.

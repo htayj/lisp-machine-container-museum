@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: Flavors, classes, CLOS, and the Flavor Examiner
 description: Source-, manual-, and runtime-grounded guide to the MIT Lisp Machine and Genera object-programming inspection tools, including complete release-bounded command inventories for CADR ZWEI, Genera Flavors, CLOS, and the Flavor Examiner.
 tags: [lisp-machine, mit-cadr, lm-3, genera, flavors, clos, flavor-examiner, programming-tools]
-timestamp: 2026-12-06T08:07:00-05:00
+timestamp: 2026-12-06T08:12:13-05:00
 ---
 
 # Flavors, classes, CLOS, and the Flavor Examiner
@@ -54,7 +54,7 @@ details of those commands backward as System 46 fact.
 
 The runnable later release is backed by the maintained LM-3 System repository at
 Fossil check-in
-[`4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91`](https://tumbleweed.nu/r/lm-3/info/4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91),
+[`4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91`](https://tumbleweed.nu/r/sys/info/4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91),
 tag `system-303`. This is public restoration work and is kept distinct from the
 historical System 46 snapshot.
 

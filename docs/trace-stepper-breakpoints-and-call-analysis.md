@@ -3,7 +3,7 @@ type: Historical Article
 title: Trace, Stepper, Breakpoints, and Call Analysis on Lisp Machines
 description: A release-bounded, source-, manual-, and runtime-grounded comparison of execution analysis on MIT CADR System 46, maintained LM-3 System 303, and Symbolics Genera 8.5.
 tags: [lisp-machine, mit-cadr, lm-3, genera, trace, stepper, breakpoint, who-calls, debugging]
-timestamp: 2026-07-18T05:47:08-04:00
+timestamp: 2026-12-06T08:12:13-05:00
 ---
 
 # Trace, Stepper, Breakpoints, and Call Analysis on Lisp Machines
@@ -65,7 +65,7 @@ backward onto this release.
 
 The later public source is the maintained LM-3 System repository at Fossil
 check-in
-[`4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91`](https://tumbleweed.nu/r/lm-3/info/4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91),
+[`4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91`](https://tumbleweed.nu/r/sys/info/4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91),
 tag `system-303`. It is maintained restoration work, not silently treated as an
 unaltered historical distribution.
 
@@ -788,7 +788,7 @@ interpretation of their capabilities and risk, not a quoted vendor workflow.
   [`8e978d7`](https://github.com/mietek/mit-cadr-system-software/tree/8e978d7d1704096a63edd4386a3b8326a2e584af/src),
   file identities recorded above; verified 2026-07-18.
 - Maintained LM-3 System source and manual at Fossil check-in
-  [`4df393c`](https://tumbleweed.nu/r/lm-3/info/4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91),
+  [`4df393c`](https://tumbleweed.nu/r/sys/info/4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91),
   tag `system-303`; verified 2026-07-18.
 - Symbolics,
   [Program Development Utilities, Genera 8](https://bitsavers.org/pdf/symbolics/software/genera_8/Program_Development_Utilities.pdf),
