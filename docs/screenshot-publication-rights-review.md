@@ -3,7 +3,7 @@ type: Rights Review
 title: Publishing runtime screenshots for museum documentation
 description: Capture-specific U.S. copyright review and publication policy for CADR and Genera runtime screenshots used as historical evidence.
 tags: [screenshots, copyright, fair-use, preservation, cadr, genera]
-timestamp: 2026-12-06T08:07:26-05:00
+timestamp: 2026-12-06T08:08:08-05:00
 ---
 
 # Publishing runtime screenshots for museum documentation
@@ -915,3 +915,9 @@ These specifications reuse individually reviewed runtime stills for comparison w
 - [D11 — Object Inspector and Presentation Inspector reimplementation specification](object-inspector-and-presentation-inspector-reimplementation-specification.md) uses the [reviewed still](assets/genera-screenshots/presentation-inspector-integer.png). Its observable evidence is described by the specification: Presentation Inspector opened on 42 with its title and contexts above the command listener and three columns of menu commands below.
 
 - [D11 — Object Inspector and Presentation Inspector reimplementation specification](object-inspector-and-presentation-inspector-reimplementation-specification.md) uses the [reviewed still](assets/genera-screenshots/presentation-inspector-handler-report.png). Its observable evidence is described by the specification: First page of the handler report on 42 showing priorities, button assignments, named menu membership and no-gesture entries.
+
+- [D13 — Trace, Stepper, breakpoints, and call analysis on System 46, System 303, and Genera 8.5](trace-stepper-breakpoints-and-call-analysis-reimplementation-specification.md) uses the [reviewed still](assets/mit-cadr-screenshots/trace-step-and-who-calls.png). Its observable evidence is described by the specification: System 303 Listener showing the traced leaf returning 42, a completed Step returning 6, and two interpreted references to the leaf.
+
+- [D13 — Trace, Stepper, breakpoints, and call analysis on System 46, System 303, and Genera 8.5](trace-stepper-breakpoints-and-call-analysis-reimplementation-specification.md) uses the [reviewed still](assets/genera-screenshots/trace-and-step-entry.png). Its observable evidence is described by the specification: Stock Genera Listener showing empty breakpoints, uninitialized callers mode, a traced result of 42, and entry into the Step reader.
+
+- [D13 — Trace, Stepper, breakpoints, and call analysis on System 46, System 303, and Genera 8.5](trace-stepper-breakpoints-and-call-analysis-reimplementation-specification.md) uses the [reviewed still](assets/genera-screenshots/who-calls-verified-caller.png). Its observable evidence is described by the specification: Cropped Genera Listener query on the Who Calls incremental world returning the researcher-defined result FOUND-WHO-CALLS T.

@@ -1486,3 +1486,7 @@ The empty run history appears above the six command choices and first-run prompt
 - [D11 — Object Inspector and Presentation Inspector reimplementation specification](../../object-inspector-and-presentation-inspector-reimplementation-specification.md) uses [Presentation Inspector opened on 42 with its title and contexts above the command listener and three columns of menu commands below.](presentation-inspector-integer.png) as a runtime witness.
 
 - [D11 — Object Inspector and Presentation Inspector reimplementation specification](../../object-inspector-and-presentation-inspector-reimplementation-specification.md) uses [First page of the handler report on 42 showing priorities, button assignments, named menu membership and no-gesture entries.](presentation-inspector-handler-report.png) as a runtime witness.
+
+- [D13 — Trace, Stepper, breakpoints, and call analysis on System 46, System 303, and Genera 8.5](../../trace-stepper-breakpoints-and-call-analysis-reimplementation-specification.md) uses [Stock Genera Listener showing empty breakpoints, uninitialized callers mode, a traced result of 42, and entry into the Step reader.](trace-and-step-entry.png) as a runtime witness.
+
+- [D13 — Trace, Stepper, breakpoints, and call analysis on System 46, System 303, and Genera 8.5](../../trace-stepper-breakpoints-and-call-analysis-reimplementation-specification.md) uses [Cropped Genera Listener query on the Who Calls incremental world returning the researcher-defined result FOUND-WHO-CALLS T.](who-calls-verified-caller.png) as a runtime witness.
