@@ -3,7 +3,7 @@ type: Historical Article
 title: Symbolics C, FORTRAN, and Pascal environments
 description: An evidence-bounded guide to the three Genera language products, including their compiler architecture, Zmacs interfaces, commands, interoperation with Lisp, limits, and preservation status.
 tags: [genera, symbolics-c, fortran, pascal, compiler, zmacs, debugger, preservation]
-timestamp: 2026-12-06T07:11:15-05:00
+timestamp: 2026-12-06T07:11:47-05:00
 ---
 
 # Symbolics C, FORTRAN, and Pascal environments
@@ -52,6 +52,32 @@ Evaluate these Listener forms individually, waiting for the command prompt after
 
 The loaded C function returned 42 to Lisp. Private session `roadmap-apps`, generation 18, capture `0066-step`
 records the result (PNG SHA-256 `0232d9a30d12d9428f292a15a7a07b1cae8682e258309ac969eee80769fff056`). Raw images await publication review.
+
+## Running FORTRAN 434 on stock 8.5
+
+Start the private application-media profile, log in, and set the SYS translation
+as in the [roadmap](genera/application-enablement-roadmap.md#1-give-one-private-85-guest-access-to-the-release).
+Place the following researcher-written source in the session workspace as
+`museum42.for`.
+
+```fortran
+C     -*- Mode: FORTRAN; Package: FTN-USER -*-
+      INTEGER FUNCTION MUSEUM42()
+      MUSEUM42=6*7
+      END
+```
+
+Evaluate these Listener forms individually, waiting for the command prompt after each.
+
+```lisp
+(sct:load-system "FORTRAN" :query nil)
+(f77::compile-fortran-file "DIS-EMB-HOST:/work/museum42.for" "DIS-EMB-HOST:/work/museum-ftn.vbin")
+(load "DIS-EMB-HOST:/work/museum-ftn.vbin")
+(list :fortran-result (ftn-user:museum42))
+```
+
+The loaded FORTRAN integer function returned 42 to Lisp. Private session `roadmap-apps`, generation 18, capture `0070-step`
+records the result (PNG SHA-256 `ad3d287ad1984b23d0000acc088c3060f9e7fc5f0b8c24a3d76899efd41032c0`). Raw images await publication review.
 
 ## Evidence and release boundary
 
