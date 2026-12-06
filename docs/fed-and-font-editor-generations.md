@@ -3,7 +3,7 @@ type: Historical Article
 title: FED and the Font Editor generations
 description: A source-, help-, and runtime-grounded guide to the bitmap font editors preserved across MIT CADR, LM-3 System 303, and Symbolics Genera materials.
 tags: [lisp-machine, mit-cadr, lm-3, genera, fed, font-editor, bitmap-editor]
-timestamp: 2026-12-06T07:58:13-05:00
+timestamp: 2026-12-06T09:31:53-05:00
 ---
 
 # FED and the Font Editor generations
@@ -647,6 +647,17 @@ launch establishes the relationship, the responsible catalog state is:
 - Release 6.0 Font Editor book: intended-use evidence with an explicit release
   boundary, not silently reassigned to either name.
 
+### Historical FED source generations
+
+The earliest numbered FED copy in the pinned LM-3 window directory,
+`fed.lisp.194`, already implements the gray plane, register clicks and
+unsaved-change tracking. Generation 203 retains those facilities. Generation
+239 also installs the alternate frame-grabber configuration and implements
+camera acquisition and medium-resolution cropping. The directory has no
+numbered copy between 203 and 239. These are file generations. Dating their
+first *release* requires a band or release inventory that identifies the loaded
+file. [Generation 194](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=window/fed.lisp.194) · [Generation 203](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=window/fed.lisp.203) · [Generation 239](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=window/fed.lisp.239)
+
 ## Cross-generation comparison
 
 | Capability | Old FED | XFED | New-window FED | System 303 FED | Genera Font Editor |
@@ -805,9 +816,9 @@ no recovered glyph raster, font file, manual passage, or proprietary source.
   tracking, and the optional frame-grabber extensions?
 - Where is the Genera activity or implementation separately named legacy `FED`,
   and how does it relate to the Release 6.0 Font Editor manual?
-- Once Bitmap Editor can be loaded into the isolated Genera world, do the live
-  menu labels, initial configuration, and character-pane behavior agree with
-  the distributed source?
+- The Color CLIM run established the starting draw mode and visible font
+  controls. Test selecting, editing and reopening a synthetic character
+  to verify the character-pane behavior. [Font Editor on Open Genera 8.5](#font-editor-on-open-genera-85)
 
 ## Sources
 
