@@ -3,7 +3,7 @@ type: Guided Tour
 title: Symbolics Genera application atlas
 description: Beginner-facing, D01-D60-complete tour map for opening, safely trying, or understanding the availability boundary of every Genera 8.5 software area.
 tags: [genera, tour, manual, applications, catalog]
-timestamp: 2026-12-06T13:46:17-05:00
+timestamp: 2026-12-06T13:52:03-05:00
 ---
 
 # Symbolics Genera application atlas
@@ -58,7 +58,7 @@ Genera session. They do not claim real-time timing or omitted pointer motion.
 | D03 Screen Editor/Frame-Up | Edit the live screen or design a program-frame layout. | Inspect **Edit Screen**, then `Select Q` for Frame-Up and study its pane model. [Dossier](../../screen-editor-and-frame-up.md) | Both distinct tools verified; do not treat Frame-Up as the replacement Screen Editor. |
 | D04 Emergency Break | Recover through the separate cold-load stream. | Read the entry/resume sequence, then use only the verified synthetic arithmetic exercise. [Dossier](../../emergency-break-and-cold-load-stream.md) | Hands-on but recovery-oriented; the current VLM's bounded host-shutdown stall is separate. |
 | D05 Zmacs | Edit code/text with modes, buffers, commands, presentations, and panes. | `Select E`; Help; `Meta-X`; `Control-X 3` for a second editor window. [Dossier](../../genera/zmacs.md) | Hands-on selected profile; optional/site overlays remain an oracle. |
-| D06 directories/buffers | Stage file and buffer actions and compare directories. | From Zmacs, open Edit Buffers and mark a disposable buffer. [Dossier](../../directory-difference-and-buffer-editors.md) | Edit Buffers marking and Dired listing a private two-file directory were observed. |
+| D06 directories/buffers | Stage file and buffer actions and compare directories. | From Zmacs, open Edit Buffers and mark a disposable buffer. [Dossier](../../directory-difference-and-buffer-editors.md) | Stock Dired copied and renamed a disposable file, declined then confirmed deletion, and compared two directories. Edit Buffers marking was observed separately. |
 | D07 Document Examiner/Help | Search structured installed documentation and ask contextual Help. | `Select D`; identify Current Candidates, Bookmarks, Commands, and the menu; then ask Zmacs Help. [Dossier](../../help-self-documentation-and-document-examiner.md) | Initial DEX frame reviewed; do not reproduce licensed Help prose. |
 | D08 Zmail | Read collections, inspect messages, compose, filter, and send mail. | `Select M`; study the empty reader panes, then open a blank Text Mail composition buffer. [Dossier](../../genera/zmail.md) | The stock session opens both frames. With private SMTP and a Unix mailbox, Zmail sent to CURATOR, reopened the delivered mail after restart, and sent a threaded reply. |
 | D09 Converse/Notifications | Hold direct conversations and review retained notifications. | `Select C` for an empty form; `Select N` for the synthetic notification record. [Dossier](../../converse-direct-messages-and-notifications.md) | Private TCP peer verified the three-message exchange and shared reply identifier. |
@@ -79,7 +79,7 @@ layout without reproducing a documentation article or claiming every search resu
 
 | Area | What you would use it for | First tour stop | Preserved boundary |
 | --- | --- | --- | --- |
-| D17 file systems | Work with host files, NFILE, NFS, LMFS, Dired, and File Server. | Learn logical pathnames, then inspect Dired with synthetic data. [Dossier](../../file-systems-and-file-service.md) | Harness provides no guest-visible host file service. |
+| D17 file systems | Work with host files, NFILE, NFS, LMFS, Dired, and File Server. | Learn logical pathnames, then inspect Dired with synthetic data. [Dossier](../../file-systems-and-file-service.md) | The default VLM has no guest file service. A separate [private NFS fixture](../../directory-difference-and-buffer-editors.md#stock-genera-dired-on-a-disposable-file-set) served disposable directories to Dired. |
 | D18 FSEdit | Inspect and repair file systems. | Read the [FSEdit dossier](../../genera/fsedit-and-file-system-maintenance.md) and classify every command before use. | On XL1200 Genera 8.3, Select F opened the maintenance frame. Tree Edit Root listed the local disk, Decache exposed a newly created file, and exiting the nested panels returned to the Listener. Partition repair remains untested. |
 | D19 tape | Read/write formats, transports, distributions, and FEP tape media. | Tour the command inventory in the [tape dossier](../../tape-systems-and-tape-utility-frame.md). | No device or remote tape service; do not infer from installed commands. |
 | D20 Namespace Editor | Browse and edit namespace objects for sites, hosts, users, and services. | Open Namespace Editor from System Menu and study the empty frame. [Dossier](../../genera/namespace-administration-and-editor.md) | The stock frame opened empty. On the private MUSEUM primary, an edited synthetic user survived a cold boot. Secondary replication remains open. |

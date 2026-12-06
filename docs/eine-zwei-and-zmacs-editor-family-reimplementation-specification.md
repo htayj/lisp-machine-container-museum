@@ -3,7 +3,7 @@ type: Reimplementation Specification
 title: EINE, ZWEI, and Zmacs editor-family reimplementation specification
 description: A release-bounded reconstruction contract for EINE, ZWEI, and Zmacs, including their semantic text models, command loops, complete effective binding trees through normative companions, files, modes, redisplay, failure behavior, visible states, and conformance tests.
 tags: [lisp-machine, mit-cadr, lm-3, genera, eine, zwei, zmacs, editor, keybindings, reimplementation, specification]
-timestamp: 2026-07-19T13:47:58-04:00
+timestamp: 2026-12-06T13:52:03-05:00
 ---
 
 # EINE, ZWEI, and Zmacs editor-family reimplementation specification
@@ -1522,8 +1522,7 @@ The companion Genera screenshots of the List Buffers report, generic bottom-line
 pointer documentation, and opened Operation menu remain cataloged D06 dependency
 evidence and are not needed to repeat D05's visual constraints. They do not prove a
 typed buffer-row presentation hit. D06 now includes a reviewed true Edit Buffers
-capture with a visible pending delete mark; an exact List Buffers row hit, Dired,
-and the Kill Or Save Buffers chooser remain D06 runtime obligations. D05 does not
+capture with a visible pending delete mark; D06 also [measured stock Dired dispatch and recovery](directory-difference-and-buffer-editors-reimplementation-specification.md#stock-dired-effective-binding-matrix). An exact List Buffers row hit and the Kill Or Save Buffers chooser remain open. D05 does not
 repeat the application-specific image.
 
 ### EINE and System 46 visual oracle

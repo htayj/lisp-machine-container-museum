@@ -3,7 +3,7 @@ type: Reference
 title: Genera 8.5 Zmacs keybindings
 description: Evidence-only effective-tree inventory of Genera 8.5 ZWEI/Zmacs fixed tables, prefixes, arguments, modes, Help, pointer/presentation layers, known loaded-system overlays, and live-world oracle gaps.
 tags: [genera, zwei, zmacs, keybindings, reference]
-timestamp: 2026-07-19T12:23:53-04:00
+timestamp: 2026-12-06T13:52:03-05:00
 ---
 
 # Genera 8.5 Zmacs keybindings
@@ -568,6 +568,8 @@ bindings.
 Lowercase `d/e/h/k/q/s/u/x` are explicit aliases of the uppercase cells.
 
 ### Dired
+
+The [stock Dired effective binding matrix](../directory-difference-and-buffer-editors-reimplementation-specification.md#stock-dired-effective-binding-matrix) reports all 60 mode-owned cells, the additional C-X prefix installed by the editor, and inherited lookups across 12,672 cells. Opening the right-button menu on the disposable listing displayed all fourteen actions. Hosted E visited the selected file. Standalone Dired rejected the same command.
 
 | Binding(s) | Command |
 | --- | --- |
