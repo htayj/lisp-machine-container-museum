@@ -87,3 +87,22 @@ For the recorded **Find parts** test, enter the following additional forms befor
 ```
 
 The output pane displayed one parse and `Select * from PART;`. This test requests translation only. The normal interactive profile omits these two forms. In the tested session Meroko later reported a microinstruction halt and master-clock stop, while TigerVNC continued to display the last screen.
+
+## Try the native RTMS database
+
+On a disposable 4.1+ machine follow the [six Listener forms](../../docs/ti-explorer.md#a-working-rtms-database-on-the-explorer) to log in, create MUSEUM, insert two rows and retrieve them. RTMS 7.0 and its system-relation definitions are already in this load band. The grammar kit is unnecessary for this database test.
+
+For a cold readback, use a private machine with an existing writable MUSEUM directory, such as the sample state prepared above. Run the following after insertion and wait for confirmation that the database was saved.
+
+```lisp
+(save-database 'museum 'directory "fawlty-towers:museum;")
+```
+
+Stop and restart the emulator on that state. Enter these forms separately. The result has one column and contains quartz.
+
+```lisp
+(login 'museum "FAWLTY-TOWERS" nil)
+(pkg-goto 'rtms)
+(load-database 'museum 'directory "fawlty-towers:museum;")
+(retrieve 'rocks 'project '(tag) 'where '(> qty 20))
+```

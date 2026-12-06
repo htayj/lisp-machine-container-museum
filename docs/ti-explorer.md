@@ -3,7 +3,7 @@ type: Historical Article
 title: Texas Instruments Explorer machines, software and a working Explorer I boot
 description: An isolated Meroko boot of Explorer release 4.1+, a disk and application tape inventory, and separate evidence for the Explorer II and MicroExplorer.
 tags: [lisp-machine, ti-explorer, meroko, preservation, nlmenu]
-timestamp: 2026-12-06T13:51:25-05:00
+timestamp: 2026-12-06T14:02:07-05:00
 ---
 
 # Texas Instruments Explorer machines, software and a working Explorer I boot
@@ -85,11 +85,22 @@ The 4.1+ load band can create a database and retrieve user data with its residen
 (retrieve 'rocks)
 ```
 
-Database creation initialized nine system relations, including the catalogs for relations, attributes, domains, views, storage structures and indexes. The user relation accepted both rows. RETRIEVE printed cardinality two, both string/number pairs and the name of the relation as its return value. The test used RTMS directly in the Listener. Saving, reloading and calling RTMS through the NLMenu interface remain unverified.
+Database creation initialized nine system relations, including the catalogs for relations, attributes, domains, views, storage structures and indexes. The user relation accepted both rows. RETRIEVE printed cardinality two, both string/number pairs and the name of the relation as its return value. The test used RTMS directly in the Listener. A separate pair of cold boots tested saving and reopening. Calling RTMS through the NLMenu interface remains unverified.
 
 ![Explorer RTMS printing a two-row result with string and numeric columns](assets/ti-explorer-screenshots/rtms-retrieve.png)
 
 Runtime observation. RTMS displays the database and relation names separately above the projected columns. Both rows contain researcher-supplied data. [Guest capture and disk identities](assets/ti-explorer-screenshots/index.md#rtms-two-row-result)
+
+**Selection, projection and cold reopening.** With the same two rows, the query below displayed one TAG column and the single value `"quartz"`. Raising the threshold to 25 produced zero rows. Both reports continued to display the relation cardinality of two. The final tuple count is the size of the result.
+
+```lisp
+(retrieve 'rocks 'project '(tag) 'where '(> qty 20))
+(save-database 'museum 'directory "fawlty-towers:museum;")
+```
+
+The save first returned NIL when the target directory did not exist. We repeated the experiment on a disposable copy of the earlier sample disk with an existing MUSEUM directory. RTMS reported saving ROCKS and all nine system relations. After stopping the emulator, we copied the resulting disks and started a fresh process. Login, entry to package RTMS and `(load-database 'museum 'directory "fawlty-towers:museum;")` loaded the system-relation XLD files. The first user query then loaded MUSEUM-ROCKS.XLD and returned quartz alone. A full retrieve displayed basalt/17 and quartz/25 again. The order of those load messages distinguishes eager catalog loading from deferred loading of this user relation.
+
+Private sessions `dbprobe6` and `dbprobe7` used the same Meroko executable and isolated display described in the figure record. Initial FIL1 disk SHA-256 `1d87ab8630a410ce606f4daed70fc6fba4d9d718442b39fa65ac6d4cc5730a57`. The disk supplied to the second boot had SHA-256 `35ee1194748ede5f9d87ae44006084f1b66c1a20cc348522a14aee12461cd324`. The save and readback PNGs have SHA-256 `47964b33453da74dfb3bc37cfd24ea12a4a683c675db38f83f8492a71bf3e8e5` and `d385225db6ca8a81baa124bff972f3a648ef965e3b8eb461309b04c2c9a201f4`. Both host sessions stopped after the application returned to the Listener. [Operator instructions](../containers/ti-explorer/README.md#try-the-native-rtms-database)
 
 **Grasper has a different data model.** The 3.0 cartridge's STARTER-KIT constructs a universe and five spaces for persistent and seasonal facts about a tree. It gives nodes membership in different spaces and uses typed, directed edges to distinguish composition from color. CREATION returns an existing node when it already belongs to the space, adds the existing node to another space when needed, and creates it when the universe has no such node. On the cold 4.1+ disk the Listener returned NIL for `(find-package "GSP")`, a package object for RTMS, and T for the RTMS retrieval function. The Grasper example is source evidence from its own cartridge. [TI application cartridges](https://bitsavers.org/bits/TI/Explorer/cartridge_tapes/)
 
