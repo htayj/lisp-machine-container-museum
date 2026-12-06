@@ -3,7 +3,7 @@ type: Research Guide
 title: The Lisp-machine preservation web
 description: A linked field guide from Hamburg's Symbolics exhibition to original developers, software distributions, emulator projects, technical manuals, and neighboring Lisp-machine collections.
 tags: [lisp-machine, preservation, genera, mit-cadr, ti-explorer, interlisp, bibliography]
-timestamp: 2026-12-06T15:43:15-05:00
+timestamp: 2026-12-06T15:44:10-05:00
 ---
 
 # The Lisp-machine preservation web
@@ -33,6 +33,8 @@ Read each row from left to right. A mirror or modern continuation is identified 
 | --- | ---: | --- |
 | [Original ew.tgz](https://www.cs.cmu.edu/afs/cs.cmu.edu/project/ai-repository/ai/lang/lisp/gui/ew/original/) | 684,524 | `24d1f4278622b7778de2aa49d5f4dcde74dee47507ac090ac23385534ccee53c` |
 | [Goodwill ew.tgz](https://www.cs.cmu.edu/afs/cs.cmu.edu/project/ai-repository/ai/lang/lisp/gui/ew/goodwill/) | 273,634 | `c5c586eca64a2ff747083404fe8c4714b34c7787d410e8412b960da6f70fb13b` |
+
+**WIP connects Hamburg’s exhibit to both the Symbolics and TI collections.** DFKI’s 1992 prototype report describes how a presentation planner, layout manager, text generator and graphics generator produced illustrated instructions. The researchers used an XL1200 and MacIvorys. Their graphics component called S-Geometry and S-Render, and they ran text-realization processes across networked Ivory boards. The planner paper specifies Genera 8.0. Maaß traces the layout component CLAY to a Common Lisp implementation on a TI MicroExplorer and a port to Genera 8.01. These papers identify the machines at component level and provide concrete names for an archival software search. [Prototype, §6](https://publikationen.sulb.uni-saarland.de/bitstream/20.500.11880/24917/1/RR_92_46.pdf#page=21) · [Planner implementation, §8](https://publikationen.sulb.uni-saarland.de/bitstream/20.500.11880/24916/1/RR_92_45.pdf#page=25) · [CLAY implementation](https://www.dfki.de/fileadmin/user_upload/import/9298_maass-1992-constraint-basierte-plazierung-in-multimodalen-dokumenten.pdf#page=66)
 
 **ImagCalc has an identifiable successor with surviving source.** Hamburg's exhibit links SRI's Cartographic Modeling Environment (CME). SRI's own F3D/FREEDIUS repository names Image-Calc, CME and IUE as predecessors and describes the portable Lisp, C++ and OpenGL system. Its interface source preserves descriptions of the ImagCalc top-level menu, factor-of-two zoom, histogram and horizontal and vertical slices. The latter three can be compared directly to Hamburg's illustrated commands. A polynomial-transform source declares its historical system as 3DIUS in disabled file metadata and credits 3DIUS, ImagCalc and CME in the file notice. The surviving source establishes lineage and command vocabulary. The original Genera loader, version and binary remain unidentified. [Hamburg exhibit](https://www.chai.uni-hamburg.de/~moeller/symbolics-info/imagcalc.html) · [SRI project history](https://github.com/SRI-CSL/f3d/blob/93285f582198bfbab33ca96ff71efda539b1bec7/README.md) · [Interface command descriptions](https://github.com/SRI-CSL/f3d/blob/93285f582198bfbab33ca96ff71efda539b1bec7/f3d-tk/basic-gui/ui-classes.lisp#L613-L646) · [Historical file metadata](https://github.com/SRI-CSL/f3d/blob/93285f582198bfbab33ca96ff71efda539b1bec7/f3d-core/transforms/polynomial-transforms.lisp#L5-L39)
 

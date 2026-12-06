@@ -3,7 +3,7 @@ type: Historical Article
 title: Texas Instruments Explorer machines, software and a working Explorer I boot
 description: An isolated Meroko boot of Explorer release 4.1+, a disk and application tape inventory, and separate evidence for the Explorer II and MicroExplorer.
 tags: [lisp-machine, ti-explorer, meroko, preservation, nlmenu]
-timestamp: 2026-12-06T15:36:42-05:00
+timestamp: 2026-12-06T15:44:10-05:00
 ---
 
 # Texas Instruments Explorer machines, software and a working Explorer I boot
@@ -214,6 +214,8 @@ The private run `nlexecute5` used Meroko SHA-256 `4b5058aa8cf292598bb8a6203e5ddc
 CMU also reported Garnet 1.2 running on Explorer Common Lisp. The release notes and six sets of source distinguish that historical report from the later Garnet 2.2 port and its CLX requirements. [Garnet on TI Explorer](lisp-machine-preservation-web.md#garnet-on-ti-explorer)
 
 **SNePS has a documented Explorer development and test history.** The SNePS 2.1 maintainer identifies Explorer 4.1 and 6 as the main development environments before the switch to SPARC systems in November 1990. The current-release test list names Explorer I and II running TI Common Lisp Release 6.1. In the 1,032,836-byte CMU archive (SHA-256 `25149170b54109017724c39232476fdd7a6adae1c12189b46c1e57663d4953c5`), the loader selects an Explorer pathname for the distribution and a separate Garnet directory. The compiler tool has Explorer-specific stack handling. The optional XGinseng graphics component was tested with Garnet 2.1. A local SNePS build on the recovered 4.1 or 6.0 world remains unverified. [Maintainer’s release README](https://www.cs.cmu.edu/afs/cs.cmu.edu/project/ai-repository/ai/areas/kr/systems/sneps/readme.txt) · [CMU source archive](https://www.cs.cmu.edu/afs/cs.cmu.edu/project/ai-repository/ai/areas/kr/systems/sneps/rel_1400.tgz)
+
+**The CLAY layout component of WIP was developed on a TI MicroExplorer.** Wolfgang Maaß describes implementing CLAY in Common Lisp and porting it to MacIvory and Symbolics machines under Genera 8.01. Its test environment accepted layout objects, local and global constraints, document types and a choice of heuristics. The WIP team describes CLAY as its layout manager’s positioning component and reports that the integrated WIP prototype ran on Symbolics machines. The author’s machine attribution establishes a MicroExplorer application lead. The executable, TI release and a museum run remain open. [Maaß, implementation chapter](https://www.dfki.de/fileadmin/user_upload/import/9298_maass-1992-constraint-basierte-plazierung-in-multimodalen-dokumenten.pdf#page=66) · [WIP prototype and CLAY, §§3.2 and 6](https://publikationen.sulb.uni-saarland.de/bitstream/20.500.11880/24917/1/RR_92_46.pdf#page=21)
 
 ## Which manuals shipped with Visidoc?
 
