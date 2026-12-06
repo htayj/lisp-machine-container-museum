@@ -3,7 +3,7 @@ type: Reimplementation Specification
 title: Program selection, activities, and window management reimplementation specification
 description: A release-bounded reconstruction contract for CADR and Genera program selection, System and Select keys, activities, System Menu transactions, Split Screen, live layouts, visible states, errors, and conformance tests.
 tags: [lisp-machine, mit-cadr, lm-3, genera, system-menu, activities, select-keys, window-management, reimplementation, specification]
-timestamp: 2026-07-19T07:37:50-04:00
+timestamp: 2026-12-06T14:24:57-05:00
 ---
 
 # Program selection, activities, and window management reimplementation specification
@@ -59,7 +59,7 @@ not a claim about an uninspected historical path.
 | `C303-RUN` | Isolated `System 303-0` session | Exact exercised menu, System Help, Select, and display state | Untested destructive or layout operations |
 | `G85-S452.22` | Licensed Genera 8.5 source inspected locally | Source-visible activities, menus, Select dispatch, Dynamic Windows selector, and layout behavior in exact hashed files | Redistribution permission or source-to-world build identity |
 | `G85-BASE-WORLD` | Exact unconfigured `Genera-8-5.vlod` | Resident registries queried in the identified world | Configured services or every source registration |
-| `G85-RUN` | Isolated Genera 8.5 VLM sessions | Exact exercised System Menu and basic Select paths plus the live Hardcopy button triple | Selector mutation, Split Screen, layouts, Hardcopy execution, or orderly VLM shutdown |
+| `G85-RUN` | Isolated Genera 8.5 VLM sessions | Exercised System Menu and basic Select paths, live Hardcopy button triple, five-Listener Split and named same-boot restore | Selector mutation, other Split arrangements, restart persistence, Hardcopy execution or orderly VLM shutdown |
 | `MIT-MAN` | Contemporary MIT operations manual source | Intended System 46 user operation | System 303 implementation detail |
 | `G8-MAN` | Public Genera 8 manuals | Intended product operation | Exact 8.5 implementation without source/runtime cross-check |
 | `G85-HELP` | Licensed installed Help records inspected locally | Intended operation of exact record versions | Permission to reproduce Help prose or proof of execution |
@@ -1443,6 +1443,8 @@ conformance report MUST label that divergence and retain strict mode for compari
 
 ### Save and restore layouts
 
+**Stock 8.5 runtime fixture.** From a fresh Listener the menu-driven Split builder previewed five Lisp windows as two pairs above one full-width pane. Do It created Listeners 2 through 6. With 4 selected, Layouts → Save This captured the five objects under a typed name. Screen Editor Move placed Listener 2 at (340,185,940,469). Restoring the name reselected 4 and returned Listener 2 to (0,0,600,284). A guest query tested the first saved object against the selected window and compared all five objects’ current edges with their saved edges, returning T in each case. Require the saved object identities in this test. A screen rebuilt with five new Listeners could reproduce the rectangles yet lose the transcripts. [Exact coordinates, input and guest record](genera/activities-and-system-menu.md#five-listeners-one-move-and-a-named-restore-on-stock-85)
+
 Every profile's chooser includes **Just Lisp**, **Save This**, and the saved entries
 visible in that menu resource. **Just Lisp** finds or creates a Lisp Listener and
 synthesizes a one-record, full-inside layout for it; this is a creator-capable path,
@@ -1749,8 +1751,8 @@ conditions, partial commits, and cleanup.
 | `TODO-SCREENSHOT-D02-CREATE-01` | Capture minimal C46/C303/G85 Create submenus, or record a deliberate nonpublication decision for each | Create-choice visual states |
 | `TODO-SCREENSHOT-D02-C303-HELP-01` | Reassess the existing ignored System Help frame or make a fresh minimal capture; publish only after separate review | C303 effective Help appearance |
 | `TODO-SCREENSHOT-D02-G85-SELECTOR-01` | Open `Select =`, capture untouched Keys/Activities/Assignments plus minimum Help state, exit without Put, then review | Select Key Selector visual contract |
-| `TODO-SCREENSHOT-D02-SPLIT-01` | Capture C303/G85 proposal and harmless committed layout; C46 when available; pair pixels with object/edge trace | Split visible states, not hidden identity |
-| `TODO-SCREENSHOT-D02-LAYOUTS-01` | Capture minimum chooser/restored arrangement for runnable profiles with identity/edges/status/order/selection trace | Layout appearance; persistence remains trace-only |
+| `TODO-SCREENSHOT-D02-SPLIT-01` | G85 five-Listener proposal and committed layout were captured privately. Obtain C303 and, when available, C46 comparisons with object and edge traces | Split visible states, not hidden identity |
+| `TODO-SCREENSHOT-D02-LAYOUTS-01` | G85 chooser and restored arrangement were captured with identity, selection and all five edge checks. Obtain the corresponding CADR traces | Layout appearance; persistence remains trace-only |
 
 The unpublished C303 `0007-system-help.png` remains intentionally outside the
 curated catalog pending a specific review. No ignored Genera evaluator capture is a
@@ -1761,8 +1763,7 @@ substitute for the Select Key Selector application.
 - No compatible C46 band has been operated for this specification.
 - The maintained C303 source is not proven to be the exact build tree of the runtime
   band; live and source facts remain labeled separately.
-- Most C303/G85 destructive menu, Split Screen, and saved-layout paths have not been
-  runtime-exercised in the identified artifacts.
+- The G85 five-Listener trial exercised one Split, move and named same-boot restore. Other arrangements, destructive actions and cross-screen selection require separate fixtures.
 - The selected Split files do not establish whether killing a generated frame removes
   its System/Select/activity registration; no automatic cleanup is claimed.
 - The G85 string `clobber-p`, Select hold leak, compatible precreation, selector Help,
