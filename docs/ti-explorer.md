@@ -3,7 +3,7 @@ type: Historical Article
 title: Texas Instruments Explorer machines, software and a working Explorer I boot
 description: An isolated Meroko boot of Explorer release 4.1+, a disk and application tape inventory, and separate evidence for the Explorer II and MicroExplorer.
 tags: [lisp-machine, ti-explorer, meroko, preservation, nlmenu]
-timestamp: 2026-12-06T15:10:25-05:00
+timestamp: 2026-12-06T15:11:23-05:00
 ---
 
 # Texas Instruments Explorer machines, software and a working Explorer I boot
@@ -39,6 +39,16 @@ We read the little-endian partition table location at byte 84 of each LABL block
 **Host build.** We built the archive's SDL frontend with emulator Ethernet disabled on x86-64 Linux, with the SDL 1.2 compatibility library, ncurses and GCC. The archived Makefile needs its Pentium III target flags removed and its duplicate `nubus.o` linker entry reduced to one. The local build used GNU89, `-fcommon`, `DISPLAY_SDL` and 1024 × 864 framebuffer dimensions. We used a literal format in the curses logger, bounded each reversed CPU PROM read to its 2,048 bytes, checked framebuffer word offsets before indexing, and requested a whole-surface SDL refresh when an update was pending. The unmodified PROM loop stopped in the host's checked reader. With that corrected, the old partial-update path still stopped inside SDL 1.2 compatibility code. The whole-surface refresh reached the Listener. These observations apply to this host build. The private research executable had SHA-256 `4b5058aa8cf292598bb8a6203e5ddca7f33634102f02ea13117c2bff4d0862e6`.
 
 **Guest run.** Start `meroko -n` in its private working directory with the archive's PROMs and initial NVRAM (SHA-256 `9d44e408d3c492c2f08bf3634504e9a4a39d7b1b9b0cae90faed247e4c5d715c`). We used Bubblewrap with a private network, process and mount namespace, a private Xvfb, SDL X11 output, dummy audio, no emulator Ethernet, and no guest access to the cluster. The default boot completed without selecting a load band manually. A remote time-service lookup failed and a DECnet background process reported an error. The local Listener still accepted input. The 1024 × 864 raw capture after arithmetic had SHA-256 `16fe52349fbe468e871e9f86bc41c42e1ea451242fb409065b9997793aba1156`. We terminated the emulator process after the observations. Only the FIL1 disk's hash changed in that session. The result establishes interactive execution on a disposable disk set.
+
+## Matching the Explorer I microcode on tape and disk
+
+Both labeled microcode slots on the Meroko boot disk contain the complete **EXP1-UCODE 534** file preserved on TI’s 4.1 system source cartridge. The cartridge contains 16 LMFL files, including separate MCR, CRASH and TBL members for Explorer I and Explorer II. Its 786,312-byte TAP is inside the ZIP with SHA-256 `e111e817f52308f5d375e63934511f0bc2d7c1855e56c014926678989a240ef3`. [TI 4.1 source cartridge](https://bitsavers.trailing-edge.com/bits/TI/Explorer/cartridge_tapes/2537110-0002E_system_source_tape_4.1_1988.zip)
+
+Read `REL4-1;UBIN;EXP1-UCODE.MCR.534` as 16-bit LMFL elements. The 217,088 payload octets have SHA-256 `628e8cf2ffaf7b460a66cd6b64d144816113f15d1c520637140576a22468578d`. To compare with `c0-d0.dsk`, exchange the first and second pairs of octets within each four-octet group, preserving the order within each pair. The result has SHA-256 `d046c5634b13b3071bf5e1225918fa89c33b9c975361c97fcab2f65703806c0c`. The disk’s PRTN entries identify **MCR1 at block 2807** and **MCR2 at block 3107**, each allocated 300 blocks of 1,024 octets. The first 212 blocks of each slot match the transformed tape file byte for byte. The runtime herald selects MCR1.
+
+The 534 CRASH and TBL files identify themselves as version 1026 in octal, the same version expressed in another radix. Their 8-bit payload lengths are 16,750 and 35,908 octets respectively. The two files describe different conditions. Meroko’s observed instruction halt and the displayed microprogram counter alone do not identify a matching condition. For Explorer II the same cartridge instead gives octal 464 in both tables, or version 308 decimal.
+
+The 6.0 archive also illustrates a preservation trap. The file named *system source tape* contains just five LMFL members, comprising the installer and four HELP text files on bug reporting and the Zmacs Z-to-C conversion. We counted the headers after tape marks and verified the paired 512-octet framing lengths. This archive by itself cannot supply an entire 6.0 source tree. Its ZIP SHA-256 is `d4ac5d26a79fc96a7e118ff0231934ae88beb2585198beae59e8ef70ef6bbac9`. [TI 6.0 source cartridge](https://bitsavers.trailing-edge.com/bits/TI/Explorer/cartridge_tapes/2537110-0002F_system_source_tape_6.0_1989.zip)
 
 ## Container and cold-boot file test
 
