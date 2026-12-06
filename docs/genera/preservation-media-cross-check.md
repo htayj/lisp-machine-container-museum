@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: "Genera preservation media: Open Genera worlds, XL1200 disk, and VLM lineage"
 description: Artifact identities, incremental-world ancestry, application media comparison, and the evidence each release adds to the museum.
 tags: [genera, open-genera, vlod, ivory, xl1200, preservation]
-timestamp: 2026-12-06T06:48:00-05:00
+timestamp: 2026-12-06T06:57:00-05:00
 ---
 
 # Genera preservation media
@@ -175,7 +175,7 @@ absent from that activity table and its usual Select-F binding is unassigned.
 
 | Historical products | Museum evidence |
 | --- | --- |
-| Concordia, Joshua, Macsyma, NS, Statice | Identifiable 8.5 release files for all five. No verified application run in our 8.5 world. |
+| Concordia, Joshua, Macsyma, NS, Statice | Identifiable 8.5 release files for all five. The private media profile ran a Joshua query and opened Concordia 444. See the [current availability guide](application-availability.md) for load and workflow evidence. |
 | S-Graphics and S-Utilities | XL1200 maintainer reports S-Paint, S-Geometry, S-Dynamics, S-Render, and S-Record in the 8.1.1 animation world. In the layered 8.3 world the maintainer reports opening S-Colorize and lists S-Compositor and S-Convert as untried. |
 | Plexi and Scope | No identified product media. The two 8.5 help files under `doc/installed-440/scope/` concern lexical and dynamic variable scoping. Their embedded titles establish why the directory name does not identify the Pixar image-processing product. |
 | Illustrate | XL1200 maintainer reports Illustrate 425 loads but its editor frame stalls. |
@@ -263,6 +263,25 @@ SHA-256 values were respectively
 `c90e80fac1f9dd271daade2a8040d8e81a31f04d48722e5a435baf7347a24a3a`, and
 `36321788fe8f6c6fbb72807c92ebd4c0c11cd1630725008a9fa690c0556ce197`.
 [Emulator source](https://github.com/unya/xl1200-emu/tree/e3c4a6209e1345d53ab776460cf6e58cf95ce8f4)
+
+### Booting the animation chain and starting S-Record
+
+On an independent overlay of the same disk, use the 8 MW emulator setup above.
+After `Hello` at the FEP, enter `Load World FEP7:>animation-mac-6-2-color.ilod`
+and then `Start`. The local Xvfb run `xl-animation3` reached a Genera 8.1.1
+Listener on the monochrome console. Its herald identified the color increment
+and listed PaintAmation 8.10, S-Record 68.7, S-Compositor 12.0 and S-Convert 9.9.
+
+`Select Activity S-Record` opened a multi-pane frame and prompted for login.
+After login the application tried to open `GRAPHICS:RECORD;CODE;OPTIONS.LISP.NEWEST`.
+Its translation named the unavailable `DIS-BLACK-HOST` and the program stopped
+at a file-error menu. The next dependency is an identifiable options file
+and a working translation for that logical host. Recording and playback remain
+untested. The private captures `boot-19.png` and `boot-33.png` retain the
+herald and file error (PNG SHA-256 `d5ab14ebffbbcd795eb2b1f5a197f93a1a33279614543759adde4f53c80abb9e`
+and `03d0d538772dd1563b5ea73adc935a473bb669134ed58ddfd7f8ba3f22994470`).
+The emulator process ended after capture. No guest shutdown or save was observed.
+The raw captures await publication review.
 
 ### Reading the disk with a second implementation
 

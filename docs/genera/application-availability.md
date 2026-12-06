@@ -3,7 +3,7 @@ type: Preservation Note
 title: Genera application availability in the museum
 description: What runs in the museum's Open Genera 8.5 world, which products have loadable media, what the separate XL1200 disk adds, and which implementations remain unidentified.
 tags: [genera, open-genera, applications, preservation, xl1200]
-timestamp: 2026-12-06T06:53:30-05:00
+timestamp: 2026-12-06T06:57:00-05:00
 ---
 
 # Genera application availability in the museum
@@ -75,7 +75,7 @@ and recovered a new Statice bank account after restarting the emulator.
 | --- | --- |
 | Layered Genera 8.3 | Joshua/Jericho examples answer queries, the Statice bank example runs, the CLIM 66.3 launcher and 15 Puzzle run, and S-Colorize opens. Concordia lock service was exercised. Saving a document from Concordia remains untested. |
 | Layered Genera 8.3, partial results | Illustrate 425 loads and its frame stalls. Macsyma and NS reach license prompts. S-Compositor and S-Convert are listed as untried. |
-| Genera 8.1.1 animation world | The maintainer identifies S-Paint, S-Geometry, S-Dynamics, S-Render, and S-Record. This disk supplies an identifiable world in which to test them. |
+| Genera 8.1.1 animation world | The maintainer identifies S-Paint, S-Geometry, S-Dynamics, S-Render, and S-Record. The museum booted this world and reached the S-Record options-file error after login. [Local 8.1.1 result](preservation-media-cross-check.md#booting-the-animation-chain-and-starting-s-record) |
 
 [Disk identities and extraction](preservation-media-cross-check.md#the-xl1200-disk)
 · [Maintainer's product inventory](https://github.com/jakesjews/Symbolics-XL1200_MiSTer/blob/582b2993999f21af16b0eb14fa3104032c4f10ac/docs/applications.md)
