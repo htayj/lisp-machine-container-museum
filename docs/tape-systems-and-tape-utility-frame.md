@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: Tape systems and the Tape Utility Frame
 description: A release-bounded, source- and runtime-grounded dossier on MIT System 46 tape evidence, the restored LMI Tape and TFrame systems in LM-3 System 303, and Symbolics Genera 8.5 tape facilities.
 tags: [mit-cadr, lm-3, lmi, genera, tape, tframe, rtape, tar, carry-tape, preservation]
-timestamp: 2026-12-06T09:44:16-05:00
+timestamp: 2026-12-06T13:50:21-05:00
 ---
 
 # Tape systems and the Tape Utility Frame
@@ -924,6 +924,27 @@ from the licensed source subset inspected here. Installed Help is therefore the
 principal detailed evidence for its UI. The runtime world did not recognize the
 documented activity, as discussed below; none of these operations was invoked.
 
+### FEP-Tape on the XL1200
+
+On Genera 8.3 the cold-booted XL1200 accepted `Select Activity FEP-Tape`. It displayed an empty Files pane, the twelve commands below and the prompt `FEP-Tape:`. This identifies a runnable release of the application and resolves two questions left by the stock 8.5 probe. The prompt differs from the manual's longer form and the first menu entry offers FEP files on this processor.
+
+![Twelve FEP-Tape commands on the XL1200, from Add FEP Files to Write Tape](assets/genera-screenshots/xl1200-fep-tape-menu.png)
+
+Runtime observation. The command menu distinguishes image files, scripts and tape operations. The initial frame opened before selecting media. The [capture record](assets/genera-screenshots/index.md#xl1200-fep-tape-menu) identifies the boot disk, private overlay, inputs and shutdown.
+
+The same disk contains `XL1200:>sys>lmtape>fep-tape.lisp.3089`. A line-by-line read through the guest and export to the private FEP overlay produced 51,430 bytes after converting native tab and newline to ASCII, SHA-256 `b1bb54fcf4b2f000862c5305b8cef8b55efdd676d774635e103956ef5165bc9a`. Lines 645–704 define a Dynamic Windows program framework. Its initial layout gives one line to the title, ten to the interactor and the remaining height to the body. The command column takes 17 percent of body width. The file display uses incremental redisplay after commands. The program tracks an initial microcode or FEP set, other files, a version and a script pathname.
+
+| Source-defined accelerator | Effect in this release |
+| --- | --- |
+| Refresh | Redisplay the frame |
+| Control-V or Scroll | Advance the file pane by one viewport less one line |
+| Meta-V or Meta-Scroll | Move back by the same amount |
+| Meta-< | Scroll to absolute zero |
+| Meta-> | Scroll to maximum Y less a three-quarter-viewport adjustment rounded to lines |
+| Space | Remove file-display typeout without a dismissal prompt |
+
+These six registrations at lines 1249–1301 cover eight key cells. The program inherits Colon Full Command, Standard Arguments and Standard Scrolling. The owned menu order is Add FEP Files, Add File, Read Image File, Read Script File, Read Tape, Remove All Files, Remove File, Verify Image File, Verify Tape, Write Image File, Write Script File and Write Tape. The conditional 3600 source substitutes Add Microcode Files for the first command. Menu invocation, inherited bindings and actual media operations remain separate tests.
+
 ## Choosing among the Genera facilities
 
 | Facility | Intended unit | Local drive required? | Multi-volume? | Verification | Read by |
@@ -1031,10 +1052,7 @@ screenshot can in principle be published on a documented fair-use basis.
 
 Generation 31 displayed the Distribute Systems and Restore Distribution frames. [Observed operator frames and controls](tape-systems-and-tape-utility-frame-reimplementation-specification.md#genera-operator-bindings-and-observed-states)
 
-**Screenshot TODO:** reach the distinct `FEP-Tape` activity in a
-fresh, hash-identified world without operating media; capture only the empty initial
-frame and a non-destructive menu state; then perform an image-specific four-factor
-review under [the screenshot publication policy](screenshot-publication-rights-review.md).
+The [XL1200 capture](#fep-tape-on-the-xl1200) documents the empty FEP-Tape frame’s command menu.
 For public LM-3 `TFrame`, first prepare a disposable System 303 band with the pinned
 source and a controlled no-data `RTAPE` endpoint. Until then, the absent screenshot
 is an explicit runtime blocker, not a gap filled from the manual illustration.
@@ -1084,13 +1102,11 @@ is an explicit runtime blocker, not a gap filled from the manual illustration.
   confirm the source-audited content, decompression, length, missing-file, and
   mismatch paths without touching physical media; verify that properties remain
   outside the comparison as the source comment indicates.
-- **TODO — FEP-Tape source and runtime:** inventory another licensed release for the
-  declared but absent `fep-tape` module; determine the system-loading route and
-  machine-type gate for the inspected world without forcing arbitrary loads.
+- The XL1200 disk supplies the FEP-Tape program and a successful launch. Identifying a compatible FEP-Tape installation for the separately tested stock 8.5 VLM remains open.
 - **TODO — Genera local-device stubs:** document how the VLM reports no local tape
   drive at the namespace and stream layers and whether a controlled RTAPE server is
   sufficient for all non-FEP tools.
-- **TODO — screenshots:** publish only a minimal initial application frame after the
+- **TODO — LM-3 TFrame screenshot:** publish only a minimal initial application frame after the
   runtime blockers above are resolved and the specific image passes rights review.
 
 ## Sources

@@ -1758,3 +1758,14 @@ Read-only boot0.vhd, 3,072,000,000 bytes, SHA-256 75b2f2daf0a483092b18cfe73c2758
 The launcher clicked the console and entered Hello then Boot. The default world is FEP7:>Genera-8-3-fat-init.ilod.1. The ordered live request ledger is actions (SHA-256 f439d7564e9d3788751182f4646fca07e2fb01f8d4187f2e6c23ec62afd75fed, includes an initial OCR request from a discarded startup overlay). On the successful boot load XL1200:>sys>unsupported>fed-sysdcl.lisp.4, issue Load System FED, then evaluate (zl:fed). The ledger records OCR, left and middle pointer clicks, then this direct region capture. The visible highlight is Set Points in the capture. After further tests the guest accepted Halt Machine and yes, and displayed the Continue instruction. Harness requested SIGTERM, wait returned 0. No SIGKILL. Final private overlay a738c7187a872f93f073eafb2526fa8a9c81fad90e59aacd4ad978fe0a57e55e. Modern control overlay was independently halted and stopped (exit 0), with no saved image.
 
 Symbolics and respective rights holders retain copyright. No endorsement is implied. Exclude the PNG from repository licenses. [Image-specific rights decision](../../screenshot-publication-rights-review.md#xl1200-legacy-fed-control-panel)
+
+## XL1200 FEP-Tape menu
+
+The [tape dossier](../../tape-systems-and-tape-utility-frame.md#fep-tape-on-the-xl1200) uses `xl1200-fep-tape-menu.png` to establish the Ivory-specific first command and the ordering of twelve choices. Session `xl-unsupported-research`, December 6, 2026, 18:48:21 UTC. The [XL1200 FED capture record](#xl1200-legacy-fed-control-panel) gives the identical immutable disk, PROM, core, emulator revision, boot sequence, 8 Miword RAM and isolated Xvfb settings. On this fresh overlay the Listener read the module and accepted Select Activity FEP-Tape. A 1280 × 1024 root-window capture recorded the unpopulated list before any menu action. Select L returned to the Listener, Halt Machine and yes reached the Continue instruction, and the emulator exited 0 after SIGTERM. The immutable base digest was rechecked. Final overlay SHA-256 `300b0fc626c9e1a97f1a50af0e85b2a641bce420fc28b90e85925ceb4e146ef8`, ordered request ledger `e50cbdf681f7b2d9039e31062f1912825129709a70eb8c23d041468803e638b7`.
+
+| Asset | PNG SHA-256 | Decoded RGB SHA-256 |
+| --- | --- | --- |
+| Private root capture | `a12e24c91a7afb5c805df79b2d20cde61cb120b3e5cb934d05ff27dfbceb1425` | `040ede7b3496b64c341de6acea7e56605cbbd89255b337415045e9db80477b52` |
+| 175 × 192 crop at (125,117) | `046d0b69c9c224b21527aa01599002c6ca856fda84a11477fd3bfb2c9a990c50` | `74526e9837adc7527aacb025a1dabec4a7ba3ac8e13a4e4938f86f8e16683723` |
+
+Symbolics and the respective rights holders retain copyright. No endorsement is implied. Exclude this image from repository licenses. [Image-specific rights decision](../../screenshot-publication-rights-review.md#xl1200-fep-tape-menu)

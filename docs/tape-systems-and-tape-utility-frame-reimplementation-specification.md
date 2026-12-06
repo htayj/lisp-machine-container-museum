@@ -2,7 +2,7 @@
 type: Reimplementation Specification
 title: Tape systems and the Tape Utility Frame reimplementation specification
 description: Release-specific contracts for LM-3 tape formats, TFrame dispatch, and Open Genera tape streams and administration, with synthetic-media tests.
-timestamp: 2026-12-06T08:16:07-05:00
+timestamp: 2026-12-06T13:50:21-05:00
 tags: [tape, tframe, rtape, lm-3, mit-cadr, genera, reimplementation]
 ---
 
@@ -152,6 +152,6 @@ All media fixtures here are in-memory sequences with researcher-owned payloads. 
 - **TODO-RUNTIME-303.** Load the pinned tape modules into a disposable System 303 Xvfb band. Record the first successful frame selection or the failing initialization form (the closure references an undeclared drawing pane). Repeat with no devices and with a trace-only device. Run the complete binding test and distinguish TV filtering from dispatcher errors, including device reset, NIL cleanup, canceled prompts and the backup keyword mismatch. Capture the first verified control state for image-specific review.
 - **TODO-RUNTIME-MEDIA.** On isolated synthetic media trace LMFL header/body interruption and retry, compare-error log membership, RAW flush after buffer release, and selected-device versus explicit-device mounting. Verify exact record bytes against both implementations before claiming interchange. Test Genera record padding, TAR conversion and Carry end-of-volume behavior independently. Multi-reel Carry remains unverified.
 - **TODO-RUNTIME-GESTURES.** In the two Genera frames populate synthetic spec, plan and restore rows and enumerate every effective path, including menu-only translators, frame/substrate shadowing, repeated keys and unbound fallback. The initial screenshots confirm no row dispatch.
-- **TODO-RUNTIME-FEP.** Identify the missing FEP-Tape module and a world with the activity installed. Test registration and open an empty frame without mounting media. Only then compare its prompt, command and navigation bindings with the manual inventory.
+- **XL1200 FEP-Tape.** Incorporate the [8.3 command, pane, key and visual inventory](tape-systems-and-tape-utility-frame.md#fep-tape-on-the-xl1200). This profile opened from Select Activity without mounting media. The eight source-defined accelerator cells and inherited bindings still require effective dispatch tests. Stock 8.5 retained the earlier activity-name failure.
 
 For new runs retain the harness generation, runtime and disk/world identities, ordered input, capture hashes and final forced-stop status. The existing dossier identifies the exact source files, manual scan and licensed Help records required for comparison. Verified against the pinned source trees and reviewed Genera crops on 2026-12-06. [Artifact provenance](tape-systems-and-tape-utility-frame.md#artifact-provenance)

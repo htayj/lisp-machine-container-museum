@@ -3,7 +3,7 @@ type: Rights Review
 title: Publishing runtime screenshots for museum documentation
 description: Capture-specific U.S. copyright review and publication policy for CADR and Genera runtime screenshots used as historical evidence.
 tags: [screenshots, copyright, fair-use, preservation, cadr, genera]
-timestamp: 2026-12-06T13:47:25-05:00
+timestamp: 2026-12-06T13:50:21-05:00
 ---
 
 # Publishing runtime screenshots for museum documentation
@@ -1132,3 +1132,12 @@ The [FED dossier](fed-and-font-editor-generations.md) uses this single region to
 4. Market effect. Readers can identify the control panel. The region cannot supply a working font editor, reusable fonts, implementation, or a substitute for the manual or release media. This limited evidentiary use is unlikely to affect the market for those works.
 
 Conclusion: U.S. fair use for this specific museum comparison. No specific contractual restriction on this image was identified in the repository review. Credit Symbolics and the respective rights holders; no affiliation or endorsement. Exclude the pixels from the repository-wide content and software licenses. Reassess changed uses or new contract evidence.
+
+## XL1200 FEP-Tape menu
+
+1. The [tape dossier](tape-systems-and-tape-utility-frame.md#fep-tape-on-the-xl1200) compares a documented activity on two releases and tests which processor-specific command the shipped application actually displayed.
+2. The underlying commercial interface includes an expressive tape illustration. The crop retains only the command labels and their functional arrangement.
+3. A single native-scale 175 × 192 rectangle contains all twelve labels needed to establish order. The decorative illustration, Listener, file display, host controls and user data are outside it.
+4. The list cannot provide the application, restoration logic, release media or manual. A reader can verify the comparison without acquiring a substitute for any of those works.
+
+These factors support fair use for this image beside the named analysis. The inspected holdings identify no contrary contract term specific to this use. Attribute Symbolics and respective rights holders, imply no endorsement, and exclude the pixels from repository-wide licenses.
