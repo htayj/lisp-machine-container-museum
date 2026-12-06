@@ -3,7 +3,7 @@ type: Historical Article
 title: FED and the Font Editor generations
 description: A source-, help-, and runtime-grounded guide to the bitmap font editors preserved across MIT CADR, LM-3 System 303, and Symbolics Genera materials.
 tags: [lisp-machine, mit-cadr, lm-3, genera, fed, font-editor, bitmap-editor]
-timestamp: 2026-12-06T13:54:04-05:00
+timestamp: 2026-12-06T14:14:45-05:00
 ---
 
 # FED and the Font Editor generations
@@ -38,7 +38,7 @@ loaded extensions, or a different release.
 | New-window FED, historically listed as NFED | System 46 `src/lmwin/fed.73` | Full flavor-based source, generated source Help, menu and key tables, and KST/QFASL/AL paths. This is the FED named by the System 46 package declaration. | No compatible System 46 load band is currently wired to the harness. |
 | System 303 FED | LM-3 check-in `4df393c`, `l/sys/window/fed.lisp` | Full maintained source: frame, menus, gray plane, registers, file formats, unsaved-change tracking, and optional frame grabber. | Absent on cold boot. A guest build through the local FILE bridge produced a working editor, including reversible black/gray exchange. |
 | Genera Font Editor | Licensed Genera 8.5 `sys.sct/bitmap-editor/` source and compiled files | Full distributed implementation of the Font Editor and inherited Bitmap Editor commands, plus a five-part installed Font Editor manual from an earlier documentation release. | The cold base world did not have the application loaded: the Select gesture had no visible effect and `Edit Font` was not a command name. The later Color CLIM session opened the frame from private media. |
-| XL1200 legacy FED | Genera 8.3 unsupported FED 1.1, source generation 1565, loaded Ivory binary and patch | TV frame, complete loaded key and grid-button tables, source-defined menu and register behavior | Explicit system load and launch, working-plane edit, draw-mode change and signed numeric argument verified. A separate cold overlay opened modern Bitmap-Editor 436 and its Font Editor. |
+| XL1200 legacy FED | Genera 8.3 unsupported FED 1.1, source generation 1565, loaded Ivory binary and patch | TV frame, complete loaded key and grid-button tables, source-defined menu and register behavior | Explicit system load and launch, working-plane edit, signed numeric argument, glyph installation and AST save/reopen verified. A separate cold overlay opened modern Bitmap-Editor 436 and its Font Editor. |
 
 `FED` is consistently described by the sources as a font editor, but this audit
 did not find a primary-source declaration that it is an acronym with a longer
@@ -639,13 +639,43 @@ Legacy FED constructs a TV flavor frame with its own command loop, grid, menus, 
 | --- | --- | --- |
 | Entry tested | Load declaration and system, then call `ZL:FED`. After load, `Edit Font` reselects the legacy frame. | `Select Activity Font Editor` works immediately after boot. `Select Activity Bitmap Editor` opens the separate general editor. |
 | Recognizing the panel | Set, Clear and Flip Points sit above the black-plane tools. Add in Gray opens the plane-combination choices. | The Draw menu includes Draw Rect and Flood. The Gray group includes Merge Gray and Swap Rgn. The Font menu includes Rename Char and Save Char. |
-| Depth of runtime evidence | Two plane inspections, the X diagnostic, and complete plain-code and grid-button lookup tables. | System versions and visible frames. The detailed modern key and translator inventory elsewhere on this page comes from the 8.5 implementation. |
+| Depth of runtime evidence | Plane and dispatch probes, plus a synthetic AST glyph recovered after a display error. | System versions and visible frames. The detailed modern key and translator inventory elsewhere on this page comes from the 8.5 implementation. |
 
 ![Legacy FED control panel with Set Points highlighted above black-plane, gray-plane and font commands](assets/genera-screenshots/xl1200-legacy-fed.png)
 
 *Runtime observation, December 6, 2026.* After legacy entry and pointer input on the XL1200 the panel groups Set, Clear and Flip Points above the three command groups. The single 320 × 167 crop documents how to recognize this editor. Symbolics and respective rights holders retain rights. Used under fair use for historical comparison, without endorsement, and excluded from repository-wide licenses. [Screenshot catalog](assets/genera-screenshots/index.md) · [Publication review](screenshot-publication-rights-review.md)
 
 In session `xl-fed-83`, the first Listener inspection found mode 7 (Set) and one positive cell. After re-entry, a left stroke and middle click, the same probe found mode 2 (Clear) and two positive cells in the square from −80 to +80 on both axes. The count describes the working plane. No font or character installation was demonstrated. Typing `2 x` produced the X range diagnostic for −2. Both this session and the modern control `xl-modern-font-83` used independent 8 MW overlays on read-only `boot0.vhd`, booted `FEP7:>Genera-8-3-fat-init.ilod.1`, accepted Halt Machine and confirmation, displayed the Continue instruction, and exited after SIGTERM with status zero. The modern control retained its action log and OCR, with no saved screenshot. [Disk, emulator, overlay and capture identities](genera/application-availability.md#which-font-editor-does-the-xl1200-launch)
+
+### XL1200 synthetic glyph through an AST file
+
+On December 6, 2026, unsupported FED 1.1 saved an original six-cell glyph and read it back into a second font. The ink, advance and kern survived. The AST reader expanded the descriptor to the font’s full line height. Automatic font display then entered the debugger. After Abort, selecting the reopened character restored its ink to the editing grid.
+
+| Checkpoint | Guest observation |
+| --- | --- |
+| Create | In a fresh session, `W` with no selected font reported “No current font”. With `F`, enter `MUSE-SPUR` and answer Y to creation. With `C`, type uppercase A (decimal 65, octal 101). The box had x edges 0 and 7, top 0, baseline 11 and bottom 14. The character descriptor was absent. |
+| Draw | From the Listener, send the FED pane `:aset` with value 1 at (−1,0), (2,0), (0,1), (0,2), (1,2) and (3,3). Reading the working plane with `:aref` gave rows `10010 / 01000 / 01100 / 00001` from x = −1 through 3. The font still lacked the descriptor. |
+| Install | Return with `Edit Font` and press `S`. At index 65 the BFD now held a 5 × 4 character descriptor with those four rows, advance 7, left kern 1 and top kern 0. A guest probe of the intended output pathname still returned NIL. |
+| Write | Press `W` and enter `FEP7:>spur-copy.ast.newest`. The writer retained that requested pathname on the source font’s AST-FILE property. Guest TRUENAME resolved it to `FEP7:>spur-copy.ast.1`. The destination symbol `FONTS:SPUR-COPY` was still unbound. |
+| Read | Press `R` and enter the exact version `FEP7:>spur-copy.ast.1`. The destination symbol became bound to a font distinct by EQ from the original. Its AST-FILE property named version 1. Code, advance, both kerns, baseline and line spacing matched. The 5 × 14 descriptor contained the four ink rows followed by ten all-zero rows. |
+| Recover the editing plane | The status pane already named SPUR-COPY, character None, when `FED::COM-DISPLAY-FONT` requested the undefined function `TV:SCREEN-DEFAULT-FONT`. The Listener independently returned NIL for its function binding. Abort (host F6) returned to FED top level. With `C` then uppercase A, the pane showed SPUR-COPY, A (101), width 7. The box was now (1,8,0,11,14). Scanning x = −3…10, y = −2…16 found precisely (0,0), (3,0), (1,1), (1,2), (2,2) and (4,3). The box and ink had both shifted one cell right in plane coordinates. |
+
+Reading `FEP7:>spur-absent.ast.1` reported “FEP File not found”. The scanned grid and box matched the preceding checkpoint, the missing font symbol remained unbound and a file probe returned NIL. Writing to `XL1200:>muse-absent-dir>spur-fail.ast.newest` raised a missing-directory condition offering directory creation and retry. After Abort, the grid, descriptor and version-1 AST-FILE property still matched their pre-write values. A separate probe of that attempted output signaled the same missing-directory condition. These checks cover a failure opening the output. A failure partway through serialization remains untested.
+
+The 347 guest file bytes recovered by following the FEP file header’s extents in the stopped overlay had SHA-256 `241556c8176f3f0904d4825a7743ff554e2f26d419a1e168c379d1bcc1d451d9`, before any newline conversion. The AST contains entries for octal 40 (space) and 101 (A). The latter records raster width 5, character width 7, left kern 1 and the measured ink. This file identity is specific to the requested pathname, which also appears inside the AST.
+
+**Runtime provenance.** Session `xl-fed-glyph-83` used one fresh overlay, the startup and control scripts from `xl-fed-83`, an 8 MW XL1200 and `FEP7:>Genera-8-3-fat-init.ilod.1`. The disk, executable, hardware core and PROM hashes matched the linked boot record. Bubblewrap 0.12.0 isolated the emulator and Xvfb with private namespaces, read-only boot inputs, private X socket and writable session directory. The guest reported FED 1.1 experimental. The window was XL1200, ID 2097175, 1084 × 868 at +98,+78 on a 1280 × 1024 Xvfb 21.1.24 root. A live extension query found XTEST and omitted MIT-SHM. Input used xdotool 4.20260303.1, with ImageMagick 7.1.2-35 captures and Tesseract 5.5.4 OCR. Exact descriptor values came from guest Lisp reports recovered from the overlay. The raw captures remain private pending individual publication review. [Base disk, emulator revision, binary and PROM identities](genera/preservation-media-cross-check.md#booting-the-default-world-and-exercising-its-listener)
+
+| Private witness | SHA-256 |
+| --- | --- |
+| Ordered input ledger (after FEP Hello and Boot) | `3f49bf0125fe7eb48e2d74011ba7ef8d24e3bf4d176356ca0edc9a9ef76e4eb4` |
+| OCR observations | `d9cfbb455ef78d52d91f0f2083dabecdfaec884564817be0f1e844a4545fd0ed` |
+| Recovered FEP record inventory with per-file raw hashes | `4b79eca3e70251ce32145d249cabadd498011744227ea9004eb6b73f00731673` |
+| Capture inventory with PNG and unpacked RGB8 hashes | `f5891392bd0100f1b2a95c2370171ea6519171801b5cb7b482ff73de2b7a19fc` |
+| Reopened grid, PNG / RGB8 | `88a8d9e6522b6a313519f0f522920376c1ab5ecaadb299cca00b01edd0d014cc` / `b3c15ba87551cea04ec743aa84a54f18a38f16864fd8a350dd222d976cb9d4bd` |
+| Final overlay, 2,791,112 bytes | `babf1145e8d4cf71888867fe3722d5e0e6f827f6142cb83956adeb3424b00e7a` |
+
+The guest accepted Halt Machine and Yes and displayed the Continue instruction. The harness then sent SIGTERM. The emulator reported status 0 and exited 0 without a forced kill.
 
 ### XL1200 keyboard inventory
 
@@ -735,7 +765,7 @@ file. [Generation 194](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5
 | Font display/sample | Yes/yes | Yes/yes | Yes/yes | Yes/yes, including other FEDs' unsaved edits | Yes/yes, working character in sample | Yes/yes, using current BFD and edited glyph |
 | File formats exposed by editor | KST | KST | KST, QFASL, AL read | KST, QFASL, AC, AL, KS, AST | BFD, KST, AST, binary, AC, PXL, AL read | BFD, binary, PXL, BDF, AST, KST, AC, AL |
 | Optional image capture | No | No | No | Medium-resolution frame grabber when color exists | No frame-grabber menu | No frame grabber in Font Editor; richer Bitmap Editor element types are separate |
-| Runtime UI verified in this museum | No | No | No | Blocked before optional system load | Launch, plane and mode probes, key and mouse table dump | Initial frame and controls verified on Color CLIM |
+| Runtime UI verified in this museum | No | No | No | Blocked before optional system load | Launch, plane and mode probes, key and mouse table dump, AST glyph save and recovery | Initial frame and controls verified on Color CLIM |
 
 The progression is not simply “more formats and more buttons.” System 303 FED's
 registers retain character-box geometry, whereas Genera Bitmap Editor registers
