@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: Source Comparison, Compare/Merge, and Version Control
 description: Evidence-bounded study of MIT and Symbolics SRCCOM, Genera Zmacs source comparison, and the media-present but release-disabled Compare/Merge and Version Control systems.
 tags: [lisp-machine, mit-cadr, lm-3, genera, srccom, compare-merge, version-control, zmacs]
-timestamp: 2026-07-18T08:00:49-04:00
+timestamp: 2026-12-06T08:30:26-05:00
 ---
 
 # Source Comparison, Compare/Merge, and Version Control
@@ -66,8 +66,7 @@ Both maintained LM-3 SRCCOM and Genera SRCCOM use the same recognizable algorith
 2. compare corresponding cached lines;
 3. on a mismatch, look ahead alternately in both sources for a possible
    resynchronization;
-4. accept resynchronization only after a configurable run of matching lines,
-   three by default;
+4. accept resynchronization only after a matching candidate and its configured number of matching successors (three by default);
 5. call a replaceable difference printer for the unmatched runs;
 6. optionally write common text plus marked alternatives into a merge buffer and
    record six buffer pointers around every conflict.
@@ -121,13 +120,11 @@ internal output/merge state: `*OUTPUT-STREAM*`, `*MERGE-LINE-NO*`,
 
 Form comparison exists in the implementation, but `QUERY-TYPE` always returns
 `:TEXT`; the source comments say the other mode was not useful enough to justify the
-question. In form mode the code disables labels, requires one matching form, prints
+question. In form mode the code disables labels, checks one matching successor after a candidate form, prints
 no trailing match, reads with `READ`, and pretty-prints forms. This source-visible
 path must not be advertised as a normal interactive choice.
 
-`SOURCE-COMPARE-FILES` returns true when the sources are identical in this maintained
-LM-3 file. That differs from Genera, whose same-named routine returns true when it
-encountered any difference.
+In the maintained LM-3 source, the loop computes an equality flag, but a later form determines the function’s return value. Text comparison returns NIL for equal and unequal inputs. Form comparison returns 1 from the final parameter reset. Genera returns its difference flag.
 
 One static defect reinforces the lineage warning. In current `.44`,
 `PROMPTED-SOURCE-COMPARE` appears to pass its comparison type in the output-stream
@@ -205,7 +202,7 @@ spelled `*SRRCOM-LINE-COMPARISON-FUNCTION*` and
 retained here because it is part of the interface text.
 
 The main loop returns `ANY-DIFFERENCES`: false means equal and true means at least
-one mismatch. This is the reverse of the maintained LM-3 return convention. Code
+one mismatch. The maintained LM-3 text entry returns NIL in both cases. Code
 ported between the two environments cannot safely treat the result as a stable
 “equal” predicate.
 
@@ -306,7 +303,7 @@ The Compare/Merge system declaration is serial: core `compare-merge`, then
 
 The call accepts N source intervals. Each source descriptor can be tagged as an
 original, old original, or force-edit source. The engine uses minimum match lengths
-of two lines and five characters and a default duplicate lookahead of 100 positions.
+of two lines and five characters and a default requested duplicate lookahead of 100 lines. In core 3007 the stopping test fails for this positive bound, so a later duplicate can also disqualify the candidate.
 It can emit an annotated target, type out differences, and attempt automatic
 resolution. A later source edit enables resolution when every non-original version
 agrees even if the original differs.
@@ -586,8 +583,7 @@ the repository's image-specific rights review before any later publication.
 - Maintained LM-3 `:FORM` comparison is implemented but deliberately removed from
   the interactive query, and its current prompted wrapper appears to misplace the
   type argument.
-- The maintained LM-3 and Genera functions named `SOURCE-COMPARE-FILES` use opposite
-  Boolean return conventions.
+- The maintained LM-3 and Genera functions named `SOURCE-COMPARE-FILES` return different values for unequal text.
 - Genera's “ignore whitespace” option is specifically leading-space/tab
   normalization, not arbitrary whitespace-insensitive comparison.
 - The later Genera source contradicts the public manual's still-described mouse
@@ -611,7 +607,7 @@ the repository's image-specific rights review before any later publication.
 - Run maintained LM-3 SRCCOM against two synthetic files on a disposable private
   CADR disk, then compare the live function identity with the current Fossil source.
 - Repeat the Genera comparison through two disposable Zmacs buffers, test literal,
-  case/style, and leading-whitespace modes, and record whether three matching lines
+  case/style, and leading-whitespace modes, and record whether a matching candidate and three successors
   are visibly required for resynchronization.
 - Confirm the eight Source Compare named commands through live Zmacs Help and capture
   only a minimal synthetic difference after separate screenshot review.

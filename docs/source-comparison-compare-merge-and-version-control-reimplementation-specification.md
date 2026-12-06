@@ -3,7 +3,7 @@ type: Reimplementation Specification
 title: Source Comparison, Compare/Merge, and Version Control Reimplementation Specification
 description: Release-specific contracts for two-source synchronization, interactive merge decisions, ancestor-aware N-way comparison, and section-oriented file histories.
 tags: [reimplementation, mit-cadr, lm-3, genera, zwei, srccom, compare-merge, version-control]
-timestamp: 2026-12-06T08:29:00-05:00
+timestamp: 2026-12-06T08:30:26-05:00
 ---
 
 # Source Comparison, Compare/Merge, and Version Control Reimplementation Specification
@@ -46,7 +46,7 @@ Each operand has a name, kind, mode, input stream and a growable, zero-based seq
 
 1. Start both indices at zero. Compare corresponding elements, with absent/EOF equal only to absent/EOF in G85. Advance both on equality. On the first mismatch remember the two starting indices.
 2. Extend the left search frontier by one. Compare that line to each right line from the mismatch through the current right frontier, in ascending order. Next extend the right frontier and scan from the left mismatch through the newly extended left frontier. Repeat in this order. G85 stops extending a side once its EOF search is exhausted. LM uses repeated EOF reads.
-3. For an equal candidate at `(a,b)`, compare offsets **1 through K inclusive**, default K = 3. Both sources increment the candidate indices *before* the first lookahead check. A resynchronization inside ordinary text therefore needs the candidate plus three successors. Equal EOF sentinels can satisfy the tail of this check. The dossier's phrase “three matching lines” describes the setting but understates the interior run length.
+3. For an equal candidate at `(a,b)`, compare offsets **1 through K inclusive**, default K = 3. Both sources increment the candidate indices *before* the first lookahead check. A resynchronization inside ordinary text therefore needs the candidate plus three successors. Equal EOF sentinels can satisfy the tail of this check.
 4. Accept the first passing candidate, even if a global minimum edit script would place the boundary elsewhere. Call the difference printer once with both operands and their respective half-open intervals from mismatch to candidate. Either interval may be empty. Resume past the matched candidate. End when the matched state indicates EOF.
 5. Report runs in encounter order. For normal textual reporting the defaults include zero preceding lines and one following line. Clip before-context at zero and stop printing at EOF. A label search scans backward before the printed start for a nonempty line starting with an opening parenthesis in Lisp/ZTOP, a period in Text/Bolio, or a character other than space/tab in other modes. The printer callback and context settings are extension points. Context does not enlarge the difference delivered to the callback.
 
@@ -54,7 +54,7 @@ Each operand has a name, kind, mode, input stream and a growable, zero-based seq
 | --- | --- | --- |
 | Text equality | Strings go through the machine's `%STRING-EQUAL`, other values through `EQUAL`. A configured escape filter removes the designated character or the character plus a specified following count. | Literal string primitive by default. Argument mask 2 selects case/style-insensitive equality. Mask 4 starts at the first non-space/non-tab in each line. If none exists the start defaults to **zero**, so different all-whitespace lines can still differ. Internal and trailing whitespace remain significant. Masks combine. |
 | Other comparison units | Explicit `:FORM` reads objects, pretty-prints output, suppresses labels, sets K to 1 and trailing context to 0. The interactive type query always returns `:TEXT`. NIL as data collides with the loop's empty sentinel. | Line-oriented. `PRINT-COMMENTS` controls report framing. It does not remove Lisp comments from operands. |
-| Successful primary value of `SOURCE-COMPARE-FILES` | The loop computes `FILES-IDENTICAL`, then closes the streams. **That LET is followed by an IF**. Text returns NIL on equal *and* unequal inputs. Form mode returns the final reset assignment, 1. This corrects the dossier's equality-return claim for the pinned text. | The function closes both streams in unwind cleanup and returns `ANY-DIFFERENCES`, NIL for equal and true for at least one mismatch. |
+| Successful primary value of `SOURCE-COMPARE-FILES` | The loop computes `FILES-IDENTICAL`, then closes the streams. **That LET is followed by an IF**. Text returns NIL on equal *and* unequal inputs. Form mode returns the final reset assignment, 1. | The function closes both streams in unwind cleanup and returns `ANY-DIFFERENCES`, NIL for equal and true for at least one mismatch. |
 | Failure and prompts | Pathname wrapper cleans up opened operands. Direct core closes on normal completion. Form mode restores fixed defaults after the loop; an unwind before that point can leave changed settings. The prompted wrapper passes its type in the third, output-stream position. | Pathname defaults merge first operand with oldest preference, then second against first. Wrapper cleans up whatever opened; the core also closes its streams. A diagnostic implementation should tolerate the historical nested closes. |
 
 ## Annotated merge, mutation order and abort
