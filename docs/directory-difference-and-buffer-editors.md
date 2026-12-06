@@ -3,7 +3,7 @@ type: Historical Article
 title: Directory, difference, and buffer editors on CADR and Genera
 description: An implementation, command, and runtime study of Dired, BDired, Edit Buffers, List Buffers, Kill Or Save Buffers, and Compare Directories from MIT System 46 through LM-3 System 303 and Genera 8.5.
 tags: [mit-cadr, lm-3, genera, zwei, zmacs, dired, bdired, buffers, compare-directories]
-timestamp: 2026-07-19T13:47:58-04:00
+timestamp: 2026-12-06T07:57:14-05:00
 ---
 
 # Directory, difference, and buffer editors on CADR and Genera
@@ -643,6 +643,14 @@ actions, and observation record. No ignored build path is linked from this artic
   rollback.
 - Genera's directory comparison is a nonmutating Command Processor/Dynamic Windows
   report, not a surviving BDired editor and not a file-content comparison.
+
+### Zmacs Dired on Open Genera 8.5
+
+On Color CLIM, enter `Edit Directory DIS-EMB-HOST:/work/filing-example/` against the private application-media service. Zmacs opened a read-only Dired buffer. Its two entries report size, date and owner. The implausible capacity figures in the header make this listing unsuitable for estimating free space.
+
+![Dired lists catalog.txt and observations.txt in the private example directory](assets/genera-screenshots/genera-dired-directory.png)
+
+*Runtime observation. Dired lists catalog.txt and observations.txt in the private example directory.*
 
 ## Preservation and open questions
 

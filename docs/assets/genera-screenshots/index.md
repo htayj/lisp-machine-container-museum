@@ -1242,7 +1242,7 @@ Each VLM capture used the private Xvfb main window. The per-capture action diges
 
 ## Additional Genera applications
 
-Each still is a native-scale pixel crop of the Genera main window. Session `roadmap-apps` uses stock 8.5, and `roadmap-clim-apps` uses the CLIM increment. The [capture-specific rights review](../../screenshot-publication-rights-review.md#additional-genera-applications) applies together with the attribution and license exclusion above. Crops use width × height plus x and y offsets. The source and published pixel hashes use uncompressed 8-bit RGB. Each sidecar joins the ordered actions to the private runtime identities.
+Each still is a native-scale pixel crop of the Genera main window. Session `roadmap-apps` uses stock 8.5, and `roadmap-clim-apps` uses the CLIM increment. Session `roadmap-color-clim` uses the Color CLIM increment. The [capture-specific rights review](../../screenshot-publication-rights-review.md#additional-genera-applications) applies together with the attribution and license exclusion above. Crops use width × height plus x and y offsets. The source and published pixel hashes use uncompressed 8-bit RGB. Each sidecar joins the ordered actions to the private runtime identities.
 
 **Generation 31 runtime.** Private VLM under Bubblewrap, private network with NFSv2, no external route, MIT-SHM disabled. Main window 1200 × 900 at (72, 55). Guix channel `230aa373f315f247852ee07dff34146e9b480aec`, Python 3.11.14. Final status `forced-stopped`, forced stop `True`, confirmed-stall flag `True`.
 
@@ -1396,3 +1396,24 @@ The city plot appears above the graph options and their source data table. Imple
 - roadmap-clim-apps, generation 8, `0051-exercise-plot-demo`, 2026-12-06T12:54:12+00:00. Action log through record 42, SHA-256 `cda4a123efa98d8b2e3f09850e1760fb3cef7d6419635c2e40bfa059c8960f02`.
 - Raw PNG `b3042804b8e7f15082ed6a3770af8478e6dacdb775b105242f4c65c339447c75`, RGB `aa6c17eabfb02615811431730bdd81eed483f923f766ff73a0695613d0682e0f`.
 - Crop `740x550+100+80`, PNG `d171de4280d2b0b3938423ab10b8503560eb84b9f9a2b4e1d816323867721ecb`, RGB `fdb9586dc5746648ea7b1aa52d145cd57bae3a86d6a6bd77ab3b878197a57b65`.
+
+**roadmap-color-clim, generation 2 runtime.** Private VLM under Bubblewrap, private network with NFSv2, no external route, MIT-SHM disabled. Main window 1200 × 900 at (72, 55). Guix channel `230aa373f315f247852ee07dff34146e9b480aec`, Python 3.11.14. Final status `forced-stopped`, forced stop `True`, confirmed-stall flag `False`.
+
+- Base VLOD `c3c1f6a697be88f6c754957de3fcb6eebc915a1447befa692d4aae0baec016c4`
+- Private VLOD `c3c1f6a697be88f6c754957de3fcb6eebc915a1447befa692d4aae0baec016c4`
+- Debugger `2db918cfe8f35f52c7ff4b7695b0ecd3bb85e41a3327ea5a94874edf05edb54a`
+- vlm_sha256_at_exec `9f5e18d5770f973879716182b6856ef5a8ee9d3b2bb907476ea0cf35986aa4c7`
+- config_sha256_at_exec `5ce6509f5adf2cf2d054d34eb4ba777ce462285b8cd9b01bc071bf819139e086`
+- ifconfig_preload_sha256_at_exec `f45f45461622975996ab41138f64bb84a4b17c51fba0dbb649208914898c26b7`
+- x_compatibility_preload_sha256_at_exec `acd71dbcb948f05b7fd2730b2b4706c08f16f46d792bd9aa6aa64370e855e4b1`
+- time_server_sha256_at_exec `cc3a2274149c5593b52e6608d732d4048518c766134df5e0f018746ad5cf98bb`
+
+### Zmacs Dired
+
+[Published crop](genera-dired-directory.png) · [Application overview](../../directory-difference-and-buffer-editors.md#zmacs-dired-on-open-genera-85)
+
+Dired lists catalog.txt and observations.txt in the private example directory. Implementation evidence: `zwei/dired.lisp.~465~`.
+
+- roadmap-color-clim, generation 2, `0001-survey-dired`, 2026-12-06T12:55:21+00:00. Action log through record 8, SHA-256 `8588aec4c51f26c763457a988d474381dc5b4e81c439fd7abbc73c0ce0c6a103`.
+- Raw PNG `bbd32fbaad0e830a247c1582dffc174d8476237b360fc0c82052833c7a5d0520`, RGB `dcb0566c244f2e71a953398286ecacff30355c6a82344b9ac5172e929db44c64`.
+- Crop `785x81+0+0`, PNG `92b5edead163b2c95cd8b679153c9838a8a1169f571db3ca59b8b15c7d6daa87`, RGB `4e2ada0885247cd2966547c50ee6bce913b1627d4460796df37a78cb17601177`.

@@ -3,7 +3,7 @@ type: Rights Review
 title: Publishing runtime screenshots for museum documentation
 description: Capture-specific U.S. copyright review and publication policy for CADR and Genera runtime screenshots used as historical evidence.
 tags: [screenshots, copyright, fair-use, preservation, cadr, genera]
-timestamp: 2026-12-06T07:55:43-05:00
+timestamp: 2026-12-06T07:57:14-05:00
 ---
 
 # Publishing runtime screenshots for museum documentation
@@ -897,3 +897,4 @@ These crops support historical analysis of how individual applications operate o
 | [Thinkadot](assets/genera-screenshots/clim-demo-thinkadot.png) | The left chute is outlined above the updated diverters and left exit marker. |
 | [CLIM Lisp Listener](assets/genera-screenshots/clim-demo-lisp-listener.png) | Two return values and the empty-input diagnostic share one CLIM interaction pane. |
 | [CLIM Plot Demo](assets/genera-screenshots/clim-demo-plot-demo.png) | The city plot appears above the graph options and their source data table. |
+| [Zmacs Dired](assets/genera-screenshots/genera-dired-directory.png) | Dired lists catalog.txt and observations.txt in the private example directory. |
