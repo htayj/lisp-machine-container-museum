@@ -3,7 +3,7 @@ type: Historical Article
 title: Spacewar on the MIT Lisp Machine
 description: A source- and runtime-grounded dossier on the CADR and LM-3 Spacewar game, including every control, simulation rule, tunable parameter, SHIP sprite font, lineage changes, and a reviewed live capture.
 tags: [mit-cadr, lm-3, spacewar, games, graphics, fonts, runtime]
-timestamp: 2026-07-18T12:20:00-04:00
+timestamp: 2026-12-06T11:03:00-05:00
 ---
 
 # Spacewar on the MIT Lisp Machine
@@ -31,9 +31,7 @@ The runtime claims are narrower than the source claims. On 18 July 2026, the
 repository's isolated System 303 harness loaded the exact public source and public
 `SHIP` QFASL through its local FILE server, displayed the introductory window, and
 entered a live game. The resulting playfield showed both ship designs and the sun.
-Starting the game was verified; every control is established by the implementation,
-but this run did not separately demonstrate all ten player inputs or a complete
-match.
+A December run traced the [SDL3 host keys through the guest decoder](#what-the-sdl3-host-keys-actually-did). Both host Control keys fired the same ship.
 
 ## What it looks like
 
@@ -338,7 +336,106 @@ Listener top level and invoking `INIT` produced the expected window. The article
 behavioral claims rely on that successful state and the source, not on the failed
 exploratory screens.
 
+### What the SDL3 host keys actually did
+
+In a fresh Experimental System 303.0 guest, both host Control keys fired
+**FOO's** torpedo. Right Shift sent FOO into hyperspace. BAR kept all 40 shots
+and never left the active list. The SDL3 default map sends the left and right
+host keys in each tested pair to a common Cadet scancode. The guest still has
+separate left and right shift-state words. A host can therefore produce distinct
+X key events yet reach the same game control.
+[SDL3 default mapping](https://tumbleweed.nu/r/usim/file?ci=330d8248ec2e12af071e287920e681600f75df9ffd854aada5f8a64c9adad64d&name=sdl3-keyboard-default-mapping.defs) · [Cadet scancodes](https://tumbleweed.nu/r/usim/file?ci=330d8248ec2e12af071e287920e681600f75df9ffd854aada5f8a64c9adad64d&name=sdl3-keyboard-cadet-scancodes.defs) · [Guest KEY-STATE](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=window/basstr.lisp&ln=535-557)
+
+| X key or chord held at the sample | Guest state seen by `TV:KEY-STATE` | Observed result of one `DECODE-BITS` call |
+| --- | --- | --- |
+| Control_L, then separately Control_R | Left Control | FOO's ammunition fell from 40 to 39 to 38. Each sample added a torpedo. |
+| Super_L or Super_R | Left Super | FOO acquired positive angular velocity. BAR's remained zero. |
+| Alt_L or Alt_R | Left Meta | Both ships had zero turn rate. BAR's counterclockwise action requires Right Meta. |
+| Shift_L or Shift_R | Left Shift | FOO's dead flag became `HYPERSPACE` and FOO left the active list. The next neutral sample followed a due return and found FOO active again. |
+| Control_L + Control_R | Left Control | One FOO shot. |
+| Super_R + Alt_R | Left Super and Left Meta | FOO acquired positive angular velocity. |
+| Control_R + Shift_R | Left Control and Left Shift | FOO spent its fourth shot, leaving 36. The fourth torpedo was active while FOO was in hyperspace. |
+| All released | None of the twelve sampled side-specific states | Neither ship turned or fired. Both retained 500 fuel throughout the host trial. |
+
+**Probe procedure.** Load the maintained game and SHIP file through the raw FILE
+pathnames above and call `INIT` synchronously. Pass the introduction with left
+Control, release it and wait for both real ships. For each trial the host held
+the named keys, then published a numbered ticket in a private scratch directory.
+The guest read twelve TV states (Top, Super, Hyper, Control, Shift and Meta on
+each side), called the loaded game's `DECODE-BITS` once and wrote each ship's
+fuel, acceleration, turn sign, ammunition, dead flag and the active object types
+before the host released the keys. The full host sequence was neutral, left
+Control, neutral, right Control, neutral, left Super, right Super, left Alt,
+right Alt, neutral, left Shift, neutral, right Shift, neutral, both Controls,
+right Super + right Alt, right Control + right Shift, neutral.
+
+The probe advanced the cycle counter by 100 per sample and called the ordinary
+hyperspace return routine before each decode, with return mortality bound to
+zero. The timing made each isolated action eligible. Continuous movement,
+reload timing and random mortality require different tests. The selected SDL3
+default table assigns neither Top nor Hyper to a host key. A different emulator
+keymap or keyboard backend is a separate profile.
+
+**Independent host trace.** Two runs used the harness's symbolic xdotool
+commands. On the traced repeat, a right Control request produced both X keycodes
+37 and 105. To isolate the right key, a third run used one numeric
+`XTestFakeKeyEvent` per intended press or release on the authenticated display,
+with the harness window's focus verified before dispatch. The X server's
+`xinput test-xi2 --root` trace matched all 28 intended transitions in order.
+The left/right X keycode pairs were Control 37/105, Shift 50/62, Super 133/134
+and Alt 64/108. The 18 guest reports were byte-identical across all three runs.
+Concatenated in trial order they have SHA-256
+`5589b1c648b879f85af63fc2ba4c678c2b7740248e034ad888ecac0ae1456c01`.
+The numeric run's raw X trace has SHA-256
+`e6dd52baf58b21ac6f168c993320e1a90cc84b230a65b207be49d80a596b6aea`.
+
+**Guest decoder check.** A separate compiled probe crossed all 32 five-control
+states for FOO with all 32 for BAR. It rebound the two TV shift-state words for
+one call to the real `DECODE-BITS` per pair. For each side the five selected
+actions were thrust, positive turn, negative turn, fire and hyperspace. The
+corresponding decimal bit weights were 4, 64, 128, 16, 1 on the left and
+4, 64, 32, 16, 1 on the right. The probe restored both ships to the active list,
+cleared their death flags, set fuel to 500, shots to 40 and both last-action
+timestamps to −512, and decoded at cycle 100. It checked each ship's exact
+acceleration, fuel, signed turn rate, ammunition, hyperspace flag and active-list
+membership. The result `(1024 NIL)` means 1,024 cases completed with no first
+mismatch. This includes turn precedence, independent BAR thrust and fire, and
+firing and departing in the same decode. The inputs here were guest state words.
+Only the XTEST trials above establish host-key reachability.
+
+**December session provenance.** Session `spacewar-input`, generation 1, used
+the 269,562,880-byte System 303-0 distribution disk. The base and private start
+digest was `4e2ddb91e0f71b70fcc80aff1a8484594251f4765d7f94a5b429b64cca136a00`.
+The public base retained this digest and the stopped private disk hashed to
+`bb16e46ad81decfe1efe691d36b6aa4ce3fd4ffb82474365de3520989d397cb5`.
+The run record gives identical `usim_sha256_at_start` and
+`usim_sha256_at_exec` values of
+`c1fbc3d7fe0122a9cd76988897f01703030354701db67be360aebd23ad9b946f`.
+The archive pins, private System/site/Chaos tree hashes at copy and start,
+three private microcode and symbol file hashes, and toolchain versions match
+the [D23 fixture identity table](../compiled-objects-qfasl-relocation-and-unfasl.md#a-complete-ship-inspection-through-the-local-file-bridge).
+Archive inputs have null Fossil checkout fields. The final run record (6,679
+bytes, SHA-256 `29a59bf1d495589e0c9ceb61afb946edfc1f35606f68490faacffcaa71e7d6a1`)
+records exit status 0 for both processes, `forced_stop=false` and
+`state_may_be_incomplete=false`.
+
+The private 768 × 963 capture `0042-numeric-17` records the right Control +
+right Shift trial (PNG `08547da327767a221fbae479ee93ade2784834be6f19457ff10a9f6a4a89e61a`,
+RGB `bd08f0fbb812c05bb39137fde517f46b05e53cdde85dbdd0dd6712f5f59af123`).
+The guest report identifies the ship and ammunition change. Capture
+`0036-matrix-return` records the exhaustive result (PNG
+`6751e86313a8393ab0897fa464425446c41c0c3cdddac7c3c0309f723f07c6b0`,
+RGB `dbd21ad778cb06a2471bc33220be2f406867a4aa08be0b6eb9a522dad437c287`).
+Its screen also retains an earlier interpreted probe's reporting error. The
+reported matrix result came from the compiled probe, with source SHA-256
+`79048e158f5a2cdef34539b87afb286bae46f80fb4677c7c580ef355305bd1d1` and
+QFASL SHA-256 `53a6c6f3c2580243558bb19ccea9fe1f7f921d5e83c625ba163d5afa4f2a641d`.
+Both full-screen captures remain private. The reviewed July still above provides
+the playfield context.
+
 ### Capture and session identity
+
+The following table identifies the July initialization session.
 
 | Item | Recorded value |
 | --- | --- |
@@ -382,10 +479,7 @@ was not used for this dossier.
 - **Interpretation:** the shift from raw Unibus bits and global blinkers to named
   key states and a selectable Listener window is an integration and portability
   change, while the game model remains recognizably the same.
-- **Open:** a controlled run should map every left/right modifier in the current
-  host keyboard layer and capture a torpedo, thrust, turn, and hyperspace return.
-  The absence of those captures does not make their code-defined behavior unknown,
-  but it leaves emulator-keyboard interoperability unverified for each control.
+- **Open:** verify sustained thrust and independent two-player steering through a host backend that can deliver both Cadet banks. The [default SDL3 run](#what-the-sdl3-host-keys-actually-did) measured single-decode torpedoes, turn commands, hyperspace departure and a controlled return.
 - **Open:** the recovered `SHIP` font has one glyph beyond the 66 character
   positions directly assigned by the inspected game. Its intended use remains
   unknown.
