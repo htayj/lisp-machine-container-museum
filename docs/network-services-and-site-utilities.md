@@ -3,7 +3,7 @@ type: Historical Article
 title: Network services and site utilities on CADR and Genera
 description: A source-, manual-, and runtime-grounded dossier on CADR Chaos services and MIT site programs, Genera's server framework, FTP, TFTP, DNS, Finger and Show Users, and TCP diagnostics.
 tags: [mit-cadr, lm-3, genera, networking, services, finger, ftp, tftp, dns, tcp, security, mit]
-timestamp: 2026-07-18T11:10:00-04:00
+timestamp: 2026-12-06T08:47:50-05:00
 ---
 
 # Network services and site utilities on CADR and Genera
@@ -537,8 +537,8 @@ The direct connection menu is exactly:
 | `DUMP-TCP-GUTS` | none | aggregate dump: meters, recent acknowledgement reasons, nonverbose connections, and recent headers |
 | `CLEAR-METERS` | none | clear TCP meter state |
 | `SHOW-TCP-METERS` | none | print current meters |
-| `SNAPSHOT-TCP-METERS` | optional interval, default 600 jiffies | retain a comparison snapshot |
-| `SHOW-TCP-SNAPSHOT` | none | print the retained snapshot |
+| `SNAPSHOT-TCP-METERS` | optional interval, default 600 jiffies | read each counter twice, one interval apart, and return its difference and calculated rate |
+| `SHOW-TCP-SNAPSHOT` | optional interval, default 600 jiffies | take a fresh timed sample and print each difference and its product with `truncate(60.0 / jiffs)`. At the default interval the rate column is zero |
 | `SHOW-RECENT-TCP-SEND-ACK-REASONS` | none | report recent reasons an acknowledgement was sent |
 | `SHOW-TCP-CONNS` | optional verbose flag, default true | list active transmission-control blocks |
 | `PRINT-TCB` | transmission-control block | print one connection's internal state |
