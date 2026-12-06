@@ -3,7 +3,7 @@ type: Historical Article
 title: LEXIPHAGE, the Lisp Machine word eater
 description: The purpose, animation mechanics, font use, attribution, and three preserved source forms of the LEXIPHAGE display demo.
 tags: [mit-cadr, lm-3, graphics, demos, fonts, preservation]
-timestamp: 2026-07-17T00:05:30-04:00
+timestamp: 2026-12-06T15:26:33-05:00
 ---
 
 # LEXIPHAGE, the Lisp Machine word eater
@@ -25,6 +25,10 @@ LEXIPHAGE is not a lexical analyzer, text editor, or data-destruction utility. T
 CADR versions change screen pixels only. Both accept optional display text, defaulting
 to `LEXIPHAGE`; System 46 returns `LEXIPHAGE!`, while the System 303 rewrite returns
 `Lexiphage!`.
+
+In a System 303-0 run, the jaws crossed the E of `MUSEUM` after erasing the first
+three letters. The last letter disappeared before the temporary window closed, and
+the Listener regained selection and accepted another command.
 
 ## Preserved implementations
 
@@ -156,6 +160,106 @@ the interactive `HACKS:DEMO` menu. Direct calls to `HACKS:LEXIPHAGE` also appear
 preserved diagnostic material, but the demo menu is the source-backed presentation
 context.
 
+System 303 uses the TV window system directly. The function instantiates
+`TV:WINDOW`, selects it with `TV:WINDOW-CALL`, and sends `:DRAW-TRIANGLE` to the
+sheet. Its HACKS registration and direct call have no CLIM application frame or
+protocol dependency. [OHACKS 39](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=demo%2Fohacks.lisp.39&ln=258-354)
+
+### System 303 runtime verification
+
+On 2026-12-06, generation 5 of the private Xvfb session `hacks-motion` cold-booted
+System 303-0. In Lisp Listener 1, complete the date dialogue and confirm with Y.
+Use the local `LISPM` bridge identity and a synthetic placeholder to load the Lisp
+setup file from lowercase raw directory `motion`. The setup disables More and
+loads these objects in order. The two demonstration objects were built with the
+guest compiler from the pinned sources during earlier generations. The unsuffixed
+sources matched `hakdef.lisp.17` and `ohacks.lisp.39` byte for byte.
+[Bridge procedure](cadr-computer-use-harness.md#loading-public-source-through-the-isolated-file-bridge) · [Earlier HACKS builds](cadr-hacks-display-sound-and-novelty-suite.md#graphical-demos-on-system-303-0)
+
+| Bridge directory and file | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `motion/hakdef.qfasl` | 11,748 | `c8723e8bd171ff6f6c179f3a30a4986146b20c9d610e2a5c99debaab17e30071` |
+| `tree/fonts/43vxms.qfasl` (matches release file `43vxms.qfasl.10`) | 18,012 | `752b981e761ebe1a8a055ca367f00ab611183018823ca342bd668bd662b63438` |
+| `motion/ohacks.qfasl` | 9,432 | `6f641cace316dc23f5307175940b3f122bc87cc1d4d870e243aede36a4e5b8cc` |
+
+The load transcript lists package HACKS for both demo objects and package FONTS
+for the font. The Listener returned `(T T)` for the function and font binding
+checks. After clearing the Listener, type the form below and send Return through
+the harness as a separate key action.
+
+```lisp
+(let* ((before tv:selected-window)
+       (result (hacks::lexiphage "MUSEUM")))
+  (list result (eq before tv:selected-window)))
+```
+
+The first call returned `("Lexiphage!" T)`. A separate instrumented call used
+`TRACE` on `(:METHOD TV:GRAPHICS-MIXIN :DRAW-TRIANGLE)`. Its entry hook copied
+each argument list into memory without printing and measured the selected sheet
+and string on the first entry. After unwinding the trace, it wrote the records
+in call order through the bridge. The 143,652-byte `lextrace.txt` has SHA-256
+`c431803678c2d56387656690374b7a0f4f88397bcdfe18de5498ed63b73134bc`.
+The interior measured 764 × 296, and `MUSEUM` measured 286 pixels. All 3,340
+triangle argument lists matched the predicted order, coordinates and raster
+operations. Negative fractional tooth offsets rounded down before the upper
+jaw reflected them. [Trace expectations and remaining pixel checks](../lexiphage-reimplementation-specification.md#system-303-runtime-observation)
+
+After `(trace)` returned NIL, repeat the direct call with the tracing removed.
+The harness delivered Return at 15:25:14 −05:00. The temporary sheet disappeared
+and the Listener again printed `("Lexiphage!" T)`, confirming restoration of the
+same selected window. Then type `(+ 20 17)` and send a second Return at 15:25:19.
+Lisp Listener 1 printed decimal `37`, confirming guest delivery after return.
+The private action and outcome logs pair 17 successful harness actions.
+
+**Private display evidence.** FFmpeg 9.0.2 captured the native 768 × 963
+`LOCAL-CADR [running]` X11 client (XID 2097204, origin 0,0) as lossless FFV1.
+The 3,952,001-byte recording `museum-full.mkv` decodes to 361 frames at a
+host sampling rate of 60 fps. SHA-256 is
+`23576149983840b040c80858535652c05b3fa2189537e08f955236668bc56989`.
+Each extracted PNG decoded to the same eight-bit RGB bytes as its selected
+video frame. The two Listener stills were captured independently by the
+harness and checked against their sidecars.
+
+| Private capture | Observed state | PNG SHA-256 | RGB SHA-256 |
+| --- | --- | --- | --- |
+| Frame 0, `frame-0.png` | Complete centered `MUSEUM`. The visible ink spans x=241…521 and y=128…166 in client coordinates. | `27c44a9995deb72406587f144485a73da09c94df9b2c941c1ae3e13d5eda80a6` | `72692e79c76d1c482bc3fe2d7781bf12e6c38cdbdf8e9ffd53bbfdbfffc93ea9` |
+| Frame 78, `frame-1.png` | `MUS` erased, jaws crossing E, U and M still visible. | `e5a92f9d5e1662d2fa209ee4e02f8ad77ff6e9c146ecf466aa02e63055d3a936` | `a320028f0942fed3f9b1f85f63b9340ef7c1e98387a9a808323b6ef8dc4ff4aa` |
+| Frame 138, `frame-2.png` | Jaws at the right edge of the original word area, with all letters erased. | `545e8f24f92efb2720b3556a1ccf9f3abb7349d0db8b0cb4691e9a76a3b7cf4b` | `c56c0f7419ac6347937aafd7208e586169852a9270fc6ffd4e9a7ff29db3b99c` |
+| Frame 180, `frame-3.png` | Temporary sheet gone, with the result in Lisp Listener 1. | `8087e7ec76d8df38a74d9d156c7e6236ff260ec62181fbb541a1c213d3766aec` | `6434890cb4b5fcfb38cbaf513d0d782a3cbf4b3f07a0d526cf01a73617259f17` |
+| `0221-lexiphage-museum-full-return.png` | Harness still of the returned string and true selection check. | `31eb5155a7d88e0fe7511a409f36227afedaaddeb8d21613af0256e6bf531522` | `41bcc72008273bd6db7a4b18c74fa055d43bc0b760c60c8ada15c46f03684093` |
+| `0222-lexiphage-key-verified.png` | Harness still showing the follow-up command and `37`. | `6aa9eb8d8ebc248e982e72892ab1e5e41e5c4a97d7aa758979f587031046feca` | `93f9b8fa18e7d89554adc0a6dfe3fb5665a716df9409290fd1f9ab04cc28efb1` |
+
+The recording, extracted frames, stills and sidecars remain private. The reviewed
+Open Genera 8.5 crop shows the corresponding E crossing in that release.
+[Published Genera observation](../lexiphage-reimplementation-specification.md#genera-85-runtime-observation-and-image-specific-reuse)
+
+**TODO-SCREENSHOT.** A future System 303 publication review can assess a crop of
+frame 78 limited to the erased footprint, jaws and remaining letters. The
+copyright basis for that raster lettering and jaw depiction has yet to be
+reviewed for this use.
+
+**Run identity and shutdown.** The 269,562,880-byte public distribution disk
+SHA-256 was `4e2ddb91e0f71b70fcc80aff1a8484594251f4765d7f94a5b429b64cca136a00`
+at start and on an independent rehash after stop. The private disk SHA-256 was
+`bb16e46ad81decfe1efe691d36b6aa4ce3fd4ffb82474365de3520989d397cb5`
+at both points. Current public and private copy-time Fossil fields were null
+for the archive exports. The System, site and Chaos archive pins, private tree
+hashes at copy and start, private machine-file hashes and Nix tool versions
+match the D23 fixture. All three tree-change flags were false. The harness used
+Python 3.14.8, Xvfb 21.1.24, xdotool 4.20260303.1 and ImageMagick 7.1.2-35.
+The manifest SHA-256 is
+`3adae999bbe420182f22adc2499fcc82449a46eaf580a362de9c0e718fa6b37d`.
+The start-time and execution-time usim SHA-256 both equal
+`c1fbc3d7fe0122a9cd76988897f01703030354701db67be360aebd23ad9b946f`.
+The sidecars record the start-time value, and `run.json` records both.
+usim and Xvfb exited with status 0 and all three recorded process IDs were gone.
+The final record has `forced_stop=false` and `state_may_be_incomplete=false`.
+Its SHA-256 is `2963d7c49c51071055440b35f9bb9ca1e1bf99d410b8f4a5306db251bb71b8e4`.
+The private `verification.json` records the independently checked hashes of the
+capture set, input logs and final native framebuffer. Its SHA-256 is
+`480cd7c807899da98462797370d310ca6e693e74521c4050b64c8c4d417a9e1f`.
+[D23 archive pins and private fixture hashes](../compiled-objects-qfasl-relocation-and-unfasl.md#a-complete-ship-inspection-through-the-local-file-bridge)
+
 ## The separate PDP-10 TV Lisp form
 
 [`moon/lexiph.12`](https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/moon/lexiph.12#L1-L88)
@@ -209,8 +313,9 @@ exact UI was present in System 46.
 - Does “based on a hack by John Doty” refer to the idea, the first implementation, or
   a specific intermediate version?
 - Where is the separate `BAG LUNCH` bitmap referenced by `CHOMP-BAG`?
-- How do the two CADR animations look and pace on the preserved System 46 and System
-  303 worlds? This article is based on source analysis, not a runtime comparison.
+- How does the animation look on a matching System 46 band? The System 303
+  recording samples one emulator run. Native pacing and the exact pixels
+  written by each triangle remain open.
 - Did contemporary documentation explain the name? None was found in the inspected
   public trees.
 
