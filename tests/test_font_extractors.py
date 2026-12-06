@@ -725,27 +725,6 @@ class TrackedCadrCatalogTests(unittest.TestCase):
             set(source_backed),
             {font["logical_name"] for font in asset_catalog["fonts"]},
         )
-        self.assertEqual(
-            {
-                status: sum(
-                    record["status"] == status
-                    for record in source_backed.values()
-                )
-                for status in usage_catalog["status_definitions"]
-            },
-            {
-                "direct-runtime": 17,
-                "cross-version-direct-runtime": 0,
-                "document-output-name-match": 3,
-                "documented-use": 3,
-                "reported-use-no-purpose": 1,
-                "standard-load-no-purpose": 6,
-                "source-build-only": 43,
-                "source-only": 15,
-                "compiled-inventory-only": 0,
-            },
-        )
-
         compiled_only = usage_catalog["compiled_only_fonts"]
         self.assertEqual(
             set(compiled_only),
@@ -769,26 +748,57 @@ class TrackedCadrCatalogTests(unittest.TestCase):
                 "TR12B1",
             },
         )
-        self.assertEqual(
-            {
-                status: sum(
-                    record["status"] == status
-                    for record in compiled_only.values()
-                )
-                for status in usage_catalog["status_definitions"]
-            },
-            {
-                "direct-runtime": 2,
-                "cross-version-direct-runtime": 1,
-                "document-output-name-match": 0,
-                "documented-use": 0,
-                "reported-use-no-purpose": 2,
-                "standard-load-no-purpose": 1,
-                "source-build-only": 0,
-                "source-only": 0,
-                "compiled-inventory-only": 11,
-            },
-        )
+        for name, offsets in {"NONS": [206, 2002], "NONM": [254, 2583]}.items():
+            record = source_backed[name]
+            self.assertEqual(record["status"], "direct-runtime")
+            (evidence,) = record["evidence"]
+            self.assertEqual(evidence["path"], "src/lmdemo/lmdemo.qfasl")
+            self.assertEqual(evidence["offsets_16bit_units"], offsets)
+            self.assertEqual(
+                evidence["sha256"],
+                "4b363572c96919173993020cb30b654846f2199ab879b32be7563dff309771fc",
+            )
+
+        summary = (REPOSITORY / "docs/mit-cadr/font-usage-audit.md").read_text()
+        # Check the published counts against the records, including zero-count classes.
+        evidence_classes = {
+            "direct-runtime": ("System 46 executable", 17, 2),
+            "cross-version-direct-runtime": ("System 303 executable", 6, 3),
+            "cross-version-font-translation": ("System 303 Dover translation", 5, 1),
+            "document-output-name-match": ("Printer resource", 6, 3),
+            "documented-use": ("Documented use", 3, 2),
+            "reported-use-no-purpose": ("Reported use only", 0, 0),
+            "standard-load-no-purpose": ("Standard load only", 0, 0),
+            "source-build-only": ("Source build only", 39, 0),
+            "source-only": ("Source only", 12, 0),
+            "compiled-inventory-only": ("Compiled inventory only", 0, 6),
+        }
+        self.assertEqual(set(evidence_classes), set(usage_catalog["status_definitions"]))
+        for status, (label, source_count, compiled_count) in evidence_classes.items():
+            self.assertEqual(
+                sum(row["status"] == status for row in source_backed.values()),
+                source_count,
+                status,
+            )
+            self.assertEqual(
+                sum(row["status"] == status for row in compiled_only.values()),
+                compiled_count,
+                status,
+            )
+            self.assertIn(f"| {label} | {source_count} | {compiled_count} |", summary.splitlines())
+
+        for name, record in (source_backed | compiled_only).items():
+            comparison = record.get("its_kst_comparison")
+            if comparison:
+                form = "AST" if name in source_backed else "QFASL"
+                cells = [
+                    name, form, comparison["shared_character_codes"],
+                    comparison["equal_advance_and_pixels"],
+                    comparison.get("equal_decoded_glyph_records", "—"),
+                    comparison["extra_system46_codes"],
+                ]
+                self.assertIn("| " + " | ".join(map(str, cells)) + " |", summary.splitlines())
+
         for records in (source_backed, compiled_only):
             for name, record in records.items():
                 self.assertIn(record["status"], usage_catalog["status_definitions"])
@@ -797,6 +807,7 @@ class TrackedCadrCatalogTests(unittest.TestCase):
                 if record["status"] in {
                     "direct-runtime",
                     "cross-version-direct-runtime",
+                    "cross-version-font-translation",
                     "document-output-name-match",
                     "documented-use",
                 }:

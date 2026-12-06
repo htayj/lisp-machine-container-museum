@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: MIT CADR font sources and recovery
 description: Source-first recovery of the public MIT CADR bitmap fonts into inspectable BDF files and font-sheet images.
 tags: [mit-cadr, fonts, source-recovery, preservation]
-timestamp: 2026-12-06T09:42:36-05:00
+timestamp: 2026-12-06T10:51:41-05:00
 ---
 
 # MIT CADR font sources and recovery
@@ -226,13 +226,7 @@ Font names and glyph appearance are not evidence of purpose. The complete
 bug reports, load declarations, editor metadata, and binary document output for
 every logical name.
 
-It establishes direct executable roles for 17 of the 88 source-backed names (15 in source and two in the compiled demo),
-qualified printer/document roles for three, and contemporary documented roles for
-three. For the other 65, the audit establishes only
-reported use without a role, standard loading, source compilation, or source
-survival. The audit also treats all 17 QFASL-only names separately: System 46 source
-establishes roles for `MEDFNB` and `SHIP`, while maintained LM-3 System 303 source
-establishes the cross-version role of `SEARCH` with an explicit non-identity caveat.
+Across all checked releases and print workflows, the audit identifies roles for 37 of the 88 source-backed names and 11 of the 17 compiled-only names. The System 46 tree supplies 17 executable source-backed consumers, including NONS and NONM in the compiled demonstration driver. The later evidence includes explicit System 303 screen selections, its TV-to-Dover font translations and ITS print resources. All 53 decoded glyph records of the ITS BANNER default 40VSHD match the System 46 AST. [Evidence classes](font-usage-audit.md#evidence-classes) · [Printer selections and raster comparisons](font-usage-audit.md#its-printer-uses)
 
 This separation matters because the tracked 150 files include 62 alternate source
 representations. Usage belongs to a logical name unless primary evidence identifies
@@ -242,11 +236,9 @@ a particular AST, KST, or Alto variant.
 
 - Resolve the `10/17/81` versus `101780` source-tape date discrepancy from primary
   media documentation.
-- The [LMDEMO binary](font-usage-audit.md#present-only-in-the-source-build-list) identifies consumers for NONS and NONM. Locate additional primary evidence for the remaining 65 source-backed and 14 compiled-only
-  logical names whose purpose remains `TODO` after the complete literal-reference
-  audit.
+- Identify a consumer for the remaining 51 source-backed and six compiled-only names. The two older physical files N43XMS and NTOG also lack version-specific selections. [Outstanding names and evidence](font-usage-audit.md#no-application-purpose-established)
 - Compare both the source-derived and compiled-artifact outputs with fonts loaded by
   a running System 46 image. That would test the complete historical compilation and
   loading path, but it is not required to recover the public glyph data.
 
-Original audit verified 2026-07-26. Rechecked the LMDEMO font cross-reference on 2026-12-06.
+Original audit verified 2026-07-26. Rechecked font selections and ITS KST counterparts on 2026-12-06.

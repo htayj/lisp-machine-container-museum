@@ -8,19 +8,25 @@
       "repository": "https://tumbleweed.nu/r/sys",
       "checkin": "4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91",
       "role": "Maintained LM-3 System 303 source used only when the primary System 46 snapshot lacks an executable consumer; cross-version claims remain explicit."
+    },
+    {
+      "repository": "https://github.com/PDP-10/its",
+      "revision": "f036013539366d98db22723a50315aff58d1a166",
+      "role": "ITS printer programs, documents and KST counterparts. The modern printing guide supplies a configuration example."
     }
   ],
   "scope": {
     "source_backed_logical_font_count": 88,
     "compiled_only_logical_font_count": 17,
     "variant_policy": "Usage is cataloged by logical name. The 62 retained source variants inherit the logical-name finding unless a source explicitly distinguishes a variant.",
-    "search_boundary": "Complete System 46 src tree at the pinned revision, including binary-aware literal-name scans and manual inspection of every surviving context, supplemented by targeted System 303 cross-checks. Dynamically constructed or interactive uses may not leave a literal name."
+    "search_boundary": "Complete System 46 src tree at the pinned revision, including binary-aware literal-name scans and manual inspection of every surviving context, supplemented by a byte-level literal scan of all outstanding names in the System 303 tree, an unpacked System 46 QFASL string search and ITS printer-source checks. Dynamically constructed or interactive uses may not leave a literal name."
   },
   "status_definitions": {
-    "direct-runtime": "Executable CADR Lisp code selects the font for an identified role.",
+    "direct-runtime": "Executable System 46 Lisp source or a decoded compiled function uses the font for an identified role.",
     "cross-version-direct-runtime": "Executable maintained LM-3 source selects the same logical font for an identified role, but the primary System 46 snapshot lacks that selector and compiled byte identity is unproved.",
-    "document-output-name-match": "A document or formatter selects a resource with the same name, but the snapshot does not prove that the printer resource is the recovered screen-font raster.",
-    "documented-use": "Contemporary documentation or a bug report identifies a role, but no executable selector survives in the primary System 46 source snapshot.",
+    "cross-version-font-translation": "Maintained System 303 code translates an input font name to a printer resource. This establishes a conversion rule, not a System 46 screen selection.",
+    "document-output-name-match": "A printer workflow selects a resource with the same name. Raster comparisons and their limits are recorded separately.",
+    "documented-use": "A dated report or manual identifies a role in its named historical system.",
     "reported-use-no-purpose": "Contemporary material establishes use or runtime presence without identifying a purpose.",
     "standard-load-no-purpose": "A system package or loader includes the font, but no consuming role was found.",
     "source-build-only": "The font occurs in the source archive compilation list, but no consuming role was found.",
@@ -28,11 +34,70 @@
     "compiled-inventory-only": "A compiled font is inventoried, but no load or consuming-role reference was found."
   },
   "source_backed_fonts": {
-    "13FG": {"status": "source-only", "purpose": "TODO"},
-    "13FGB": {"status": "source-only", "purpose": "TODO"},
+    "13FG": {
+      "its_kst_comparison": {
+        "system46_ast": "src/lmfont/13fg.ast",
+        "system46_ast_sha256": "ca9862dacf980d195670e493037f708aa191b9206bd029b965d7f69508ccfdaf",
+        "its_kst": "bin/fonts/13fg.kst",
+        "its_kst_sha256": "0a518185931b6c253cc943e07770df0b3a9e62fe13f2f4dccaa4f9108a557eda",
+        "shared_character_codes": 122,
+        "equal_decoded_glyph_records": 0,
+        "extra_system46_codes": 0,
+        "equal_advance_and_pixels": 122
+      },
+      "status": "document-output-name-match",
+      "purpose": "The ITS VERSA formatter maps its size-13 LPT family entry to 13FG KST.",
+      "primary_snapshot_status": "source-only",
+      "evidence": [
+        {"path": "src/dcp/versa.212", "lines": "2217-2222", "url": "https://github.com/PDP-10/its/blob/f036013539366d98db22723a50315aff58d1a166/src/dcp/versa.212#L2217-L2222"},
+        {"path": "src/lmfont/13fg.ast", "lines": "1-5", "url": "https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/lmfont/13fg.ast#L1-L5"}
+      ]
+    },
+    "13FGB": {
+      "its_kst_comparison": {
+        "system46_ast": "src/lmfont/13fgb.ast",
+        "system46_ast_sha256": "21f7190172e8fc285b9c146281b3bc43d0c87415363108d38636691d564a74bb",
+        "its_kst": "bin/fonts/13fgb.kst",
+        "its_kst_sha256": "9ce524eeb9fdc17e2edee7b7d4ecf23580a8bc44384ffc679c7846c54a6b10dc",
+        "shared_character_codes": 123,
+        "equal_decoded_glyph_records": 1,
+        "extra_system46_codes": 0,
+        "equal_advance_and_pixels": 123
+      },
+      "status": "source-only",
+      "purpose": "TODO"
+    },
     "14FR3": {"status": "source-only", "purpose": "TODO"},
-    "16FG": {"status": "source-only", "purpose": "TODO"},
+    "16FG": {
+      "its_kst_comparison": {
+        "system46_ast": "src/lmfont/16fg.ast",
+        "system46_ast_sha256": "3ab40bd933495915ba6e2dd9c91064c009d27b5267e2eb02a10c47a75b91033f",
+        "its_kst": "bin/fonts/16fg.kst",
+        "its_kst_sha256": "9e2b812a506ec57e8430146d2a0da8dae03397b098d6874e335c32ddf66d48ca",
+        "shared_character_codes": 94,
+        "equal_decoded_glyph_records": 3,
+        "extra_system46_codes": 0,
+        "equal_advance_and_pixels": 94
+      },
+      "status": "document-output-name-match",
+      "purpose": "The ITS VERSA formatter maps its size-16 GACHA family entry to 16FG KST.",
+      "primary_snapshot_status": "source-only",
+      "evidence": [
+        {"path": "src/dcp/versa.212", "lines": "2189-2197", "url": "https://github.com/PDP-10/its/blob/f036013539366d98db22723a50315aff58d1a166/src/dcp/versa.212#L2189-L2197"},
+        {"path": "src/lmfont/16fg.ast", "lines": "1-5", "url": "https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/lmfont/16fg.ast#L1-L5"}
+      ]
+    },
     "25FR3": {
+      "its_kst_comparison": {
+        "system46_ast": "src/lmfont/25fr3.ast",
+        "system46_ast_sha256": "7084bbcda423adc3638c410bd601e7ea03d4d94645ba4ce9ef2b0a8f5290a116",
+        "its_kst": "bin/fonts/25fr3.kst",
+        "its_kst_sha256": "389542e7cf15bf00eee06678d8265435f880b81e1a12c0787d02d504945ee920",
+        "shared_character_codes": 127,
+        "equal_decoded_glyph_records": 125,
+        "extra_system46_codes": 0,
+        "equal_advance_and_pixels": 125
+      },
       "status": "document-output-name-match",
       "purpose": "Configured as an XGP document font, including as font 0 for the Lisp Machine progress report and font 5 in a CADR document. The recovered AST identifies the same 25FR3 KST source, but exact print-time raster identity is unverified.",
       "evidence": [
@@ -41,7 +106,26 @@
         {"path": "src/lmfont/25fr3.ast", "lines": "1-8", "url": "https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/lmfont/25fr3.ast#L1-L8"}
       ]
     },
-    "40VSHD": {"status": "source-only", "purpose": "TODO"},
+    "40VSHD": {
+      "its_kst_comparison": {
+        "system46_ast": "src/lmfont/40vshd.ast",
+        "system46_ast_sha256": "72dff637b1b77df924b82e0f04c49e4a261ffc9c5b86e956be72cef925789081",
+        "its_kst": "bin/fonts/40vshd.kst",
+        "its_kst_sha256": "775feceaa8eae6a2f4003ddf27fb27dfd4e82d5d3a696a01eb195b6795c84b2b",
+        "shared_character_codes": 53,
+        "equal_decoded_glyph_records": 53,
+        "extra_system46_codes": 0,
+        "equal_advance_and_pixels": 53
+      },
+      "status": "document-output-name-match",
+      "purpose": "Default font zero for the ITS BANNER line-printer utility.",
+      "primary_snapshot_status": "source-only",
+      "evidence": [
+        {"path": "src/sysen2/banner.92", "lines": "90-96", "url": "https://github.com/PDP-10/its/blob/f036013539366d98db22723a50315aff58d1a166/src/sysen2/banner.92#L90-L96"},
+        {"path": "doc/_info_/banner.info", "lines": "58-70", "url": "https://github.com/PDP-10/its/blob/f036013539366d98db22723a50315aff58d1a166/doc/_info_/banner.info#L58-L70"},
+        {"path": "src/lmfont/40vshd.ast", "lines": "1-5", "url": "https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/lmfont/40vshd.ast#L1-L5"}
+      ]
+    },
     "43VXMS": {
       "status": "direct-runtime",
       "purpose": "Numeric/current-value display in MUNCH and text rendering in LEXIPHAGE.",
@@ -140,12 +224,15 @@
       ]
     },
     "HL12": {
-      "status": "reported-use-no-purpose",
-      "purpose": "TODO",
+      "status": "cross-version-direct-runtime",
+      "purpose": "Unselected choices in the System 303 Site Data Editor.",
       "observation": "A contemporary user reported using HL12 frequently in multi-font files, without identifying its semantic role.",
       "evidence": [
+        {"path": "network/edit/window.lisp", "lines": "54-63", "url": "https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=network%2Fedit%2Fwindow.lisp&ln=54-63"},
+        {"path": "network/edit/attribute.lisp", "lines": "423-431", "url": "https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=network%2Fedit%2Fattribute.lisp&ln=423-431"},
         {"path": "src/nzwei/bugs.old", "lines": "2693-2703", "url": "https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/nzwei/bugs.old#L2693-L2703"}
-      ]
+      ],
+      "primary_snapshot_status": "reported-use-no-purpose"
     },
     "HL12B": {
       "status": "direct-runtime",
@@ -163,8 +250,27 @@
     },
     "HL14": {"status": "source-build-only", "purpose": "TODO"},
     "HL18": {"status": "source-build-only", "purpose": "TODO"},
-    "HL6": {"status": "standard-load-no-purpose", "purpose": "TODO"},
-    "HL7": {"status": "standard-load-no-purpose", "purpose": "TODO"},
+    "HL6": {
+      "status": "cross-version-font-translation",
+      "purpose": "System 303 PRESS translates HL6 in a file or TV font list to Helvetica6 for Dover output.",
+      "primary_snapshot_status": "standard-load-no-purpose",
+      "evidence": [
+        {"path": "io1/press.lisp", "lines": "9-10", "url": "https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=io1%2Fpress.lisp&ln=9-10"},
+        {"path": "io1/press.lisp", "lines": "556-565", "url": "https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=io1%2Fpress.lisp&ln=556-565"},
+        {"path": "io1/press.lisp", "lines": "937-945", "url": "https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=io1%2Fpress.lisp&ln=937-945"}
+      ]
+    },
+    "HL7": {
+      "status": "cross-version-font-translation",
+      "purpose": "System 303 PRESS translates HL7 in a file or TV font list to Helvetica7 for Dover output.",
+      "primary_snapshot_status": "standard-load-no-purpose",
+      "evidence": [
+        {"path": "io1/press.lisp", "lines": "9-10", "url": "https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=io1%2Fpress.lisp&ln=9-10"},
+        {"path": "io1/press.lisp", "lines": "556-565", "url": "https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=io1%2Fpress.lisp&ln=556-565"},
+        {"path": "io1/press.lisp", "lines": "937-945", "url": "https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=io1%2Fpress.lisp&ln=937-945"},
+        {"path": "src/lmdoc/bug.lispm", "lines": "346-358", "url": "https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/lmdoc/bug.lispm#L346-L358"}
+      ]
+    },
     "HL7B": {"status": "source-only", "purpose": "TODO"},
     "HL7BI": {"status": "source-only", "purpose": "TODO"},
     "HL7I": {"status": "source-build-only", "purpose": "TODO"},
@@ -177,7 +283,7 @@
       "evidence": [
         {"path": "src/lmwind/operat.xgp", "lines": "9,883,1081", "url": "https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/lmwind/operat.xgp#L883"},
         {"path": "src/lmwind/stream.xgp", "lines": "238", "url": "https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/lmwind/stream.xgp#L238"},
-        {"path": "PDP-10 ITS doc/info/xgp.24", "lines": "427-432", "url": "https://github.com/PDP-10/its/blob/8ea145f42cabccfad054321a35e1493c1c67970c/doc/info/xgp.24#L427-L432"}
+        {"path": "doc/info/xgp.24", "lines": "427-432", "url": "https://github.com/PDP-10/its/blob/8ea145f42cabccfad054321a35e1493c1c67970c/doc/info/xgp.24#L427-L432"}
       ]
     },
     "MATH16": {"status": "source-build-only", "purpose": "TODO"},
@@ -196,7 +302,14 @@
         {"path": "src/lmwin/quest.42", "lines": "78-84", "url": "https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/lmwin/quest.42#L78-L84"}
       ]
     },
-    "METSI": {"status": "standard-load-no-purpose", "purpose": "TODO"},
+    "METSI": {
+      "status": "cross-version-direct-runtime",
+      "purpose": "Startup and version labels on the System 303 LMI Tape Utility frame.",
+      "primary_snapshot_status": "standard-load-no-purpose",
+      "evidence": [
+        {"path": "tape/tframe-window.lisp", "lines": "57-82", "url": "https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=tape%2Ftframe-window.lisp&ln=57-82"}
+      ]
+    },
     "MOUSE": {
       "status": "direct-runtime",
       "purpose": "Standard mouse, rectangle-selection, and scrolling blinkers; also meter indicator strings.",
@@ -249,8 +362,22 @@
       ]
     },
     "TONTO": {"status": "source-build-only", "purpose": "TODO"},
-    "TR10": {"status": "source-build-only", "purpose": "TODO"},
-    "TR10B": {"status": "source-build-only", "purpose": "TODO"},
+    "TR10": {
+      "status": "cross-version-direct-runtime",
+      "purpose": "Unselected choices in the Options and Variables pane of the System 303 tape utility.",
+      "primary_snapshot_status": "source-build-only",
+      "evidence": [
+        {"path": "tape/tframe-window.lisp", "lines": "153-165", "url": "https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=tape%2Ftframe-window.lisp&ln=153-165"}
+      ]
+    },
+    "TR10B": {
+      "status": "cross-version-direct-runtime",
+      "purpose": "Selected choices in the Options and Variables pane of the System 303 tape utility.",
+      "primary_snapshot_status": "source-build-only",
+      "evidence": [
+        {"path": "tape/tframe-window.lisp", "lines": "153-165", "url": "https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=tape%2Ftframe-window.lisp&ln=153-165"}
+      ]
+    },
     "TR10I": {
       "status": "direct-runtime",
       "purpose": "Default font for new-window-system margin-scroll messages such as More above and More below.",
@@ -258,8 +385,23 @@
         {"path": "src/lmwin/choice.12", "lines": "201-211", "url": "https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/lmwin/choice.12#L201-L211"}
       ]
     },
-    "TR12": {"status": "source-build-only", "purpose": "TODO"},
-    "TR12B": {"status": "source-build-only", "purpose": "TODO"},
+    "TR12": {
+      "status": "cross-version-direct-runtime",
+      "purpose": "Attribute names in the System 303 Site Data Editor.",
+      "primary_snapshot_status": "source-build-only",
+      "evidence": [
+        {"path": "network/edit/window.lisp", "lines": "54-63", "url": "https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=network%2Fedit%2Fwindow.lisp&ln=54-63"},
+        {"path": "network/edit/attribute.lisp", "lines": "77-79", "url": "https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=network%2Fedit%2Fattribute.lisp&ln=77-79"}
+      ]
+    },
+    "TR12B": {
+      "status": "cross-version-direct-runtime",
+      "purpose": "Default command-menu text in the System 303 Site Data Editor.",
+      "primary_snapshot_status": "source-build-only",
+      "evidence": [
+        {"path": "network/edit/main.lisp", "lines": "149-157", "url": "https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=network%2Fedit%2Fmain.lisp&ln=149-157"}
+      ]
+    },
     "TR12I": {
       "status": "documented-use",
       "purpose": "Old-window-system option documentation names it as the default for top and bottom margin-scroll legends; the retained new-window implementation instead selects TR10I.",
@@ -270,9 +412,36 @@
     },
     "TR14": {"status": "source-build-only", "purpose": "TODO"},
     "TR18": {"status": "source-build-only", "purpose": "TODO"},
-    "TR8": {"status": "standard-load-no-purpose", "purpose": "TODO"},
-    "TR8B": {"status": "standard-load-no-purpose", "purpose": "TODO"},
-    "TR8I": {"status": "standard-load-no-purpose", "purpose": "TODO"},
+    "TR8": {
+      "status": "cross-version-font-translation",
+      "purpose": "System 303 PRESS translates TR8 in a file or TV font list to TimesRoman7 for Dover output.",
+      "primary_snapshot_status": "standard-load-no-purpose",
+      "evidence": [
+        {"path": "io1/press.lisp", "lines": "14-15", "url": "https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=io1%2Fpress.lisp&ln=14-15"},
+        {"path": "io1/press.lisp", "lines": "556-565", "url": "https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=io1%2Fpress.lisp&ln=556-565"},
+        {"path": "io1/press.lisp", "lines": "937-945", "url": "https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=io1%2Fpress.lisp&ln=937-945"}
+      ]
+    },
+    "TR8B": {
+      "status": "cross-version-font-translation",
+      "purpose": "System 303 PRESS translates TR8B in a file or TV font list to TimesRoman7B for Dover output.",
+      "primary_snapshot_status": "standard-load-no-purpose",
+      "evidence": [
+        {"path": "io1/press.lisp", "lines": "14-15", "url": "https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=io1%2Fpress.lisp&ln=14-15"},
+        {"path": "io1/press.lisp", "lines": "556-565", "url": "https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=io1%2Fpress.lisp&ln=556-565"},
+        {"path": "io1/press.lisp", "lines": "937-945", "url": "https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=io1%2Fpress.lisp&ln=937-945"}
+      ]
+    },
+    "TR8I": {
+      "status": "cross-version-font-translation",
+      "purpose": "System 303 PRESS translates TR8I in a file or TV font list to TimesRoman7I for Dover output.",
+      "primary_snapshot_status": "standard-load-no-purpose",
+      "evidence": [
+        {"path": "io1/press.lisp", "lines": "14-15", "url": "https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=io1%2Fpress.lisp&ln=14-15"},
+        {"path": "io1/press.lisp", "lines": "556-565", "url": "https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=io1%2Fpress.lisp&ln=556-565"},
+        {"path": "io1/press.lisp", "lines": "937-945", "url": "https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=io1%2Fpress.lisp&ln=937-945"}
+      ]
+    },
     "TVFONT": {
       "status": "direct-runtime",
       "purpose": "Formatted numeric tick labels on an SB dial face.",
@@ -287,16 +456,65 @@
     "compiled_media_inventory": {"path": "src/moon/wall.3", "lines": "314-392", "url": "https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/moon/wall.3#L314-L392"}
   },
   "compiled_only_fonts": {
-    "20VR": {"status": "compiled-inventory-only", "purpose": "TODO"},
-    "31VR": {"status": "compiled-inventory-only", "purpose": "TODO"},
-    "40VR": {"status": "compiled-inventory-only", "purpose": "TODO"},
+    "20VR": {
+      "its_kst_comparison": {
+        "system46_qfasl": "src/lmfont/20vr.qfasl",
+        "system46_qfasl_sha256": "7ad9fd1ab06055651017a87577003171b03906f235e34f04df0bc9f75b500ac1",
+        "its_kst": "bin/fonts/20vr.kst",
+        "its_kst_sha256": "d9cb80c62949a7b6c0ccc08f50da62674147495dd8b30dbd96d3eec299a035ec",
+        "shared_character_codes": 121,
+        "extra_system46_codes": 7,
+        "equal_advance_and_pixels": 121
+      },
+      "status": "document-output-name-match",
+      "purpose": "The ITS restoration guide configures the third font in a Wumpus source listing. The @ manual assigns comments to that position.",
+      "primary_snapshot_status": "compiled-inventory-only",
+      "evidence": [
+        {"path": "doc/printing.md", "lines": "58-71", "url": "https://github.com/PDP-10/its/blob/f036013539366d98db22723a50315aff58d1a166/doc/printing.md#L58-L71"},
+        {"path": "doc/info/@.22", "lines": "602-616", "url": "https://github.com/PDP-10/its/blob/f036013539366d98db22723a50315aff58d1a166/doc/info/%40.22#L602-L616"}
+      ]
+    },
+    "31VR": {
+      "its_kst_comparison": {
+        "system46_qfasl": "src/lmfont/31vr.qfasl",
+        "system46_qfasl_sha256": "8711e18f24ffd1bcbd50aafc111048b229531bdd6a35cf7e78e6086be0b7ce81",
+        "its_kst": "bin/fonts/31vr.kst",
+        "its_kst_sha256": "ed2b4c31e88c6da83c6b65c01824ae1581b55df09be1b13860d2b5de16ecf626",
+        "shared_character_codes": 127,
+        "extra_system46_codes": 1,
+        "equal_advance_and_pixels": 126
+      },
+      "status": "document-output-name-match",
+      "purpose": "Font used for the byline and body of the XGP document The Lisp Window Slave after the title switches back to slot 1.",
+      "primary_snapshot_status": "compiled-inventory-only",
+      "evidence": [
+        {"path": "doc/libdoc/window.info", "lines": "1-24", "url": "https://github.com/PDP-10/its/blob/f036013539366d98db22723a50315aff58d1a166/doc/libdoc/window.info#L1-L24"}
+      ]
+    },
+    "40VR": {
+      "its_kst_comparison": {
+        "system46_qfasl": "src/lmfont/40vr.qfasl",
+        "system46_qfasl_sha256": "5e7be5a1769f1d5b962bcf28a4297e5a1b191bc0a8546e77e6ea5c26a1e589d5",
+        "its_kst": "bin/fonts/40vr.kst",
+        "its_kst_sha256": "57b7fd9ecc8f9f16da711d5db2da799c9264c4b291c34801c27eced2ce688271",
+        "shared_character_codes": 121,
+        "extra_system46_codes": 7,
+        "equal_advance_and_pixels": 121
+      },
+      "status": "document-output-name-match",
+      "purpose": "Slot 3 selected for the word SCHEME in the title of the December 1975 interpreter memo.",
+      "primary_snapshot_status": "compiled-inventory-only",
+      "evidence": [
+        {"path": "doc/gjs/schdoc.52", "lines": "1-30", "url": "https://github.com/PDP-10/its/blob/f036013539366d98db22723a50315aff58d1a166/doc/gjs/schdoc.52#L1-L30"}
+      ]
+    },
     "BIGVG": {"status": "compiled-inventory-only", "purpose": "TODO"},
     "CPT-13FG": {"status": "compiled-inventory-only", "purpose": "TODO", "physical_filename": "3213FG"},
     "CPT-HL10": {"status": "compiled-inventory-only", "purpose": "TODO", "physical_filename": "32HL10"},
     "CPT-HL10B": {"status": "compiled-inventory-only", "purpose": "TODO", "physical_filename": "3HL10B"},
     "CPT-TR10I": {
-      "status": "reported-use-no-purpose",
-      "purpose": "TODO",
+      "status": "documented-use",
+      "purpose": "First text run in a System 32.1 ZWEI overprinting reproducer. Following it with CPTFONT on the same line reproduces the fault. Reversing the order does not.",
       "physical_filename": "3TR10I",
       "observation": "A bug report records adjacent CPT-TR10I and CPTFONT runs in a Zwei buffer, but does not identify the intended role.",
       "evidence": [
@@ -304,7 +522,14 @@
       ]
     },
     "GERM35": {"status": "compiled-inventory-only", "purpose": "TODO"},
-    "HL12BI": {"status": "standard-load-no-purpose", "purpose": "TODO"},
+    "HL12BI": {
+      "status": "cross-version-direct-runtime",
+      "purpose": "Primary, Current and All choices in the System 303 Zmail universe-definition frame.",
+      "primary_snapshot_status": "standard-load-no-purpose",
+      "evidence": [
+        {"path": "zmail/filter.lisp", "lines": "1737-1749", "url": "https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=zmail%2Ffilter.lisp&ln=1737-1749"}
+      ]
+    },
     "MEDFNB": {
       "status": "direct-runtime",
       "purpose": "The Any, Do It, and Abort entries in system menus.",
@@ -313,14 +538,32 @@
       ]
     },
     "S30CHS": {
-      "status": "reported-use-no-purpose",
-      "purpose": "TODO",
+      "status": "documented-use",
+      "purpose": "An October 1982 report identifies the chess font supplied by LCHESS and its use with Display Font in system 218. The chess application selector and System 46 raster identity remain unknown.",
       "observation": "A bug report inspected the runtime font object and found an array-leader-length problem, without identifying the intended role.",
       "evidence": [
+        {"path": "doc/bug.lispm14", "lines": "7986-7995", "url": "https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=doc%2Fbug.lispm14&ln=7986-7995"},
         {"path": "src/lmdoc/bug.nlispm", "lines": "1621-1625", "url": "https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/lmdoc/bug.nlispm#L1621-L1625"}
+      ],
+      "primary_snapshot_status": "reported-use-no-purpose"
+    },
+    "S35GER": {
+      "its_kst_comparison": {
+        "system46_qfasl": "src/lmfont/s35ger.qfasl",
+        "system46_qfasl_sha256": "702d3408a83df9654b5e1d704513378b07b5f50755076b4bd38ec7e790689b4a",
+        "its_kst": "bin/fonts/s35ger.kst",
+        "its_kst_sha256": "6d297d6b8aa5a996a4867ad5eb37d558614c0c369ab87ee052112b4f436dd0fe",
+        "shared_character_codes": 53,
+        "extra_system46_codes": 75,
+        "equal_advance_and_pixels": 53
+      },
+      "status": "cross-version-direct-runtime",
+      "purpose": "System 303 GERMAN-PRINC temporarily selects font slot zero to spell a number in German on a stream with a font map.",
+      "primary_snapshot_status": "compiled-inventory-only",
+      "evidence": [
+        {"path": "demo/deutsc.lisp", "lines": "80-98", "url": "https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=demo%2Fdeutsc.lisp&ln=80-98"}
       ]
     },
-    "S35GER": {"status": "compiled-inventory-only", "purpose": "TODO"},
     "SAIL12": {"status": "compiled-inventory-only", "purpose": "TODO"},
     "SEARCH": {
       "status": "cross-version-direct-runtime",
@@ -339,7 +582,17 @@
         {"path": "src/lmio1/swar.2", "lines": "267-274,389-399,539-551", "url": "https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/lmio1/swar.2#L267-L274"}
       ]
     },
-    "TR12B1": {"status": "compiled-inventory-only", "purpose": "TODO"}
+    "TR12B1": {
+      "status": "cross-version-font-translation",
+      "purpose": "System 303 PRESS translates TR12B1 in a file or TV font list to TimesRoman10B for Dover output.",
+      "primary_snapshot_status": "compiled-inventory-only",
+      "evidence": [
+        {"path": "io1/press.lisp", "lines": "19-21", "url": "https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=io1%2Fpress.lisp&ln=19-21"},
+        {"path": "io1/press.lisp", "lines": "556-565", "url": "https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=io1%2Fpress.lisp&ln=556-565"},
+        {"path": "io1/press.lisp", "lines": "937-945", "url": "https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=io1%2Fpress.lisp&ln=937-945"},
+        {"path": "fonts/equivalence.lisp", "lines": "1-3", "url": "https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=fonts%2Fequivalence.lisp&ln=1-3"}
+      ]
+    }
   },
   "older_compiled_files": {
     "N43XMS": {"corresponding_source_backed_name": "43VXMS", "purpose": "TODO: no use of this older compiled artifact was established."},

@@ -1,44 +1,22 @@
 ---
 type: Artifact Analysis
 title: MIT CADR font usage audit
-description: Evidence-graded uses and explicit unknowns for every source-backed and compiled-only font in System 46, with bounded LM-3 cross-checks.
+description: Evidence-graded uses and explicit unknowns for every source-backed and compiled-only font in System 46, with release-specific LM-3 and ITS printer evidence.
 tags: [mit-cadr, fonts, source-analysis, user-interface, preservation]
-timestamp: 2026-12-06T09:42:36-05:00
+timestamp: 2026-12-06T10:51:41-05:00
 ---
 
 # MIT CADR font usage audit
 
 ## Conclusion
 
-The pinned System 46 source snapshot does **not** establish a purpose for every
-recovered font. It does, however, support a complete evidence-graded audit:
+The audit identifies a role for **37 of 88 source-backed names** and **11 of 17 compiled-only names**. The System 46 tree supplies 17 executable source-backed consumers, three printer-name matches and three uses described in period documents. Maintained System 303 code supplies six further screen roles and five Dover translation rules. ITS printer workflows account for three more source-backed names.
 
-- 17 of the 88 source-backed names have executable consumers: 15 in Lisp source and two in the compiled System 46 demonstration driver;
-- three names are demonstrably selected by XGP or Dover document workflows, but
-  the name match does not prove that those printer resources contain the same
-  raster data as the recovered CADR screen-font sources;
-- three more have a specific use described by contemporary documentation or a bug
-  report, without a surviving executable selection site;
-- one was reported as frequently used, but the report gives no purpose;
-- six are loaded by the standard `FONTS` package without an identified consumer;
-- 43 occur only in the source-archive compilation list, and 15 only as recoverable
-  source representations.
-
-Across source, compiled programs and documents, 23 source-backed names have a specific, evidence-supported role and 65 have
-an explicit **TODO: no application purpose established**. “No purpose established”
-does not mean “never used”: font names could be entered interactively, constructed
-dynamically, or referenced only from compiled programs absent from this tree.
-
-The separate set of 17 compiled-only logical names is less complete. Executable
-System 46 source establishes roles for `MEDFNB` and `SHIP`. Maintained LM-3 System
-303 source directly establishes the editor role of `SEARCH`, whose ten visible
-labels agree with the System 46 raster even though the two compiled artifacts are
-not byte-identical. The other 14 remain qualified runtime, load, or inventory
-observations with purpose `TODO`.
+For the compiled-only names, System 46 code selects two fonts. Dated reports identify two more uses, in System 32.1 and a 1982 report referring to system 218. System 303 code selects three fonts and translates one TV font name for Dover output. ITS documents select three printer resources. A reference to a logical name alone leaves the historical raster version open.
 
 The machine-readable companion is the
 [`font-usage-catalog.json`](font-usage-catalog.json). It has one entry for every
-source-backed logical name and every compiled-only logical name. The 62 retained
+source-backed logical name and every compiled-only logical name. Where later evidence establishes a role, `primary_snapshot_status` preserves the narrower System 46 tree finding. The 62 retained
 alternate source representations inherit the result of their logical name; the
 snapshot contains no evidence that an application selected one recovered source
 variant rather than another.
@@ -48,11 +26,8 @@ variant rather than another.
 The audit uses the complete `src/` tree of
 [`mietek/mit-cadr-system-software`](https://github.com/mietek/mit-cadr-system-software/tree/8e978d7d1704096a63edd4386a3b8326a2e584af/src)
 at commit `8e978d7d1704096a63edd4386a3b8326a2e584af`, the same revision used by the
-[source recovery](font-sources-and-recovery.md). Targeted cross-checks use the LM-3
-Fossil repository's System 303 check-in
-`4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91` only when
-the primary snapshot lacks an executable consumer. Those cross-version findings are
-identified explicitly and never treated as proof of byte identity.
+[source recovery](font-sources-and-recovery.md). The later-source comparison uses LM-3 Fossil check-in
+`4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91`. A program in this checkout supplies System 303 source evidence. Mail preserved alongside it is attributed to the release named by the sender.
 
 For each of the 88 logical names in the tracked asset catalog, the audit searched
 case-insensitively for:
@@ -65,7 +40,11 @@ case-insensitively for:
   archived editor environment and generated document output;
 - plausible aliases only when another source established the mapping.
 
-Every surviving context was read manually. Common-word collisions such as `BUG`,
+The follow-up searched all 79 then-unresolved logical names (65 source-backed and 14 compiled-only) in both source trees, including versioned files, physical QFASL names and names assigned by the System 303 equivalence file. The literal scan used case-insensitive name boundaries with letters, digits and hyphens as constituents. In System 46, 193 files outside `lmfont/` shared the first five bytes of `lmdemo.qfasl`. After unpacking them into little-endian 16-bit units, inspection of candidate short symbol and string groups (opcodes 3 and 44) recovered the known NONS and NONM references. Neither older physical filename (N43XMS or NTOG) nor any unresolved logical name appeared in those printable literals. This check omits other binary formats, extended groups and constructed names.
+
+The ITS comparison checked named KST files, formatter source, control-F font changes in documents, and the printing guide against the program manual. ITS examples establish printer roles in their own environment. [Pinned ITS tree](https://github.com/PDP-10/its/tree/f036013539366d98db22723a50315aff58d1a166)
+
+Candidate matches were checked in context. Common-word collisions such as `BUG`,
 `MOUSE`, `SEARCH`, and `SHIP` were rejected unless the context was font-specific.
 The `ST6`, `ST8`, and `ST10` strings in `cadr/stat.drw` are hardware signal labels,
 not font uses. The ordinary word “pronto” is not evidence for `PRONTO`.
@@ -91,25 +70,23 @@ Two shared references define important negative boundaries:
 
 ## Evidence classes
 
-| Class | Source-backed count | What it establishes |
-| --- | ---: | --- |
-| Direct runtime | 15 | Executable Lisp selects the font for the stated role. |
-| Document-output name match | 3 | A printer/document resource with the same name is selected; raster identity is unproved. |
-| Documented use | 3 | Contemporary prose identifies a specific use; no executable selector survives in System 46. |
-| Reported use, no purpose | 1 | Use is reported, but its intended role is unknown. |
-| Standard load, no purpose | 6 | The system loads it, but no consumer was identified. |
-| Source build only | 45 | It is compiled from the font archive, but no consumer was identified. |
-| Source only | 15 | A source representation survives, but no build, load, or consumer reference was identified. |
-| **Total** | **88** | Every source-backed logical name is accounted for exactly once. |
-
-The machine catalog additionally uses `cross-version-direct-runtime` for compiled
-`SEARCH`: executable System 303 source establishes its role, but no selector survives
-in the primary System 46 snapshot and byte identity is unproved. That status does not
-occur in the source-backed table above.
+| Evidence class | Source-backed | Compiled-only |
+| --- | ---: | ---: |
+| System 46 executable | 17 | 2 |
+| System 303 executable | 6 | 3 |
+| System 303 Dover translation | 5 | 1 |
+| Printer resource | 6 | 3 |
+| Documented use | 3 | 2 |
+| Reported use only | 0 | 0 |
+| Standard load only | 0 | 0 |
+| Source build only | 39 | 0 |
+| Source only | 12 | 0 |
+| Compiled inventory only | 0 | 6 |
+| **Total** | **88** | **17** |
 
 ## Direct runtime uses
 
-These are the strongest findings because executable source selects the font object.
+Fifteen selectors survive as Lisp source. The two additional consumers below survive as compiled demo code.
 
 | Logical name | Established role | Direct evidence |
 | --- | --- | --- |
@@ -128,6 +105,8 @@ These are the strongest findings because executable source selects the font obje
 | `TOG` | Switch-register state glyphs in the display hacks. | [`hacks.189`](https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/lmio1/hacks.189#L307-L333) |
 | `TR10I` | Default font for new-window-system margin-scroll messages such as `More above` and `More below`. | [`choice.12`](https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/lmwin/choice.12#L201-L211) |
 | `TVFONT` | Formatted numeric tick labels on an SB dial face. | [`ppk.2`](https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/moon/ppk.2#L82-L96) |
+
+Two additional build-list entries have identifiable consumers in the compiled System 46 demonstration driver. At zero-based 16-bit units 206 and 254 of `LMDEMO QFASL`, guarded load forms request NONS and NONM from MC or AI when the corresponding FONTS symbol is unbound. The compiled `DEMO-INTRODUCTION` frame at unit 2002 references NONS together with its introduction text window. The `MACSYMA-DEMO` frame at 2583 references NONM together with its title window. This identifies application consumers for both fonts. The selected raster variants and visible rendering still need a matching world. [Binary identity and inspection method](software-areas-and-applications.md#what-the-system-46-demo-binaries-install)
 
 ## Document-output name matches
 
@@ -148,63 +127,86 @@ glyph-for-glyph identical to the recovered `LMFONT` screen source.
 | `BUG` | A contemporary EINE report identifies `LMFONT;BUG` characters A through D as unconventional insect glyphs used to fill continuation lines and reproduce redisplay failures. This establishes a stress-test use, not animation in System 46. | [`bugs.old`](https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/nzwei/bugs.old#L4057-L4063) |
 | `PRT12B` | A bug report reproduces variable-width wrapping with `PRT12B` menu text. This establishes menu use, but not a specific application's role. | [`bug.omail`](https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/lmwind/bug.omail#L2465-L2478) |
 | `TR12I` | Old-window-system option documentation names it as the default for top and bottom margin-scroll legends. The retained new-window implementation instead uses `TR10I`. | [`option.info`](https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/lmwind/option.info#L219-L225), [`choice.12`](https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/lmwin/choice.12#L201-L211) |
-| `HL12` | A user reported using `HL12`, `HL12I`, and `HL12B` frequently in multi-font files. The report does not say what `HL12` signified, so its purpose remains `TODO`. | [`bugs.old`](https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/nzwei/bugs.old#L2693-L2703) |
+| `HL12` | A user reported using `HL12`, `HL12I`, and `HL12B` frequently in multi-font files. The report leaves the role unspecified, and the later Site Data Editor supplies a specific selection below. | [`bugs.old`](https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/nzwei/bugs.old#L2693-L2703) |
+
+## ITS printer uses
+
+| Name | Printer workflow | Evidence |
+| --- | --- | --- |
+| `13FG` | The ITS VERSA formatter maps its size-13 LPT family entry to 13FG KST. | [`src/dcp/versa.212`](https://github.com/PDP-10/its/blob/f036013539366d98db22723a50315aff58d1a166/src/dcp/versa.212#L2217-L2222), [`src/lmfont/13fg.ast`](https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/lmfont/13fg.ast#L1-L5) |
+| `16FG` | The ITS VERSA formatter maps its size-16 GACHA family entry to 16FG KST. | [`src/dcp/versa.212`](https://github.com/PDP-10/its/blob/f036013539366d98db22723a50315aff58d1a166/src/dcp/versa.212#L2189-L2197), [`src/lmfont/16fg.ast`](https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/lmfont/16fg.ast#L1-L5) |
+| `40VSHD` | Default font zero for the ITS BANNER line-printer utility. | [`src/sysen2/banner.92`](https://github.com/PDP-10/its/blob/f036013539366d98db22723a50315aff58d1a166/src/sysen2/banner.92#L90-L96), [`doc/_info_/banner.info`](https://github.com/PDP-10/its/blob/f036013539366d98db22723a50315aff58d1a166/doc/_info_/banner.info#L58-L70) |
+| `20VR` | The ITS restoration guide configures the third font in a Wumpus source listing. The @ manual assigns comments to that position. | [`doc/printing.md`](https://github.com/PDP-10/its/blob/f036013539366d98db22723a50315aff58d1a166/doc/printing.md#L58-L71), [`doc/info/@.22`](https://github.com/PDP-10/its/blob/f036013539366d98db22723a50315aff58d1a166/doc/info/%40.22#L602-L616) |
+| `31VR` | Font used for the byline and body of the XGP document The Lisp Window Slave after the title switches back to slot 1. | [`doc/libdoc/window.info`](https://github.com/PDP-10/its/blob/f036013539366d98db22723a50315aff58d1a166/doc/libdoc/window.info#L1-L24) |
+| `40VR` | Slot 3 selected for the word SCHEME in the title of the December 1975 interpreter memo. | [`doc/gjs/schdoc.52`](https://github.com/PDP-10/its/blob/f036013539366d98db22723a50315aff58d1a166/doc/gjs/schdoc.52#L1-L30) |
+
+The System 46 AST headers for 13FG, 13FGB, 16FG, 25FR3 and 40VSHD name their ITS KST counterparts. The table compares both sets of pinned files by character code. All nine pairs agree on line height and baseline and include every KST character code. The fourth column compares advance and set-pixel coordinates relative to the glyph origin. Full AST record equality also requires identical stored widths and offsets.
+
+| Name | System 46 form | KST codes | Equal advance and pixels | Equal full AST records | Extra System 46 codes |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 13FG | AST | 122 | 122 | 0 | 0 |
+| 13FGB | AST | 123 | 123 | 1 | 0 |
+| 16FG | AST | 94 | 94 | 3 | 0 |
+| 25FR3 | AST | 127 | 125 | 125 | 0 |
+| 40VSHD | AST | 53 | 53 | 53 | 0 |
+| 20VR | QFASL | 121 | 121 | — | 7 |
+| 31VR | QFASL | 127 | 126 | — | 1 |
+| 40VR | QFASL | 121 | 121 | — | 7 |
+| S35GER | QFASL | 53 | 53 | — | 75 |
+
+For 25FR3, decimal character 94 differs in advance and 96 in pixels. For 31VR only character 94 differs in both. The ITS font directory also records a replacement of the file called 31VR. The version actually used to print the 1975 document remains open. For 13FGB, every recovered character matches the printer resource in advance and pixels, but an application selection is still missing. [ITS directory changes](https://github.com/PDP-10/its/blob/f036013539366d98db22723a50315aff58d1a166/doc/fonts/fonts.news#L58-L64)
+
+To reproduce the comparison, decode each ITS KST with `evacuated_words` and `parse_kst`, then write it with `write_bdf`. Decode the same-named System 46 AST or QFASL and pass that font and the KST-derived BDF to `compare_with_bdf`. For full AST records, compare the two decoded `Glyph` objects at each character code. The JSON records both input hashes for each pair. [ITS KST files](https://github.com/PDP-10/its/tree/f036013539366d98db22723a50315aff58d1a166/bin/fonts) · [System 46 font files](https://github.com/mietek/mit-cadr-system-software/tree/8e978d7d1704096a63edd4386a3b8326a2e584af/src/lmfont) · [Source decoder](../../scripts/extract-cadr-fonts.py) · [Compiled decoder and glyph comparison](../../scripts/extract-cadr-qfasl-fonts.py)
+
+## System 303 source-backed uses
+
+| Name | Selection | Evidence |
+| --- | --- | --- |
+| `HL12` | Unselected choices in the System 303 Site Data Editor. | [`network/edit/window.lisp`](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=network%2Fedit%2Fwindow.lisp&ln=54-63), [`network/edit/attribute.lisp`](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=network%2Fedit%2Fattribute.lisp&ln=423-431) |
+| `TR12` | Attribute names in the System 303 Site Data Editor. | [`network/edit/window.lisp`](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=network%2Fedit%2Fwindow.lisp&ln=54-63), [`network/edit/attribute.lisp`](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=network%2Fedit%2Fattribute.lisp&ln=77-79) |
+| `TR12B` | Default command-menu text in the System 303 Site Data Editor. | [`network/edit/main.lisp`](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=network%2Fedit%2Fmain.lisp&ln=149-157) |
+| `TR10` | Unselected choices in the Options and Variables pane of the System 303 tape utility. | [`tape/tframe-window.lisp`](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=tape%2Ftframe-window.lisp&ln=153-165) |
+| `TR10B` | Selected choices in the Options and Variables pane of the System 303 tape utility. | [`tape/tframe-window.lisp`](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=tape%2Ftframe-window.lisp&ln=153-165) |
+| `METSI` | Startup and version labels on the System 303 LMI Tape Utility frame. | [`tape/tframe-window.lisp`](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=tape%2Ftframe-window.lisp&ln=57-82) |
+
+When a file supplies TV font names, PRESS looks each one up before generating Dover output. The conversion pairs that resolve previously open names are HL6 → Helvetica6, HL7 → Helvetica7, TR8 → TimesRoman7, TR8B → TimesRoman7B, TR8I → TimesRoman7I and TR12B1 → TimesRoman10B. These are conditional substitutions. A specific print job still needs its own evidence. [`io1/press.lisp`](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=io1%2Fpress.lisp&ln=7-27) · [`io1/press.lisp`](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=io1%2Fpress.lisp&ln=556-565) · [`io1/press.lisp`](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=io1%2Fpress.lisp&ln=937-945)
+
+A System 46.1 user also describes editing HL7 in FED and reports that writing it replaced the original file. The report identifies an edited artifact but gives no text-display purpose. [`src/lmdoc/bug.lispm`](https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/lmdoc/bug.lispm#L346-L358)
 
 ## No application purpose established
 
-The tables below preserve the source and document catalog results. A subsequent binary inspection identifies two additional application dependencies. No role is
-inferred from an abbreviation, apparent family resemblance, glyph shape, or metric.
-
-### Loaded by the standard FONTS package
-
-The package declaration loads these six fonts, but the complete source scan found no
-consumer that establishes a purpose:
-
-| Font | Result |
-| --- | --- |
-| `HL6` | **TODO:** standard load; no application purpose established. |
-| `HL7` | **TODO:** standard load; no application purpose established. |
-| `METSI` | **TODO:** standard load; no application purpose established. |
-| `TR8` | **TODO:** standard load; no application purpose established. |
-| `TR8B` | **TODO:** standard load; no application purpose established. |
-| `TR8I` | **TODO:** standard load; no application purpose established. |
+The following names still lack a specific use in the checked sources. Interactive selection and user files remain possible.
 
 ### Present only in the source-build list
 
-These 43 names occur in the AST archive compilation list, but no standard load or
-application role was identified:
-
-| Font | Font | Font | Font |
-| --- | --- | --- | --- |
-| `APL14` | `ARR10` | `BLKF10` |  |
-| `CHA` | `CHAS` | `CLAR` | `CLAR12` |
-| `CLAR14` | `CLARB` | `CLARGK` | `CLRE14` |
-| `GACH10` | `GACH12` | `GATES3` | `GATS3A` |
-| `HIP10A` | `HIPO10` | `HL14` | `HL18` |
-| `HL7I` | `HL8` | `HL8B` | `MAT10A` |
-| `MATH16` | `MUSC10` | | |
-| `PLNK16` | `PRNT10` | `SMT10` | `SMT10A` |
-| `SMT14` | `SMT14A` | `ST10` | `ST6` |
-| `ST8` | `TNTO14` | `TNTOB` | `TONTO` |
-| `TR10` | `TR10B` | `TR12` | `TR12B` |
-| `TR14` | `TR18` |  |  |
-
-Two additional build-list entries have identifiable consumers in the compiled System 46 demonstration driver. At zero-based 16-bit units 206 and 254 of `LMDEMO QFASL`, guarded load forms request NONS and NONM from MC or AI when the corresponding FONTS symbol is unbound. The compiled `DEMO-INTRODUCTION` frame at unit 2002 references NONS together with its introduction text window. The `MACSYMA-DEMO` frame at 2583 references NONM together with its title window. This identifies application consumers for both fonts. The selected raster variants and visible rendering still need a matching world. [Binary identity and inspection method](software-areas-and-applications.md#what-the-system-46-demo-binaries-install)
-
-### Present only as recoverable source
-
-These 15 names have a source representation in the tracked recovery catalog, but no
-source-build-list, standard-load, or application-role reference was identified:
+These 39 names are entries in the System 46 compilation list. The audit found no consuming program or document.
 
 | Font | Font | Font |
 | --- | --- | --- |
-| `13FG` | `13FGB` | `14FR3` |
-| `16FG` | `40VSHD` | `CM10` |
+| `APL14` | `ARR10` | `BLKF10` |
+| `CHA` | `CHAS` | `CLAR` |
+| `CLAR12` | `CLAR14` | `CLARB` |
+| `CLARGK` | `CLRE14` | `GACH10` |
+| `GACH12` | `GATES3` | `GATS3A` |
+| `HIP10A` | `HIPO10` | `HL14` |
+| `HL18` | `HL7I` | `HL8` |
+| `HL8B` | `MAT10A` | `MATH16` |
+| `MUSC10` | `PLNK16` | `PRNT10` |
+| `SMT10` | `SMT10A` | `SMT14` |
+| `SMT14A` | `ST10` | `ST6` |
+| `ST8` | `TNTO14` | `TNTOB` |
+| `TONTO` | `TR14` | `TR18` |
+
+### Present only as recoverable source
+
+These 12 names have recovered System 46 source. The surviving build lists and the cross-checks above supply no application selection.
+
+| Font | Font | Font |
+| --- | --- | --- |
+| `13FGB` | `14FR3` | `CM10` |
 | `CM12` | `CYR12` | `GLS7X9` |
 | `HAFONT` | `HL7B` | `HL7BI` |
 | `PRONTO` | `SAIL10` | `SWFONT` |
-
-Each cell means **TODO: recovered source only; no application purpose established**.
 
 ## Compiled-only fonts
 
@@ -214,33 +216,32 @@ similarly named source-backed font. All 19 physical artifacts, comprising these 
 names plus the two older compiled versions below, are now decoded and rendered in the
 [compiled QFASL font recovery](compiled-qfasl-font-recovery.md) and its
 [machine-readable catalog](../assets/mit-cadr-qfasl-fonts/catalog.json). Recovery
-establishes their runtime font data, not their application purpose.
+establishes their runtime font data. The table records application evidence separately.
 
 | Logical name | Classification | Established finding |
 | --- | --- | --- |
 | `MEDFNB` | Direct runtime | Selected for the `Any`, `Do It`, and `Abort` system-menu entries. [`sysmen.105`](https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/lmwin/sysmen.105#L121-L128) |
 | `SHIP` | Direct runtime | Spacewar character-blinker glyphs for torpedoes, suns, and differently oriented ships. [`load.swar`](https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/lmio1/load.swar#L1-L5), [`swar.2`](https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/lmio1/swar.2#L267-L274) |
-| `CPT-TR10I` | Reported use, no purpose | A bug report records it in adjacent Zwei text runs, but gives no intended role. Physical file `3TR10I`. [`bug.omail`](https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/lmwind/bug.omail#L1507-L1516) |
-| `S30CHS` | Runtime observation, no purpose | A bug report inspects the font object's array leader; no purpose is given. [`bug.nlispm`](https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/lmdoc/bug.nlispm#L1621-L1625) |
-| `HL12BI` | Standard load, no purpose | Listed by the `FONTS` package; no consumer identified. |
-| `SEARCH` | Cross-version direct runtime | The System 46 font's first ten glyphs are visibly labeled extended-search operators. Maintained System 303 source inserts font-1 codes 0 through 9 for open nesting, close nesting, OR, AND, negation, whitespace, repetition, delimiter, alphabetic, and any-character operators, and assigns `FONTS:SEARCH` to that minibuffer. The two compiled rasters are not asserted to be byte-identical. [`search.lisp`](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9&name=zwei%2Fsearch.lisp&ln=870-908), [`screen.lisp`](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9&name=zwei%2Fscreen.lisp&ln=884-938) |
-| `20VR` | Inventory only | **TODO:** no purpose established. |
-| `31VR` | Inventory only | **TODO:** no purpose established. |
-| `40VR` | Inventory only | **TODO:** no purpose established. |
+| `CPT-TR10I` | Documented use | First text run in a System 32.1 ZWEI overprinting reproducer. Following it with CPTFONT on the same line reproduces the fault. Reversing the order does not. [`src/lmwind/bug.omail`](https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/lmwind/bug.omail#L1507-L1516) |
+| `S30CHS` | Documented use | An October 1982 report identifies the chess font supplied by LCHESS and its use with Display Font in system 218. The chess application selector and System 46 raster identity remain unknown. [`doc/bug.lispm14`](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=doc%2Fbug.lispm14&ln=7986-7995) |
+| `HL12BI` | System 303 executable | Primary, Current and All choices in the System 303 Zmail universe-definition frame. [`zmail/filter.lisp`](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=zmail%2Ffilter.lisp&ln=1737-1749) |
+| `SEARCH` | Cross-version direct runtime | The System 46 font's first ten glyphs are visibly labeled extended-search operators. Maintained System 303 source inserts font-1 codes 0 through 9 for open nesting, close nesting, OR, AND, negation, whitespace, repetition, delimiter, alphabetic, and any-character operators, and assigns `FONTS:SEARCH` to that minibuffer. The System 46 and System 303 compiled files have different bytes. [`search.lisp`](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9&name=zwei%2Fsearch.lisp&ln=870-908), [`screen.lisp`](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9&name=zwei%2Fscreen.lisp&ln=884-938) |
+| `20VR` | Printer resource | The ITS restoration guide configures the third font in a Wumpus source listing. The @ manual assigns comments to that position. [ITS printer evidence](#its-printer-uses) |
+| `31VR` | Printer resource | Font used for the byline and body of the XGP document The Lisp Window Slave after the title switches back to slot 1. [ITS printer evidence](#its-printer-uses) |
+| `40VR` | Printer resource | Slot 3 selected for the word SCHEME in the title of the December 1975 interpreter memo. [ITS printer evidence](#its-printer-uses) |
 | `BIGVG` | Inventory only | **TODO:** no purpose established. |
 | `CPT-13FG` | Inventory only | **TODO:** physical file `3213FG`; no purpose established. |
 | `CPT-HL10` | Inventory only | **TODO:** physical file `32HL10`; no purpose established. |
 | `CPT-HL10B` | Inventory only | **TODO:** physical file `3HL10B`; no purpose established. |
 | `GERM35` | Inventory only | **TODO:** no purpose established. |
-| `S35GER` | Inventory only | **TODO:** no purpose established. |
+| `S35GER` | System 303 executable | System 303 GERMAN-PRINC temporarily selects font slot zero to spell a number in German on a stream with a font map. [`demo/deutsc.lisp`](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=demo%2Fdeutsc.lisp&ln=80-98) |
 | `SAIL12` | Inventory only | **TODO:** no purpose established. |
-| `TR12B1` | Inventory only | **TODO:** no purpose established. |
+| `TR12B1` | System 303 Dover translation | System 303 PRESS translates TR12B1 in a file or TV font list to TimesRoman10B for Dover output. [`io1/press.lisp`](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=io1%2Fpress.lisp&ln=19-21) |
 
 The common compiled-file evidence is the preserved
 [`LMFONT` media inventory](https://github.com/mietek/mit-cadr-system-software/blob/8e978d7d1704096a63edd4386a3b8326a2e584af/src/moon/wall.3#L314-L392).
 `N43XMS` and `NTOG` are older compiled files corresponding to the source-backed
-`43VXMS` and `TOG` names. They occur only in that inventory; the established uses of
-the newer logical names are not automatically claims about those older artifacts.
+`43VXMS` and `TOG` names. The files bind the newer logical names. No checked consumer selects either older physical file, so the artifact-specific uses remain open.
 
 ## Alias and identity decisions
 
@@ -249,22 +250,21 @@ the newer logical names are not automatically claims about those older artifacts
   that two runtime Lisp symbols are aliases. This specific mapping is directly
   evidenced; it is not a general rule for similar names.
 - `HIPO10` is not equated with `HIPPO10`, which occurs in generated XGP font tables.
-  The snapshot supplies no alias declaration, and the checked XGP bodies do not
+  The System 46 snapshot supplies no alias declaration, and the checked XGP bodies do not
   select the `HIPPO10` slot.
 - `CPT-HL10`, `CPT-HL10B`, and `CPT-TR10I` are distinct compiled logical names, not
   aliases for the source-backed `HL10`, `HL10B`, and `TR10I` rows.
-- `TR12B1` is not treated as an alias for `TR12B`; no mapping was found.
+- System 46 supplies separate TR12B1 and TR12B files. In System 303 the equivalence source assigns the symbol TR12B to TR12B1, and PRESS maps both names to TimesRoman10B. Neither establishes the raster used by an earlier world. [`fonts/equivalence.lisp`](https://tumbleweed.nu/r/sys/file?ci=4df393c68d7f083ce42d5c377039d26043cc18a9031ace28258dc97f4137eb91&name=fonts%2Fequivalence.lisp&ln=1-3)
 - `MAT10A` and `MATH10` are separate archive entries.
 
 ## Open questions
 
 - Search additional period load bands, user files, source tapes, manuals, and
-  application QFASLs for the other 65 source-backed and 14 compiled-only names whose
+  application QFASLs for the remaining 51 source-backed and six compiled-only names whose
   purpose remains `TODO`.
 - Compare the running System 46 `FONTS` package and editor font maps with this static
   source audit. That can discover dynamically loaded names, but a single running
   world still would not prove every historical use.
-- Establish whether the `25FR3`, `GACHA8`, and `MATH10` printer resources are derived
-  from, or merely share names with, the recovered `LMFONT` raster sources.
+- Identify the exact printer resources used by the cited 25FR3, GACHA8 and MATH10 documents. For 25FR3, compare the two unequal KST/AST records with a contemporaneous printer version.
 
-Original audit verified 2026-07-17. Rechecked the two LMDEMO font references on 2026-12-06.
+Original audit verified 2026-07-17. Rechecked both LMDEMO references and investigated all outstanding names on 2026-12-06.
