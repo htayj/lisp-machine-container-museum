@@ -3,14 +3,14 @@ type: Research Guide
 title: Open questions in the museum documentation
 description: A reproducible, item-level inventory of research questions, evidence gaps, and TODO references across the museum, with source locations and results of the December 2026 evidence review.
 tags: [preservation, research, evidence, inventory]
-timestamp: 2026-12-06T14:38:15-05:00
+timestamp: 2026-12-06T14:58:17-05:00
 ---
 
 # Open questions in the museum documentation
 
 [Download the research-question inventory (CSV)](assets/research/open-questions.csv). Each row includes the page, heading, source passage, and a permanent link to its exact lines. Filter by `page` for a particular application, by `markers` for a named probe such as `TODO-RUNTIME`, or by `basis` to find questions that the author left untagged.
 
-The current inventory covers **2,320 passages on 192 of 221 pages** at revision [`7c0e417b2`](https://github.com/htayj/lisp-machine-container-museum/tree/7c0e417b2b1ac62c35bb05e7e618b41f4547fe78/docs). It includes 843 passages with TODO or FIXME markers, 34 other question markers, 322 explicit statements of uncertainty, 177 headings and 944 passages of context. Each passage is counted once. Several pages can refer to one missing observation, and a paragraph can describe both a verified result and a remaining question.
+The current inventory covers **2,330 passages on 192 of 221 pages** at revision [`7d2c90126`](https://github.com/htayj/lisp-machine-container-museum/tree/7d2c901267da9e1ceebbe45aa30ddf55c21fef91/docs). It includes 834 passages with TODO or FIXME markers, 34 other question markers, 333 explicit statements of uncertainty, 178 headings and 951 passages of context. Each passage is counted once. Several pages can refer to one missing observation, and a paragraph can describe both a verified result and a remaining question.
 
 The [opening inventory](https://github.com/htayj/lisp-machine-container-museum/blob/b1b1cbc/docs/assets/research/open-questions.csv) recorded 2,098 passages at `731aad9`. During the review we extended the scanner to include untagged statements such as “remains unverified” and the contents of additional verification sections. With the current rules the opening tree has 2,404 entries, including 1,049 explicit marker passages.
 
