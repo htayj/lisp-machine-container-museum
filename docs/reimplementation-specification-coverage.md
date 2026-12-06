@@ -3,7 +3,7 @@ type: Coverage Index
 title: Reimplementation specification coverage
 description: The finite D01-D60 worklist for release-bounded, implementation-ready specifications of the CADR, LM-3, and Genera software areas documented by this museum.
 tags: [lisp-machine, mit-cadr, lm-3, genera, reimplementation, specification, coverage]
-timestamp: 2026-12-06T08:37:18-05:00
+timestamp: 2026-12-06T08:38:12-05:00
 ---
 
 # Reimplementation specification coverage
@@ -98,7 +98,7 @@ profiles without treating those implementation milestones as application dossier
 | D36 | Concordia, structured documentation, and book design | Specified | [Concordia, structured documentation, and book design](concordia-reimplementation-specification.md) |
 | D37 | Symbolics C, FORTRAN, and Pascal environments | Partial | [Symbolics C, FORTRAN, and Pascal environments](symbolics-c-fortran-and-pascal-environments-reimplementation-specification.md) |
 | D38 | Compiler Tools, grammars, lexers, and Syntax Editor | Partial | [Compiler Tools, grammars, lexers, and Syntax Editor](compiler-tools-grammars-lexers-and-syntax-editor-reimplementation-specification.md) |
-| D39 | Conversion Tools | Planned | — |
+| D39 | Conversion Tools | Partial | [Conversion Tools](conversion-tools-reimplementation-specification.md) |
 | D40 | Joshua rule and inference environment | Specified | [Joshua rule and inference environment](joshua-rule-and-inference-environment-reimplementation-specification.md) |
 | D41 | Statice persistent object system | Planned | — |
 | D42 | Macsyma 421 | Planned | — |
