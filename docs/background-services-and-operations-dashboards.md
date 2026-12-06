@@ -3,7 +3,7 @@ type: Historical Article
 title: Background services and operations dashboards on CADR and Genera
 description: An implementation and interface dossier on CADR file-service processes and the Genera Mailer, Printer Spooler, Domain Server, and File Server operations programs.
 tags: [mit-cadr, lm-3, genera, services, operations, mailer, print-spooler, domain-server, file-server]
-timestamp: 2026-12-06T07:46:23-05:00
+timestamp: 2026-12-06T09:33:55-05:00
 ---
 
 # Background services and operations dashboards on CADR and Genera
@@ -606,11 +606,11 @@ The complete direct source command inventory is three:
 The installed File Server Activity Help lists five menu commands: the three above
 plus `Set User Password` and `Remove User Password`. A complete search of the
 inspected licensed source tree found no direct definitions of those two password
-commands. This does not prove the manual is stale: they may live in an omitted
-LMFS/access-control component or be generated elsewhere in a complete native
-world. It does prove that this Open Genera source distribution does not support a
-high-confidence claim that the five-item menu will appear. A configured runtime
-must resolve the discrepancy.
+commands. In the stock 8.5 `file-server-program` effective command table,
+Schedule File Server Shutdown resolved to `FS:COM-SCHEDULE-FILE-SERVER-SHUTDOWN`.
+Neither password command resolved. Together with the reviewed idle menu, this
+answers the question for this stock VLM. A native LMFS or site-extended
+installation needs its own evidence. [Stock command lookup and capture provenance](clx-remote-x-screens-and-x-server-facilities.md#stock-command-table-probe)
 
 ## Cross-system source findings not evident from the manuals
 
@@ -626,7 +626,7 @@ must resolve the discrepancy.
 | Printer queue-server process tag is known inaccurate | Licensed source comment and implementation | Do not use that tag as reliable per-event process attribution |
 | Domain Land does not unregister service definitions | Licensed source | Landing stops work but is not identical to disabling network service |
 | Domain log monitor is not shown opening a file log | Licensed source | Do not claim persistent Domain log files without runtime/configuration evidence |
-| File Server Help lists two password commands absent from inspected source | Licensed source versus Help | Menu completeness is unresolved for this distribution |
+| File Server Help lists two password commands absent from inspected source | Licensed source versus Help | Both additional names were absent from the effective stock VLM table |
 
 ### File Server on Open Genera 8.5
 
@@ -771,8 +771,6 @@ objects identify the licensed inputs used for manual cross-checking:
 
 ## Open questions
 
-- Does the preserved VLM world supply `Set User Password` and
-  `Remove User Password` through a loaded component absent from the source tree?
 - Does its Printer Spooler menu say `Halt` as source specifies, or `Stop` as the
   installed guide states?
 - Which inherited commands are actually accepted at the Printer Spooler prompt?
