@@ -3,7 +3,7 @@ type: Reimplementation Specification
 title: Mathematical and numeric facilities reimplementation specification
 description: Release-specific contracts and comparison fixtures for matrix arrays, scalar arithmetic and infix reading on MIT System 46, maintained LM-3 System 303 and Open Genera 8.5.
 tags: [reimplementation, mit-cadr, lm-3, genera, matrices, numerics, infix]
-timestamp: 2026-12-06T08:21:09-05:00
+timestamp: 2026-12-06T09:44:16-05:00
 ---
 
 # Mathematical and numeric facilities reimplementation specification
@@ -142,6 +142,13 @@ Select source, world, input package, file syntax and numeric base before compari
 
 * **TODO-RUNTIME-46.** Exercise the pinned 46 image when available. Compare vector operands and displaced result views, 1×1 determinant, and the 4×4 identity with its first two rows exchanged. For the last case the 46 original-index cofactor recurrence predicts +1 while mathematical determinant is −1. Record actual error, value, alias mutation and type independently.
 * **TODO-RUNTIME-303.** Verify the matrix-first product rank and vector destination error, tie-pivot PS with ((1 1)(1 −1)), partial buffers on zero row and specialized integer-array allocation. Compare RATIONALIZE on the same float with NIL, positive, negative and floating tolerance, recording numerator and denominator. The source's float-tolerance cap and the documented relative interval need an independent oracle.
+* **G85 quotient probe.** On the stock Listener, division of the integer pairs (1,4), (2,3), (4,3),
+(−4,3), (4,−3) and (8,4) in a loop returned 0, 0, 1, −1, −1 and 2.
+`(floor 1 4)` returned quotient 0 and remainder 1.
+`(si::normalized-rational 1 4)` returned 1/4, while calling the current
+function of the symbol "/" in COMMON-LISP with 1 and 4 returned 0. The
+ratio constructor thus succeeds on the same inputs, and the discrepancy
+persists when the division function is looked up at runtime. [Stock Listener inputs and capture hashes](clx-remote-x-screens-and-x-server-facilities.md#stock-handler-and-arithmetic-probes)
 * **TODO-RUNTIME-G85.** Compare unary and binary rational quotient on exact integers via separately interpreted and compiled calls with recorded packages, function identities and world/VLM hashes. Run the same forms on an independently identified implementation before attributing the observed truncation to a layer. Repeat basic division before matrix testing. Use a guest-constructed raw terminator and a recorded readtable to compare the built-in reader fixture by symbol identity. The original self-test showed package-sensitive mismatches.
 * **TODO-RUNTIME-INPUT.** Run the exhaustive ownership and reader test above with both sides of the module-load boundary, including the effective sharp-dispatch table. Record unavailable cold states separately from observed registration deltas. Exact restart choices, overlapping displacement, float trap boundaries and historical last-bit results require further measurements.
 

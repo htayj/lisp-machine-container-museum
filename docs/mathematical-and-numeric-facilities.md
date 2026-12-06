@@ -3,7 +3,7 @@ type: Historical Article
 title: Mathematical and numeric facilities on CADR and Genera
 description: A source, manual, Help, and runtime dossier on the MATH matrix package, rational and complex arithmetic, numeric interfaces, and infix readers from MIT System 46 through LM-3 System 303 and Symbolics Genera 8.5.
 tags: [mit-cadr, lm-3, genera, math, matrices, numerics, rational, complex, infix]
-timestamp: 2026-12-06T09:24:43-05:00
+timestamp: 2026-12-06T09:44:16-05:00
 ---
 
 # Mathematical and numeric facilities on CADR and Genera
@@ -692,12 +692,19 @@ The runtime arithmetic anomaly makes retaining the exact world, VLM, action log,
 and shutdown evidence particularly important. A future VLM or world build must be
 tested as a separate evidence boundary rather than silently replacing this result.
 
+On the stock Listener, division of the integer pairs (1,4), (2,3), (4,3),
+(−4,3), (4,−3) and (8,4) in a loop returned 0, 0, 1, −1, −1 and 2.
+`(floor 1 4)` returned quotient 0 and remainder 1.
+`(si::normalized-rational 1 4)` returned 1/4, while calling the current
+function of the symbol "/" in COMMON-LISP with 1 and 4 returned 0. The
+ratio constructor thus succeeds on the same inputs, and the discrepancy
+persists when the division function is looked up at runtime. [Stock Listener inputs and capture hashes](clx-remote-x-screens-and-x-server-facilities.md#stock-handler-and-arithmetic-probes)
+
 ## Open questions
 
 - Why does this exact Genera 8.5 world/public-VLM combination truncate
   `SYS:RATIONAL-QUOTIENT 1 4` and `CL:/ 1 4`, contrary to source, manual, and other
-  rational behavior? The defect should be reduced below `MATH` before matrix
-  determinant or inversion is used as a VLM conformance test.
+  rational behavior? Which guest implementation or VLM instruction produces the truncated result?
 - Was Genera's return to uniform `N×1` vector semantics an intentional compatibility
   decision, a performance-oriented rewrite consequence, or an accidental regression
   from System 303? The inspected source establishes behavior but not rationale.
