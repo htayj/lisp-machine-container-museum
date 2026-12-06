@@ -3,7 +3,7 @@ type: Historical Article
 title: Japanese Lisp machines, TAO and the surviving ELIS environment
 description: A guide to the Japanese hardware lineages, the ZEN and KANZEN editing environment, evidence for the Celis emulator, and offline runs of UtiLisp and Prolog/KR on an emulated mainframe.
 tags: [lisp-machine, japan, elis, tao, preservation]
-timestamp: 2026-12-06T14:25:51-05:00
+timestamp: 2026-12-06T14:43:21-05:00
 ---
 
 # Japanese Lisp machines, TAO and the surviving ELIS environment
@@ -20,6 +20,12 @@ timestamp: 2026-12-06T14:25:51-05:00
 | RIKEN FLATS, 1984 | RIKEN pursued symbolic formula manipulation, including the possibility of running REDUCE with hashing-based HLisp. The machine paired a computational back end with a service processor for I/O and maintenance. | A distinct symbolic-mathematics lead. Recovering its software would support comparison with the museum's Macsyma work. [FLATS record](https://museum.ipsj.or.jp/en/computer/other/0005.html) |
 | Fujitsu FACOM α, announced 1984 | Fujitsu developed its research machine in 1982 and commercialized it in 1985. A steelworks blast-furnace diagnostic expert system is a documented application. | The Japanese account gives July 1984 for the announcement. The English page prints 1974 in that parenthesis. [Japanese account](https://museum.ipsj.or.jp/computer/other/0006.html) · [English account](https://museum.ipsj.or.jp/en/computer/other/0006.html) |
 | NEC LIME | JAL and NEC announced operational monthly flight-crew scheduling in February 1990, for a workforce of 2,200. LIME used 40-bit words with eight bits for type. | A named production application and customer. The account establishes deployment, while implementation media still need identification. [LIME record](https://museum.ipsj.or.jp/en/computer/other/0008.html) |
+
+## Why FLATS paired hashing hardware with a multiplier
+
+FLATS stood for *Formula, Lisp, Association, Tuple, Set*. In their 1979 paper the designers described computations that could retrieve a result by looking up its contents in a table, alongside variable-precision arithmetic and hardware list processing. Their 1982 design describes a multiplier with two jobs. It performed numerical arithmetic and helped compute the addresses for parallel hash lookups. The paper presents a 10 MIPS design figure. A comparison with another Lisp machine would require a measured workload and its instruction-counting convention. [1979 functional design](https://doi.org/10.1145/800090.802898) · [1982 machine design](https://doi.org/10.1145/800068.802152)
+
+The IPSJ retrospective adds dedicated garbage-collection instructions, run-time tag checks and lookahead across branch, call and return. Together these identify concrete parts of the machine an emulator would have to model to run its Lisp system. Running REDUCE on HLisp was a stated motivation. We still lack an identified FLATS load image and a recorded REDUCE session for checking that application. [IPSJ FLATS history](https://museum.ipsj.or.jp/en/computer/other/0005.html)
 
 ## What an ELIS user could do
 
