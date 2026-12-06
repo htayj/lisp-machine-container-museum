@@ -3,7 +3,7 @@ type: Historical Article
 title: Texas Instruments Explorer machines, software and a working Explorer I boot
 description: An isolated Meroko boot of Explorer release 4.1+, a disk and application tape inventory, and separate evidence for the Explorer II and MicroExplorer.
 tags: [lisp-machine, ti-explorer, meroko, preservation, nlmenu]
-timestamp: 2026-12-06T10:40:00-05:00
+timestamp: 2026-12-06T13:51:25-05:00
 ---
 
 # Texas Instruments Explorer machines, software and a working Explorer I boot
@@ -71,6 +71,27 @@ The 1987 cartridge images contain implementation files as well as installation m
 | Grasper, 2537115-0001B | 39 files. Twenty LISP, seventeen XLD, one TRANSLATIONS and one SYSTEM. The directory includes creation, binding, edge, access-macro and destruction modules. Boot and application dispatch on this release remain unverified. | `a241fd91946f5da86b7a4041b0b1bbee174450192ac61b14ed88d93c14916fda` |
 
 **What NLMenu did.** An application designer supplied a grammar, lexicon and screen description. A user built a sentence from menu choices, and translations mapped it into the application's language. TI describes grammar-testing tools, a lexicographer and generation of database interfaces. The release 2.0 installation guide distinguishes the object kit from the source/object kit. The 3.0 tape supplies independent evidence for the example grammar, lexicon and executable modules. The inspected June 1985 manual and 2.0 installation guide have SHA-256 `dd66737255ab743499bf62249f9345a8dbf709c356238eef065f71b8e5e2f86f` and `9149b0e743ac153884147dca97eb5ba862da43df86e1b02df3414c25fa42fc7f` respectively. [NLMenu user’s guide](https://bitsavers.org/pdf/ti/explorer/2243202-0001_NatLMenu_Jun85.pdf) · [NLMenu 2.0 installation guide](https://bitsavers.org/pdf/ti/explorer/2249971-9901A_NatLMenu2.0.pdf)
+
+### A working RTMS database on the Explorer
+
+The 4.1+ load band can create a database and retrieve user data with its resident RTMS 7.0. Before login, defining a database reported that login was required. A subsequent retrieve reported that a database must first be restored or defined. In a new cold boot, supplying the local host explicitly to LOGIN returned T. The following forms then ran in Lisp Listener 1.
+
+```lisp
+(login 'museum "FAWLTY-TOWERS" nil)
+(pkg-goto 'rtms)
+(define-database 'museum)
+(define-relation 'rocks '(tag (dom stringp) qty (dom numberp)))
+(insert 'rocks 'tuple '(("basalt" 17) ("quartz" 25)))
+(retrieve 'rocks)
+```
+
+Database creation initialized nine system relations, including the catalogs for relations, attributes, domains, views, storage structures and indexes. The user relation accepted both rows. RETRIEVE printed cardinality two, both string/number pairs and the name of the relation as its return value. The test used RTMS directly in the Listener. Saving, reloading and calling RTMS through the NLMenu interface remain unverified.
+
+![Explorer RTMS printing a two-row result with string and numeric columns](assets/ti-explorer-screenshots/rtms-retrieve.png)
+
+Runtime observation. RTMS displays the database and relation names separately above the projected columns. Both rows contain researcher-supplied data. [Guest capture and disk identities](assets/ti-explorer-screenshots/index.md#rtms-two-row-result)
+
+**Grasper has a different data model.** The 3.0 cartridge's STARTER-KIT constructs a universe and five spaces for persistent and seasonal facts about a tree. It gives nodes membership in different spaces and uses typed, directed edges to distinguish composition from color. CREATION returns an existing node when it already belongs to the space, adds the existing node to another space when needed, and creates it when the universe has no such node. On the cold 4.1+ disk the Listener returned NIL for `(find-package "GSP")`, a package object for RTMS, and T for the RTMS retrieval function. The Grasper example is source evidence from its own cartridge. [TI application cartridges](https://bitsavers.org/bits/TI/Explorer/cartridge_tapes/)
 
 **Zeta-C provides another independent software lead.** Scott Burson's October 2003 release message identifies the sources as public domain and points to `zcdefs.lisp`. The 253,581-byte archive (SHA-256 `93bf3af3b68bac907bfda0501674487483f9fcf5c1faaeeda232f15cc9b7027e`) includes a Yacc grammar, tokenizer, C library, manual source and separate editor integration files. The system definition selects an Explorer compiled-file type and the LMI/TI editor module. A build on the 4.1+ disk remains to be demonstrated. [Release message](https://bitsavers.org/bits/TI/Explorer/zeta-c/ZETA-C-PD_releaseMail.txt) · [Source archive](https://bitsavers.org/bits/TI/Explorer/zeta-c/ZETA-C-PD.tgz)
 
