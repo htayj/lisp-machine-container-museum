@@ -1,21 +1,23 @@
 ---
 type: Reference
 title: Genera 8.5 Zmacs keybindings
-description: Evidence-only effective-tree inventory of Genera 8.5 ZWEI/Zmacs fixed tables, prefixes, arguments, modes, Help, pointer/presentation layers, known loaded-system overlays, and live-world oracle gaps.
+description: Evidence-only effective-tree inventory of Genera 8.5 ZWEI/Zmacs fixed tables, prefixes, arguments, modes, Help, pointer/presentation layers, known loaded-system overlays, and measured stock root, prefix and recursive-context lookups.
 tags: [genera, zwei, zmacs, keybindings, reference]
-timestamp: 2026-12-06T13:52:03-05:00
+timestamp: 2026-12-06T14:44:18-05:00
 ---
 
 # Genera 8.5 Zmacs keybindings
 
-This reference describes every configured direct entry in the inspected
-standard Zwei, Zmacs, and `Control-X` source tables; every initialized base
-minibuffer, pathname, FQUERY, extended-search, and macro-mover context; and the
-complete local deltas for the inspected general and task modes. It also defines
-the lookup, argument, mode-order, Help, pointer/presentation, and known
-loaded-system overlay layers needed to interpret those cells. It contains
-factual binding names and original summaries, not proprietary source or copied
-manual text. All machine-derived Genera output remains ignored.
+In stock Genera 8.5, Text and Lisp change one and nine effective keybindings
+respectively from Fundamental. All three share the same Control-X child. The
+[stock runtime census](#stock-85-comtab-census) gives the exact differences,
+negative lookups, comparison digests and tests against Dired and Zmail.
+
+The source inventory below covers the standard Zwei, Zmacs and Control-X
+tables, minibuffer, pathname, FQUERY, extended-search and macro-mover contexts,
+and the local deltas for the inspected general and task modes. The lookup,
+argument, mode-order, Help and presentation sections describe how the editor
+uses those tables. Generated Genera evidence stays in the ignored session tree.
 
 See [Zmacs in Symbolics Genera](zmacs.md) for architecture, feature coverage,
 runtime observations, artifact identities, and rights boundaries. See the
@@ -412,8 +414,9 @@ buffer creation. The public wrapper accepts `INITIAL-COMPLETE`, but this source
 reset explicitly ignores it; it does not synthesize an initial Complete action.
 Recursive mini-buffer entry is rejected before reset.
 
-Control-R and Recursive Edit are independent sparse tables; neither inherits
-the other:
+Control-R and Recursive Edit have separate initialized tables. Each initially
+inherits Standard Zwei. Entering a recursive edit reattaches the chosen table
+to the caller, as the [active-context measurement](#resident-and-active-input-tables) shows.
 
 | Context | Direct local cells | Parent |
 | --- | --- | --- |
@@ -524,17 +527,21 @@ entered. The source file is 17,848 bytes with SHA-256
 | TECO | `Tab` Indent Nested; `M-'` Forward TECO Conditional; `M-"` Backward TECO Conditional |
 | Macsyma | `Tab` Indent Nested plus local delimiter syntax |
 
-The disabled Bolio form conflicts with its nearby command description, which
-still says Control-Meta digits and punctuation perform font changes. The code
-is the stronger assertion for this inspected revision; runtime verification is
-still a `TODO`.
+Stock Bolio and Text resolve identically across the root and `C-X` child. In
+Bolio, Control-Meta digits still dispatch Numbers, Control-Meta colon and
+asterisk return NIL, and Control-Meta Space moves to the previous point.
+The documented font changes therefore do not apply to this stock table.
 
-Two other release-specific qualifications matter. The source defines a Scribe
-class and command, but maps `:MSS` files to Text and says that Scribe does not
-really exist yet. The manual describes Macsyma comments as `/* ... */` with
-`Tab` running Indent Relative; the inspected source instead configures
-`//* ... *//` and Indent Nested. Both remain runtime `TODO`s rather than being
-resolved in favor of either text.
+Selecting Scribe explicitly produced a Scribe major-mode object with Text's
+effective bindings. The first resident entry for file type `:MSS` was
+`(:MSS . :TEXT)`. This distinguishes selecting a mode from choosing a default
+by file type. The probe did not visit a file.
+
+In stock Macsyma mode, Tab resolves to Indent Nested. The active comment
+start, insertion prefix and end strings were respectively `/*`, `/* ` (with a
+trailing space) and `*/`. The doubled slashes in the source strings are reader
+escapes. The manual agrees about the delimiters and differs on Tab. [Stock
+runtime census](#stock-85-comtab-census)
 
 ## Task-mode bindings
 
@@ -626,7 +633,7 @@ reader: it accepts an optional minus and decimal digits; with no following
 numeric component it multiplies by four, then pushes back the first
 nonargument character.
 
-All active modes mutate the same sparse mode and mode-`Control-X` tables. A
+Modes share the sparse mode and mode-`Control-X` tables. Word Abbrev writes its three entries to the Standard `Control-X` table. A
 newly enabled mode shadows older collisions. Disabling an older mode unwinds
 all newer modes, unwinds and removes the target, then replays the newer modes
 in order. User mode forms are appended after built-in forms and therefore win
@@ -837,10 +844,10 @@ four base table constructors:
 
 | Overlay | Fixed or named additions | Runtime status |
 | --- | --- | --- |
-| NSage | Zmacs `M-Sh-A` Show Documentation Function, `M-Sh-V` Show Documentation Variable, `M-Sh-F` Show Documentation Flavor, named Format Buffer; Standard `M-Sh-D` Show Documentation plus seven named documentation/format operations; three presentation translators | source present; loaded state unverified |
-| Hardcopy | named Hardcopy File and Region in Standard; Hardcopy Buffer in Zmacs | source present; effective installation must be dumped |
-| Flavor Update | three named flavor syntax-update operations | source present; effective installation must be dumped |
-| Zmail | named Show Mail and address presentation operations | D08 dependency; loaded state must be dumped |
+| NSage | Zmacs `M-Sh-A` Show Documentation Function, `M-Sh-V` Show Documentation Variable, `M-Sh-F` Show Documentation Flavor, named Format Buffer; Standard `M-Sh-D` Show Documentation plus seven named documentation/format operations; three presentation translators | all four fixed targets and all eight named entries present in stock; translator residency unmeasured |
+| Hardcopy | named Hardcopy File and Region in Standard; Hardcopy Buffer in Zmacs | all three names present in their specified stock owners |
+| Flavor Update | three named flavor syntax-update operations | all three syntax-update targets absent from the stock Zmacs and Zwei named arrays |
+| Zmail | named Show Mail and address presentation operations | Show Mail present in stock Zwei; address translators unmeasured |
 
 Optional C, FORTRAN, Pascal, Joshua, Concordia, conversion, and version-control
 systems can add further mode, named-command or presentation layers. Users,
@@ -849,6 +856,11 @@ patches and site initialization can install keys and keyboard or mouse macros.
 loaded global ZWEI commands. No base-constructor count closes those namespaces.
 
 ## Source and runtime status
+
+The compatibility target is command selection in the stock 8.5 world.
+Command execution and presentation-handler selection are out of scope for
+a cell comparison. In this reference the normative language **MUST** marks a
+requirement for an effective dump used to compare implementations.
 
 The binding facts come from the licensed source revisions and hashes recorded in
 [the Zmacs article](zmacs.md#evidence-and-rights-boundary). The fresh 8.5 Xvfb
@@ -866,17 +878,335 @@ named-command candidate arrays. They do not cover the subordinate, mode, and
 task tables added by the broader audit on this page. Neither artifact is tracked
 because it is mechanically derived from licensed source.
 
-TODO: under the isolated licensed harness, enumerate pristine live comtab
-inheritance in Fundamental, Lisp, Text, every D05 recursive/input context, and
-representative D06 task contexts. Record every keyboard cell and sparse mouse
-cell, `NIL`/`:UNDEFINED`/alias/prefix/command state, recursively expand every
-prefix, and retain base versus patch/site/user overlays separately. Enumerate
-installed extended names and omissions. Then inject all 96 raw pointer
-characters over blank area, buffer pointer, expression, buffer row, and file-row
-fixtures, recording direct versus menu-only handler, translator, tester,
-priority, gesture-map revision, and Help/Where-Is result. Keep the complete
-generated dump only under ignored `build/genera-computer-use/`; publish counts,
-diffs, hashes, and original analysis.
+## Stock 8.5 comtab census
+
+On a fresh stock 8.5 world the first ordinary Zmacs buffer was Fundamental.
+Text changed one root lookup and Lisp changed nine. All three modes reached the
+same 232 non-NIL leaves after Control-X. Independent cold boots produced byte-identical root and child dumps,
+including the named arrays, for each of these three modes. The only table-backed root prefix was
+Control-X, and its child contained no further prefix. These are measurements of
+command selection. Command effects, procedural readers and presentation
+dispatch have separate oracles.
+
+### Stock profile and comparison procedure
+
+1. Start a fresh stock world under the isolated [Genera harness](genera-computer-use-harness.md)
+   with a private application-media peer and an empty writable work directory.
+   Log in as `LISP-MACHINE` on `DIS-EMB-HOST` with `:LOAD-INIT-FILE NIL`, select
+   Zmacs with Select E, and press Break in the initial non-file buffer. Disable
+   terminal paging for the probe. The private work directory holds the probe
+   and its output. No site setup, real document, mailbox or external route is required.
+2. In the editor's break loop take the dynamically bound `ZWEI::*COMTAB*`.
+   Record the interval's `:MAJOR-MODE` and that object's `:MODE-LINE-NAME`.
+   To change mode, call the corresponding `ZWEI::COM-…-MODE`, answer **N**
+   to the buffer attribute-list question, Resume, and re-enter Break.
+   Repeating Fundamental after the other major modes is a restoration control.
+3. For each root enumerate decimal keyboard code 0–191 × bits 0–15 with
+   `ZL:CODE-CHAR`, then pointer index 0–2 × bits 0–31 with
+   `ZWEI::MAKE-MOUSE-CHAR`. Record the physical cell from the table's alist
+   or array and the result of `ZWEI::COMMAND-LOOKUP` from the original top.
+   Classify NIL, explicit undefined, alias (destination bits and code), symbol,
+   prefix and other function separately. Follow every prefix object through
+   `GET-PREFIX-COMMAND-COMTAB` and repeat, checking ancestor identity for cycles.
+   Walk `COMTAB-INDIRECT-TO` separately for owners, named arrays and other-character-set buckets.
+4. Compare by path, input kind, numeric code or button, and mask. Each table must
+   supply 3,168 unique rows, including NIL. For the SHA-256 values below, emit
+   one Latin-1 line per resolved cell, with one ASCII space between fields and
+   LF at the end, including the last line. Fields are path, kind, decimal
+   index, decimal mask and target. Sort by path, kind, numeric index and
+   numeric mask. Paths are `root` and, for example, `root/88-1` for Control-X.
+   Kinds are `KEYBOARD` and `POINTER`. Use the raw symbol name bytes, `NIL`,
+   `:UNDEFINED`, `Prefix` or `Closure`. Preserve the embedded byte 0x0b in the
+   Dired command symbol. The digest compares lookup labels, including anonymous
+   function classification. It does not identify a closure body.
+
+| Buffer mode | Root non-NIL / NIL | Changed root cells from Fundamental | SHA-256 of root and child |
+| --- | ---: | ---: | --- |
+| Fundamental | 467 / 2,701 | 0 | `c1e3ddb39d10443d881800d45c6004a7083830a79c337777f38af73d9ebdbf70` |
+| Text, Bolio, Scribe | 467 / 2,701 | 1 | `97f85e49f3a577525eaef7ac8681b3bd923eab9e4ec8acb6fd73c6c63f9f64f7` |
+| Lisp | 471 / 2,697 | 9 | `414770faf82ebb2f169d256e0318005c2db98a541987b74a9aaa40497e446173` |
+| MIDAS | 467 / 2,701 | 5 | `e01e3d9b2e8daee782532968868fe0f8b373e68659a25503649da6f83ea03a44` |
+| Macsyma | 467 / 2,701 | 1 | `0ed945c101baa412936e1f1bb714f5c2265b9a2eb255be7d1378414532c90811` |
+| TECO | 468 / 2,700 | 3 | `f38444c9ee909a069cde7d7fd53545de12a148ab8a8cec5d6eb7402081b9c196` |
+| FEP Command | 467 / 2,701 | 1 | `7bf0009dfc72ad899f205397b5c294f4dcaf4e30d0a345c9a219003efd132397` |
+
+The [general mode deltas](#general-mode-deltas) identify the changed commands.
+MIDAS installs Tab locally but yields the same target as Fundamental. Four of
+the nine Lisp changes fill a formerly NIL cell (Meta-Z, Control-Meta-Z,
+Control-Meta-ampersand and Control-Meta-dollar). Every mode here has 2,936 NIL
+cells in the prefix child. The three non-NIL root pointer results are button
+0/mask 16 Move Region, 1/16 Kill Yank, and 2/0 the Zmacs menu closure.
+The other 93 root pointer cells and all 96 child pointer cells resolve to NIL.
+
+### Physical table state model
+
+The root owner chain was unnamed mode table → Zmacs → Zwei. The child had
+the corresponding unnamed → Zmacs Control-X → Zwei Control-X chain.
+Fundamental's own root contained only the prefix and its child was empty.
+Text added one local symbol, Lisp nine. The resident Zmacs root held 26 aliases,
+16 command symbols, one prefix and one menu closure. Its child held 22 symbols.
+Zwei's base root held 451 symbols and one prefix. Its child contained 572
+aliases and 40 command symbols. An alias can resolve to NIL. The count of
+occupied physical cells therefore cannot substitute for an effective census.
+
+The ordinary parent walk found 235 additional explicit entries, all on the
+Zwei root. The bucket printed as NIL contained 63 unmodified codes 193–255,
+and the bucket printed as MOUSE contained 153 unmodified codes 256–408.
+All 216 dispatched Standard. These bucket names are guest character-set
+labels. The 96 button lookups above use the mouse-character constructor.
+The Keyboard bucket supplied these 19 effective cells (decimal code/mask).
+
+| Mask | Codes and targets |
+| ---: | --- |
+| 0 | 512 Cut, 513 Paste, 514 Copy, 515 Previous Screen, 592 Goto Beginning, 593 Backward, 594 Up Real Line, 595 Forward, 596 Down Real Line, 613 Quick Undo, 614 Quick Redo, 616 Incremental Search |
+| 1 | 515 Scroll Back Typeout Window |
+| 2 | 513 Paste Pop, 593 Beginning Of Line, 594 Goto Beginning, 595 End Of Line, 596 Goto End, 616 Reverse Incremental Search |
+
+All three buckets had NIL defaults. Neither the ordinary mode overlay nor its
+prefix chain contributed another bucket. Looking up the stored keys from the
+top returned the same target as the physical entry in all 235 cases.
+Their presence and results agreed across Fundamental, Text and Lisp.
+
+Physical restoration depends on mode history. Starting from Fundamental,
+select Text, Lisp, Bolio, Scribe, Macsyma, MIDAS, TECO, FEP Command and
+Fundamental in that order. The returned Fundamental map has **zero** effective
+differences from the original across 6,336 cells, yet the sparse root now
+contains 11 command symbols in addition to Control-X. Those copied bindings
+are Meta-apostrophe, Control-Meta-A/D/E/N/P, Meta-Q, Meta-Shift-Q, Rubout,
+Control-Rubout and Tab. An equality check on lookup results alone misses
+this change in ownership.
+
+### Resident and active input tables
+
+Generation 1 read the initialized tables by their ZWEI special variables.
+Generation 3 supplied the additional observations identified below. The
+table below counts all non-NIL root results, including explicit undefined
+shadows and prefix objects. Subtract from 3,168 for the exact NIL count.
+The last column gives the first 16 hexadecimal digits of the full-tree
+SHA-256 calculated above. Zero child entries in the C-H column means the
+root had no C-H table edge. Each listed child had zero further table edges.
+
+| Table | Root non-NIL | Root `:UNDEFINED` | C-X child non-NIL | C-H child non-NIL | Digest prefix |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Standard Zwei | 452 | 0 | 156 | 0 | `fbef0d29d1335348` |
+| Control-R, before entry | 454 | 1 | 156 | 0 | `fcf6c4099eade710` |
+| Recursive Edit, before entry | 454 | 1 | 156 | 0 | `c8c0d8d14e800ab4` |
+| Standalone | 454 | 0 | 156 | 0 | `0ef5ccd6b1e517c5` |
+| Patch Comment Editor (generation 3) | 454 | 0 | 156 | 0 | `1821e652d756ca74` |
+| Mini input editor | 458 | 4 | 156 | 0 | `0db0bd798da2f1d6` |
+| Multiline minibuffer | 456 | 4 | 156 | 0 | `339b1a6b8f39a379` |
+| Single-line minibuffer | 456 | 4 | 156 | 0 | `b639d82c2319b37f` |
+| Pathname | 457 | 4 | 156 | 0 | `be1597ba2627b347` |
+| FQUERY | 456 | 4 | 156 | 0 | `0225490a241f25c4` |
+| Extended search | 457 | 4 | 156 | 62 | `15b45b35bf5286b8` |
+| Multiline string search | 458 | 4 | 156 | 70 | `d0e0237b924fffab` |
+| Single-line string search | 458 | 4 | 156 | 70 | `23a37fb9261c05a9` |
+| Control-R, entered from Fundamental (generation 3) | 469 | 1 | 232 | 0 | `afd2de72347134dd` |
+| Recursive Edit, entered inside Control-R (generation 3) | 469 | 1 | 232 | 0 | `8a084dc7cc917f58` |
+
+The initialized tables with 156 Control-X results shared the Standard child
+map cell for cell. Extended search added the separate Control-H operator
+table. Both string-search tables gave identical Control-H maps. The ordinary
+buffer had neither search edge. The legacy completing-reader and select-buffer
+variables and the macro-mover table variable were all **unbound** before
+invoking a mover. That observation puts a limit on what an initialization
+dump can establish about the mover's synthetic event.
+
+In generation 3, call `(ZWEI::CONTROL-R)` in a Fundamental editor break and
+enter Break inside the recursive editor. The active Control-R table now
+inherits the unnamed mode overlay. Enter `(ZWEI::CONTROL-R :IF-ABORT T)`
+inside that context and break again. The observed parent chain was Recursive
+Edit → Control-R → unnamed → Zmacs → Zwei. The child resolved identically to
+ordinary Zmacs in both cases. The change from 156 to 232 Control-X results
+marks the difference between inspecting the initialized variable and entering
+the editor. The recursive abort and exit effects are a separate test.
+
+### Minor modes and task overlays
+
+* On Fundamental, enable Mail, then Patch Description. Five shared keys
+  (`C-Altmode`, End, Abort, `C-Z`, `C-]`) switched to the patch commands.
+  Mail retained Meta-Help and the local name Add File References. Remove
+  Mail first: the five patch keys survive, Meta-Help falls through to NIL
+  and the local name disappears. Remove Patch Description and all 6,336
+  effective cells match Fundamental again. These were mode activations on
+  a non-file buffer. No send, patch write or quit leaf was invoked.
+* Word Abbrev changed zero root results and 12 child results. Add Global
+  Word Abbrev occupied code 43 at masks 0,1,2,3. Add Mode Word Abbrev
+  occupied 65 at 1,3. Unexpand Last Word occupied 85 at 0,2 and 117 at
+  0,1,2,3. All 12 had been NIL. The mode child's physical cells remained
+  empty. Disabling Word Abbrev restored all lookup results.
+* Emacs changed seven root cells (the seven bindings in the minor-mode
+  table) and zero child cells. Its three modifier readers resolved to command
+  symbols. Control-X remained the sole table-backed prefix. Disabling Emacs
+  restored all lookup results. Source `GET-ECHO-CHAR` uppercases the second
+  character and strips its modifier bits except on the Meta path entered
+  by literal Altmode. The reader then sets its designated bits and invokes
+  the ordinary character dispatcher.
+* Selecting Edit Word Abbrevs on the scratch interval changed only Abort
+  and End. The stock Patch Comment Editor root differed from Standalone only
+  at Abort. Its 3,168 Control-X results matched Standalone.
+* In a fresh editor, `C-X C-Sh-B` opened Edit Buffers with one disposable
+  buffer row. Its active root differed from ordinary Fundamental at the 36
+  [listed cells](#edit-buffers). The physical overlay held 28 command symbols,
+  eight aliases and the locally installed Control-X prefix. All
+  96 pointer lookups and the entire child matched ordinary Zmacs. The full
+  digest was `8f15292b5f2475f1d4d8c32eb33f8718a4a17ba52d9ba0539329b69d4a409106`.
+  Calling Edit Buffers from inside a nested recursive editor instead raised
+  an unclaimed `:SELECT-SPECIAL-BUFFER` message. That failed sample still
+  had the recursive parent chain and is excluded from the listing count.
+
+### Reverse lookup and pointer gestures
+
+Generation 4 compared the first result of `KEY-FOR-COMMAND` on the Zmacs
+parent and the active Edit Buffers root. On both, List Buffers returned
+Control-X Control-B and Mouse Move Region returned Shift-Mouse-Left. Delete
+Forward returned Control-D on Zmacs and NIL in Edit Buffers. Edit Buffers
+Delete gave the converse result, NIL and Control-K. Console Cut returned
+NIL on **both** roots despite forward lookup succeeding at code 512, mask 0.
+The inspected reverse search walks the principal keyboard and mouse tables.
+A missing reverse hint is therefore insufficient evidence of an unbound key.
+These are calls to the reverse-lookup primitive, not a transcript of the
+interactive Where Is report.
+
+For each of the same 96 pointer characters, `DW:MOUSE-CHAR-GESTURES` returned
+an ordered nonempty list. All 96 had a primary name and 24 had additional
+names (33 aliases total). For example, button 1/mask 2 returned Meta-Middle,
+Evaluate-Form, Disassemble, Editor-Describe in order. Button 2/mask 2
+returned Meta-Right, Editor-Presentation-Menu. Both fixed comtab lookups at
+those coordinates were NIL. To compare the logical map independently, emit
+one line per button in ascending order and then mask in ascending order.
+Write the two decimal numbers followed by the ordered uppercase symbol names,
+one space between fields, ending every line in LF. The 96-line SHA-256 is
+`fdcdcb65964e5ea48980e78c2715d52b0a0fe6e926d1d9cb68f844210f9b71b9`.
+This measures registered names. The object under the pointer and the active
+input context still determine which handler can run.
+
+### Compare with the stock Dired and Zmail probes
+
+The [Dired matrix](../directory-difference-and-buffer-editors-reimplementation-specification.md#stock-dired-effective-binding-matrix)
+also gives a portable reconstruction of the ordinary Fundamental map. Start
+with its **Zmacs** column. Copy its entire child unchanged. At the root make
+the following replacements, using decimal code and mask. Copy every omitted
+cell, including every NIL. Apply the mode deltas above to obtain Text or Lisp.
+
+| Kind | Mask | Codes or button indices | Fundamental target |
+| --- | ---: | --- | --- |
+| Keyboard | 0 | 32,33,36,44–46,48–57,61,63–65,67–73,75,76,78,80–82,85,86,88,97,99–105,107,108,110,112–114,117,118,120 | Standard |
+| Keyboard | 0 | 134 / 135 / 145 / 148 | Documentation / Rubout / Abort At Top Level / NIL |
+| Keyboard | 1 | 68 / 75 | Delete Forward / Kill Line |
+| Pointer | 0 | 2 | Zmacs menu closure |
+
+The independent helper outputs give the following number of differing
+resolved labels per 3,168 cells when paired against the ordinary Fundamental
+root or child. Preserve the Dired helper's distinguished menu label. Other
+anonymous functions compare as `Closure`. A zero includes all negative cells.
+
+| Prior stock sample | Root differences | Control-X table differences |
+| --- | ---: | ---: |
+| Standalone Dired | 74 | 77 |
+| Zmacs-hosted Dired | 60 | 0 |
+| Zmail reader | 427 | 232 |
+| Zmail message editor | 24 | 95 |
+| Zmail reply editor | 27 | 107 |
+
+For Zmail these columns compare the six resident globals in reader, message,
+reply order. A child-table comparison alone makes no assertion about the
+reader's route into it. [Stock Zmail census](../zmail-and-mail-composition-reimplementation-specification.md)
+
+### Installed extended names
+
+The ordinary Fundamental and Text mode tables supplied zero names, Zmacs
+supplied 141 display-name/target pairs, and Zwei supplied 172. The latter
+point to 171 distinct commands because Display Font and Show Font share a
+target. Lisp supplied four additional names on its mode table: Insert Undefine
+Forms, Remove Function Proclaims, Set Lisp Syntax and Undefine Function.
+The ordinary Control-X chain supplied no named entries.
+
+Compare command symbols in the two source constructors against their
+respective runtime owners, then compare the two explicit CP pairs by name
+and symbol. All 140 Zwei candidates, all 135 Zmacs candidates and both CP
+pairs were present. Zwei had 31 additional distinct targets and Zmacs had
+four (Format Buffer, Hardcopy Buffer, Encrypt Buffer and Decrypt Buffer).
+The named arrays record installation. Global `C-M-X` availability and the
+effects of invoking those commands require separate checks. [Named-command
+source audit](zmacs-named-commands.md)
+
+### Open questions for runtime verification
+
+* Enter the pathname, FQUERY, mini-input and both search readers with
+  synthetic input. Compare their active chains with the resident digests
+  above. Exercise completion, ambiguity, Help, abort and redispatch in the
+  reader. The initialized maps establish the available table cells.
+* Record a mover through the editor command stream and capture its synthetic
+  exit event and active parent during playback. Generation 4 called the mover
+  from the Break input stream, which rejected macro recording. Its variable
+  remained unbound. This is a negative control for that stream only.
+* Test the three procedural Emacs prefixes and numeric reader with actual
+  second inputs, including premodified input, Help and abort. Compare the
+  resulting dispatch with the table-selected targets. Confirm Where Is and
+  Help output separately wherever a reverse search omitted a forward hit.
+* Deliver the 96 pointer characters over controlled blank, buffer-pointer,
+  expression, buffer-row and file-row presentations. Record direct winner,
+  menu-only candidates, priority, tester and help exposure. Lookup of a
+  pointer character or gesture name alone cannot establish those outcomes.
+* These results describe one stock world and the observed activation order.
+  Attribution of additions to particular saved-world patches, other optional
+  systems, site/user overlays, or different mode orders needs a separately
+  identified comparison. User initialization was disabled throughout.
+
+### Session evidence
+
+Session `stock-zmacs-20261206` used fresh stock System 452.22 VLODs in four
+successive generations. The first measured the initialized tables, the second
+verified the selected major modes and their restoration, the third entered
+recursive editors, and the fourth entered Edit Buffers through its key.
+Generation 2 used fresh labels for the accepted comparisons. A later attempt
+to reuse an output name reached a write-protection prompt. The earlier
+completed Fundamental scan supplies the restoration result. Use a fresh
+output basename for each measurement.
+
+The base and private world were 54,804,480 bytes, SHA-256
+`a8ee5e86cc7e322f7385af3e0cd579d7650d4dcfc3ce328acbf8b25515dd0672`.
+The purchased archive SHA-256 was
+`89fb3e76b91d612834f565834dea950b603acf8f9dbacacdd0b1c3c284a2d36e`.
+The outer Guix environment and inner Bubblewrap VLM had private networks.
+The harness exposed the isolated application-media NFSv2 peer. There was no
+external route. Xvfb verified MIT-SHM absent. Guix used channel commit
+`230aa373f315f247852ee07dff34146e9b480aec` and Python 3.11.14.
+The selected main window was `Genera on DIS-LOCAL-HOST`, XID 4194310,
+1200 × 900 at (72,55).
+
+| Runtime input | Bytes | SHA-256 |
+| --- | ---: | --- |
+| Debugger | 346,880 | `2db918cfe8f35f52c7ff4b7695b0ecd3bb85e41a3327ea5a94874edf05edb54a` |
+| VLM | 1,533,760 | `9f5e18d5770f973879716182b6856ef5a8ee9d3b2bb907476ea0cf35986aa4c7` |
+| ifconfig preload | 15,248 | `f45f45461622975996ab41138f64bb84a4b17c51fba0dbb649208914898c26b7` |
+| X compatibility preload | 21,280 | `acd71dbcb948f05b7fd2730b2b4706c08f16f46d792bd9aa6aa64370e855e4b1` |
+| Time responder | 10,032 | `cc3a2274149c5593b52e6608d732d4048518c766134df5e0f018746ad5cf98bb` |
+| Configuration | 285 | `5ce6509f5adf2cf2d054d34eb4ba777ce462285b8cd9b01bc071bf819139e086` |
+
+The ordered input logs, raw captures, per-generation toolchain and process
+receipts, and complete generated tables remain in the ignored session.
+The local captures identify the mode and prompt. The counts come from the
+lookup records. No new screenshot was selected for publication. The
+[Zmacs article](zmacs.md) carries the reviewed visual evidence.
+
+| Generation | Input records | Ordered action log SHA-256 | Local screenshot label | PNG SHA-256 / pixel SHA-256 |
+| ---: | ---: | --- | --- | --- |
+| 1 | 138 | `fd2b3430f90b5391eca23430c28fd494ed27bc805a6b1d1ce2e133ba7899179e` | `0005-fundamental-break` | `9e9f0c7aa5d46c644a09705869b82b2ece7a4a2a7baaec4097016768d845cfe1` / `b5834ef57c2c3301095f731788eddb4b59498afce555c5d9e76f4c59db7b30bf` |
+| 2 | 212 | `18b06034277e9799af7a9bc4779ff62088c6e7da0cb3c70d6803f981b904ca16` | `0028-g2-lisp` | `8d0d7a6c1614b6095b63c02cb0cfb6ec6aa5cc31e01d23ba4eb15a271a83f2e0` / `80453f6fb912c7241c9036b7d3c7dfed1d1ee498d9bf1bfe9d25e5ef37585e71` |
+| 3 | 46 | `11c1c9e50f6ac80e33e1141d8dfe577b0a115c411536f2f6363895eebe994898` | `0049-recursive-entered` | `b5d0c437047c54e076169b1a052447be85b14ba889373eb61caa4a06c1f85326` / `0211e1cc6989112cb561a07af913ac74b5a6ebef348002f640dc18b568f48f87` |
+| 4 | 30 | `c9bbb6428c1bd92eee401e0f7cb5081a8ffac03c50caf062ca9e87027062060a` | `0053-hosted-list` | `357af14491eacd53b4122d08ac888d2b46759dfa4cb2f2fcc9fb1e46e6d070ed` / `057ba21df3d511864fac3e3278b063959e1319f93e8c3d1288402c1d935043ff` |
+
+All four generations ended with `forced_stop=true` and unchanged private
+world hashes. In generations 1, 2 and 4, the harness observed the shutdown
+prompt, sent yes, observed acceptance and cleanup, then forced the stalled VLM
+to exit. Generation 3 lost its processes before the terminal receipt was
+written (job exit 137). Reconciliation recorded the prompt, confirmation sent
+and cleanup progress, with acceptance unconfirmed. No generation recorded
+orderly host shutdown. The final status found the launcher, supervisor, VLM
+and Xvfb all gone. The harness made no host checkpoint. In-guest Save World
+and guest checkpoint creation remain unknown.
 
 ## Public cross-checks
 
