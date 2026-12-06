@@ -3,7 +3,7 @@ type: Research Guide
 title: The Lisp-machine preservation web
 description: A linked field guide from Hamburg's Symbolics exhibition to original developers, software distributions, emulator projects, technical manuals, and neighboring Lisp-machine collections.
 tags: [lisp-machine, preservation, genera, mit-cadr, ti-explorer, interlisp, bibliography]
-timestamp: 2026-12-06T15:44:10-05:00
+timestamp: 2026-12-06T16:24:34-05:00
 ---
 
 # The Lisp-machine preservation web
@@ -91,6 +91,10 @@ Verified December 6, 2026. The local 2.2 archive and the CMU download had the sa
 PARC’s archived product page identifies the Grammar Writer’s Workbench for Lexical Functional Grammar and its FTP directory. A later operator account and its comments identify the actual image as `lfg.sysout`. The Internet Archive returned the 17,266,688-byte file with a capture timestamp of July 6, 2017, 01:37:03 UTC. Its SHA-256 is `02ebb8389bab07ddb67640701c593ea200e4eff7bcf7d97c6394ac893fc8f705`. This closes the missing-image question. The operator’s Debian 3.1 account describes launching it with the historical `ldex` binary. A museum run and a verified parser result remain open. [Archived PARC product page](https://web.archive.org/web/20020402103822id_/http://www.parc.xerox.com:80/istl/groups/nltt/medley/) · [Operator’s procedure and archive lead](https://gist.github.com/grav/7fe0f054f5ad04da2bb0eef2414a663b) · [Archived FTP image record](https://web.archive.org/web/20170706013703/ftp://ftp.parc.xerox.com/pub/lfg/lfg.sysout)
 
 The surviving license applies to the object code and documentation. It describes noncommercial uses, conditional copying, restrictions on distribution, and a prohibition on reverse engineering. The retrieved license text has SHA-256 `0ad480532a0eb05383287b6b621269e789312843570fb2707a7f6ca2e4aed36c`. The museum records the source location and identity. [Archived license](https://web.archive.org/web/20170706013703id_/ftp://ftp.parc.xerox.com/pub/lfg/license.txt)
+
+### The Nevermore source behind the Explorer project page
+
+Unlambda’s Nevermore page preserves the developer’s October 2005 test report. Its download pointed to the dridus.com host under the account name nyef. The Wayback capture of the linked tarball supplies the emulator itself, including the Raven microengine, NuBus boards, framebuffer recognizer, keyboard, CLX display and ASDF definition. The archive SHA-256 is `263ff589e8d369df67623397f4b31393e774781a0ff966bcd55d228936b7c842`. With SBCL and a corrected host mask expression, the museum reached the original ROM monitor and booted Explorer 4.1+ into Lisp Listener 1. [Unlambda project page](https://www.unlambda.com/index.php?n=Main.Nevermore) · [May 2011 download capture](https://web.archive.org/web/20110524153836id_/http://www.dridus.com/~nyef/lispm/nevermore/nevermore-9f1128.tgz) · [Emulator comparison](ti-explorer.md#nevermore-and-the-explorer-i-startup-monitor)
 
 ## Continuing the search
 
