@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: Statice persistent object and database environment
 description: Source-, manual-, Help-, and artifact-grounded study of Symbolics Statice, its persistent object model, DBFS storage and server, Browser, commands, maintenance, transactions, and recovery.
 tags: [genera, statice, database, persistent-objects, dbfs, application, source-code, preservation]
-timestamp: 2026-12-06T09:27:36-05:00
+timestamp: 2026-12-06T11:00:38-05:00
 ---
 
 # Statice persistent object and database environment
@@ -448,10 +448,9 @@ The volume library is itself a Statice database.  It tracks volume identities,
 backup runs, files, and notes, and supports queries such as backup history and
 finding the volume that contains a named database or file ID.  The manual names
 cartridge and industry-standard tape choices and local or remote tape drives;
-its recommendation is remote tape over TCP.  The media also includes fuzzy
-backup compiled modules.  Their source is not present, so their algorithm and
-supported user contract remain a `TODO`; their names alone do not justify a
-claim of online incremental backup.
+its recommendation is remote tape over TCP.  The module named fuzzy-backup supplies evidence for the complete-backup operator workflow. Both distributed VBINs identify their original source as `fuzzy-backup.lisp.282`. Both contain the command and parser names for Complete Backup, Complete Restore, Selective Restore, and Compare Backup Volume Set. The volume diagnostics distinguish a missing set/sequence pair from a mounted volume with the wrong sequence. Their retained vocabulary distinguishes starting, aborting, and checkpointing/closing the backup log and includes a page backup record writer. The package declaration in `file/darc/utilities-packages.lisp.~2~` imports these log operations and the log manager’s fuzzy-backup lock. The server declaration loads the module between the DARC command and backup-utilities modules.
+
+For a reproducible check, inspect the printable records in `statice/file/darc/fuzzy-backup.vbin.~2~` (81,970 bytes, SHA-256 `591a3dcf7ca91d33b793487c76548666d11ca839aa5bb4f6e236beba85374d53`) and `~3~` (81,562 bytes, `8c3dea8d780be19113c13e6ec7ff27246aa00657703cf882b80066547f6ec60c`). These records connect the filename to specific commands and log machinery. Establishing the order of page copying versus checkpointing, concurrent writer behavior, or a separately supported incremental backup requires the missing method bodies or a comparison of actual backup media under controlled writes.
 
 ### Selective restore
 
@@ -947,8 +946,7 @@ The crop below shows the result after restart.
   under a concurrent commit.
 - **TODO:** confirm the `:comment` versus `:copy-comment` source mismatch against
   the loaded command and copied properties in a disposable database.
-- **TODO:** establish the exact algorithm and supported contract of the
-  source-absent fuzzy-backup modules; do not infer it from filenames.
+- **TODO:** verify how complete backup coordinates a concurrent writer, page copying and the log checkpoint, then restore the volume and compare transaction visibility.
 - **TODO:** determine which backup device choices the preserved environment can
   actually configure without real tape hardware, and whether a file-backed,
   non-destructive test path exists.
