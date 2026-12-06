@@ -3,7 +3,7 @@ type: Historical Article
 title: CADR HACKS, display, sound, and novelty programs
 description: A source- and runtime-bounded dossier on every active System 303 HACKS component, every extra canonical demo source, the menu framework, controls, assets, missing inputs, hardware dependencies, and System 46 lineage.
 tags: [mit-cadr, lm-3, hacks, demos, graphics, sound, games, runtime]
-timestamp: 2026-07-26T16:16:00-04:00
+timestamp: 2026-12-06T08:21:33-05:00
 ---
 
 # CADR HACKS, display, sound, and novelty programs
@@ -73,7 +73,7 @@ why system membership, source presence, and a menu entry are three different fac
 `WITH-REAL-TIME` temporarily leaves only keyboard scheduling breaks enabled and
 restores the former scheduler state with `UNWIND-PROTECT`. Long-running graphics
 and sound loops use it for smooth timing while retaining a keyboard escape. The
-shared 1001-by-1001 `HOF-WINDOW` and smaller 200-by-200 variant clear stale input and
+shared 513-by-513 `HOF-WINDOW` and smaller 128-by-128 variant (octal 1001 and 200 in HAKDEF) clear stale input and
 labels when selected and are reused by several programs rather than recreated.
 
 ## ABACUS
@@ -227,8 +227,8 @@ which cannot change fonts.
 
 ### TV Bug
 
-`TVBUG` lazily loads `TVBGAR`, constructs XOR differences between four 40-by-40
-bug frames, and walks the animation upward from the bottom center one row per frame.
+`TVBUG` lazily loads `TVBGAR`, constructs XOR differences between four 32-by-32
+bug frames (octal 40 per axis), and walks the animation upward from the bottom center one row per frame.
 Any character stops it; reaching the top also stops it. The final current frame is
 XORed away. The older commented implementation used glyphs A through D of the
 `TVBUG` font; the maintained arrays are bit-for-bit equal to those public glyph
@@ -333,12 +333,9 @@ history. The resulting moving ribbon has a configurable trail length. Endpoint
 velocities change by -1, 0, or +1 each cycle, clamp to magnitude 12, and reverse at
 window edges.
 
-The maintained menu calls the faster `NQIX`, whose defaults are trail length 64 in
-the file's octal syntax, the current terminal stream, and a very large iteration
+The maintained menu calls the faster `NQIX`, whose defaults are trail length 64 (octal 100 in the source), the current terminal stream, and a very large iteration
 limit. It clears stale input before drawing and stops when a hardware keyboard
-character becomes available or the explicit `times` count is reached. Cleanup XORs
-away every retained line in the older implementation; the faster version exits
-without that final history sweep.
+character becomes available or the explicit `times` count is reached. On ordinary exit both versions XOR away their retained lines. NQIX visits every populated history slot when input arrives or the iteration count is reached. The recording verifies return to the Listener; that source pass establishes the cleanup order.
 
 ## ROTATE and Life
 
@@ -446,8 +443,7 @@ Its complete callable surface is cataloged in [the color-system dossier](../colo
 
 COLXOR layers symmetric line algorithms and color-map animation over COLORHACK.
 Its optional **Color TV Hacks** menu, registered only if the file is loaded, exposes
-the source-defined color experiments: non-color baseline, Smoking Clover, color
-ramp and march, guard, zoom, mash, fractional tour, random ramp, and brighten.
+six entries: Smoking Clover, Cafe Slide, Color Mash, Color March, Random Ramp, and Brighten. Color Ramp is commented out. Several other callable experiments are absent from this menu.
 Several functions change the live hardware map continuously and stop only through
 keyboard input or an error/Abort path. The module is therefore both peripheral-bound
 and globally stateful, not a safe monochrome menu curiosity. See
@@ -535,8 +531,7 @@ It implements:
 | `GO5` | Stereo viewer: red/cyan left/right images on a color display or separated views for crossed-eye use on monochrome. Its `idd` option selects airplane, color wheel, cube, two surface forms, or a square sequence. |
 | `BOUNCE` | Moving and rotating constructed objects in a perspective box. |
 
-`TREEDV` prints its own long programming guide through `TREEDV`/`3D-DOCUMENT`, but
-registers no HACKS menu entry. The file says updates can take one to ten seconds and
+`TREEDV` prints its own long programming guide through `TREEDV`/`3D-DOCUMENT`, and registers **Vector Graphic Hacks** when the optional file is loaded. Its twelve leaves include scene selection, buffer swapping and segment listing. The [D57 specification](../cadr-hacks-display-sound-and-novelty-suite-reimplementation-specification.md) lists the dispatch target for each leaf. The file says updates can take one to ten seconds and
 that its experimental fixed-point mode does not work well. Color paths require the
 separately omitted COLORHACK module; monochrome operation remains source-defined.
 
