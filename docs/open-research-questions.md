@@ -3,14 +3,14 @@ type: Research Guide
 title: Open questions in the museum documentation
 description: A reproducible, item-level inventory of research questions, evidence gaps, and TODO references across the museum, with source locations and results of the December 2026 evidence review.
 tags: [preservation, research, evidence, inventory]
-timestamp: 2026-12-06T11:14:00-05:00
+timestamp: 2026-12-06T13:24:56-05:00
 ---
 
 # Open questions in the museum documentation
 
 [Download the research-question inventory (CSV)](assets/research/open-questions.csv). Each row includes the page, heading, source passage, and a permanent link to its exact lines. Filter by `page` for a particular application, by `markers` for a named probe such as `TODO-RUNTIME`, or by `basis` to find questions that the author left untagged.
 
-The current inventory covers **2,333 passages on 191 of 221 pages** at revision [`4be1bce14`](https://github.com/htayj/lisp-machine-container-museum/tree/4be1bce146c14c578829220d0734c3dbf1a66436/docs). It includes 930 passages with TODO or FIXME markers, 35 other question markers, 275 explicit statements of uncertainty, 178 headings and 915 passages of context. Each passage is counted once. Several pages can refer to one missing observation, and a paragraph can describe both a verified result and a remaining question.
+The current inventory covers **2,301 passages on 190 of 221 pages** at revision [`2732e9558`](https://github.com/htayj/lisp-machine-container-museum/tree/2732e9558ddd220a913bbd3c4f1e182f272a898f/docs). It includes 888 passages with TODO or FIXME markers, 35 other question markers, 288 explicit statements of uncertainty, 177 headings and 913 passages of context. Each passage is counted once. Several pages can refer to one missing observation, and a paragraph can describe both a verified result and a remaining question.
 
 The [opening inventory](https://github.com/htayj/lisp-machine-container-museum/blob/b1b1cbc/docs/assets/research/open-questions.csv) recorded 2,098 passages at `731aad9`. During the review we extended the scanner to include untagged statements such as “remains unverified” and the contents of additional verification sections. With the current rules the opening tree has 2,404 entries, including 1,049 explicit marker passages.
 
@@ -39,6 +39,17 @@ At the start of this pass, the same scanner counted 1,003 explicit marker passag
 | Arithmetic and CLIM | Replaying the preserved native VLM quotient handler reproduced its truncated rational results. Both compiled CLIM fitting tutorials returned NaNs on the singular guest fixture and agreed on the five tested datasets. [VLM arithmetic](mathematical-and-numeric-facilities.md) · [CLIM fitting tests](genera/clim-demonstrations-and-tutorial-reimplementation-specification.md) |
 | CADR architecture and input | The MISC comparison accounts for all 1,024 opcode slots. Spacewar matched all 1,024 stable live-ship input pairs in the guest. Independent host key events also reproduced the left/right modifier aliasing. [MISC map](mit-cadr/cadr-macroinstruction-and-microarchitecture-reimplementation-specification.md) · [Spacewar experiments](mit-cadr/spacewar-on-the-lisp-machine.md) |
 | Fonts and missing sources | The usage surveys identified 22 additional CADR roles and 39 additional dedicated Genera uses. The two Statice backup binaries preserve command and log-interface evidence. Backup scheduling and recovery under contention still require a runtime fixture. [CADR audit](mit-cadr/font-usage-audit.md) · [Genera catalog](genera/font-catalog.md) · [Statice](statice-persistent-object-and-database-environment.md) |
+
+## December 6 drawing, terminal and hardware results
+
+| Question | Verified result |
+| --- | --- |
+| Which behaviors of connected Terminal are observable? | A private TCP peer confirmed the Telnet connection. The stock guest exposed 63 accelerator cells, retained early lines after scrolling, and displayed the selected simulator in the connected label. [Terminal protocol comparison](genera/terminal-bindings-protocols-and-simulators.md#connected-stock-world-comparison) |
+| What does XL1200 File System Maintenance do with cached listings? | Refresh kept the previous list after a second local file was created. Decache exposed both files. The nested maintenance panels and contextual directory menu were also exercised. [XL1200 FSEdit](genera/fsedit-and-file-system-maintenance.md) |
+| Which drawing state survives saving and reopening? | Native Graphic Editor serialized a nested group, two lines and a transform. Both the reloaded guest and an independent data-only reader recovered the two drawings in order. [Graphic Editor dossier](genera-graphic-editor-and-structured-drawing.md) |
+| How closely do CADR drawing and fabrication records agree? | Of 8,854 point-neighbor segments, 8,783 match exactly across 73 paired editor drawings and plot files. The memory and TV wire-wrap decks agreed on all 10,248 endpoints. [Drawing and deck comparisons](mit-cadr/visual-assets-inventory.md) |
+| What did the System 303 window primitives actually do? | The guest distinguished hidden-window output policies, restored saved pixels, and exercised menu dispatch, frame constraint failure and overlapping temporary windows. [Native TV evidence](mit-cadr/tv-window-system-reimplementation-specification.md#native-probes-on-system-303-0-december-2026) |
+| Which microload and error table belong to the selected CADR? | The MCR1 extent matches the complete released microload after halfword conversion, and all 704 resident error-table entries matched version 323. [Disk and guest checks](mit-cadr/cadr-microcode-microassembler-and-console-debugger-reimplementation-specification.md#selected-disk-microload-and-resident-error-table) |
 
 ## What would resolve the remaining questions?
 
