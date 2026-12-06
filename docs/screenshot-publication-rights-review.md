@@ -3,7 +3,7 @@ type: Rights Review
 title: Publishing runtime screenshots for museum documentation
 description: Capture-specific U.S. copyright review and publication policy for CADR and Genera runtime screenshots used as historical evidence.
 tags: [screenshots, copyright, fair-use, preservation, cadr, genera]
-timestamp: 2026-12-06T07:48:47-05:00
+timestamp: 2026-12-06T07:55:43-05:00
 ---
 
 # Publishing runtime screenshots for museum documentation
@@ -892,3 +892,8 @@ These crops support historical analysis of how individual applications operate o
 | [File Server](assets/genera-screenshots/file-server-idle-status.png) | The idle dashboard reports No Shutdown scheduled beside the three shutdown controls. Its log and error panes contain no entries. |
 | [Abacus](assets/genera-screenshots/abacus-value-42.png) | The Abacus displays the researcher-entered value 42 as four raised lower beads in the tens column and two in the units column. |
 | [Multiple Hollerith Editor](assets/genera-screenshots/hollerith-card-input.png) | The cut corner orients the simulated card. Punch marks occupy the leading columns after typing MUSEUM. |
+| [Address Book](assets/genera-screenshots/clim-demo-address-book.png) | The names pane and selection command identify Museum Curator. |
+| [CLIM CAD Demo](assets/genera-screenshots/clim-demo-cad-demo.png) | The Setup circuit displays inputs A through D and their connections. |
+| [Thinkadot](assets/genera-screenshots/clim-demo-thinkadot.png) | The left chute is outlined above the updated diverters and left exit marker. |
+| [CLIM Lisp Listener](assets/genera-screenshots/clim-demo-lisp-listener.png) | Two return values and the empty-input diagnostic share one CLIM interaction pane. |
+| [CLIM Plot Demo](assets/genera-screenshots/clim-demo-plot-demo.png) | The city plot appears above the graph options and their source data table. |

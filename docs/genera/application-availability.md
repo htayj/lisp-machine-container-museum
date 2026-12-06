@@ -3,7 +3,7 @@ type: Preservation Note
 title: Genera application availability in the museum
 description: What runs in the museum's Open Genera 8.5 world, which products have loadable media, what the separate XL1200 disk adds, and which implementations remain unidentified.
 tags: [genera, open-genera, applications, preservation, xl1200]
-timestamp: 2026-12-06T07:48:47-05:00
+timestamp: 2026-12-06T07:55:43-05:00
 ---
 
 # Genera application availability in the museum
@@ -60,6 +60,16 @@ profile. [Stock harness operation](../../README.md#genera-headless-computer-use-
 - [Abacus](genera-hacks-demonstration-suite.md#abacus-on-open-genera-85) — The Abacus displays the researcher-entered value 42 as four raised lower beads in the tens column and two in the units column.
 
 - [Multiple Hollerith Editor](genera-hacks-demonstration-suite.md#multiple-hollerith-editor-on-open-genera-85) — The cut corner orients the simulated card.
+
+- [Address Book](../clim-demonstrations-and-tutorial.md#address-book-on-open-genera-85) — The names pane and selection command identify Museum Curator.
+
+- [CLIM CAD Demo](../clim-demonstrations-and-tutorial.md#clim-cad-demo-on-open-genera-85) — The Setup circuit displays inputs A through D and their connections.
+
+- [Thinkadot](../clim-demonstrations-and-tutorial.md#thinkadot-on-open-genera-85) — The left chute is outlined above the updated diverters and left exit marker.
+
+- [CLIM Lisp Listener](../clim-demonstrations-and-tutorial.md#clim-lisp-listener-on-open-genera-85) — Two return values and the empty-input diagnostic share one CLIM interaction pane.
+
+- [CLIM Plot Demo](../clim-demonstrations-and-tutorial.md#clim-plot-demo-on-open-genera-85) — The city plot appears above the graph options and their source data table.
 
 ## Which products do we have files for?
 

@@ -3,7 +3,7 @@ type: Historical Article
 title: CLIM 2 demonstrations and tutorial programs on Genera
 description: A manual-, source-, media-, and runtime-bounded guide to every CLIM Demo, CLIM Tutorial frame, and CLIM test-suite program shipped with the inspected Genera 8.5 media.
 tags: [genera, clim, clim-2, demonstrations, tutorial, applications, preservation]
-timestamp: 2026-12-06T07:41:06-05:00
+timestamp: 2026-12-06T07:55:43-05:00
 ---
 
 # CLIM 2 demonstrations and tutorial programs on Genera
@@ -87,6 +87,21 @@ stages, the two least-squares stages, and Tic-Tac-Toe only when its
 `Compile-Tutorial` feature is enabled. Both least-squares files define a frame
 named `lsq`; they are successive alternatives, not two simultaneous applications.
 
+### Running individual demonstration frames
+
+Boot the CLIM increment with application media mounted and the SYS translations configured, then enter `Load System CLIM-Demo` in the Genera Listener. For example, this form runs the plot in a separate guest process.
+
+```lisp
+(process:process-run-function
+ "Museum plot"
+ (lambda ()
+   (clim:run-frame-top-level
+    (clim:make-application-frame 'clim-demo::plot-demo
+                                 :left 100 :top 80 :width 740 :height 550))))
+```
+
+The same entry point worked with `address-book`, `cad-demo`, `thinkadot` and `lisp-listener` in the CLIM-DEMO package. The separate `graphics-editor` trial signaled an error in its background process before its frame could be verified.
+
 ## address-book
 
 `address-book` is a volatile, shared address list that demonstrates presentations
@@ -111,10 +126,15 @@ summarizes lookup, add, remove, and edit; the shared global database, sort rule,
 and silent duplicate suppression are source-only findings.
 
 Dependencies are CLIM Demo, accepting-values, presentations, and incremental
-redisplay. Safety impact is limited to volatile Lisp state. **Screenshot/runtime
-TODO:** launch and capture the names/current-address/edit states after CLIM and
-Genera-CLIM can be loaded into an unsaved isolated world; currently blocked by
-the absent CLIM system.
+redisplay. Safety impact is limited to volatile Lisp state. Editing the contact and redisplaying its details remain unverified.
+
+### Address Book on Open Genera 8.5
+
+A synthetic contact made the names pane testable. Selecting Museum Curator echoed the selection command. The details pane stayed empty during this observation.
+
+![The names pane and selection command identify Museum Curator](assets/genera-screenshots/clim-demo-address-book.png)
+
+*Runtime observation. The names pane and selection command identify Museum Curator.*
 
 ## CLIM bitmap-editor
 
@@ -239,9 +259,15 @@ State exists only in memory.
 
 This is not an electrical simulator or production CAD tool; do not use it for a
 real circuit. Dependencies are CLIM Demo, formatted/output records,
-presentations, and pointer tracking. **Screenshot/runtime TODO:** capture the
-Setup circuit plus a selected component and equation only in a disposable CLIM
-world; currently blocked by absent CLIM.
+presentations, and pointer tracking. Component selection and equation display remain unverified.
+
+### CLIM CAD Demo on Open Genera 8.5
+
+Setup populated the drawing pane with a logic circuit. Its labeled inputs and connected gates give the operator a starting diagram to inspect.
+
+![The Setup circuit displays inputs A through D and their connections](assets/genera-screenshots/clim-demo-cad-demo.png)
+
+*Runtime observation. The Setup circuit displays inputs A through D and their connections.*
 
 ## color-chooser
 
@@ -507,9 +533,15 @@ inside a disposable world.
 
 Dependencies are CLIM Demo, the Common Lisp evaluator/compiler, Genera filesystem
 and editor integration, conditions/restarts, and the shared CLIM input editor.
-**Screenshot/runtime TODO:** capture a harmless multiple-value evaluation and a
-nested synthetic error after CLIM becomes loadable; the generic Dynamic Lisp
-Listener is not a substitute.
+A nested synthetic error remains unverified.
+
+### CLIM Lisp Listener on Open Genera 8.5
+
+Evaluating `(values 17 23)` printed each returned value on its own line. Submitting empty input then produced an editing prompt.
+
+![Two return values and the empty-input diagnostic share one CLIM interaction pane](assets/genera-screenshots/clim-demo-lisp-listener.png)
+
+*Runtime observation. Two return values and the empty-input diagnostic share one CLIM interaction pane.*
 
 ## peek-frame
 
@@ -589,8 +621,15 @@ run, this is recorded as a source anomaly, not a proven runtime failure.
 
 Dependencies are CLIM Demo, graph/table formatting, accepting-values,
 presentations, filesystem streams for save/load, and the Lisp reader/printer.
-**Screenshot/runtime TODO:** capture all three graph types and a table edit after
-CLIM loading; currently blocked.
+Bar and pie displays and editing a point remain unverified.
+
+### CLIM Plot Demo on Open Genera 8.5
+
+The frame opened with three city series. The plot, numeric options and data table occupy separate panes with independent scroll bars.
+
+![The city plot appears above the graph options and their source data table](assets/genera-screenshots/clim-demo-plot-demo.png)
+
+*Runtime observation. The city plot appears above the graph options and their source data table.*
 
 ## puzzle
 
@@ -677,9 +716,15 @@ file format. The manual identifies the mechanical toy; the eight-node model,
 instantaneous update, and exact reset semantics are source findings.
 
 Dependencies are CLIM Demo, presentations, and incremental redisplay.
-**Screenshot/runtime TODO:** capture the initial state and one post-drop state
-after CLIM loading, explicitly avoiding a claim of path animation; currently
-blocked.
+The timing of intermediate movement remains unverified.
+
+### Thinkadot on Open Genera 8.5
+
+Clicking the chute changed the diverter pattern and left an exit marker. The still records the resulting board.
+
+![The left chute is outlined above the updated diverters and left exit marker](assets/genera-screenshots/clim-demo-thinkadot.png)
+
+*Runtime observation. The left chute is outlined above the updated diverters and left exit marker.*
 
 ## fifteen-puzzle-1
 

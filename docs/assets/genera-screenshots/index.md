@@ -1242,7 +1242,7 @@ Each VLM capture used the private Xvfb main window. The per-capture action diges
 
 ## Additional Genera applications
 
-Each still is a native-scale pixel crop of the stock 8.5 main window in session `roadmap-apps`. The [capture-specific rights review](../../screenshot-publication-rights-review.md#additional-genera-applications) applies together with the attribution and license exclusion above. Crops use width × height plus x and y offsets. The source and published pixel hashes use uncompressed 8-bit RGB. Each sidecar joins the ordered actions to the private runtime identities.
+Each still is a native-scale pixel crop of the Genera main window. Session `roadmap-apps` uses stock 8.5, and `roadmap-clim-apps` uses the CLIM increment. The [capture-specific rights review](../../screenshot-publication-rights-review.md#additional-genera-applications) applies together with the attribution and license exclusion above. Crops use width × height plus x and y offsets. The source and published pixel hashes use uncompressed 8-bit RGB. Each sidecar joins the ordered actions to the private runtime identities.
 
 **Generation 31 runtime.** Private VLM under Bubblewrap, private network with NFSv2, no external route, MIT-SHM disabled. Main window 1200 × 900 at (72, 55). Guix channel `230aa373f315f247852ee07dff34146e9b480aec`, Python 3.11.14. Final status `forced-stopped`, forced stop `True`, confirmed-stall flag `True`.
 
@@ -1335,3 +1335,64 @@ The cut corner orients the simulated card. Punch marks occupy the leading column
 - Generation 35, `0153-punched-museum`, 2026-12-06T12:46:41+00:00. Action log through record 12, SHA-256 `ea8d39e9e64afb6bde73e4df3e2e896c683b0eed4ab06a8a66670acefe5c6898`.
 - Raw PNG `ebe2631f3a7d73bd1192cdf159be73f113a546c8fc1da440f36ae4892a5ec420`, RGB `152579ae11dcc6a76bbc9b132afe14282667c8307fa88a064da997db59bacd71`.
 - Crop `779x221+0+284`, PNG `a0a946e283ef0a3a37eb7f245bc0e19c0083b3fd535fe1d6e79c178d1217f4b2`, RGB `f6340969771a0f13a2a8040df96f6db58b37f4545486e8df812879f7831be85f`.
+
+**roadmap-clim-apps, generation 8 runtime.** Private VLM under Bubblewrap, private network with NFSv2, no external route, MIT-SHM disabled. Main window 1200 × 900 at (72, 55). Guix channel `230aa373f315f247852ee07dff34146e9b480aec`, Python 3.11.14. Final status `forced-stopped`, forced stop `True`, confirmed-stall flag `True`.
+
+- Base VLOD `1aa7f16c3a3573b8dc4c49b16cf70e99f8884740dcc63def1b7d74175fc9f829`
+- Private VLOD `1aa7f16c3a3573b8dc4c49b16cf70e99f8884740dcc63def1b7d74175fc9f829`
+- Debugger `2db918cfe8f35f52c7ff4b7695b0ecd3bb85e41a3327ea5a94874edf05edb54a`
+- vlm_sha256_at_exec `9f5e18d5770f973879716182b6856ef5a8ee9d3b2bb907476ea0cf35986aa4c7`
+- config_sha256_at_exec `5ce6509f5adf2cf2d054d34eb4ba777ce462285b8cd9b01bc071bf819139e086`
+- ifconfig_preload_sha256_at_exec `f45f45461622975996ab41138f64bb84a4b17c51fba0dbb649208914898c26b7`
+- x_compatibility_preload_sha256_at_exec `acd71dbcb948f05b7fd2730b2b4706c08f16f46d792bd9aa6aa64370e855e4b1`
+- time_server_sha256_at_exec `cc3a2274149c5593b52e6608d732d4048518c766134df5e0f018746ad5cf98bb`
+
+### Address Book
+
+[Published crop](clim-demo-address-book.png) · [Application overview](../../clim-demonstrations-and-tutorial.md#address-book-on-open-genera-85)
+
+The names pane and selection command identify Museum Curator. Implementation evidence: `demo/address-book.lisp.~38~`.
+
+- roadmap-clim-apps, generation 8, `0047-exercise-address-book`, 2026-12-06T12:53:25+00:00. Action log through record 16, SHA-256 `a47f24e10e9b56a016be4d90d729a41239f6475a55f08419e2c93e0d6c7f0a61`.
+- Raw PNG `d84e95082e5abc13673b3eaa6a0e967f3a0a0b27901ac7e0f2f391a42026e720`, RGB `a742ab33b74646bcce01ae266acf9d0ebd2cbe4e2240aa08b1d81d09b962bf25`.
+- Crop `740x310+100+80`, PNG `5b5990ff064073b1293ad7bdfc977051322092cce64977f6155081150419874c`, RGB `5179bce3b39fb8bbee3cc7e4b107c94510bc875dfec9e28fe596b6d0cbfc8310`.
+
+### CLIM CAD Demo
+
+[Published crop](clim-demo-cad-demo.png) · [Application overview](../../clim-demonstrations-and-tutorial.md#clim-cad-demo-on-open-genera-85)
+
+The Setup circuit displays inputs A through D and their connections. Implementation evidence: `demo/cad-demo.lisp.~175~`.
+
+- roadmap-clim-apps, generation 8, `0048-exercise-cad-demo`, 2026-12-06T12:53:37+00:00. Action log through record 24, SHA-256 `b6e7e87485c726b235342e0c270669b7f1043f97274ba00800cbfd834a6e5329`.
+- Raw PNG `4dd1bad9bb75c8e1b205ea1407356e3b33f100cacc99b8aab3eff7deb67071b7`, RGB `33320f0e31894b97d6d15dbc83556578bbc2e7907398ca2afae9e9f23c8d5f90`.
+- Crop `740x550+100+80`, PNG `1a5b8486b37d16480a99ebd929665cd341a7e39740eaf0236f6c5c9e28469821`, RGB `76045cb3afceac52748aa8b66112343045bb7caf587a435c5ff8ad244ae8c3b0`.
+
+### Thinkadot
+
+[Published crop](clim-demo-thinkadot.png) · [Application overview](../../clim-demonstrations-and-tutorial.md#thinkadot-on-open-genera-85)
+
+The left chute is outlined above the updated diverters and left exit marker. Implementation evidence: `demo/thinkadot.lisp.~38~`.
+
+- roadmap-clim-apps, generation 8, `0049-exercise-thinkadot`, 2026-12-06T12:53:48+00:00. Action log through record 32, SHA-256 `425ddfac2212cc7a6b0f5518530faad24ed24c3e366cd9f0cb27e6823c95b2a3`.
+- Raw PNG `fae4ee1c5c3367c43ede08ce3240bf750817db68b9f48a3f8caf9ad9c61c9be4`, RGB `f1c3144e1d59f04e063762d2d45a6c2548523bede4ed8bcc57bc1889780709f7`.
+- Crop `740x550+100+80`, PNG `6df560cc7b03e99fe3c4de04ba8ccb5c9260f426e274d6702e825f6ebe8409d9`, RGB `79b6d20a87abdf1771962cffcbd102ebb8f49a3f9d72eb0920b8fc3ca8bcb364`.
+
+### CLIM Lisp Listener
+
+[Published crop](clim-demo-lisp-listener.png) · [Application overview](../../clim-demonstrations-and-tutorial.md#clim-lisp-listener-on-open-genera-85)
+
+Two return values and the empty-input diagnostic share one CLIM interaction pane. Implementation evidence: `demo/listener.lisp.~137~`.
+
+- roadmap-clim-apps, generation 8, `0050-exercise-lisp-listener`, 2026-12-06T12:54:01+00:00. Action log through record 38, SHA-256 `40728aa631349ed38245096fbf681c618ddccc5ad67da76ae9e3ae43a31464f8`.
+- Raw PNG `b0d77e0462a371da400aafc42269f5aab63a21cb2e9d0ef829f664d816fff63b`, RGB `a7a94c47082ac815d5ca2dbd74dbdc7f91cb068e0c1145d18e8e6b8279cdbda4`.
+- Crop `400x107+100+80`, PNG `5b90c08fee1eafdea23758a52fd81c45ee09cb82568f00fdf5a3e9938ceae0e2`, RGB `709605ab4768a708028b1ad8e23779d7cfb8cd3cd146a0d601c6311983da4985`.
+
+### CLIM Plot Demo
+
+[Published crop](clim-demo-plot-demo.png) · [Application overview](../../clim-demonstrations-and-tutorial.md#clim-plot-demo-on-open-genera-85)
+
+The city plot appears above the graph options and their source data table. Implementation evidence: `demo/plot.lisp.~26~`.
+
+- roadmap-clim-apps, generation 8, `0051-exercise-plot-demo`, 2026-12-06T12:54:12+00:00. Action log through record 42, SHA-256 `cda4a123efa98d8b2e3f09850e1760fb3cef7d6419635c2e40bfa059c8960f02`.
+- Raw PNG `b3042804b8e7f15082ed6a3770af8478e6dacdb775b105242f4c65c339447c75`, RGB `aa6c17eabfb02615811431730bdd81eed483f923f766ff73a0695613d0682e0f`.
+- Crop `740x550+100+80`, PNG `d171de4280d2b0b3938423ab10b8503560eb84b9f9a2b4e1d816323867721ecb`, RGB `fdb9586dc5746648ea7b1aa52d145cd57bae3a86d6a6bd77ab3b878197a57b65`.
