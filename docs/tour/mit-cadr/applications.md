@@ -3,7 +3,7 @@ type: Guided Tour
 title: MIT CADR and LM-3 application atlas
 description: Beginner-facing, D01-D60-complete tour map for opening, safely trying, or understanding the runtime boundary of every CADR and LM-3 software area.
 tags: [mit-cadr, lm-3, tour, manual, applications, catalog]
-timestamp: 2026-12-06T14:18:28-05:00
+timestamp: 2026-12-06T15:21:25-05:00
 ---
 
 # MIT CADR and LM-3 application atlas
@@ -52,7 +52,7 @@ captures and do not claim omitted timing.
 | D03 Screen Editor | Change the live TV window layout. | Choose **Edit Screen**, point at an operation, read the who line, then Abort without mutation. [Dossier](../../screen-editor-and-frame-up.md) | Menu verified; staged mutation deserves a disposable session. |
 | D04 Emergency Break | Reach a degraded evaluator when the ordinary environment is unusable. | Read the [dossier](../../emergency-break-and-cold-load-stream.md) before entering it; the tour capture evaluates `(+ 40 2)`. | Hands-on recovery path; not an everyday Listener. |
 | D05 EINE/ZWEI/Zmacs | Edit Lisp and text with modes, buffers, commands, and structural operations. | `System E`; ask for Help; run `Meta-X Text Mode` and `Meta-X Lisp Mode`. [Dossier](../../mit-cadr/zwei-and-zmacs.md) | Zmacs hands-on; EINE lacks a compatible runnable band. |
-| D06 Dired/BDired/Edit Buffers | Navigate files, compare directories, and stage buffer actions. | In Zmacs, open Edit Buffers and learn its mark-then-execute model. [Dossier](../../directory-difference-and-buffer-editors.md) | Empty/synthetic buffer view verified; populated file operations need disposable guest files. |
+| D06 Dired/BDired/Edit Buffers | Navigate files, compare directories, and stage buffer actions. | In Zmacs, open Edit Buffers and learn its mark-then-execute model. [Dossier](../../directory-difference-and-buffer-editors.md) | Dired listed two disposable files, marked and unmarked one, and removed it after confirmation. BDired staged a transfer and honored Abort. [Local FILE bridge session](../../directory-difference-and-buffer-editors.md#system-303-dired-and-bdired-on-the-local-chaos-file-bridge) |
 | D07 Help | Ask the current program, editor mode, or System registry what it can do. | Press Help twice in Zmacs; try `System Help`; compare their scopes. [Dossier](../../help-self-documentation-and-document-examiner.md) | Hands-on contextual Help; no Genera-style Document Examiner application on CADR. |
 | D08 ZMail | Compose and, in later LM-3 software, read mail. | Read the [CADR ZMail dossier](../../mit-cadr/zmail.md), then inspect the registered Mail path without configuring delivery. | Reader absent from the tested band; composition/source profiles remain distinct. |
 | D09 Converse/messages | Send interactive messages and notices to other machines. | Read the [cross-system dossier](../../converse-direct-messages-and-notifications.md) and learn QSend/SHOUT/NOTIFY roles. | Maintained Converse cannot load in the tested band; no isolated peer transaction claimed. |

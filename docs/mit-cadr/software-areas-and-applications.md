@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: Software areas and applications on the MIT CADR and LM-3
 description: A release-bounded census of user applications, programming tools, services, subsystems, engineering utilities, games, and demos in public System 46 and maintained System 303 materials.
 tags: [mit-cadr, lm-3, applications, software-catalog, preservation]
-timestamp: 2026-12-06T14:18:28-05:00
+timestamp: 2026-12-06T15:21:25-05:00
 ---
 
 # Software areas and applications on the MIT CADR and LM-3
@@ -181,8 +181,8 @@ not claim the execution-time `usim` hash. All raw session files remain ignored.
 | Zmacs | Multi-buffer, file, and Lisp-development editor built on ZWEI. | `RV-run`; `RV-help`; `303-declared`. System 46 has commands, tags, structures, and generated help, but its Zmacs implementation source file is absent: partial `46-source` plus `46-artifact`. See [the editor study](zwei-and-zmacs.md). |
 | Editing Lisp Listener / `Lisp (Edit)` / ZDT | A Lisp top level using the ZWEI editor-stream interface; the system selection menu names `EDITOR-TOP-LEVEL`. | `RV-help`; `303-declared` as part of ZWEI; System 46 tags name it but the corresponding source is absent: `46-artifact` |
 | ZTOP | A Lisp top level inside a Zmacs buffer, with evaluation results inserted into the editor context. | `303-declared`; System 46 tag evidence only; not runtime exercised |
-| [Dired](../directory-difference-and-buffer-editors.md) | Directory editor: list a directory and mark files for operations from an editor buffer. | `303-declared`; `46-source`; complete command audit |
-| [BDired](../directory-difference-and-buffer-editors.md) | Directory-differences editor. | `303-declared`; 303-only source in the compared snapshots; complete command audit |
+| [Dired](../directory-difference-and-buffer-editors.md) | Directory editor: list a directory and mark files for operations from an editor buffer. | System 303 listed disposable files and executed a confirmed deletion. System 46 source and command audit also available. |
+| [BDired](../directory-difference-and-buffer-editors.md) | Directory-differences editor. | System 303 displayed a one-sided file and staged its transfer. Abort preserved both directories. |
 | [Edit Buffers](../directory-difference-and-buffer-editors.md) | Special ZWEI mode for selecting, saving, reverting, printing, or deleting buffers. | `303-declared`; absent from the preserved System 46 ZWEI source; complete command audit |
 | ZWEI Mail mode | Mail-composition/editing mode in ZWEI. It is not the full ZMail application. | `303-declared`; `46-source` |
 | ZMail | Full windowed mail reader and sender, including mail files, summaries, filters, profiles, RFC 733 parsing, and composition integration. See the [application and runtime study](zmail.md) and [command/binding inventory](zmail-keybindings.md). | `RV-menu`; `303-declared`; 303-only source in the compared snapshots. A later direct runtime check found the static menu entry present but the frame flavor not loaded in the exact base band. |
@@ -516,7 +516,7 @@ Important snapshot differences include:
   plot data, but this audit found no complete runnable SUDS drawing editor in either
   bounded software set.
 - A matching old-window-system band, demo files and Macsyma band are still needed to observe the driver and Picture menu. The optional SCAN program has a tape-directory reference to GFR5.
-- System 303 already produced a [Trace and Step transcript](../trace-stepper-breakpoints-and-call-analysis.md#lm-3-system-303-runtime) and a [Spacewar playfield](spacewar-on-the-lisp-machine.md). The [Dired run](../directory-difference-and-buffer-editors.md#fresh-system-303-runtime-observations) reached the file-host login, the [FED run](../fed-and-font-editor-generations.md#system-303-0) reached its unavailable load host, and [Converse](converse-direct-messaging-bindings-and-semantics.md) failed during source initialization. Open work includes a populated Dired and BDired fixture, compatible FED, Converse and ZMail loads, game-key delivery, and Editing Lisp Listener and Paint sessions.
+- System 303 Dired listed disposable files, preserved a declined deletion and removed only the marked file after confirmation. BDired marked a one-sided file for transfer and honored Abort. The four compiled FED components opened the editor, where two X commands exchanged and restored the drawn grid. The native Spacewar decoder exercised all 1,024 pairs of live-ship control states. BDired’s confirmed transfer, physical Spacewar keyboard mapping, compatible Converse and ZMail loads, and Editing Lisp Listener and Paint sessions remain separate questions. [Dired and BDired](../directory-difference-and-buffer-editors.md#system-303-dired-and-bdired-on-the-local-chaos-file-bridge) · [FED compile and run](#running-the-system-303-font-editor-through-the-local-file-bridge) · [Spacewar observations](spacewar-on-the-lisp-machine.md)
 
 ## Running the System 303 font editor through the local FILE bridge
 
