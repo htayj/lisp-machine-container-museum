@@ -3,7 +3,7 @@ type: Coverage Index
 title: Reimplementation specification coverage
 description: The finite D01-D60 worklist for release-bounded, implementation-ready specifications of the CADR, LM-3, and Genera software areas documented by this museum.
 tags: [lisp-machine, mit-cadr, lm-3, genera, reimplementation, specification, coverage]
-timestamp: 2026-12-07T13:27:22-05:00
+timestamp: 2026-12-07T14:04:04-05:00
 ---
 
 # Reimplementation specification coverage
@@ -100,7 +100,7 @@ profiles without treating those implementation milestones as application dossier
 | D38 | Compiler Tools, grammars, lexers, and Syntax Editor | Partial | [Compiler Tools, grammars, lexers, and Syntax Editor](genera/compiler-tools-grammars-lexers-and-syntax-editor-reimplementation-specification.md) |
 | D39 | Conversion Tools | Partial | [Conversion Tools](genera/conversion-tools-reimplementation-specification.md) |
 | D40 | Joshua rule and inference environment | Specified | [Joshua rule and inference environment](genera/joshua-rule-and-inference-environment-reimplementation-specification.md) |
-| D41 | Statice persistent object system | Partial | [Statice 466 semantics and XL1200 comparison](genera/statice-persistent-object-system-reimplementation-specification.md). Programming, Browser, DBFS, transaction recovery and single-volume restore contracts are documented. [Per-leaf input verification](genera/statice-browser-input.md#live-evidence-and-conformance-tests) and [recovery cut points](genera/statice-storage-and-recovery.md) remain open. |
+| D41 | Statice persistent object system | Specified | [Statice 466 programming semantics, Browser and DBFS Operations](genera/statice-persistent-object-system-reimplementation-specification.md). [Stock 466 input dispatch](genera/statice-browser-input.md#guest-dispatch-conformance) and [XL1200 local recovery](genera/statice-xl1200-transaction-probes.md#interrupting-the-local-log-commit) provide release-specific checks. Distributed failure and physical media interoperability retain separate test obligations. |
 | D42 | Macsyma 421 | Partial | [Macsyma 421](genera/macsyma-421-reimplementation-specification.md) |
 | D43 | NS electronic-design family | Partial | [NS electronic-design family](genera/ns-electronic-design-family-reimplementation-specification.md) |
 | D44 | CLOE development and runtime environment | Partial | [CLOE development and runtime environment](genera/cloe-development-and-runtime-reimplementation-specification.md) |
