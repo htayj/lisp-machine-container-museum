@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: Statice transaction probes on the XL1200
 description: Transaction, query, crash recovery, and complete tape backup and restore experiments on a preserved Genera 8.3 XL1200 disk.
 tags: [genera, statice, xl1200, preservation]
-timestamp: 2026-12-07T13:25:39-05:00
+timestamp: 2026-12-07T14:02:13-05:00
 ---
 
 # Statice transaction probes on the XL1200
@@ -131,7 +131,7 @@ The uncached field and the later transaction expose the rollback of the
 inner writes. The retained handle's cached field still exposed the abandoned
 value in the original transaction and immediately after it. In this sequence
 `:force-refresh t` was evaluated after the same-transaction accessor had
-already returned the abandoned value. [466 source discussion of the cache fast path](statice-persistent-object-system-reimplementation-specification.md#schema-evolution-and-cached-entity-versions)
+already returned the abandoned value. [466 source discussion of the cache fast path](statice-persistent-object-system-reimplementation-specification.md#data-model-and-operation-order)
 
 ## Abrupt emulator stop with an open bank transaction
 
@@ -166,6 +166,30 @@ recorded host exit 0. A separate Browser launch attempt with
 `Select Activity Statice` stayed at the Listener
 until Abort, so populated Browser query, editing and conflict behavior remain
 open on this profile.
+
+## Interrupting the local log commit
+
+On XL1200 Statice 460.1 / Runtime 460.4, the example account `Survivor` initially held 21. Two copies of the same starting XLDB overlay isolate a single call boundary. The bank's typed accessor returned the proposed value inside each transaction. Neither caller received a successful return from the transaction.
+
+| Interruption in the account writer | Last two guest markers | Balance after cold boot |
+| --- | --- | ---: |
+| Immediately before invoking the original `DBFS::LOG-COMMIT` | staged 201, before log commit | 21 |
+| Immediately after the original returned, before passing its values to the caller | staged 202, after log commit | 202 |
+
+Carol, Bob and Alice retained 30, 75 and 70 in both reopens. This discriminates two implementations that could both pass the ordinary committed-versus-unfinished process-loss test. A client can lose its local completion result after the database change has become recoverable. The particular disk write, checkpoint order and network-acknowledgement boundary require separate tests.
+
+**Reproduction.** Use the disk, PROM, core and emulator in [Profile and reproduction](#profile-and-reproduction) with a fresh copy of the previous recovery overlay (`775384b2b9375cbbbe296c46430887cf90caf1ce711155274f8e0b2213048e58`) for each branch. Cold-boot, load the bank definitions, and read the four balances. Retain the function cell of `DBFS::LOG-COMMIT`. Install a forwarding function accepting all arguments. When disarmed it invokes the original and returns its multiple values. Bind the cut selector to NIL around the writer. In the transaction, change Survivor's balance, read it through the account accessor, print and flush the staged value, then arm the selector for this process. At the selected side of the original call, print and flush the marker and enter a process wait with an always-false predicate. On the after path use `multiple-value-prog1` so the caller remains suspended inside the wrapper. Kill only this disposable emulator after observing both markers. Copy the interrupted overlay, start a new emulator from that copy, reload the bank definitions and query all accounts with the original system. No hook is installed on reopen.
+
+**Evidence.** Sessions share the prefix `xl-statice-log-boundary-20261207-`. The `before` and `after` processes each exited 137 on the intentional kill. In both `-reopen` sessions the guest accepted Halt Machine, displayed the Continue instruction and the emulator exited 0. An earlier exploratory interception armed the selector before the setter and is excluded. The table gives SHA-256 digests of private evidence. The settled readback frames include the query results.
+
+| Evidence | Before | After |
+| --- | --- | --- |
+| Interrupt input and actions | `7a460ea125e752ae122583f591f4e1071d0cfeb52530807e041c1dbcab39adc7` | `3933154fcfcafb08c5ddcafab915ca73e4cd844254bd883ef0c1e0053e4a9a91` |
+| Staged value and marker PNG | `531b97bb0d0355166957d1dcab626fa7785bf287af1ea4377434a629b260904e` | `eeab8ded7b6852ef14c648f22d7e930ad8a97f068d19f7775ce0e9806a276edb` |
+| Interrupted overlay at cold reopen | `9391862fb7d4f2d420cb0bb3682d37039ae51efc780ccfdb095bb183b5a9326e` | `c913e4012920dc2a7c68ec980c2b41e72c77440a9eec8af10bbcbc3f1e0cc197` |
+| Cold readback actions | `ebad5b639ad7f1de9b9eb1435c6eef08da4ccd0c8b98b007cb9f15b17fccc94b` | `240674239b3a3ac0236a37348d4828f14e401deabae20fe8cbad0d24e50de683` |
+| Settled readback PNG | `74b4560606025a656604f75b0a070ec13d5acdafdbb70de0e63e4afb5f03cd30` | `2848040f3c7008f3dc9cf2dc397fdb798567918be70140ba84ce6d67e83aefc1` |
+| Guest halt PNG | `25a235baddde4d2d994e66c563ea84c0862c24c9af6ba509ba189de52863d8a8` | `400c9300694d02e99a836d526486a1ae62fd709231fca4514c4ae8676320659c` |
 
 ## Complete Backup, Compare, and Restore on synthetic tape
 

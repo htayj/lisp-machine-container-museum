@@ -3,7 +3,7 @@ type: Preservation Note
 title: A disposable Statice 466 page store on Open Genera VLM
 description: Native disk channel and file metadata controls, private adapter, and synthetic bank fixture for Statice 466 Browser tests.
 tags: [genera, statice, dbfs, vlm, preservation]
-timestamp: 2026-12-07T13:23:36-05:00
+timestamp: 2026-12-07T14:02:13-05:00
 ---
 
 # A disposable Statice 466 page store on Open Genera VLM
@@ -165,6 +165,6 @@ The shipped setup sequence and export logic are in
 `statice/patch/statice-server-466/statice-server-466-1.lisp.~1~` and
 the corresponding 466.2 patch member
 `statice-server-466-2.lisp.~1~`. The channel host check is in
-`storage/vlm-disk-utilities.lisp.~1~` lines 135–190 and 249–272.
+`storage/vlm-disk-utilities.lisp.~1~` lines 133–191 and 249–271.
 The HOST metadata access flavor lookup is in
 `embedding/macivory/file-system/emb-host.lisp.~15~` lines 143–169.

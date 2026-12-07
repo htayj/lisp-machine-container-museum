@@ -3,7 +3,7 @@ type: Reimplementation Specification
 title: Statice Browser 466 input and dispatch
 description: Effective keyboard maps, menu and presentation routing, and live dispatch checks for Statice Browser on stock Open Genera 8.5.
 tags: [genera, statice, dbfs, dynamic-windows, input]
-timestamp: 2026-12-07T13:23:36-05:00
+timestamp: 2026-12-07T14:02:13-05:00
 ---
 
 # Statice Browser 466 input and dispatch
@@ -56,11 +56,14 @@ paths. Those paths have separate grammars.
 Only digit mode and Control-U mode supply the accumulated operand to the two
 candidate accelerators. The other modes supply 1. A typed Next Candidate or
 Previous Candidate takes its own integer operand, with default 1. Negative
-counts expose the one-sided clamp. Moving backward using negative Next can
-produce a lower-bound violation, and moving forward using negative Previous can
-produce an upper-bound violation. The source sets the selection before it reads
-the selected entity. A reconstruction MUST preserve this ordering and verify
-the resulting condition and post-error state against a populated fixture.
+counts expose the one-sided clamp. Negative Next can produce a negative index. Negative Previous can advance
+past the result vector's logical length, which is its fill pointer. The viewer
+uses `AREF`, so an index beyond the fill pointer can still address an allocated
+slot. An index outside the allocated dimension violates the array bound. The
+source stores the selection before the viewer reads the entity. A reconstruction
+MUST preserve this ordering. Separate populated probes are needed for a negative
+index, a slot beyond the fill pointer but within the allocation, and an index
+outside the allocation.
 Zero is an operand and still takes the selection/redisplay path with a current
 result.
 
@@ -198,29 +201,173 @@ one of those readers consumes the input.
 
 ## DBFS Operations comparison
 
-Stock Server 466.2 loads DBFS Utilities. The loaded `DBFS-OPERATIONS` map
-has no local keyboard entries or CP prefix closures. It inherits Colon Full
-Command, Standard Arguments and Standard Scrolling in that order. It owns
-26 local names. The [19-cell maintenance inventory](../statice-persistent-object-and-database-environment.md#complete-top-menu-inventory)
-matches the opened **Statice File System Operations** frame. All 19 loaded
-menu entries specify exact Left and Right at `:top-level`. The seven
-named commands outside that menu are Copy Statice Database, Delete File,
-Expunge Directory, Rename File, Show Dbfs Meters, Show Directory and Show
-File. Help here is a local DARC command. The loaded map has no inherited
-HELP-PROGRAM row. The frame was opened with the original
-`dw::find-program-window` using the DARC program symbol, then selected
-with the window's `:select` message. The tested typed name
-`Select Activity DBFS Operations` did not resolve in the stock image.
+**B/S.** Stock Server 466.2 loads DBFS Utilities. The loaded `DBFS-OPERATIONS`
+map has no local keyboard entries or CP prefix closures. It inherits Colon Full
+Command, Standard Arguments and Standard Scrolling in that order (58 inherited
+keyboard entries total). It owns 26 local command names. The
+[19-cell maintenance inventory](../statice-persistent-object-and-database-environment.md#complete-top-menu-inventory)
+matches the opened **Statice File System Operations** frame. All 19 loaded menu
+entries specify exact Left and Right at `:top-level`. The seven named commands
+outside that menu are Copy Statice Database, Delete File, Expunge Directory,
+Rename File, Show Dbfs Meters, Show Directory and Show File.
 
-**R.** In the populated fixture, Left on Show All Statice File Systems
-opened the namespace argument reader. Return accepted All and listed
-STATICE-INPUT on DIS-LOCAL-HOST. Right on Complete Restore while that
-reader owned input opened the generic Operation menu on the cell. At idle,
-Left on the same Complete Restore cell opened an unsubmitted Accepting
-Values form. It presented file system, volume set, sequence, device,
-volume host, unit, and detailed progress. The observed defaults were
-Cartridge-Tape, DIS-LOCAL-HOST, Cart and No for detailed progress. No
-restore was run.
+**Reader, dispatch mode and unbound input (S/B).** In the framework source,
+`dw:define-program-1` defaults `:kbd-accelerator-p` to `nil` when constructing
+the program command table (`dynamic-windows/define-program-framework.lisp.~332~`
+lines 313–340), and `dw:read-program-command` (lines 730–865) checks
+`cp::command-table-kbd-accelerator-p` unless `:dispatch-mode` forces
+`:accelerated-command` or `:accelerated-form`. In
+`file/darc/maintenance.vbin.~3~`, `KBD-ACCELERATOR-P` (`0x1526`) takes the
+`NIL` fasl-table slot (`0x3f`, the same slot used by `MAKE-HASH-TABLE`
+`:ignore-gc` and `:locking` at `0x1176` and `0x1188`, whereas `T` first appears
+at `0x0c06`). The same VBIN defines `DBFS-MAINTENANCE-TOP-LEVEL`
+(`0x1334–0x13a6`, `0x15ed`), calling `dw:default-command-top-level` with
+`:prompt "SFS Operations Command: "` and `:dispatch-mode cp:*dispatch-mode*`
+(default `:command-preferred` in `cp/defs.lisp.~5~` line 57). Under that
+default, `dw:read-program-command` takes the non-accelerator branch (lines
+816–865) and invokes `cp:read-command-or-form` (`cp/command-processor.lisp.~318~`
+lines 2380–2416), not `cp:read-accelerated-command`. Ordinary typing at
+`SFS Operations Command:` therefore enters the Dynamic Windows Input Editor for
+command names (with completion) or Lisp forms, and unknown or incomplete names
+follow the command-or-form parser rather than `cp:read-accelerated-command`'s
+`:unknown-accelerator-is-command` policy (which itself defaults to `nil` at
+`cp/read-accelerated-command.lisp.~142~` line 438). The 58 inherited CP
+keyboard entries are active against `DBFS-OPERATIONS` only when a caller
+invokes `cp:read-accelerated-command` directly or switches `cp:*dispatch-mode*`
+to `:accelerated-command` or `:accelerated-form`.
+
+**Help boundary (S/B).** `DBFS-OPERATIONS` has no inherited `HELP-PROGRAM` row
+(`maintenance.vbin.~3~` `0x14d5–0x1524`, confirmed by `statice-extra.txt`) and
+supplies no `:help` framework option, so `dw:default-command-top-level`
+(`define-program-framework.lisp.~332~` lines 1120, 1138–1148) installs no
+`:top-level-help` handler. `Help` is a local `DARC::COM-HELP` command
+(`file/darc/commands.vbin.~3~` `0x0ebf–0x1393`) bound to the `:top-level` Help
+menu cell (`Left` and `Right`), printing brief guidance about using the top
+menu and clicking displayed files or directories. Because `DBFS-OPERATIONS`
+defines no `Help` keyboard accelerator, pressing the physical `Help` key at
+`SFS Operations Command:` does not run `DARC::COM-HELP` or `dw:com-help`; under
+the default `cp:read-command-or-form` reader it invokes `accept`'s command-name
+subhelp (`maybe-show-command-name-subhelp`, `cp/command-processor.lisp.~318~`
+line 2413) and Input Editor help, and under accelerated mode it falls through
+to `cp:read-accelerated-command`'s built-in help.
+
+**Lower-pane presentation translators (S/B).** `maintenance.vbin.~3~` defines
+the lower `LISTENER` pane as `DYNAMIC-WINDOW-PANE-WITH-TYPEOUT` (`0x0c7c`).
+Both `dw:default-command-top-level` (`define-program-framework.lisp.~332~`
+lines 1161–1168) and `cp:read-command-or-form` (`cp/command-processor.lisp.~318~`
+lines 2410–2416) establish a `DBFS-OPERATIONS` command input context on
+`*query-io*`. Printable-symbol inspection across `file/darc/*.vbin` finds
+`DEFINE-PRESENTATION-TYPE` in `fuzzy-backup.vbin` and `volume-librarian.vbin`
+and no `DEFINE-PRESENTATION-TRANSLATOR` or `DEFINE-PRESENTATION-ACTION` names.
+Absence of an ASCII definer name in a compiled VBIN does not by itself prove
+the absence of every runtime translator (macros, companion modules or runtime
+registrations can still install translators). More directly, Dynamic Windows
+activates global `define-presentation-to-command-translator` definitions
+whenever their target command belongs to `DBFS-OPERATIONS`:
+
+- `com-show-directory` (`cp/file-commands.lisp.~167~` lines 989–994) on
+  `fs:directory-pathname`, guarded by `:pathname-as-directory`, which
+  `dbfs-pathname` implements (`statice/file/dbfs-pathnames.lisp.~30~` line 303);
+- `si:com-delete-file` (`dynamic-windows/basic-handlers.lisp.~30~` lines
+  439–443) on `fs:pathname` with `:gesture nil` (contextual Operations menu,
+  no sequential-access guard, so applicable to `dbfs-pathname`);
+- `si:com-show-file` (`dynamic-windows/basic-handlers.lisp.~30~` lines 400–410)
+  on `fs:pathname`, guarded by `fs:pathname-sequentially-accessible-p`, which
+  `dbfs-pathname` rejects by returning `nil`
+  (`statice/file/dbfs-pathnames.lisp.~30~` line 120) while remaining applicable
+  to ordinary sequential pathnames; and
+- generic DW translators and actions on `t` and `no-type`
+  (`dynamic-windows/basic-handlers.lisp.~30~`), including the Operation,
+  System, Window operation, Marking and yanking, and Presentation debugging
+  menus, Select window, and input-editor selection/yank translators.
+
+**Selective entry findings (S/B/R).** `maintenance.vbin.~3~` (`0x1540`) encodes
+`:select-key` with character code `0x0a` (`#o12`, `"Delta"` / `#\Delta` in
+`sys2/character-sets.lisp.~66~` line 257; calibrated against
+`bitmap-editor.vbin.~3~` `#\}`, `font-editor.vbin.~3~` `#\{`,
+`stipple-editor.vbin.~3~` `#\|`, and `concordia/activity.vbin.~2~` `#\W`), not
+ASCII `#\D` (`0x44`, Document Examiner's `:select-key` in
+`nsage/ddex/examiner.lisp.~81~`). That accounts for `Select Shift-D` opening
+Document Examiner on the XL1200 ([XL1200 Operations controls](statice-xl1200-transaction-probes.md#complete-backup-compare-and-restore-on-synthetic-tape)).
+Because `dw:define-program-1` (`define-program-framework.lisp.~332~` lines
+330–334) registers the activity under `:pretty-name`
+(`"Statice File System Operations"` in `maintenance.vbin.~3~`, `0x08dd`/`0x131a`),
+the tested typed name `Select Activity DBFS Operations` did not resolve in the
+stock 8.5 image (`statice-input-stock-20261207` action 126). Opening the frame
+instead succeeded via `dw::find-program-window` on `darc::dbfs-operations`
+followed by `:select` (action 130, and `statice-input-populated-20261207`
+action 150). Direct live checks of `Select #\Delta` and
+`Select Activity Statice File System Operations` remain unexercised.
+
+**R.** Two private Open Genera 8.5 sessions confirm the runtime split between
+the frame's default command-or-form reader and controlled CP accelerator
+probing. In `statice-input-populated-20261207` (actions 150–170, captures
+`0039`–`0045`), Left on Show All Statice File Systems opened the namespace
+argument reader (`(namespace to search [default All])`). Right on Complete
+Restore while that argument reader owned input (`0041-maintenance-unsubmitted.png`)
+did not invoke the menu cell's command handler; inherited DW fallback opened
+`Operation on Complete Restore:` offering Marking and yanking menu,
+Presentation debugging menu, System menu, and Window operation menu. After
+dismissing the menu, Return accepted All, listed `STATICE-INPUT` on
+`DIS-LOCAL-HOST` (`0043-maintenance-listed.png`), and returned to
+`SFS Operations Command:`. At idle, Left on Complete Restore opened an
+unsubmitted Accepting Values form ([reviewed Complete Restore form crop](statice-persistent-object-system-reimplementation-specification.md#complete-restore-on-the-maintenance-frame))
+presenting file system, volume set, sequence, device, volume host, unit, and
+detailed progress, with observed defaults Cartridge-Tape, DIS-LOCAL-HOST, Cart,
+and No. No restore was run.
+
+In `statice-input-conformance-20261207` generation 3 (private captures
+`0026-operations-idle.png` through `0031-operations-darc-help.png`), XTEST
+inputs against the live `SFS Operations Command:` prompt directly verified the
+default `cp:read-command-or-form` reader and Help split:
+
+- bare physical `Help` (`0027-operations-help-key.png`) expanded generic CP
+  command-or-form help (stating that a command or form is expected, listing the
+  30 effective command names across `DBFS-OPERATIONS` and `Standard scrolling`,
+  and showing Input Editor / modifier-Help guidance) rather than `DARC::COM-HELP`;
+- plain `q` (`0028-operations-printable-q.png`) echoed as editable input at the
+  prompt, and `Return` (`0029-operations-invalid-q.png`) rejected `q` as neither
+  a command name nor a symbol with a value while offering `Rubout` correction;
+- after Clear Input, Middle on the `Help` menu cell at client `(997, 77)`
+  (`0030-operations-middle-help.png`) left the command prompt active with no
+  command invoked; and
+- Left on that same `Help` cell (`0031-operations-darc-help.png`) echoed `Help`,
+  printed `DARC::COM-HELP`'s DBFS Operations-specific usage guidance, and showed
+  `Mouse-L, -R: Help.` in the pointer documentation line.
+
+Keep these live frame observations distinct from controlled CP reader probes
+that call `cp:read-accelerated-command` directly against the `DBFS-OPERATIONS`
+command table with explicit options: that harness separately verified all 58
+inherited `DBFS-OPERATIONS` keyboard slots (as part of the 186-slot,
+1,296-modifier, and 2,688-menu-lookup guest dispatch check) and resolved typed
+`Help` via `:`, `Meta-X`, and `Control-Meta-Y` to `DARC::COM-HELP`, which
+exercises the registered command table under accelerated mode rather than the
+frame's default command-or-form loop. Physical dispatch of Select Delta and entering the full pretty name remain separate runtime tests.
+
+### Loaded maintenance presentation handlers
+
+**R85.** Generation 8 of `statice-input-conformance-20261207` enumerated the loaded Dynamic Windows handler candidates for four displayed presentation types under a `CP:COMMAND` context with the actual DBFS Operations command table. The lookup returned 41 pairs for `FS:DBFS-PATHNAME`, 42 for `FS:DIRECTORY-PATHNAME`, 41 for `PATHNAME`, and 33 for `(NETI:NAMESPACE-OBJECT :FILE-SYSTEM)`. Each pair names a handler and its declared gesture. There were no duplicate pairs within any type. All four had the following 33 pairs in common.
+
+| Declared gesture | Common candidate names |
+| --- | --- |
+| `:SELECT` | `DW::EXACT-IDENTITY`, `DW::EXPRESSION-IDENTITY`, `IDENTITY` |
+| `:DESCRIBE` | `DBG:SHOW-FUNCTION-ARGUMENTS` |
+| `:MENU` | `DW::MENU` |
+| `:SELECT-AND-ACTIVATE` | `DW::SELECT-EXPRESSION-AND-ACTIVATE`, `DW::SELECT-AND-ACTIVATE` |
+| `:EDIT-FUNCTION` | `SI:EDIT-DEFINITION` |
+| `:DISASSEMBLE` | `DBG:SHOW-COMPILED-CODE` |
+| `:MODIFY` | `REPLACE` |
+| `:SELECT-OBJECT` | `DW::SELECT-OBJECT` |
+| `NIL` | `SI:SHOW-DEFINITION-DOCUMENTATION`, `FLAVOR::SHOW-FLAVOR-COMPONENTS-OF-FUNCTION-SPEC`, `FLAVOR::SHOW-FLAVOR-DEPENDENTS-OF-FUNCTION-SPEC`, `FLAVOR::SHOW-FLAVOR-OPERATIONS-OF-FUNCTION-SPEC`, `FLAVOR::SHOW-FLAVOR-INSTANCE-VARIABLES-OF-FUNCTION-SPEC`, `FLAVOR::SHOW-FLAVOR-METHODS-OF-FUNCTION-SPEC`, `FLAVOR::SHOW-FLAVOR-INITIALIZATIONS-OF-FUNCTION-SPEC`, `FLAVOR::SHOW-GENERIC-FUNCTION-OF-FUNCTION-SPEC-1`, `SAGE::COM-SHOW-DOCUMENTATION-FOR-FUNCTION`, `FLAVOR::SHOW-FLAVOR-COMPONENTS-OF-INSTANCE`, `FLAVOR::SHOW-FLAVOR-DEPENDENTS-OF-INSTANCE`, `FLAVOR::SHOW-FLAVOR-OPERATIONS-OF-INSTANCE`, `FLAVOR::SHOW-FLAVOR-INSTANCE-VARIABLES-OF-INSTANCE`, `FLAVOR::SHOW-FLAVOR-METHODS-OF-INSTANCE`, `FLAVOR::SHOW-FLAVOR-INITIALIZATIONS-OF-INSTANCE`, `DW::EDIT-PRESENTATION-HANDLER`, `DW::INVOKE-PRESENTATION-INSPECTOR` |
+| `:SYSTEM-MENU` | `DW::SYSTEM-MENU` |
+| `:WINDOW-OPERATION-MENU` | `DW::WINDOW-OPERATION-MENU` |
+| `:PRESENTATION-DEBUGGING-MENU` | `DW::PRESENTATION-DEBUGGING-MENU` |
+| `:REPRINT-DIFFERENTLY` | `DW::REPRESENT-DIFFERENTLY` |
+| `:EDIT-VIEWSPECS` | `DW::EDIT-VIEWSPECS` |
+
+The three pathname types also had eight candidates: `SI:COM-LOAD-BINARY-FILE` and `SI:COM-SHOW-FILE` for Select, `SI:COM-EDIT-FILE` for Edit Function, and `HCI::COM-HARDCOPY-FILE`, `SI:COM-SHOW-DIFFERENCES`, `SI:COM-UNDELETE-FILE`, `SI:COM-DELETE-FILE` and `SI:COM-LOAD-FILE` with NIL gestures. Only the directory presentation added `SI:COM-SHOW-DIRECTORY` for Select. A NIL gesture can contribute a contextual menu item. Object testers, the command context and the presentation under the pointer still govern delivery. Exercising those predicates on each displayed live object remains a separate test. For example, Show File appears in the DBFS pathname candidate list, but its sequential-access tester rejects a DBFS pathname. Invoking every registered candidate on every object would give a different interface.
+
+**Reproduction.** Load the [census helper](../../scripts/statice-maintenance-census.lisp) into a disposable Listener after loading Server and DBFS Utilities. Call `CL-USER::MUSEUM-MAINTENANCE-CENSUS` with a fresh writable pathname. It records start/end markers and walks every bucket returned by `DW::PRESENTATION-CONTEXT-MOUSE-HANDLERS-SEARCH` for each displayed type. It preserves each returned bucket’s member order. The four typed sections of `maintenance-handlers.txt` totaled 8,198 bytes, SHA-256 `55ddbbcb880495d8a3fea2438816d8454dfdc66ce00c440f488e7f64bb29758d`. Private frame `0037-maintenance-census` at 18:59:17Z on 2026-12-07 had PNG/RGB hashes `b1a303fbf8957d7474d99df3277bebd8931005f6625e052c7dccd61dfe3b6430` and `2bc28b27ee53a799020dd67fe2766e224bde041b17ed4a9dba3783b9eea1f9d3`. The 16 action records had hash `f0f74710f6fbb72196e9b7e26a49ae04a24b74d14f73c32868b77a3bfec2ca03`. The supervisor observed the shutdown prompt, sent yes, saw acceptance and cleanup, then forced the VLM after a confirmed stall. The orderly flag was false and the private VLOD digest was unchanged.
 
 ## Disposable storage and native failure on stock VLM
 
@@ -278,17 +425,123 @@ each step. This tests registered table shape independently of typing a key.
 | Populated results and edits | With a disposable 466 database, use multiple queries and six distinct entities. Exercise zero, signed and repeated navigation at both bounds. Compare selected set, index, rendered entity and abort/error aftermath. Force a conflict with a second client and independently verify the durable values after Done and Abort. |
 | Maintenance | Enumerate the live menu, then compare both buttons on all 19 cells, form Help and Abort, typed-command fallback, empty and populated directory presentations, and destructive commands only through the unsubmitted argument/confirmation reader. |
 
+### Guest dispatch conformance
+
+**R, semantic injection.** In `statice-input-conformance-20261207`
+generation 3, the original CP reader consumed character objects queued with
+`:force-kbd-input` on a disposable Genera Listener. The three supplied tables
+were the loaded Browser idle, Accepting Values, and DBFS Operations tables.
+The form probe installed an integer query on a real Accepting Values stream
+to give Space, Control-E and Control-D a highlighted query. The receipt
+identified that exact query in the returned edit command and recorded the
+edit-old and reset flags. A probe reads each selected command and operands
+without executing the command body. This preserves the separation between
+dispatch conformance and actual application state changes.
+
+| Guest check | Verified coverage |
+| --- | --- |
+| Effective CP dispatch | All 62 Browser, 66 form and 58 maintenance entries, including six full-command cases. Colon and Meta-X read Help in the two tables that inherit them. Control-Meta-Y submitted the prefilled history text. Browser returned DW Help and maintenance returned DARC Help. No CP prefix closures appeared. |
+| Modifier lookup | All 16 keyboard modifier values for every mapped key code in each table, 1,296 lookups in total. The exact registered entries resolved and the other combinations missed. |
+| Numeric arguments | All 37 initial numeric leaves in each table and 36 mixed-mode sequences per table. The checked transitions include negative signs, digit continuation after signed zero, compound Control-U, positive and negative infinity, and infinity after zero. The Scroll leaf returned the expected mode and operand. A count before Meta-Greater-sign entered the disallowed-argument path. |
+| Register continuation | The real Save Scroll Position and Restore Scroll Position commands accepted all 95 printable ASCII characters on the Listener viewport. Each trial started with an empty private register table. All 15 modifier combinations on A timed out while the save reader waited, without creating a register. The timeout establishes a wait in the Listener input path. The released CHARACTER parser accepts a direct character or one carried by an activation or blip-character wrapper. |
+| CP fallthrough | Unbound plain Q and Super-N missed lookup in all three tables. With CP's unknown-reader option explicitly enabled, Q was returned to a probe reader as the seed. Rubout and Clear Input bypassed the seed reader. Control-V entered the CP scroll fallback and the following explicit Scroll returned normally. These are controlled reader settings. Each application's physical fallback is a separate observation. |
+| Pointer menu selection | The loaded DW menu cache resolved 2,688 button/modifier queries over 28 menu targets, including Browser Help at its two distinct menu levels and the two form exit targets. Each target matched plain Left and Right only. This tests menu handler selection before argument collection, generic presentation fallback and screen hit testing. |
+
+The tracked [guest driver](../../scripts/verify-statice-input.lisp) records a
+tokened begin and end marker, queued input, CP reads, loaded lookup results,
+numeric transitions, and returned operands. Stage it through the private
+`/work` export after loading the shipped systems and invoke
+`CL-USER::VERIFY-STATICE-INPUT` from a disposable Listener with a fresh output
+pathname, matching token, and suite `:maps`, `:dispatch`, or `:registers`. A fresh
+checkout can produce its own baseline in a separate `:maps` invocation.
+
+```lisp
+(load "DIS-EMB-HOST:/work/verify-statice-input.lisp")
+(cl-user::verify-statice-input "DIS-EMB-HOST:/work/maps.txt" "maps" :maps)
+(cl-user::verify-statice-input "DIS-EMB-HOST:/work/dispatch.txt" "dispatch" :dispatch)
+(cl-user::verify-statice-input "DIS-EMB-HOST:/work/registers.txt" "registers" :registers)
+```
+
+From the host, with `$work` pointing to that session's private export:
+
+```sh
+agent-job -- scripts/verify-statice-input.py \
+  --baseline-receipt "$work/maps.txt" maps \
+  --receipt "$work/dispatch.txt" dispatch \
+  --receipt "$work/registers.txt" registers
+```
+
+The [host verifier](../../scripts/verify-statice-input.py) also accepts the two
+retained inventories with `--retained-maps statice-maps3.txt statice-extra.txt`.
+Both routes compare loaded map order and exact bindings and check the returned
+command and operands. The map baseline is a separate inspection of the same
+selected release. The retained comparison additionally detects drift from the
+earlier generation.
+
+The dispatch receipt `dispatch-g.txt` is 472,075 bytes with SHA-256
+`b32ab46480e9fd58056a36c22e994c6ae57084b250fdec95041251fbfcc980e8`.
+The private `0023-dispatch-g.png` frame is the Listener at the end of this
+run. Its XTEST action log records bootstrapping and submission of the
+driver call. The queued guest events appear in the receipt. The map baseline
+`maps-g.txt` is 349,522 bytes with SHA-256
+`f88dfda5b83b49903ebd7e6f1578c58b94b5ff4f6b0013e35403a77348fff96b`.
+The register receipt `registers-g.txt` is 4,504 bytes with SHA-256
+`af91b5c2c2f94ceef434bd15839d1aea8b2921d08aad968f728ba8b9e504ba72`.
+
 ### Open questions
 
-**TODO-RUNTIME.** Complete per-leaf event dispatch, generic modified-pointer
-matrix, register and search continuations, and the remaining populated database oracles, including signed bound failures and multi-query selection.
-The loaded tables close the declared CP maps. They do not substitute for the
-gesture and state-dependent conformance tests.
+**TODO-RUNTIME.** Replay the remaining presentation edges in real Browser
+windows. Exercise a functional handle inside and outside the Browser,
+duplicate result-set headers, the abbreviated-set expansion and pop-up image
+dismissal, edited versus read-only attribute values, and exact versus generic
+fallback on modified gestures. The retained populated run exercises a candidate
+row, a query row, the right-click path for an editable number, and the inline
+End presentation. The maintenance captures exercise the context change between
+an idle command cell and that cell during the namespace argument read.
+Also exercise search text and abort, the Control-Meta-Y zero-count history
+menu, criteria field editing, and populated candidate indices on both sides of
+the logical and allocated bounds.
 
-The existing reviewed screenshot establishes the unopened frame's layout.
-The [reviewed populated Browser crop](statice-persistent-object-system-reimplementation-specification.md#runtime-comparison) shows the selected account. Other captures of dispatch, prompts and failure states remain private. [Previously reviewed Browser screenshot and provenance](../assets/genera-screenshots/index.md#statice-browser-before-opening-a-database)
+The reviewed unopened-frame capture establishes the menu and pane layout.
+The reviewed populated crop shows the selected account. The [Operations form excerpt](statice-persistent-object-system-reimplementation-specification.md#complete-restore-on-the-maintenance-frame) records the restore reader. The dispatch, prompt,
+and failure captures below are private session evidence. [Unopened Browser
+capture and provenance](../assets/genera-screenshots/index.md#statice-browser-before-opening-a-database)
+[Populated Browser crop](statice-persistent-object-system-reimplementation-specification.md#runtime-comparison)
 
 ### Capture provenance
+
+The conformance generation used stock `Genera-8-5.vlod` at 54,804,480
+bytes. The base and private images had SHA-256
+`a8ee5e86cc7e322f7385af3e0cd579d7650d4dcfc3ce328acbf8b25515dd0672`
+at start. Generation 3 records no private world hash change. The job exited
+137 and harness fallback recorded `forced_stop` and
+`state_may_be_incomplete` as true. The completed guest receipts and XTEST
+captures precede that termination. The run used the private Bubblewrap
+filesystem, user, process and network namespaces, a local NFSv2 media peer,
+and Xvfb 21.1.21 with MIT-SHM disabled. Guix was on
+`230aa373f315f247852ee07dff34146e9b480aec` with Python 3.11.14 and
+xdotool 3.20211022.1. The main X client was window 4194310,
+`Genera on DIS-LOCAL-HOST`, at 1200 × 900.
+
+| Generation 3 execution input | SHA-256 |
+| --- | --- |
+| Debugger | `2db918cfe8f35f52c7ff4b7695b0ecd3bb85e41a3327ea5a94874edf05edb54a` |
+| VLM | `9f5e18d5770f973879716182b6856ef5a8ee9d3b2bb907476ea0cf35986aa4c7` |
+| X compatibility preload | `acd71dbcb948f05b7fd2730b2b4706c08f16f46d792bd9aa6aa64370e855e4b1` |
+| Private-network compatibility preload | `f45f45461622975996ab41138f64bb84a4b17c51fba0dbb649208914898c26b7` |
+| RFC 868 responder | `cc3a2274149c5593b52e6608d732d4048518c766134df5e0f018746ad5cf98bb` |
+| Configuration | `5ce6509f5adf2cf2d054d34eb4ba777ce462285b8cd9b01bc071bf819139e086` |
+| Guest probe | `adae96896a634d00c61b6421db8d915b1b1a29745a155f8628bad75883ec170c` |
+
+| Generation 3 witness | Capture | PNG SHA-256 | RGB pixel SHA-256 | Action log SHA-256 |
+| --- | --- | --- | --- | --- |
+| CP Listener receipt | `0023-dispatch-g.png` | 29ebeed158f9eac2b0e628bbe9ab9d9c385a5b70aae71d30f1bc2f5f36caa46b | 2c47d539aabefb662c22864275fd0ef94063401efc6a3edac0a1de28a93314cc | 11919619eb452526f9d365ef251ff6828505c8d9a4a7e31e3ead01534373b536 |
+| Register receipt finished | `0025-registers-g-finished.png` | 543b9d83e3382b38105a4dc1a73c8ecc77bc39ede503a7a394fc057258384de9 | 3899b8f69f2fd32f5039731fe45eac2dbd2c43b68ebb791e5d9539dedc188d92 | 398663429a0690e3fbf52e95d61939023ada3473262009eca28e257238189d7f |
+| Operations bare Help | `0027-operations-help-key.png` | a01e8284bacff0a93a8a7d5d83e0dba5f0406a8c0b20116b683edae14e1c020c | 303711ea3fb69cb1c4e0871b662d2227987faf581792b3a3539c3d8927af73e3 | e41d8116b858e218244656aef9c0a37a3816faf0a768e68670ca056445bb5551 |
+| Operations printable Q | `0028-operations-printable-q.png` | 152d1a229e9fa66e0ac153d12e74d71488ee4b90836597a8e543390c682f5d66 | a00ee1fa196ec4b21a02d1740e2c6b9015736071e01ce2e40014dc4ab2b4298a | dcef63122fbb0cbb65c5f7830b49dc7334d318999ce1d90de31d9fafe82dce5b |
+| Operations rejected Q | `0029-operations-invalid-q.png` | a3945bef2d17f6c2b3db3931c6b427d779f687077ef1735154bf12a294e0f545 | 2f569aa0e5f28cff5c46998fc4308d7503e0b4a0e4505dc9b7ce2061377f67a5 | 4d97f1ca0af501034a1b260a5d14eb6aaede46d33f7a9144ad8763f0f5553407 |
+| Operations Middle over Help | `0030-operations-middle-help.png` | bd3f64986c6198b579f833775017dc0db1fed0df2187d831b0bdd081d1e56ae2 | 656a345b4777adf7a16931557e4899b56fe182c0eb9760fe4fecc866d1a0aca3 | 3ba3dbef5486ae50abc7b0c1205cb35494706ab333f9362fb5b1ce4173bc66b0 |
+| Operations Left over Help | `0031-operations-darc-help.png` | 151db26bac9ee649056d5e57ddd43a65e329963e0561bf04d6c98c46c7172fa4 | 6bb261c550bb30542dda6a99763f38b73ab098f76064f906a2d16341035a20f4 | 07444a5bd55676566f5ad03b03a66e525b4fedd797772085437187966fd8dbeb |
 
 The source and map controls ran in `statice-input-stock-20261207` generation 1.
 The populated Browser ran in `statice-input-populated-20261207` generation 1
@@ -300,8 +553,6 @@ The final column is the ordered XTEST intent/outcome log digest at capture.
 | --- | --- | --- | --- | --- |
 | Stock idle | `0005-browser-idle.png` | c1e56208da363565d0a651ce9ea4a84384c7fb7205f95b4a1240c3d64ca04488 | 4f4e0cdf86edd5d2e3263fe1b424f807801f9a30ae57cc6c3106045f9e276346 | a9cfe7a047655f007c13ce565f2ec05556cca2d5ba2aa8329a1623e90692f383 |
 | Repeated argument | `0007-previous-repeat.png` | ffd080be6ec38213dd527a89c0c85014e39f8acd320bab0863d6ff498d9a448e | e82b13f6164cc161036abca608e278d25158282fe2e3e24df4de569b9d552c53 | 4534cf0cb85c81dbbedb257b3d20fc04cf93475d4a07656bc1e48c469b9a5e65 |
-| Conflicting edit, Changed/Abort | The Browser queued Alpha at 17 from 15. A separate Listener transaction added 3, so committed total was 68. End Edits with Compare Attributes Changed and Difference Action Abort reported differences and removed the editing label. The viewer still showed 17 from the rejected draft. A new Listener transaction read 68. |
-| Conflicting edit, Changed/Ignore | Starting at 18, the Browser proposed 21 while the separate Listener transaction committed 20. The independent total was 70 before End Edits and 71 after Changed/Ignore. The Browser cleared the edit mode. |
 | Help ownership | `0011-help-key.png` | c3fde70954f2881d3125f7f1892a13acab34afac5ea0af58fc37eb9919f64340 | 7afef8ba05e546b9cf0b9b7718d3768d2368111136b6fd1f29b72cb048d8f755 | e87d2558aa580b02690bfc935b9a978f81ef730c9d89b2b4182810435bff9bcd |
 | Maintenance frame | `0038-maintenance-frame.png` | acfe846892c9dd2242804ded1211bee18a09a15d1b9b52e5aa6865f8549d3390 | 8715f3b9dd07f5931ed746ee184e1013873e4ac0871007107541c76311623a5e | 0778a5a251ba7575b5b7572bce9f05f2418a482d426fdd9763cb68bc7e142994 |
 | Open Database | `0009-open-retry.png` | 65c938865f0fcb57b887b524f3b61bedc4afb54eb61eb272ae5f42a52e366fdf | 0f8c4507b58fe9617f962ed045c82152ccc0f4b06b6400ebb130fee5575e3fb5 | 088929dea26b028642671b6a783069cfa36333b37300cfaf8432c26acb249476 |
@@ -334,7 +585,7 @@ cover both sessions.
   and presentation leaves at 995–1106. Loaded `browser.vbin.~4~` SHA-256
   `193f9bed45e9d6b82c7feea9c51080601b788ba739ad5ead3c71537599cdf1c6`.
 - Licensed `cp/comtab.lisp.~103~` lines 212–230 covers inheritance.
-  `cp/read-accelerated-command.lisp.~142~` lines 124–159 and 695–835 covers
+  `cp/read-accelerated-command.lisp.~142~` lines 124–159 and 695–832 covers
   lookup, mode transitions and full-command reading. `cp/substrate-commands.lisp.~6~`
   covers viewport, register and search commands.
   `dynamic-windows/define-program-framework.lisp.~332~` lines 2133–2519

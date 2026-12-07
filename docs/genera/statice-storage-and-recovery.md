@@ -3,7 +3,7 @@ type: Reimplementation Specification
 title: Statice 466 DBFS storage and recovery
 description: Release-pinned DBFS transaction, page, and wire contracts, with partial UFS, recovery log, and backup format reconstruction from licensed Open Genera media.
 tags: [genera, statice, dbfs, storage, recovery, backup, protocol]
-timestamp: 2026-12-07T13:26:06-05:00
+timestamp: 2026-12-07T14:02:13-05:00
 ---
 
 # Statice 466 DBFS storage and recovery
@@ -218,4 +218,4 @@ B literal observations can be reproduced by reading the pinned files as bytes, l
 
 - Symbolics [Statice User's Guide](https://www.chai.uni-hamburg.de/~moeller/symbolics-info/documentation/Statice.pdf), document 999979, SHA-256 `8c6f10e9801f01bc95c789d2234b7e7068144290dc72bcc5c965b0987220cb8f`.
 - Symbolics [Release Notes for Statice 2.1](https://www.chai.uni-hamburg.de/~moeller/symbolics-info/documentation/Release-Notes-for-Statice-2.1.pdf), SHA-256 `b7dad36e1dd993c49fbc9b97f9e1cf07dc6fa290085fc9d69a809aa816ccdce3`.
-- [Cartulary release profile](http://192.168.7.152:7070/ui/#graph/statice-466-dbfs).
+- Cartulary evidence cluster `statice-466-dbfs`.

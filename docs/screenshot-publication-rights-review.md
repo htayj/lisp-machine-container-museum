@@ -3,7 +3,7 @@ type: Rights Review
 title: Publishing runtime screenshots for museum documentation
 description: Capture-specific U.S. copyright review and publication policy for CADR and Genera runtime screenshots used as historical evidence.
 tags: [screenshots, copyright, fair-use, preservation, cadr, genera]
-timestamp: 2026-12-07T13:26:06-05:00
+timestamp: 2026-12-07T14:02:13-05:00
 ---
 
 # Publishing runtime screenshots for museum documentation
@@ -1183,3 +1183,7 @@ The museum uses a single 496 × 54 crop to compare the functioning Explorer Lisp
 ## Statice Browser selected account
 
 The [D41 comparison](genera/statice-persistent-object-system-reimplementation-specification.md#runtime-comparison) uses one frame excerpt as evidence that Control-N at Browser idle selected the second query result and updated the viewer. The four-factor review supports fair use under 17 U.S.C. §107 for that placement. (1) The purpose is historical and technical analysis of input dispatch. (2) The distributed commercial interface contains expressive typography and layout, but the selected material chiefly conveys field values and selection state. (3) The contiguous top 92 rows retain the minimum vertical context for the viewer and its corresponding highlighted candidate. All values belong to a synthetic test database. (4) The excerpt supplies neither the implementation nor an operating sequence and cannot substitute for the software or manual. The inspected notice refers to a separate agreement; no reviewed term specific to this image was identified. Symbolics and respective rights holders retain copyright. No endorsement is implied and the image is excluded from the project licenses. [Capture and crop identities](assets/genera-screenshots/index.md#statice-browser-selected-account)
+
+## Statice Complete Restore form
+
+For the [D41 maintenance analysis](genera/statice-persistent-object-system-reimplementation-specification.md#complete-restore-on-the-maintenance-frame), the museum relies on U.S. fair use under 17 U.S.C. §107. The excerpt documents which parameters still require input and which choices appear selected before any restore occurs. It depicts functional fields in a distributed proprietary interface whose typography and layout include expressive choices. The single 380 × 143 rectangle retains the form and its two completion gestures. It excludes the command menu, prior commands, desktop and database contents. This excerpt cannot operate a restore, supply backup contents, or substitute for the software or manual. The release notice refers to a separate agreement absent from the inspected holdings. No contrary term specific to this use was identified. Symbolics and the respective rights holders retain copyright. No endorsement is implied, and the image is excluded from repository-wide licenses. [Image and capture identities](assets/genera-screenshots/index.md#statice-complete-restore-form)

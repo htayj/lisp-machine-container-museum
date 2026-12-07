@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: Statice persistent object and database environment
 description: Source-, manual-, Help-, and artifact-grounded study of Symbolics Statice, its persistent object model, DBFS storage and server, Browser, commands, maintenance, transactions, and recovery.
 tags: [genera, statice, database, persistent-objects, dbfs, application, source-code, preservation]
-timestamp: 2026-12-07T13:26:06-05:00
+timestamp: 2026-12-07T14:02:13-05:00
 ---
 
 # Statice persistent object and database environment
@@ -626,7 +626,7 @@ fetch; the displayed count should be read as an estimate at confirmation time.
 ### Screenshot status
 
 The reviewed stock 8.5 capture shows an unopened Browser with empty query and
-candidate panes. A later [stock 8.5 run](genera/statice-vlm-page-store.md) initialized local DBFS and queried three synthetic accounts.
+candidate panes. A later [stock 8.5 run](genera/statice-vlm-page-store.md) initialized local DBFS and queried three synthetic accounts. The [reviewed result](genera/statice-persistent-object-system-reimplementation-specification.md#runtime-comparison) shows the selected account and its balance.
 [Browser load and capture](#opening-statice-browser-on-open-genera-85)
 
 ## Statice File System Operations program
@@ -665,13 +665,7 @@ the inspected release:
 | 18 | Show Statice Partitions | list configured partitions |
 | 19 | Help | enter program Help |
 
-The lower pane additionally installs ordinary or Statice command-table entries
-for Show Directory, Create Statice File System, Delete File, Rename File, Show
-File, Expunge Directory, Copy Statice Database, Delete Statice File System, Show
-All Statice File Systems, Add Statice Partition, and Show Statice Partitions.
-`Show DBFS Meters` also exists as an internal command.  Their presence does not
-override DBFS's restrictions: for example, ordinary Show File cannot display
-database pages as a text file.
+Server 466.2 registers seven commands outside those 19 top-level cells. They are Copy Statice Database, Delete File, Expunge Directory, Rename File, Show DBFS Meters, Show Directory and Show File. Together they account for the 26 locally named commands. DBFS still enforces its access restrictions when the operator invokes a file command. For example, Show File cannot open database pages as a text stream.
 
 `Find Backup Volumes` appears in the later compiled program and prompts for a
 file name or file ID.  It is absent from the public 2.0 command dictionary, so
@@ -695,7 +689,7 @@ hardware menu without a loaded runtime.
 
 ### Maintenance screenshot status
 
-Server 466.2 loaded DBFS Utilities. The opened operations frame had 19 top-level menu cells, 26 local commands and no locally defined keyboard accelerator. The stock name lookup and direct frame selection had different outcomes. Its raw frame is retained privately. [Maintenance frame and effective map](genera/statice-browser-input.md#dbfs-operations-comparison)
+Server 466.2 loaded DBFS Utilities. The opened operations frame had 19 top-level menu cells, 26 local commands and no locally defined keyboard accelerator. The stock name lookup and direct frame selection had different outcomes. Left on Complete Restore at idle displayed the typed parameters and device defaults. The [reviewed form excerpt](genera/statice-persistent-object-system-reimplementation-specification.md#complete-restore-on-the-maintenance-frame) records the unsubmitted state. [Maintenance frame and effective map](genera/statice-browser-input.md#dbfs-operations-comparison)
 
 ## Installed on-line documentation
 
@@ -867,8 +861,7 @@ use `Load System Statice-Runtime`, `Load System Statice-Browser`, then
 `0044-product` shows the Browser command prompt, Open Database and Query
 commands, and empty Current Candidates and Queries panes. Its PNG SHA-256 is
 `4dbeaa38076bf256753992db0f291905daa7d4bdb71e53ad89affa4040e8ce0f`.
-The stopped run records forced cleanup. Opening and querying a populated
-database on this 8.5 profile still requires a working page service.
+The stopped run records forced cleanup. A later Server 466.2 session supplied the local page service, opened a populated database and committed a Browser edit. [Fixture and independent reads](genera/statice-vlm-page-store.md#transaction-and-browser-observations)
 
 ![The stock 8.5 Statice Browser offers Open Database and Query while Current Candidates and Queries are empty](assets/genera-screenshots/statice-browser-unopened.png)
 
@@ -960,4 +953,4 @@ A separate comparison exercised the command implementation and its underlying ph
 - Licensed Open Genera Statice media, 172-file local manifest identified above;
   source, binary, Help, and system-declaration inspection performed 2026-07-18.
 
-Last verified: 2026-07-18.
+Local Statice artifacts and runtime findings last verified 2026-12-07.

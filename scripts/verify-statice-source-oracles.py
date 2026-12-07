@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exercise selected release 466 functions using a local licensed Statice tree and SBCL."""
+"""Exercise selected release 466 functions using SBCL and licensed sys.sct sources."""
 
 import argparse
 import hashlib
@@ -22,7 +22,7 @@ def read_source(root, filename, digest, spans):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("statice", type=Path, help="licensed sys.sct/statice directory")
+    parser.add_argument("statice", type=Path, help="licensed sys.sct/statice directory, with cp and dynamic-windows siblings")
     args = parser.parse_args()
     source = [PRELUDE]
     for filename, digest, spans in [
@@ -38,7 +38,46 @@ def main():
          [(262, 275)]),
     ]:
         source.append(read_source(args.statice, filename, digest, spans))
+    # Adapt only the Flavor method declaration and the Lisp Machine inequality glyph.
+    remote_methods = read_source(
+        args.statice, "file/remote.lisp.~263~",
+        "4adcd6d519d07e6435968015e872cf11fc3043322a5219d5c3a5f7d18fb6c4c6",
+        [(248, 260), (356, 360)],
+    )
+    source.append(remote_methods.replace("(defmethod ", "(flavor-method ")
+                  .replace(chr(26), "/="))
     source.append(CHECKS)
+    source.append(FETCH_SETUP)
+    source.append(read_source(
+        args.statice, "development/browser.lisp.~41~",
+        "7fa700d6a1bbc212e7a7dd1dc2715c49482daca6d781fcf08475421f71fbbb7d",
+        [(676, 701)],
+    ))
+    source.append(FETCH_CHECKS)
+    source.append(Path(__file__).with_name("statice-presentation-oracle.lisp").read_text())
+    source.append(read_source(
+        args.statice, "development/browser.lisp.~41~",
+        "7fa700d6a1bbc212e7a7dd1dc2715c49482daca6d781fcf08475421f71fbbb7d",
+        [(374, 390), (1038, 1041), (1053, 1060), (1068, 1071), (1078, 1083)],
+    ))
+    source.append(read_source(
+        args.statice.parent, "dynamic-windows/mouse-handler-lookup.lisp.~33~",
+        "601385c017301e7158599b8dfe235650a1f5dee06a7944fc701ce8a4a491d716",
+        [(1970, 2082)],
+    ))
+    source.append("(verify-presentation-routing)")
+    parser = read_source(
+        args.statice.parent, "dynamic-windows/core-types.lisp.~34~",
+        "3ff0511b6fcfd6b8d5583b6f5dd96bc7e651ac5ee49147ea50cb5126fbd2f927",
+        [(1404, 1413)],
+    )
+    source.append("(install-register-parser '(" + parser + "))")
+    source.append(read_source(
+        args.statice.parent, "cp/substrate-commands.lisp.~6~",
+        "558f085cc3953de3f831e4e9e195104303e9e6331861a9ed629b550870fb4f44",
+        [(247, 257), (262, 272)],
+    ))
+    source.append("(verify-register-parser)")
     return subprocess.run(["sbcl", "--script", "/dev/stdin"], input="\n".join(source),
                           text=True).returncode
 
@@ -82,6 +121,21 @@ PRELUDE = r'''
 (defun perform-update-plan (plan db schema)
   (assert (and (equal plan '(:change)) (eq db :test) (= schema 1)))
   (push :apply *events*))
+
+;; Flavor slots used by the selected remote-server and remote-page methods.
+(defvar uid-1) (defvar uid-2) (defvar uid-3)
+(defvar remote-ids) (defvar *count-server-invalidations*)
+(defvar *flushed-files*) (defvar *page-data-state*)
+(defvar pessimistic-state) (defvar *selective-pessimism*)
+(defconstant %uninitialized 0) (defconstant %invalid 1)
+(defmacro data-state () '*page-data-state*)
+(defmacro with-lock ((lock) &body body)
+  (declare (ignore lock))
+  `(progn ,@body))
+(defmacro flavor-method ((operation flavor) arguments &body body)
+  (declare (ignore flavor))
+  `(defun ,operation ,arguments ,@body))
+(defun flush-cache (file) (push file *flushed-files*))
 '''
 
 CHECKS = r'''
@@ -140,7 +194,99 @@ CHECKS = r'''
   (loop for key in '(2 10 15 20 22 40 55)
         for result in '((nil 3) (t 3) (nil 4) (t 4) (nil 5) (t 5) (nil 6)) do
     (assert (equal (multiple-value-list (search-node node key)) result))))
-(format t "~&Passed 16 query, 5 schema update, 6 Browser and 7 index checks.~%")
+(let ((uid-1 1) (uid-2 2) (uid-3 3)
+      (remote-ids (make-hash-table)) (*count-server-invalidations* 0)
+      (*flushed-files* nil))
+  (setf (gethash 32 remote-ids) :one (gethash 41 remote-ids) :two)
+  (invalidate-server 1 2 3)
+  (assert (and (= (hash-table-count remote-ids) 2)
+               (null *flushed-files*) (zerop *count-server-invalidations*)))
+  (invalidate-server 1 2 4)
+  (assert (and (equal (list uid-1 uid-2 uid-3) '(1 2 4))
+               (= *count-server-invalidations* 1)
+               (zerop (hash-table-count remote-ids))
+               (= (length *flushed-files*) 2)
+               (null (set-exclusive-or *flushed-files* '(:one :two)))))
+  (setf (gethash 99 remote-ids) :new)
+  (invalidate-server 1 2 4)
+  (assert (and (= (hash-table-count remote-ids) 1)
+               (= *count-server-invalidations* 1) (= (length *flushed-files*) 2))))
+(dolist (initial '(0 1 2))
+  (dolist (policy '(nil t))
+    (dolist (prior '(nil read pessimistic))
+      (let ((*page-data-state* initial) (*selective-pessimism* policy)
+            (pessimistic-state prior))
+        (cache-invalid-error)
+        (assert (= *page-data-state* %invalid))
+        (assert (eq pessimistic-state
+                    (if (eq prior 'read) (and policy 'pessimistic) prior)))))))
+(format t "~&Passed 16 query, 5 schema update, 6 Browser, 7 index and 21 cache cases.~%")
+'''
+
+
+FETCH_SETUP = r'''
+(defpackage :tv (:export :noting-progress :noting-progress-if :note-progress))
+(defpackage :scl (:export :defmethod :allocate-resource :make-instance))
+(import 'cl:setf :lisp)
+(export 'cl:setf :lisp)
+(defpackage :browser-query-probe (:use :cl))
+(in-package :browser-query-probe)
+(defvar *all-results-sets*)
+(defvar *results-set-tick*)
+(defvar *progress*)
+(defvar *attempts*)
+(defvar *counted-rows*)
+(defvar *fetched-rows*)
+
+(defmacro scl:defmethod ((name flavor) args &body body)
+  (declare (ignore flavor))
+  `(defun ,name ,args ,@body))
+(defmacro tv:noting-progress ((label) &body body) (declare (ignore label)) `(progn ,@body))
+(defmacro tv:noting-progress-if (enabled (label) &body body)
+  (declare (ignore enabled label)) `(progn ,@body))
+(defun tv:note-progress (n total) (push (list n total) *progress*))
+(defmacro with-database ((variable path) &body body)
+  (declare (ignore variable path)) `(progn ,@body))
+(defmacro with-transaction (() &body body)
+  `(loop repeat 2 do
+     (incf *attempts*)
+     (catch 'retry-fixture (return (progn ,@body)))
+     finally (error "fixture exhausted retries")))
+(defun scl:allocate-resource (name)
+  (assert (eq name 'query-result-set))
+  (make-array 1 :adjustable t :fill-pointer 0))
+(defun scl:make-instance (name &key entity-type query results)
+  (assert (eq name 'results-set))
+  (list entity-type query (coerce results 'list)))
+(defun type-name (x) x)
+(defun count-entities* (type &key where)
+  (assert (and (eq type :account) (eq where :fixture)))
+  (length *counted-rows*))
+(defun for-each* (callback type &key where)
+  (assert (and (eq type :account) (eq where :fixture)))
+  (let ((rows (pop *fetched-rows*)))
+    (dolist (row rows)
+      (when (eq row :retry) (throw 'retry-fixture nil))
+      (funcall callback row))))
+'''
+
+FETCH_CHECKS = r'''
+(defun check-fetch (counted fetches expected progress attempts)
+  (let ((*counted-rows* counted) (*fetched-rows* fetches)
+        (*results-set-tick* 8) (*all-results-sets* (list :before))
+        (*attempts* 0) (*progress* nil))
+    (let* ((n (count-query :account :fixture))
+           (rs (execute-query :account :fixture n)))
+      (assert (= n (length counted)))
+      (assert (equal rs (list :account :fixture expected)))
+      (assert (and (equal *all-results-sets* (list :before rs)) (= *results-set-tick* 9)))
+      (assert (equal (reverse *progress*) progress))
+      (assert (= *attempts* attempts)))))
+(check-fetch '(a b) '((a b c)) '(a b c) '((1 2) (2 2) (3 2)) 2)
+(check-fetch '(a b) '(()) nil nil 2)
+(check-fetch nil '((c)) '(c) '((1 0)) 2)
+(check-fetch '(a b) '((a :retry) (b c)) '(b c) '((1 2) (2 2) (3 2)) 3)
+(format t "~&Passed 4 additional Browser count/fetch cases.~%")
 '''
 
 
