@@ -277,6 +277,10 @@ as its Virtual Lisp Machine implementation hosted on Unix.
   backward rules, TMS/LTMS, objects, tracing, metering, all commands/translators,
   Zmacs support, Jericho examples, source findings, and the exact unloaded boundary.
 - [Statice persistent object and database environment](../statice-persistent-object-and-database-environment.md)
+- [Statice transactions and recovery on the XL1200](statice-xl1200-transaction-probes.md)
+- [Statice 2.0 dictionary and release 466 programming interface](statice-programming-interface.md)
+- [Statice Browser input and command dispatch](statice-browser-input.md)
+- [Disposable Statice page store on the VLM](statice-vlm-page-store.md)
   - Development, run-time, server, Browser, DBFS/B*-tree storage, schemas, queries,
   transactions, recovery, backup, maintenance, source findings, and load-state probe.
 - [Dynamic Windows and presentation-based interaction](../dynamic-windows-and-presentation-based-interaction.md)
@@ -375,6 +379,7 @@ For launch and host-integration instructions, see the root
 - [D39 — Conversion Tools](conversion-tools-reimplementation-specification.md) (partial coverage) — A VLM release contract for Zmacs migration passes, converter registration, alternative ordering, source-preserving edits and the interactive query tree.
 - [D40 — Joshua rule and inference environment](joshua-rule-and-inference-environment-reimplementation-specification.md) — Behavioral contracts for Joshua 237.3 inference, truth maintenance, rule scheduling and tool dispatch, with the Jericho 237 Listener result as a runtime oracle.
 - [D41 — Statice persistent object system](statice-persistent-object-system-reimplementation-specification.md) (partial coverage) — A reconstruction contract for Genera Statice system 466, covering persistent identity, DBFS transactions, schema mapping, Browser dispatch, and two release-specific runtime witnesses.
+- [Statice 466 DBFS storage and recovery](statice-storage-and-recovery.md)
 - [D42 — Macsyma 421](macsyma-421-reimplementation-specification.md) (partial coverage) — A contract for loading and entering Macsyma 421.45, with release-media specifications for algebra, plotting, command dispatch, and expression editing.
 - [D43 — NS electronic-design family](ns-electronic-design-family-reimplementation-specification.md) (partial coverage) — Release 36 contract for the five Symbolics NS products, their editor dispatch, design representations, verification workflows and observed Open Genera 8.5 startup boundary.
 - [D44 — CLOE development and runtime environment](cloe-development-and-runtime-reimplementation-specification.md) (partial coverage) — A manual-bounded contract for Genera-to-PC migration, DOS image startup, Windows CLIM interaction, and delivery restarts, with separate Open Genera comparison evidence.

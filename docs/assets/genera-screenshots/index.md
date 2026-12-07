@@ -1780,3 +1780,11 @@ Session `xl-legacy-namespace-83`, December 6, 2026, 19:00:23 UTC. The default Ge
 | `xl1200-namespace-validation.png`, 1024 × 150 at (125,635) | `0cfa483f5fb1f30083d12781cf62eb1515d1db84ec34772aaf1f2659b67814bb` | `63b0c14c2ca91d598c6700b023043831fbf49cba80d1ad7a2aea1c04d2e721e1` |
 
 Symbolics and the respective rights holders retain copyright. No endorsement is implied. The PNG is excluded from repository licenses. [Use review](../../screenshot-publication-rights-review.md#xl1200-namespace-editor-validation)
+
+## Statice Browser selected account
+
+[Selected account crop](statice-browser-selected-account.png) · [D41 comparison and use](../../genera/statice-persistent-object-system-reimplementation-specification.md#runtime-comparison)
+
+At 2026-12-07T18:17:53Z, session `statice-input-populated-20261207` generation 1 captured `0015-cursor-move`, XID 4194310, Genera on DIS-LOCAL-HOST, 1200 × 900 at (72,55). The operator created three synthetic accounts on the private page store, opened it in Browser 466, queried ACCOUNT, moved through the form with Control-N/P, clicked its inline End, then pressed Control-N in the Browser. The 54 intent/outcome records through capture have SHA-256 `b862287b0138f1488be6a635b2f0f7a21017dad24539e8420fee694abe377af1`. Raw PNG/RGB hashes are `2abfcf0755c723f7ae895e0131010d00ba7a9462b763279050411106f0a4aae6` and `7cb2739937f09c131670a3803174da086306edf60a39cfe65c688f90154816bb`. The contiguous 1200 × 92 crop at (0,0) has PNG/RGB hashes `ff7f389ad5dafd90bd8cfd48b3a5a059716c4e7799beeab83eef96d0474fa2fc` and `226d05c3898389b268dcdcbf20342042ed010f1e9394b767c090ea170425f639`. The [fixture and generation record](../../genera/statice-vlm-page-store.md) identifies the adapted setup and stock world. The supervisor saw the shutdown prompt, sent yes and observed cleanup. The enclosing job exited 137 before the final acceptance, force and orderly-shutdown flags were recorded. The private VLOD hash was unchanged.
+
+Symbolics and the respective rights holders retain copyright. Museum capture, no endorsement implied. The image is excluded from repository-wide licenses. [Image-specific fair-use review](../../screenshot-publication-rights-review.md#statice-browser-selected-account)

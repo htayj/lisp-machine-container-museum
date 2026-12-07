@@ -3,7 +3,7 @@ type: Guided Tour
 title: Symbolics Genera application atlas
 description: Beginner-facing, D01-D60-complete tour map for opening, safely trying, or understanding the availability boundary of every Genera 8.5 software area.
 tags: [genera, tour, manual, applications, catalog]
-timestamp: 2026-12-06T16:16:49-05:00
+timestamp: 2026-12-07T13:19:31-05:00
 ---
 
 # Symbolics Genera application atlas
@@ -119,7 +119,7 @@ not documented defaults.*
 | D38 Compiler Tools | Generate parsers/lexers and use syntax-aware editor support. | Follow the architecture from grammar definition to Syntax Editor. [Dossier](../../compiler-tools-grammar-lexer-and-syntax-editor.md) | Exact system unloaded. |
 | D39 Conversion Tools | Run structured source-to-source conversions from Zmacs. | Read all 14 commands and query controls before choosing a conversion set. [Dossier](../../conversion-tools-and-source-migration.md) | Exact system unloaded; no mutation demonstration. |
 | D40 Joshua | Define predicates/rules and use unification, RETE, truth maintenance, tracing, and metering. | Tour the Jericho examples and presentation model through the [dossier](../../joshua-rule-and-inference-environment.md). | With private media, Joshua 237.3 and Jericho 237 loaded on stock 8.5. The family-rule query returned GRAMPS:ME. |
-| D41 Statice | Define persistent classes and browse a database/server. | Follow object-to-DBFS/B*-tree layers in the [dossier](../../statice-persistent-object-and-database-environment.md). | The Statice Browser opened on 8.5. The recorded transaction-persistence test used the separate XL1200 profile. |
+| D41 Statice | Define persistent classes and browse a database/server. | Follow object-to-DBFS/B*-tree layers in the [dossier](../../statice-persistent-object-and-database-environment.md). | The [8.5 page-store fixture](../../genera/statice-vlm-page-store.md) opens a populated account query. The separate XL1200 run verified commit, rollback and recovery after process loss. |
 | D42 Macsyma | Manipulate symbolic expressions, plot, and use MEDIT/Display Editor. | Learn the expression gestures and menu panels in the [dossier](../../macsyma-421-symbolic-mathematics-environment.md). | Macsyma 421.45 reached its machine-specific product-password prompt on 8.5. Algebra remains unverified. |
 | D43 NS design | Design schematics, simulate gates, lay out boards and ICs, and exchange design data. | Choose the Basic/Schematic/Gate-Array/PCB/VLSI layer in the [NS dossier](../../ns-electronic-design-family.md). | Basic-NS 36.35 and Schematic-NS 36.7 loaded. The frame opened on an 8-bit screen and its interaction pane stopped on a Chaos-address error. |
 | D44 CLOE | Migrate and deliver Genera Lisp applications to Intel DOS/Windows. | Follow development-to-delivery stages in the [CLOE dossier](../../cloe-development-and-runtime-environment.md). | Absent from preserved media and base world. |

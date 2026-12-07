@@ -3,7 +3,7 @@ type: Coverage Index
 title: Reimplementation specification coverage
 description: The finite D01-D60 worklist for release-bounded, implementation-ready specifications of the CADR, LM-3, and Genera software areas documented by this museum.
 tags: [lisp-machine, mit-cadr, lm-3, genera, reimplementation, specification, coverage]
-timestamp: 2026-12-06T08:57:41-05:00
+timestamp: 2026-12-07T13:27:22-05:00
 ---
 
 # Reimplementation specification coverage
@@ -100,7 +100,7 @@ profiles without treating those implementation milestones as application dossier
 | D38 | Compiler Tools, grammars, lexers, and Syntax Editor | Partial | [Compiler Tools, grammars, lexers, and Syntax Editor](genera/compiler-tools-grammars-lexers-and-syntax-editor-reimplementation-specification.md) |
 | D39 | Conversion Tools | Partial | [Conversion Tools](genera/conversion-tools-reimplementation-specification.md) |
 | D40 | Joshua rule and inference environment | Specified | [Joshua rule and inference environment](genera/joshua-rule-and-inference-environment-reimplementation-specification.md) |
-| D41 | Statice persistent object system | Partial | [Statice persistent object system](genera/statice-persistent-object-system-reimplementation-specification.md) |
+| D41 | Statice persistent object system | Partial | [Statice 466 semantics and XL1200 comparison](genera/statice-persistent-object-system-reimplementation-specification.md). Programming, Browser, DBFS, transaction recovery and single-volume restore contracts are documented. [Per-leaf input verification](genera/statice-browser-input.md#live-evidence-and-conformance-tests) and [recovery cut points](genera/statice-storage-and-recovery.md) remain open. |
 | D42 | Macsyma 421 | Partial | [Macsyma 421](genera/macsyma-421-reimplementation-specification.md) |
 | D43 | NS electronic-design family | Partial | [NS electronic-design family](genera/ns-electronic-design-family-reimplementation-specification.md) |
 | D44 | CLOE development and runtime environment | Partial | [CLOE development and runtime environment](genera/cloe-development-and-runtime-reimplementation-specification.md) |

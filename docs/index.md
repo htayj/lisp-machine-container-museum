@@ -300,6 +300,10 @@ machine-readable metadata layer while retaining ordinary Markdown as the source.
   RETE rules, truth maintenance, objects, tracing, metering, commands, presentations,
   Zmacs support, Jericho examples, and public AMORD lineage evidence.
 - [Statice persistent object and database environment](statice-persistent-object-and-database-environment.md)
+- [Statice transactions and recovery on the XL1200](genera/statice-xl1200-transaction-probes.md)
+- [Statice 2.0 dictionary and release 466 programming interface](genera/statice-programming-interface.md)
+- [Statice Browser input and command dispatch](genera/statice-browser-input.md)
+- [Disposable Statice page store on the VLM](genera/statice-vlm-page-store.md)
   reconstructs the development, run-time, server, Browser, DBFS/B*-tree storage,
   transactions, recovery, backup, maintenance, and preservation surfaces.
 - [Dynamic Windows and presentation-based interaction](dynamic-windows-and-presentation-based-interaction.md)
@@ -386,6 +390,7 @@ machine-readable metadata layer while retaining ordinary Markdown as the source.
 - [D39 — Conversion Tools 436 on Genera reimplementation specification](genera/conversion-tools-reimplementation-specification.md)
 - [D40 — Joshua rule and inference environment reimplementation specification](genera/joshua-rule-and-inference-environment-reimplementation-specification.md)
 - [D41 — Statice persistent object system reimplementation specification](genera/statice-persistent-object-system-reimplementation-specification.md)
+- [Statice 466 DBFS storage and recovery](genera/statice-storage-and-recovery.md)
 - [D42 — Macsyma 421 on Open Genera 8.5](genera/macsyma-421-reimplementation-specification.md)
 - [D43 — NS electronic-design family reimplementation specification](genera/ns-electronic-design-family-reimplementation-specification.md)
 - [D44 — CLOE 3.1 development and runtime reimplementation specification](genera/cloe-development-and-runtime-reimplementation-specification.md)

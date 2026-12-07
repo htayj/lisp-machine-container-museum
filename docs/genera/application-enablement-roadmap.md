@@ -3,7 +3,7 @@ type: Preservation Roadmap
 title: Roadmap for running Genera applications and site services
 description: Sequenced work and acceptance tests for private release media access, optional products, CLIM examples, site services, and XL1200 application recovery.
 tags: [genera, open-genera, preservation, applications, networking, xl1200]
-timestamp: 2026-12-06T16:16:49-05:00
+timestamp: 2026-12-07T13:19:31-05:00
 ---
 
 # Roadmap for running Genera applications and site services
@@ -69,7 +69,7 @@ These tests can proceed independently after guest media access works. Give each 
 | Product | Additional dependency or open question | First user-visible result |
 | --- | --- | --- |
 | Concordia | Verified Concordia 444 loads and its authoring frame opens on stock 8.5. Use the private workspace and establish the locking service or configuration required for saving. | Author and preview a short document, save it, close it, and reopen it. Record preview and persistence separately if locking blocks the save. |
-| Statice | Runtime 466.1 and Browser 466 load on stock 8.5 and the Browser opens. Establish supported database storage and its page service. Ordinary writable NFS access alone has yet to establish that capability. | Define a small schema, commit a record, reopen the database, and query the persisted value. Test the Browser against that database. |
+| Statice | Runtime 466.1, Server 466.2 and Browser 466 operated a [disposable DBFS store](statice-vlm-page-store.md) on stock 8.5. A temporary adapter forwarded two backing-file metadata operations during setup. The Browser selected Beta at 20 and committed a balance edit. Separate reads verified both conflict policies. On XL1200, [Complete Restore](statice-xl1200-transaction-probes.md#complete-backup-compare-and-restore-on-synthetic-tape) replaced a modified target from a private SCSI tape. | Compare reverse invalidation and recovery across separate DBFS clients. |
 | Macsyma 421 | Load the supplied MACSYMA translations before the system. Stock 8.5 reaches patch 421.45. Selecting Macsyma opens its frame and requests a machine-specific product password. Upstream observed a password prompt on XL1200. | A valid product activation is needed to reach the algebra prompt and test polynomial factorization. |
 | NS design tools | Basic-NS 36.35 and Schematic-NS 36.7 load. Use an 8-bit screen to reach the NS frame. Resolve the Chaos-address error in its interaction pane and verify application authorization. Gate-Array-NS, PCB-NS, and VLSI-NS each depend on Schematic. | Create and reopen a small schematic using a private library. Verify one edit in each additional tool before marking that tool usable. |
 

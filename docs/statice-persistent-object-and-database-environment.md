@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: Statice persistent object and database environment
 description: Source-, manual-, Help-, and artifact-grounded study of Symbolics Statice, its persistent object model, DBFS storage and server, Browser, commands, maintenance, transactions, and recovery.
 tags: [genera, statice, database, persistent-objects, dbfs, application, source-code, preservation]
-timestamp: 2026-12-06T11:00:38-05:00
+timestamp: 2026-12-07T13:26:06-05:00
 ---
 
 # Statice persistent object and database environment
@@ -23,20 +23,9 @@ queries, and recovery.  The separately loadable contributed system named
 `btree` is unrelated to those internal Statice indexes and must not be used to
 explain their implementation.
 
-This article reconstructs the product family without loading any optional
-Statice system or creating a database.  It distinguishes four kinds of evidence
-throughout:
+The release source describes the 466 model and query implementation. The stock Open Genera 8.5 run loaded Runtime and Browser. The separate XL1200 Genera 8.3 run created an account and retrieved it on a second boot. The public 2.0 guide and 2.1 release notes identify the interfaces documented for those earlier releases. [Reimplementation specification](genera/statice-persistent-object-system-reimplementation-specification.md)
 
-- **Public manual:** intended Statice 2.0 behavior and the Statice 2.1 release
-  notes.
-- **Licensed source:** the later Open Genera source snapshot shipped with this
-  museum's legitimately acquired media.
-- **Local artifact observation:** names, sizes, hashes, dependency declarations,
-  and inert Help-extraction counts; no proprietary body text is reproduced.
-- **Runtime observation:** a safe probe of the base world, limited to package
-  and already-loaded-system presence.  No Statice system was loaded and no
-  namespace, file-system, partition, database, schema, or backup state was
-  changed.
+The [programming-interface concordance](genera/statice-programming-interface.md) maps the 83 names in the Statice 2.0 programming census to their release 466 definitions.
 
 ## Evidence and rights boundary
 
@@ -84,6 +73,8 @@ number 999979.  The PDF's 2018 creation metadata describes the scan or generated
 copy, not the date of the historical product.  The public *Release Notes for
 Statice 2.1* PDF is 61,690 bytes, seven pages, SHA-256
 `b7dad36e1dd993c49fbc9b97f9e1cf07dc6fa290085fc9d69a809aa816ccdce3`.
+
+Hamburg also preserves a tutorial derived from the bank example. It distinguishes Lisp reachability from database membership: the application can enumerate an entity even after dropping its last application-held handle. The page cites the 1991 chapter by D. Weinreb, N. Feinberg, D. Gerson and C. Lamb, pp. 117–129, for historical context. The measured cache and storage contracts below come from the identified systems. [Hamburg Statice tutorial and bibliography](https://www.chai.uni-hamburg.de/~moeller/symbolics-info/statice.html)
 
 ## Release and source-version boundary
 
@@ -252,8 +243,7 @@ predicates against the known schema, selects access paths, and evaluates a body
 for each result.  The dynamic `for-each*` and `count-entities*` variants accept
 type and condition data at run time.  The 2.1 notes place two important limits
 on `for-each*`: one entity variable per call, and no iteration over set-valued
-attributes.  The later source still contains those entry points, but this study
-did not load the system to test whether release 466 retains the limits.
+attributes.  The 466 dynamic entry point takes one type symbol and calls its function with one owner handle per qualifying tuple. The compiled macro independently supports set-member bindings. The dynamic grammar and callback boundaries are specified with executable-source test results. [Dynamic query grammar](genera/statice-persistent-object-system-reimplementation-specification.md#dynamic-query-grammar-and-iteration)
 
 The Browser source's exact comparison vocabulary is:
 
@@ -429,20 +419,13 @@ misleading.
 
 ### Log and failure recovery
 
-The server's recovery log grows automatically and records enough page activity
-to abort unfinished work and restore a consistent committed state after a
-failure.  It is part of the server layer, not a user-level audit trail.  A
-complete backup is supported.  The manual also describes a continuous archive
-design but says that facility is currently unsupported; this page does not turn
-that design into a shipped capability.
+The 2.0 guide describes automatic log growth, crash recovery and Complete Backup. It describes continuous archiving as unsupported. The release 466 recovery VBIN exposes redo and commit record types, checkpoint propagation and log-growth diagnostics. Restart behavior at individual crash cut points remains unverified. [Release 466 storage and recovery evidence](genera/statice-storage-and-recovery.md#recovery-log-and-restart)
 
 ### Complete backup and restore
 
-The Statice File System Operations program manages volume sets and volume
-sequences.  A complete backup can run without disabling the file system.  A
-complete restore is destructive: it first removes the databases currently in
-the selected Statice file system, after confirmation, then restores the backup.
-`Compare Backup Volume Set` compares saved and current pages.
+On XL1200, Complete Restore recovered the three backup-time balances and removed a target-only account. Source changes made after the backup were absent on the restored target. [XL1200 backup, comparison and restore](genera/statice-xl1200-transaction-probes.md#complete-backup-compare-and-restore-on-synthetic-tape)
+
+The Statice File System Operations program manages volume sets and sequences. The 2.0 guide describes online Complete Backup and a destructive Complete Restore that removes the target databases after confirmation. Release 466's compiled restore distinguishes the base copy, backup log index and data, and checks the target block size and log sequence. The exact order of destructive changes and target state after restore failure require a disposable runtime test. `Compare Backup Volume Set` compares backed-up and current content. [Backup format and evidence](genera/statice-storage-and-recovery.md#complete-backup-and-restore)
 
 The volume library is itself a Statice database.  It tracks volume identities,
 backup runs, files, and notes, and supports queries such as backup history and
@@ -544,7 +527,7 @@ The later `Copy Statice Database` source offers `:comment` in the accepted
 property list but tests for `:copy-comment` when binding the internal copy flag.
 On the inspected source this mismatch appears to prevent the requested comment
 property from being copied.  The matching VBIN has the same source version, but
-runtime confirmation remains a `TODO` because the system was not loaded.
+the XL1200 460.4 command/function comparison below reproduces the distinction on that release.
 
 The later `Load Database` source exposes `Data Only`; the 2.0 command dictionary
 does not.  This is a later user-facing addition rather than an undocumented
@@ -626,13 +609,13 @@ against the value originally displayed, so a concurrent change can be
 overwritten.
 
 `Begin Edits` instead records proposed values.  At `End Edits`, the Browser opens
-a transaction, compares current storage with the old displayed values according
+a transaction, compares current storage with the baseline captured on first edit according
 to the chosen policy, and writes the queued updates.  Under `Query`, each
 conflict presents old, current, and proposed values and asks how to proceed.  A
 source-only qualification is important: the comparison loops filter through
 the storage handler's `indexable-p`.  Thus the displayed `All` or `Changed`
 policy does not visibly prove comparison of every non-indexable extensible value.
-Runtime confirmation of that edge case remains a `TODO`.
+The released comparison function also skipped an opaque field in the host-side fixture. A populated guest test with a custom non-indexable value would extend this result.
 
 Another source-visible detail is that Query counts entities in one transaction
 and retrieves them in a later transaction.  The confirmation estimate and the
@@ -643,8 +626,7 @@ fetch; the displayed count should be read as an estimate at confirmation time.
 ### Screenshot status
 
 The reviewed stock 8.5 capture shows an unopened Browser with empty query and
-candidate panes. Observing query, presentation and edit behavior requires
-a working 8.5 page service and a disposable database with a matching schema.
+candidate panes. A later [stock 8.5 run](genera/statice-vlm-page-store.md) initialized local DBFS and queried three synthetic accounts.
 [Browser load and capture](#opening-statice-browser-on-open-genera-85)
 
 ## Statice File System Operations program
@@ -713,13 +695,7 @@ hardware menu without a loaded runtime.
 
 ### Maintenance screenshot status
 
-**Screenshot TODO:** `DBFS-Utilities` was not loaded in the base world and this
-study did not load it.  A publishable maintenance screenshot should be made only
-in a disposable server configuration, because even opening Accept Values beside
-live DBFS presentations risks inviting a destructive Complete Restore, Delete,
-partition, or enable/disable action.  The future capture must stop before End,
-record the exact menu and options, and undergo the repository's screenshot
-rights review.
+Server 466.2 loaded DBFS Utilities. The opened operations frame had 19 top-level menu cells, 26 local commands and no locally defined keyboard accelerator. The stock name lookup and direct frame selection had different outcomes. Its raw frame is retained privately. [Maintenance frame and effective map](genera/statice-browser-input.md#dbfs-operations-comparison)
 
 ## Installed on-line documentation
 
@@ -868,7 +844,7 @@ the run supplies load-state evidence only.
 - An exact database copy duplicates entity identities.  Record the source and
   copy relationship and never use both as independent live databases without a
   verified identity-migration procedure.
-- Preserve command/source/manual drift explicitly.  The TCP-only later source,
+- Preserve command/source/manual drift explicitly. The later setup commands register TCP entries, while the protocol source also registers Chaos contact names. The
   CLOS conversion, `Data Only`, `Find Backup Volumes`, incomplete update warnings,
   and likely comment-copy mismatch should not be backported into a generic
   “Statice always behaved this way” account.
@@ -931,27 +907,41 @@ The crop below shows the result after restart.
 
 *Runtime observation. On the separate XL1200, the reopened bank example returns Museum with balance 10 alongside the three original sample accounts.*
 
+## Logical restore and physical copy on the XL1200
+
+On December 7, 2026, the XL1200 running Statice 460.1 and Runtime 460.4 dumped four accounts to a local Lisp file and loaded them into a new XLDB database. This exercises the product’s logical interchange writer and reader in the same guest. Changing Survivor from 21 to 29 in the restored database left the source value at 21. Alice, Bob and Carol retained their original balances in both. The fixture emitted DOMAIN, COMMIT-DOMAINS, RELATION, ENTITY and RELATION-DATA forms. It did not exercise an INDEX form.
+
+Appending a single unrecognized tag after the last valid form distinguished a file-level rollback from record-level commit. A fresh restore signaled the unknown keyword. The first typed query on that target encountered a generic entity handle with no applicable account-name method. Counting accounts still returned four. After explicitly terminating that database and reopening it without another load, typed queries returned Survivor 21, Carol 30, Bob 75 and Alice 70. Thus the loader failure left committed data and transient handle state with different lifetimes. Only the later successful dump and deliberately interrupted load are used as data oracles.
+
+A separate comparison exercised the command implementation and its underlying physical-copy function. On a source with the comment “Museum Copy Probe”, the command called with `:copy-properties '(:comment)` completed the copy but the destination comment contained only its generated ID. Calling the lower-level copy with `:copy-comment t` on a second destination retained the text. Its reported property prefixed the new ID to the source property, including the source ID. These were function calls in a debugger evaluation context using ordinary DBFS pathnames. The result independently supports the later 466 source distinction between the accepted property keyword and the flag tested by the command.
+
+**Reproduction.** Use an independent copy of the recovered XL1200 bank overlay, the 8 MW fat-init world and the emulator, PROM and Xvfb identities in the [XL1200 transaction record](genera/statice-xl1200-transaction-probes.md#profile-and-reproduction). In session `xl-statice-browser-20261207` load the supplied bank schema, run the Statice Model dump and restore functions, then query both pathnames with the same compiled account accessors. For the interrupted case use a new destination and the same dump followed by one unknown top-level form. Test the physical command and function on two other new destinations. Raw 1280 × 1024 captures remain private. The guest acknowledged Halt Machine, returned to the FEP and the emulator exited 0.
+
+| Checkpoint | SHA-256 |
+| --- | --- |
+| Starting overlay | `775384b2b9375cbbbe296c46430887cf90caf1ce711155274f8e0b2213048e58` |
+| Final overlay | `4681f8738f6a01b5bfb244d623c8a574895739288ca271ce628c48e0d736399e` |
+| Ordered input and capture log | `5402f532e32ced0779999a14a93a519267c24560f44560bb17dde04031041d11` |
+| Source and independently changed restored records | `628ee9f639348537ed579c6fa0e574b3d4a7b9ebeb0b3594a44c307bf2e3bab8` |
+| Interrupted load and initial accessor failure | `79ba3f141130b22eb580d264dbb82ff30935d3dff08def686bdd9885d191e0d1` |
+| Command and direct function comment results | `893c4869ce739a1332a583f277670880f8fd3adfe172aa92675619cad25dd656` |
+| Count, terminate and typed reopen | `45272c73a84c43998b70a9a82624cdd83c4ba0560519f197d487fa6540b32172` |
+| Final guest state | `c9343804d72a469db0cd275f450459fe8cbc4478fea7f61ea0f48035a5a9d243` |
+
 ## Open questions
 
 - **TODO:** map system version 466 and documentation version 426 to an exact
   marketed Statice release, if surviving release media or patch records establish
   the relationship.
-- Exercise the loaded 8.5 Browser against a disposable schema/database on a
-  working page service and test the separate operations frame. The XL1200 8.3
-  bank run verified account persistence on that disk profile.
-- **TODO:** verify whether release 466 still imposes the documented Statice 2.1
-  `for-each*` limitations.
+- Exercise remote cache invalidation between independent clients. The [8.5 local page store](genera/statice-vlm-page-store.md) and its populated Browser have been exercised.
 - **TODO:** confirm at run time whether Browser conflict comparison omits
   non-indexable values and whether its count/fetch phase can visibly diverge
   under a concurrent commit.
-- **TODO:** confirm the `:comment` versus `:copy-comment` source mismatch against
-  the loaded command and copied properties in a disposable database.
+- Compare the 466 command against the [measured XL1200 copy-property behavior](#logical-restore-and-physical-copy-on-the-xl1200).
 - **TODO:** verify how complete backup coordinates a concurrent writer, page copying and the log checkpoint, then restore the volume and compare transaction visibility.
-- **TODO:** determine which backup device choices the preserved environment can
-  actually configure without real tape hardware, and whether a file-backed,
-  non-destructive test path exists.
+- XL1200 Complete Backup, Compare and Complete Restore ran with Cartridge-Tape at SCSI5. Industry-Standard-Tape at density 3200 could describe the same volume. [Synthetic tape and replacement target](genera/statice-xl1200-transaction-probes.md#complete-backup-compare-and-restore-on-synthetic-tape)
 - **TODO:** recover a complete compatibility matrix for 36xx and Ivory page,
-  FEP-block, and backup formats from server source plus real media observations.
+  FEP-block, and backup formats from actual recorded media. The [release 466 storage companion](genera/statice-storage-and-recovery.md) specifies DBFS frames and the artifact-derived record subsets.
 
 ## Sources
 
