@@ -3,7 +3,7 @@ type: Reimplementation Specification
 title: Statice 466 DBFS storage and recovery
 description: Release-pinned DBFS transaction, page, and wire contracts, with partial UFS, recovery log, and backup format reconstruction from licensed Open Genera media.
 tags: [genera, statice, dbfs, storage, recovery, backup, protocol]
-timestamp: 2026-12-07T14:02:13-05:00
+timestamp: 2026-12-07T14:05:49-05:00
 ---
 
 # Statice 466 DBFS storage and recovery
@@ -44,6 +44,10 @@ G storage examples use word notation. RID `0x08d15803` selects page `0x23456` an
 B UFS definitions and entry points agree on block type 14 for a file header, 15 for a UFS header, and encoded byte specifiers `0x0704` and `0x001c` for block type and number respectively. The decoded operand uses the low six bits for width and the remaining bits for position. The separately readable datatype constants calibrate this decode: S datatypes 2095–2097 declares width/position pairs (1, 31) and (31, 0), which B datatypes encodes as `0x07c1` at `0xf392` and `0x001f` at `0xf3ae`. It gives type at bits 28–31 and block number at bits 0–27 of word 0. G word `0xe0000012` represents file-header block number 18. This is a logical header word, prior to any physical sector encoding.
 
 B UFS definitions expose a volume header with partition count, initialization-in-progress state, directory occupancy/capacity and entries per block. File headers carry a three-word UID and a next-header reference. The entry points use logical start block and extent length. The main VBIN distinguishes unreadable members of a paired header/directory block, disagreement in check words, and UID mismatch. A diagnostic explicitly describes repairing one unreadable copy from its readable partner. This does not resolve precedence when both copies read successfully but disagree, or the order in which a writer makes the two copies durable. B UFS definitions offsets `0x1400–0x1540`, `0x1ce0–0x22f7`, `0x29d9–0x2d6d`, entry points `0xf40–0x1070`, main `0x08cd–0x18dd`, `0x4c07–0x529f`.
+
+R The retained files from the [populated Browser session](statice-vlm-page-store.md) let a reader check the on-disk encoding on VLM. In 8192-byte blocks, the directory's block pairs 0/1 and 2/3 have types 15 and 0. In the data file, pairs 254/255 and 510/511 both have type 14. Each copy carries its own physical block number in the low 28 bits of its first little-endian word. Within each pair the following 8188 bytes agree exactly. Words 8 and 9 in the two file headers give extent starts and lengths of (256, 5) and (512, 128) blocks.
+
+Run the [paired-block verifier](../../scripts/verify-statice-recovery-media.py) with the private runtime directory of `statice-input-populated-20261207` as its argument. It checks the sizes and SHA-256 digests of both files before comparing the copies. This snapshot establishes agreement after the run. Repair precedence needs a damaged pair, and durability requires observations across interruption. The [XL1200 log-commit experiment](statice-xl1200-transaction-probes.md#interrupting-the-local-log-commit) measures that boundary on release 460.
 
 ## Transaction and page state
 
