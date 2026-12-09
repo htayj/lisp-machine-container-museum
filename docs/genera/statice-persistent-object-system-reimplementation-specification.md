@@ -3,7 +3,7 @@ type: Reimplementation Specification
 title: Statice persistent object system reimplementation specification
 description: A reconstruction contract for Genera Statice system 466, covering persistent identity, DBFS transactions, schema mapping, Browser dispatch, and two release-specific runtime witnesses.
 tags: [genera, statice, database, dynamic-windows, reimplementation]
-timestamp: 2026-12-07T14:02:13-05:00
+timestamp: 2026-12-09T15:25:00-05:00
 ---
 
 # Statice persistent object system reimplementation specification
@@ -105,6 +105,10 @@ For the typed tree, keys and value collections may require overflow pages. Compa
 
 Runtime patch 466.1 reinstalls the record opener found in the distributed source and adds a condition reporter that can also describe a missing RID. It derives the descriptor index by subtracting the RID descriptor offset from the page size, reads or write-locks the RID page according to mode, then checks its page type and identity. For an indirect descriptor opened for write it also requests the referenced page for write. A direct descriptor with a clear external bit signals BAD-RID with the offending RID. Distinguish that condition from a bad page encountered earlier. Source: `patch/statice-runtime-466/statice-runtime-466-1.lisp.~1~`, lines 82–129, SHA-256 `6ffb3a4622ffbe00230f261b2ca9603b4e76e3e08289534667b0940015b7af80`.
 
+A string-valued unique key gave two different results through the release 466 function-level interface. Calling the generated inverse on the string `"snapshot"` signalled that no CLOS slot-reading method accepted the string and SCHEMA-TABLE. A FOR-EACH* query comparing the forward key to that same string found the checkpoint and allowed the import to resume. This distinguishes the generated scalar inverse from a search on the forward attribute. The data-inverse generator passes its scalar argument through the accessor template (`development/defining-forms.lisp.~15~`, lines 917–938).
+
+Uniqueness and exact inverse indexing are separate properties. In the same store, four unique string attributes each accepted a new exact inverse index. With the QID index installed, the FOR-EACH* lookup for `nethack-5#abbot` returned an entity and the planner recorded `(:EXACT-MATCH "QID")`. Previewing UPDATE-SCHEMA against the original template reported a difference. Repeating the preview with all four inverse indexes declared in the template returned NIL. These checks use the [bulk NetHack schema](nethack-in-statice-and-joshua.md#represent-the-whole-ontology-in-statice).
+
 ## Logical dump, load and server creation
 
 A logical dump opens its output inside the read transaction and emits domains, a commit-domains marker, relations, indexes, entities and tuple data. This order permits relationships to resolve references independently of where the new store allocates records. The loader reads one Lisp form at a time, stops on EOF or NIL, dispatches on six recognized record tags and signals on an unknown tag. Its normal epilogue terminates the database. The implementation uses separate transactions for domain commit, relation definitions, indexes, individual entities and individual relation-data records. A bad later record can therefore leave earlier records committed. Applications should compare the target after reopening at the interruption point. Source: `utilities/model-dumper.lisp.~36~`, lines 100–148 and 352–552.
@@ -120,6 +124,10 @@ A logical dump opens its output inside the read transaction and emits domains, a
 Test with two entities referring to each other, one nullable Boolean set false and another absent. Change physical allocation in the destination. Compare reciprocal navigation, UIDs and presence flags after load. A malformed final record should leave the prefix observable; copy and restore to separate disposable targets before comparing durable results.
 
 The Server 466.1 creation patch distinguishes VLM Unix partitions from physical FEP units. On VLM it attributes space to the longest matching export prefix. It validates all supplied paths, confirms replacement of an existing namespace object, creates directory and data partitions, registers the file-system object including a three-word log identifier, initializes UFS, creates local DBFS and initializes the directory database, in that order. Service registration follows. A failure after file creation can leave files or namespace state without a usable database. Server 466.2 changes export discovery: try MOUNT over UDP, fall back to TCP on the specific no-response condition, normalize directory slashes and retain exports whose pathname probes succeed. Source: `patch/statice-server-466/statice-server-466-1.lisp.~1~` SHA-256 `86f22e519eaea06b555b9dd4ecd51c4fd061ad968026eca582e8256f60a66cc4` and `statice-server-466-2.lisp.~1~` SHA-256 `97d86740213e48c7aa5c6265e6d076dc332332e831549c540852df55021b5c76` in the same directory.
+
+### Restoring an application graph
+
+The [dragon database fixture](nethack-in-statice-and-joshua.md#open-the-dragon-database-in-statice) exercises the logical dumper and loader on release 466. Restore the guest-written dump into a fresh DBFS, before loading the functional schema. Then load the template, enumerate 13 entity rows and 23 fact rows, and compare every field with the source database. The two enumerations agreed byte for byte. Query NH-ENTITY by kind `item` for three candidate handles. Query NH-FACT by the red mail subject and inspect the grants-intrinsic object and its source reference. This fixture uses symbols in a package already present in the target world. A second fixture referenced NH-GRAPH before the target contained that package. The loader reported an invalid NIL package designator when interning a symbol. The S466 symbol handler looks up the named package and interns the supplied name there (`model/datatypes.lisp.~172~`, line 2024). Provide that package before restoring such a dump.
 
 ## Transaction, failure and recovery contract
 

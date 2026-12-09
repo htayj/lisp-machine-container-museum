@@ -299,6 +299,8 @@ machine-readable metadata layer while retaining ordinary Markdown as the source.
   reconstructs the optional expert-system product, predicate protocol, unification,
   RETE rules, truth maintenance, objects, tracing, metering, commands, presentations,
   Zmacs support, Jericho examples, and public AMORD lineage evidence.
+- [Exploring NetHack in Statice and Joshua](genera/nethack-in-statice-and-joshua.md) follows dragon armor from persistent records to a rule query.
+- [Dragon inference on the XL1200](genera/nethack-dragon-inference-on-xl1200.md) shows the rule joins and the premises behind a Joshua answer.
 - [Statice persistent object and database environment](statice-persistent-object-and-database-environment.md)
 - [Statice transactions and recovery on the XL1200](genera/statice-xl1200-transaction-probes.md)
 - [Statice 2.0 dictionary and release 466 programming interface](genera/statice-programming-interface.md)

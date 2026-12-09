@@ -276,6 +276,8 @@ as its Virtual Lisp Machine implementation hosted on Unix.
   - Predicates and the Protocol of Inference, database/unification, forward RETE and
   backward rules, TMS/LTMS, objects, tracing, metering, all commands/translators,
   Zmacs support, Jericho examples, source findings, and the exact unloaded boundary.
+- [Exploring NetHack in Statice and Joshua](nethack-in-statice-and-joshua.md) follows dragon armor from persistent records to a rule query.
+- [Dragon inference on the XL1200](nethack-dragon-inference-on-xl1200.md) shows the rule joins and the premises behind a Joshua answer.
 - [Statice persistent object and database environment](../statice-persistent-object-and-database-environment.md)
 - [Statice transactions and recovery on the XL1200](statice-xl1200-transaction-probes.md)
 - [Statice 2.0 dictionary and release 466 programming interface](statice-programming-interface.md)

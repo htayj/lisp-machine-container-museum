@@ -3,7 +3,7 @@ type: Reimplementation Specification
 title: Joshua rule and inference environment reimplementation specification
 description: Behavioral contracts for Joshua 237.3 inference, truth maintenance, rule scheduling and tool dispatch, with the Jericho 237 Listener result as a runtime oracle.
 tags: [genera, joshua, jericho, inference, reimplementation]
-timestamp: 2026-12-06T08:37:48-05:00
+timestamp: 2026-12-09T15:25:00-05:00
 ---
 
 # Joshua rule and inference environment reimplementation specification
@@ -95,6 +95,12 @@ The figure reuses the reviewed 552 × 52 crop from `roadmap-apps` generation 4, 
 Generation 4's joined run record has SHA-256 `599f2fc4b59e6a00fdf77dc7ea21dc1cfb9c1351db27c0e72eec0d0d3877ea63`. It identifies the stock base and private world at launch (`a8ee5e86cc7e322f7385af3e0cd579d7650d4dcfc3ce328acbf8b25515dd0672`), debugger, VLM, both preloads, responder, config, toolchain and Bubblewrap isolation. The session admitted the private media peer with no external route. The selected window was 4194310, 1200 × 900 at (72,55). The ordered six input actions through the capture have 12 intent/outcome records. Prompt, confirmation sent, acceptance and cleanup progress were recorded before the confirmed stall and forced stop. Launcher exit 137, Xvfb exit 0, incomplete state possible, private world unchanged. Guest save/checkpoint status remains unknown.
 
 Generation 5 independently returned the same answer in `0019-product`. Its raw PNG hashes to `cb70655809755c7b3cc87f708471b3e5ac3b681349bd791871a9cc4e4d9a3d9a` and its run record to `114a5b7b08d6b5ebda9f31bae0b5521ac9221d34f899edc6320c688cb9c4dc7c`. Compare semantic output across boots. Raw screenshot hashes identify the individual observations. Separate XL1200 observations on layered Genera 8.3 also report working Joshua/Jericho queries. The 8.5 action logs, patch identities and image above apply to the VLM runs. [XL1200 comparison](application-availability.md)
+
+### Backward inference across imported facts
+
+On Joshua 237.3, assert the seven committed triples in the [NetHack fixture](nethack-in-statice-and-joshua.md#ask-joshua-why-the-armor-matches), then run its four queries with questions disabled. Count answer callbacks in order: 1, 0, 1, 0. The fourth repeats the first with backward rules disabled. After all four calls, Show Joshua Database still lists the seven stored premises. An implementation that automatically stores each successful backward conclusion would change the fourth result or the displayed store.
+
+For a forward-rule and truth-maintenance discriminator, use the [XL1200 NetHack fixture](nethack-dragon-inference-on-xl1200.md). On Joshua 237.3 the grants and blocks join produced four armor/attack beliefs. Three suits countered the red dragon and only silver scales countered the silver dragon. UNJUSTIFY on reflection blocking cold withdrew the silver-dragon result and the backward conclusion for a suit that counters both dragons. The red-dragon answers survived. Reasserting the premise restored the dependent answer. Compare the stored predications, answer bindings, and support graph before removal, after removal, and after reassertion.
 
 ## Conformance tests and open questions
 

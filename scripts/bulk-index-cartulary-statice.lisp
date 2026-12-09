@@ -1,0 +1,26 @@
+(in-package "STATICE-USER")
+
+(defun bulk-install-key-indexes (database)
+  (with-database (db database)
+    (loop for attribute in '(nh-import-state-name nh-node-qid nh-assertion-id nh-record-key)
+          collect
+          (with-transaction ()
+            (let ((already-present (statice:inverse-index-exists attribute :exact t)))
+              (unless already-present
+                (statice:make-inverse-index attribute :exact t))
+              (unless (statice:inverse-index-exists attribute :exact t)
+                (error "No exact inverse index for ~S after creation" attribute))
+              (list attribute (if already-present :existing :created)))))))
+
+(defun bulk-probe-key-index (database type attribute key)
+  (with-database (db database)
+    (with-transaction ()
+      (unless (statice:inverse-index-exists attribute :exact t)
+        (error "Missing exact inverse index for ~S" attribute))
+      (let* ((statice-model::*query-trace-p* t)
+             (statice-model::*query-trace-list* nil)
+             (entity (bulk-find type attribute key))
+             (trace statice-model::*query-trace-list*))
+        (unless (find :exact-match trace :key #'car)
+          (error "No exact-match plan for ~S: ~S" attribute trace))
+        (list attribute key (if entity :found :missing) trace)))))
