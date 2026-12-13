@@ -68,16 +68,33 @@ options, and headless Xvfb automation.
   [launcher guide](../../containers/medley/README.md) for dependencies, desktop
   and headless Xvfb workflows, Bubblewrap namespace boundaries, and
   [`containers/medley/run.py`](../../containers/medley/run.py).
-- **Try a short guided exercise:** Follow
-  [A first session in Medley Interlisp](../tour/medley/guided-session.md) to
-  define a small exhibit-label function in `Exec (XCL)`, call it, and reuse the
-  result without writing files. It is a starting exercise, not a full
-  application atlas.
+- **Take the guided tour:** Start with the
+  [Medley Interlisp tour](../tour/medley/index.md) and
+  [A first session in Medley Interlisp](../tour/medley/guided-session.md)
+  (a linear `full.sysout` walkthrough through `Exec (XCL)`, the Background
+  menu, SEdit, TEdit, FileBrowser, Inspector, Grapher, and
+  `(IL:LOGOUT)`/`--resume`, grounded in separate fresh-boot witnesses), keep
+  [Finding your way around Medley Interlisp](../tour/medley/orientation.md)
+  handy as a compact desktop and input reference, and use the
+  [Medley Interlisp application atlas](../tour/medley/applications.md) for
+  preloaded, activated, on-disk, and out-of-profile tools plus the gesture
+  guide.
 - **Understand the architecture and lineage:** Read
   [From Xerox Interlisp-D workstations to Medley on Maiko](history-and-architecture.md)
   to separate D-machine hardware from releases (Koto, Lyric, Medley), trace the
   Maiko and language layers, and see why Medley's native Interlisp-D window
   system is not CLIM.
+- **Separate historical and maintained profiles:** Read
+  [Historical Interlisp-D and maintained Medley VM profiles](historical-release-profiles.md)
+  for selectable Koto, Lyric, Medley 1.x, and Medley 2.0/2.01 historical
+  profiles (manual and source evidence) alongside the maintained Maiko
+  `RELEASE=351` sysout and host-backend profiles, dated feature deltas, and
+  compatibility boundaries.
+- **Compare Medley with CADR and Genera:** Read
+  [Comparing Lisp workstations: Medley, MIT CADR/LM-3, and Symbolics Genera](comparing-lisp-workstations.md)
+  for a release-bounded comparison of window substrates, program selection,
+  Exec and Listener histories, SEdit/TEdit versus EINE/ZWEI/Zmacs, saved memory
+  images, and host file boundaries.
 - **See what software ships where:** Use the
   [software guide](software.md) to separate what boots in `lisp.sysout`
   (SEdit), `full.sysout` (TEdit, FileBrowser, Grapher, MasterScope, HelpSys),
@@ -88,15 +105,53 @@ options, and headless Xvfb automation.
   [Medley input, window dispatch, and menu selection](input-and-windows.md) for
   how Maiko maps X11 keys once at startup, queues device state, and lets
   Interlisp route keyboard TTY ownership and pointer menus.
-- **Check what the museum ran:** See [runtime evidence](runtime.md) for the
-  isolated Xvfb boot, XCL evaluation, `(IL:LOGOUT)` persistence, and host-stop
-  observations, and the
+- **Check what the museum ran:** See [runtime evidence](runtime.md) for
+  offline `doctor` checks, fresh packaged `--sysout` profile boots (`lisp`,
+  `full`, `apps`), XCL evaluation, `(IL:LOGOUT)` persistence, passive `wait`,
+  and host-stop observations, and the
   [curated Medley screenshots](../assets/medley-screenshots/index.md) for
-  fair-use provenance and capture hashes (excluded from repository-wide
-  licenses).
+  reviewed stills, the staged background-menu gesture animation, fair-use
+  provenance, and capture hashes (excluded from repository-wide licenses).
 - **Check coverage and limits:** Read the
   [coverage and evidence register](coverage.md) for what this collection
   establishes and what remains untested.
+
+## Explore applications and workflows
+
+- [What Medley's lisp, full, and apps images can do at boot](application-profiles.md)
+  contrasts exported symbols, resident code, desktop activation, and exercised
+  capabilities across the three packaged sysouts—including `EDITBM` in `lisp`
+  versus `full`, boot-ready CLOS and `CLOS-browser`, Rooms activation and door
+  switching, and NoteCards activation with a synthetic Text card checkpoint.
+- [Committing a Lisp definition and reopening a TEdit document in Medley](editor-workflows.md)
+  separates live in-memory definition commits via SEdit `Done` (`Ctrl+X`) from
+  saving and reopening native `.tedit` files via TEdit `Put`, `Quit`, and
+  `Get`.
+- [Browsing files, inspecting Lisp objects, and editing graphs in Medley](browsing-and-inspection.md)
+  records reproducible `full.sysout` workflows for FileBrowser directory
+  listing and `Recompute` (plus the witnessed `See` font failure), Inspector
+  `As an ALIST` selection, `IT←selection` handoff to `Exec`, and title
+  tagging, and Grapher editable-tree `Border` and `STOP`.
+- [Looking up the Interlisp-D Reference Manual in Medley](help-workflow.md)
+  documents live `full.sysout` HelpSys and DInfo lookups from both the
+  background menu and compact `IRM.LOOKUP` (including `NIL` return on hit,
+  silent lookup misses with recovery, and the unconfigured `IRM.HOST&DIR`
+  warning).
+- [MasterScope program analysis in Medley](program-analysis.md)
+  cross-references live Common Lisp definitions through Exec `.` commands,
+  observes automatic reanalysis after redefinition without a second `ANALYZE`,
+  and distinguishes MasterScope from SEdit (launched by `. EDIT`) and
+  non-preloaded on-disk DEdit.
+- [Debugging, tracing, stepping, and advising in Medley](debugging-and-tracing.md)
+  demonstrates `XCL:BREAK-FUNCTION` (auto-backtrace, middle-title `OK`,
+  `RETURN`, and `^`), `TRACE` (`*Trace-Output*`), `STEP` (`Space`, `n`, `f`),
+  and `XCL:ADVISE-FUNCTION` (`XCL:ARGLIST`) on a scratch function in
+  `full.sysout`.
+- [Optional Medley software: Sketch, Lafite, and LOOPS](optional-software.md)
+  records bounded `full.sysout` activation checks for bundled `SKETCH.LCOM`
+  (drawing without the floppy loader), bundled `LAFITE.LCOM` (opening with
+  `No Mail Handler Loaded` and an empty local folder), and external
+  `Interlisp/loops` (`8508dd0d`) loading and opening its `Object` class browser.
 
 ## Study the release artifacts
 
@@ -129,6 +184,16 @@ its own compatibility profile, exclusions, and remaining test obligations:
   covers top-level evaluation and `+`/`*`/`/` history semantics for an
   already-read ordinary form in `Exec (XCL)`, not the window system or VM
   instructions.
+- [Startup XCL Exec input reimplementation specification](exec-input-reimplementation-specification.md)
+  covers startup `full.sysout` guest keyaction/interrupt data, terminal and XCL
+  readtable syntax classes, resident TTYIN edit/plain selector lookups, and the
+  typed command-name table—not full effective end-to-end gesture, handler-body,
+  or alternate-context coverage.
+- [SEdit and TEdit input reimplementation specification](editor-input-reimplementation-specification.md)
+  covers startup `full.sysout` scratch-editor lookup maps across all 65,536
+  guest character codes in SEdit's command hash and TEdit's stream readtable
+  plus source-derived routing—not full effective keyboard reachability,
+  command-body, prompt, expanded-menu, or pointer-chord coverage.
 
 ## Outside this release
 

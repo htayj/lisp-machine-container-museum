@@ -3,7 +3,7 @@ type: Coverage Index
 title: Reimplementation specification coverage
 description: The finite D01-D60 worklist for release-bounded, implementation-ready specifications of the CADR, LM-3, and Genera software areas documented by this museum.
 tags: [lisp-machine, mit-cadr, lm-3, genera, reimplementation, specification, coverage]
-timestamp: 2026-12-12T23:15:05-05:00
+timestamp: 2026-12-13T00:05:00-05:00
 ---
 
 # Reimplementation specification coverage
@@ -26,16 +26,42 @@ those claims explicitly and gives unresolved work a concrete `TODO-RUNTIME` or
 ## Separate Medley coverage
 
 [Interlisp and Medley](medley/index.md) is tracked on its own
-[coverage register](medley/coverage.md) for the pinned modern Linux release
-(`medley-261130-635f9f8f_260319-9259716e`), rather than folded into the
-CADR/Genera D01–D60 worklist below. Its four bounded contracts specify:
+[coverage register](medley/coverage.md) for the pinned modern Linux x86-64
+classic X11 release (`medley-261130-635f9f8f_260319-9259716e`, Maiko
+`RELEASE=351`), rather than folded into the CADR/Genera D01–D60 worklist below.
+Its six bounded contracts separate four non-interactive subsystem layers from
+two startup input-lookup layers:
 
-- the [sysout image format and Maiko loader subset](medley/sysout-reimplementation-specification.md);
-- [guest-to-host file naming and version mapping](medley/host-files-reimplementation-specification.md);
-- a [70-opcode Maiko virtual machine slice](medley/virtual-machine-reimplementation-specification.md); and
-- [XCL top-level form evaluation and history](medley/xcl-evaluation-reimplementation-specification.md).
+- the [sysout image format and Maiko loader subset](medley/sysout-reimplementation-specification.md)
+  (header/FPTOVP inspection plus headless native Maiko overlay and `-m 256`
+  capacity-handoff oracle; boot, guest execution, and save remain reserved);
+- [guest-to-host file naming and version mapping](medley/host-files-reimplementation-specification.md)
+  (11-group Maiko C oracle plus shipped guest recognition, case-switch, and
+  binary/text stream probes; `TODO-RUNTIME-GUEST-FAILURE` remains open);
+- a [70-opcode Maiko virtual machine slice](medley/virtual-machine-reimplementation-specification.md)
+  (single-instruction C source oracle plus public Exec arithmetic smoke check;
+  released-binary opcode, UFN, backward `JUMPXX`, and allocator/interrupt probes
+  remain open);
+- [XCL top-level form evaluation and history](medley/xcl-evaluation-reimplementation-specification.md)
+  (already-read ordinary-form contract with multi-Exec, retention,
+  disabled-logging, sink-failure, and debugger-abort witnesses; arbitrary
+  interleavings and resuming restarts remain open);
+- [startup XCL Exec input](medley/exec-input-reimplementation-specification.md)
+  (resident startup keyaction, readtable, TTYIN edit/plain selector, and typed
+  command-name lookup oracle via [`scripts/medley-bindings.py`](../scripts/medley-bindings.py)
+  plus targeted live checks; prefix, layer, pointer, and help `TODO-RUNTIME-*`
+  obligations remain open); and
+- [SEdit and TEdit input](medley/editor-input-reimplementation-specification.md)
+  (live 65,536-code scratch-editor lookup oracle via
+  [`scripts/medley-editor-bindings.py`](../scripts/medley-editor-bindings.py) and
+  source-derived routing; dispatch, menu, prompt, and commit/abort
+  `TODO-RUNTIME-*` obligations remain open).
 
-They do not add rows to, or change the completion status of, the D01–D60 table below.
+None of these contracts claims full Medley compatibility, and the two startup
+input-lookup contracts do not claim full effective binding parity until their
+command-body, physical-reachability, prompt, menu, and pointer obligations
+close. They do not add rows to, or change the completion status of, the D01–D60
+table below.
 
 ## Evidence and visual policy
 

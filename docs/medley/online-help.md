@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: Medley online help and the IRM DInfo index
 description: Explains how HelpSys connects the Interlisp-D Reference Manual index, DInfo navigation graph, and TEdit files, with a bounded offline index inspection.
 tags: [medley, interlisp, documentation, help, dinfo, tedit]
-timestamp: 2026-12-12T23:29:00-05:00
+timestamp: 2026-12-13T04:51:00Z
 ---
 
 # Medley online help and the IRM DInfo index
@@ -35,11 +35,14 @@ offline scan of `IRM.HASHFILE`:
    zero deleted buckets, with live payload offsets spanning bytes 40,037–331,421.
    Occupied buckets are hash slots, not necessarily 3,328 distinct manual
    articles or functions.
-3. **Archive and source match byte-for-byte, but live setup is untested.**
-   `IRM.HASHFILE`, `IRM.DINFOGRAPH`, and `IRMTOP.TEDIT` in the release tarball
-   are byte-identical to the pinned Medley source checkout; whether `HELPSYS`,
-   `DINFO`, and `IRM.HOST&DIR` are preconfigured in a booted sysout remains
-   unverified at runtime.
+3. **Archive and source match byte-for-byte; live `full.sysout` setup is
+   verified separately.** `IRM.HASHFILE`, `IRM.DINFOGRAPH`, and `IRMTOP.TEDIT`
+   in the release tarball are byte-identical to the pinned Medley source
+   checkout. This offline inspection does not boot Medley, but the companion
+   [live HelpSys and DInfo workflow study](help-workflow.md) independently
+   verifies that `HELPSYS`, `DINFO`, and `IRM.HOST&DIR`
+   (`{MEDLEY}<docs>dinfo>`) are already active on a fresh `full.sysout` boot
+   (while `lisp.sysout` and `apps.sysout` remain untested).
 
 The offline inspector verifies `IRM.HASHFILE`'s header, bucket table, and offset
 bounds without decoding lookup terms, reading Lisp forms, parsing
@@ -55,8 +58,9 @@ The selected profile is the full Linux `x86_64` archive of
 [DInfo setup note][setup] instructs users to load the LispUsers modules
 `HELPSYS` and `DINFO`, set `IRM.HOST&DIR` to the document directory, and then
 open DInfo from the right-button menu. That note is published setup guidance,
-not an observation that those modules or that directory are preconfigured in a
-particular sysout.
+not by itself an observation of every sysout profile; for live `full.sysout`
+boot registration and lookup behavior, see
+[Looking up the Interlisp-D Reference Manual in Medley](help-workflow.md).
 
 - **HelpSys resolves references.** On its IRM path, HelpSys opens `IRM.HASHFILE`
   from `IRM.HOST&DIR` unless an explicit hash filename is configured. Before
@@ -76,7 +80,10 @@ particular sysout.
   range, and positions the document view. The graph menu and navigation controls
   use Medley's `WINDOWPROP`, native menus, and TEdit stream/window operations.
   That observed source substrate is native Medley/TEdit, not evidence of CLIM.
-  Runtime outcomes of individual gestures were not tested for this format study.
+  Runtime outcomes of individual gestures were not tested by this offline
+  format study; see
+  [Looking up the Interlisp-D Reference Manual in Medley](help-workflow.md) for
+  live `Lookup` and `HELPSYS` observations on `full.sysout`.
   ([Graph read][graph], [node display][node-display],
   [file resolution][resolve].)
 - **The generic `man` route is broader.** The `DEFCOMMAND` entry point calls
@@ -177,14 +184,19 @@ neither promises valid Lisp record bodies nor reads them as Lisp.
 - **What it does not establish:** Hash or probe consistency, valid record starts
   inside the opaque data region, key or value syntax, whether DInfo targets
   resolve to valid TEdit files and ranges, compatibility with the separate
-  native text-hashfile format, or live HelpSys/DInfo availability and gesture
-  behavior in a booted sysout.
+  native text-hashfile format, or live HelpSys/DInfo behavior in a booted
+  sysout (for live `full.sysout` registration, hits, silent misses, and the
+  unconfigured-directory control, see
+  [Looking up the Interlisp-D Reference Manual in Medley](help-workflow.md)).
 - **Next checks (open questions):** No live HelpSys/DInfo UI behavior is claimed
-  here. To establish current runtime registration, boot a scratch sysout in an
-  isolated Medley computer-use session, record whether `HELPSYS`, `DINFO`, and
-  `IRM.HOST&DIR` are preconfigured, and compare a known IRM term's lookup with
-  and without an explicit manual directory. Verify independently that the
-  selected result opens the expected DInfo node and positions the TEdit text.
+  by this offline study itself. For `full.sysout`, the companion
+  [live help workflow dossier](help-workflow.md) now establishes preconfigured
+  `HELPSYS`/`DINFO`/`IRM.HOST&DIR` registration, direct and menu-driven IRM
+  hits opening the target DInfo node and positioning the read-only TEdit view,
+  silent compact-menu misses, and the unset-directory `HELPSYS` guard. Live
+  checks remain open for alternate sysout profiles (`lisp.sysout`,
+  `apps.sysout`), wildcards, spelling correction, multi-hit choice menus,
+  `Find!`, and `?` + Return / `HELP` / `man`.
   Before implementing any offline resolver, establish the actual accepted
   key/value syntax and cross-reference structure from bounded fixtures; never
   evaluate arbitrary Lisp forms or grant document-embedded filenames host
@@ -195,7 +207,7 @@ neither promises valid Lisp record bodies nor reads them as Lisp.
   [release rights boundary](release-inventory.md#availability-and-rights). No
   manual prose or decoded payloads are republished here.
 
-Last verified: 2026-12-12.
+Last verified: 2026-12-13.
 
 [release]: https://github.com/Interlisp/medley/releases/tag/medley-261130-635f9f8f_260319-9259716e
 [setup]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/docs/dinfo/README.md

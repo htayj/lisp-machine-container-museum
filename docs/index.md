@@ -18,14 +18,15 @@ machine-readable metadata layer while retaining ordinary Markdown as the source.
 ## Collections
 
 - [Interlisp and Medley](medley/index.md) traces Xerox Interlisp-D into the pinned
-  Medley-on-Maiko Linux release, pairing first-launch orientation with software,
+  Medley-on-Maiko Linux release, pairing first-launch orientation with
+  historical and maintained profiles, live application and workflow dossiers,
   input, artifact, and release-bounded reimplementation studies.
 - [Texas Instruments Explorer](ti-explorer.md) covers three working Explorer I worlds (4.1, 4.1+ and 6.0), native applications, and separate Explorer II and MicroExplorer materials.
 - [Japanese Lisp machines](japanese-lisp-machines.md) follows ELIS from the Hydrogen prototype to the Celis emulator, ZEN and KANZEN, alongside five other Japanese machines.
 - [Lisp-machine preservation web](lisp-machine-preservation-web.md) traces links from Hamburg to software distributions, original developers, manuals and related workstation collections.
-- [Guided tour](tour/index.md) pairs linear CADR and Genera working sessions (with
-  reviewed runtime views, short interaction animations, and exhaustive atlases)
-  with a first interactive exercise in Medley's Exec.
+- [Guided tour](tour/index.md) pairs linear CADR, Genera, and Medley guided
+  sessions with compact orientation guides, application atlases, reviewed
+  runtime views, and short interaction animations.
 - [Symbolics Genera and Open Genera](genera/index.md) - The later Symbolics system,
   its Virtual Lisp Machine, and preserved Open Genera artifacts.
 - [MIT CADR and LM-3](mit-cadr/index.md) - The earlier public MIT Lisp Machine
@@ -34,6 +35,51 @@ machine-readable metadata layer while retaining ordinary Markdown as the source.
 ## Start here
 
 - [Open research questions](open-research-questions.md) indexes outstanding questions and links individual research passages to their source.
+- [Comparing Lisp workstations: Medley, MIT CADR/LM-3, and Symbolics Genera](medley/comparing-lisp-workstations.md)
+  compares maintained Medley Interlisp, MIT CADR/LM-3, and Symbolics Genera
+  across window substrates, program selection, Exec and Listener histories,
+  editing models, saved memory images, and host file boundaries.
+- [Historical Interlisp-D and maintained Medley VM profiles](medley/historical-release-profiles.md)
+  separates historical Xerox, Envos, and Venue profiles (Koto, Lyric, Medley
+  1.x, Medley 2.0/2.01) from the maintained Linux x86-64 Medley distribution
+  and Maiko `RELEASE=351` sysout and backend profiles, with dated feature
+  deltas and compatibility boundaries.
+- [What Medley's lisp, full, and apps images can do at boot](medley/application-profiles.md)
+  distinguishes exported names, resident code, desktop activation, and exercised
+  capabilities across the three packaged sysouts (`EDITBM`, CLOS and
+  `CLOS-browser`, Rooms, and NoteCards).
+- [Committing a Lisp definition and reopening a TEdit document in Medley](medley/editor-workflows.md)
+  contrasts live in-memory definition commits via SEdit `Done` (`Ctrl+X`) with
+  saving and reopening native `.tedit` files via TEdit `Put`, `Quit`, and `Get`.
+- [Browsing files, inspecting Lisp objects, and editing graphs in Medley](medley/browsing-and-inspection.md)
+  documents reproducible `full.sysout` stops for FileBrowser (`Recompute` and
+  the witnessed `See` font failure), Inspector (`As an ALIST`, `IT←selection`,
+  and tagging), and Grapher (`Border` and `STOP`).
+- [Looking up the Interlisp-D Reference Manual in Medley](medley/help-workflow.md)
+  records live `full.sysout` HelpSys and DInfo lookup behavior, including
+  background-menu and compact `IRM.LOOKUP` hits, silent misses with recovery,
+  and the unconfigured `IRM.HOST&DIR` warning.
+- [MasterScope program analysis in Medley](medley/program-analysis.md)
+  cross-references live definitions via Exec `.` commands, documents automatic
+  reanalysis on redefinition, and separates MasterScope from SEdit and on-disk
+  DEdit.
+- [Debugging, tracing, stepping, and advising in Medley](medley/debugging-and-tracing.md)
+  contrasts `XCL:BREAK-FUNCTION`, `TRACE`, `STEP`, and `XCL:ADVISE-FUNCTION` on
+  a scratch Common Lisp function in `full.sysout`.
+- [Optional Medley software: Sketch, Lafite, and LOOPS](medley/optional-software.md)
+  records bounded `full.sysout` activation checks for bundled Sketch and Lafite
+  (`No Mail Handler Loaded`) alongside the separately distributed
+  `Interlisp/loops` class browser.
+- [Medley startup XCL Exec input reimplementation specification](medley/exec-input-reimplementation-specification.md)
+  enumerates startup `full.sysout` guest keyaction/interrupt data, terminal and
+  XCL syntax classes, resident TTYIN edit/plain selector lookups, and the typed
+  command-name table—bounded to selector lookup, not full effective end-to-end
+  gesture or command-body coverage.
+- [Medley SEdit and TEdit input reimplementation specification](medley/editor-input-reimplementation-specification.md)
+  enumerates startup `full.sysout` scratch-editor lookup maps across all 65,536
+  guest character codes in SEdit and TEdit plus source-derived routing—bounded
+  to startup lookup tables, not full effective keyboard reachability,
+  command-body, or pointer-chord coverage.
 - [CADR and Genera interface style guide](cadr-and-genera-interface-style-guide.md)
   turns source, preserved-font, and reviewed runtime evidence into separate,
   release-profiled visual, typographic, layout, and interaction guidance for

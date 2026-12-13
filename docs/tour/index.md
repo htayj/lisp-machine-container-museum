@@ -14,10 +14,11 @@ facilities without assuming prior Lisp-machine experience.
   first-time user through activities, the Command Processor, Zmacs, presentations,
   Document Examiner, Inspector, Frame-Up, Debugger, Accepting Values, development
   tools, communications, and administration.
-- [**Medley Interlisp tour**](medley/index.md) introduces Xerox's separate
-  Interlisp-D environment with a short hands-on exercise in the Exec—Medley's
-  interactive Lisp prompt—running in the pinned `full.sysout` on the Maiko
-  virtual machine.
+- [**A first session in Medley Interlisp**](medley/guided-session.md)
+  ([tour overview](medley/index.md)) introduces Xerox's separate Interlisp-D
+  environment through Exec (XCL), the background menu gesture, SEdit live
+  editing, TEdit save and reopen, FileBrowser, Inspector, Grapher, and safe
+  logout and resume in the pinned `full.sysout` on the Maiko virtual machine.
 
 CADR's System 303 software is a maintained descendant of the MIT Lisp Machine
 environment. Genera 8.5 is a later Symbolics system with activities, the Command
@@ -37,6 +38,8 @@ Afterward, use the compact orientations and application atlases as references:
 - [CADR application atlas](mit-cadr/applications.md)
 - [Genera orientation](genera/orientation.md)
 - [Genera application atlas](genera/applications.md)
+- [Medley orientation](medley/orientation.md)
+- [Medley application atlas](medley/applications.md)
 
 The atlases remain complete because not every catalog area makes sense as a visible
 stop in a user story. A **Try it** instruction was verified against source, manuals,

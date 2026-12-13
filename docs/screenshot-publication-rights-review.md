@@ -3,7 +3,7 @@ type: Rights Review
 title: Publishing runtime screenshots for museum documentation
 description: Capture-specific U.S. copyright review and publication policy for Lisp-machine and Medley runtime screenshots used as historical evidence.
 tags: [screenshots, copyright, fair-use, preservation, cadr, genera, medley]
-timestamp: 2026-12-13T04:28:00Z
+timestamp: 2026-12-13T04:58:00Z
 ---
 
 # Publishing runtime screenshots for museum documentation
@@ -88,6 +88,470 @@ Credit Interlisp.org, Xerox, Venue, John Sybalsky, and other historical
 contributors and respective rights holders. No endorsement is implied, and no
 repository-wide software or content license applies to these PNGs. See
 [capture and crop provenance](assets/medley-screenshots/index.md#editor-details).
+
+### Medley background menu gesture animation
+
+The staged [background menu gesture animation](assets/medley-screenshots/background-menu-gesture.gif)
+is approved solely for the background-menu gesture explanation in
+[A first session in Medley Interlisp](tour/medley/guided-session.md) and the Animated
+gesture guide in the [Medley application atlas](tour/medley/applications.md) under
+U.S. fair use (17 U.S.C. § 107):
+
+1. **Purpose and character.** The animation serves nonprofit instruction and historical
+   UI analysis. Showing the ordered before, press, held-highlight, held-outside, and
+   release states teaches two facts that a static still cannot distinguish: Medley's
+   native background menu responds dynamically while the right mouse button remains held,
+   and moving off the menu grid before release dismisses it without invoking a command.
+   Repeating the same short clip in the atlas's Animated gesture guide supports the same
+   exact gesture explanation rather than decorative reuse.
+2. **Nature.** The frames show predominantly functional interface elements—eleven short
+   menu labels, submenu arrows, inverse-video row highlighting, and desktop stipple—along
+   with some expressive typography and layout. They contain no artwork, Medley logo,
+   startup output, Help or manual prose, source listing, private data, or third-party
+   display content.
+3. **Amount and substantiality.** Five native-scale 113 × 160 action-boundary crops
+   from one coherent recorded interaction capture a single menu-sized rectangle across
+   only three distinct visual states over a 3.15-second edited loop. The identical crop
+   on every frame retains only the eleven labels and narrow stipple border needed to show
+   the menu appear, highlight `EXEC`, clear, and vanish, with no annotations, overlays,
+   compositing, resampling, or synthesized motion. It omits all other windows, shows no
+   submenu opening or application launch, and does not constitute a full interaction
+   sequence or gallery.
+4. **Market effect.** A narrow, inert 113 × 160 gesture loop cannot execute a command,
+   supply reusable font data, or substitute for Medley, its manuals, or any licensed
+   artwork; it teaches operation of and points readers to the pinned distribution.
+
+**Licenses, attribution, and limits.** Checking the pinned
+[Medley license](https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/LICENSE)
+(MIT; Interlisp.org and earlier contributors), the pinned
+[Maiko license](https://github.com/Interlisp/maiko/blob/9259716e9a797fefcdb59b6418b00f434c48dc40/LICENSE)
+(separate permissive notice; Venue and Interlisp contributors), the release/license
+inventory, and the rendered frames disclosed no contrary image-specific restriction.
+This review does not rely on a blanket software license or claim that software notices
+cover every rendered pixel. Credit Interlisp.org, Xerox, Venue, John Sybalsky, and
+other historical contributors and respective rights holders. No affiliation or
+endorsement is implied; the GIF is excluded from all repository-wide software and
+content licenses, and publication grants no sublicense in the underlying interface.
+Captioned placements must identify the clip as ordered action-boundary frames rather
+than a real-time recording, note that the crop omits a visible cursor and does not
+establish submenu selection, and keep source citations (such as `sources/WINDOW`)
+distinct from runtime observation. See
+[capture and encoding provenance](assets/medley-screenshots/index.md#background-menu-gesture).
+
+### Medley guided-tour and atlas reuse of earlier excerpts
+
+The three previously reviewed Medley PNGs are separately reassessed for companion
+instructional placement in the Medley tour layer:
+
+- [`exec-label.png`](assets/medley-screenshots/exec-label.png) is additionally approved
+  for [Finding your way around Medley Interlisp](tour/medley/orientation.md) beside the
+  same immediate list-form submission and `*` reuse explanation reviewed in
+  [Medley Exec: define, call, and reuse a value](#medley-exec-define-call-and-reuse-a-value).
+- [`sedit-definition.png`](assets/medley-screenshots/sedit-definition.png) and
+  [`tedit-scratch-text.png`](assets/medley-screenshots/tedit-scratch-text.png) are
+  additionally approved for the
+  [Medley application atlas](tour/medley/applications.md) beside the same live-code vs.
+  document-editor comparison reviewed in
+  [Medley SEdit definition and TEdit scratch text](#medley-sedit-definition-and-tedit-scratch-text).
+
+These companion placements add no pixels, frames, Help prose, or decorative gallery use;
+all four section 107 factors, license checks, attributions, no-endorsement notices, and
+repository-license exclusions recorded above continue to apply unchanged.
+
+### Medley SEdit live edit evaluation
+
+The native-scale [SEdit evaluation transcript crop](assets/medley-screenshots/sedit-edit-evaluation.png)
+is approved for embedded placement in the live-edit probe of
+[editor workflows](medley/editor-workflows.md#sedit-change-the-live-function-and-complete-the-edit)
+under U.S. fair use (17 U.S.C. § 107) ([A first session in Medley Interlisp](tour/medley/guided-session.md)
+links to that dossier without embedding the image):
+
+1. **Purpose and character.** The crop documents an externally observable behavioral
+   effect of editing and committing a live function in SEdit: calling the same
+   researcher-defined function `(museum-edit-witness 8)` in `Exec (XCL)` returned `50`
+   before the edit and `123` afterward. It serves scholarly and instructional analysis,
+   not decoration; the still does not show the SEdit window, clicks, or commit gesture.
+2. **Nature.** The excerpt displays predominantly functional prompt typesetting,
+   museum-authored Lisp expressions, and computed integers, not a source listing of
+   SEdit.
+3. **Amount and substantiality.** One unscaled 405 × 123 crop retains only prompts
+   `2>`–`6>` covering the synthetic `DEFUN`, first call, `EDITF` launch, second call,
+   and prompt context. It omits the SEdit window, Medley logo, startup notices, Help or
+   manual text, and unrelated desktop windows, with no overlays or resampling.
+4. **Market effect.** A small static transcript excerpt cannot substitute for SEdit, an
+   installed Medley Lisp environment, a manual, or reusable fonts.
+
+**Licenses, attribution, and limits.** Checked against the pinned
+[Medley license](https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/LICENSE),
+the pinned
+[Maiko license](https://github.com/Interlisp/maiko/blob/9259716e9a797fefcdb59b6418b00f434c48dc40/LICENSE),
+and the release inventory; no contrary image-specific restriction was identified. This
+conclusion does not claim blanket software-license coverage over rendered pixels. Credit
+Interlisp.org, Xerox, Venue, John Sybalsky, and other historical contributors and
+respective rights holders; no affiliation or endorsement is implied; the PNG is excluded
+from repository-wide software and content licenses and grants no sublicense. See
+[capture provenance](assets/medley-screenshots/index.md#sedit-edit-evaluation).
+
+### Medley TEdit Put completion
+
+The native-scale [TEdit Put completion crop](assets/medley-screenshots/tedit-put-completed.png)
+is approved for embedded placement in the persistence probe of
+[editor workflows](medley/editor-workflows.md#tedit-put-a-native-document-and-get-it-into-a-new-editor)
+under U.S. fair use (17 U.S.C. § 107) ([A first session in Medley Interlisp](tour/medley/guided-session.md)
+links to that dossier without embedding the image):
+
+1. **Purpose and character.** The excerpt establishes the exact visible boundary where
+   native TEdit reports `Put ...done` and clears its modified-title indicator,
+   distinguishing saved local persistence from an unsaved scratch buffer. Reopening the
+   file is separately documented and not claimed from this still.
+2. **Nature.** Beyond functional bitmap typography, the crop shows only a short status
+   message, a window title bar, and two museum-authored synthetic text lines.
+3. **Amount and substantiality.** One unscaled 400 × 67 crop retains only the status
+   line, title bar (`Tedit {UNIX}<state>museum-tedit-witness.tedit`), and two synthetic
+   lines, using only a guest-relative synthetic filename with no host paths, menus,
+   logo, startup output, Help prose, or unrelated UI.
+4. **Market effect.** The excerpt supplies no file-format extract, substantial prose,
+   editor guide, save implementation, reusable font, or substitute editor.
+
+**Licenses, attribution, and limits.** Checked against the pinned Medley and Maiko
+licenses and release inventory with no contrary image-specific restriction identified,
+without relying on a blanket software license over rendered pixels. Credit
+Interlisp.org, Xerox, Venue, John Sybalsky, and other historical contributors and
+respective rights holders; no affiliation or endorsement is implied; the PNG is excluded
+from repository-wide software and content licenses and grants no sublicense. See
+[capture provenance](assets/medley-screenshots/index.md#tedit-put-completed).
+
+### Medley FileBrowser recomputed listing
+
+The native-scale [FileBrowser recomputed crop](assets/medley-screenshots/filebrowser-recomputed.png)
+is approved for embedded placement in the FileBrowser refresh analysis of
+[browsing and inspection](medley/browsing-and-inspection.md#filebrowser-make-a-directory-listing-current)
+under U.S. fair use (17 U.S.C. § 107) ([A first session in Medley Interlisp](tour/medley/guided-session.md)
+links to that dossier without embedding the image):
+
+1. **Purpose and character.** The crop documents how FileBrowser's `Recompute` command
+   enumerates a newly created third synthetic versioned entry (`gamma.txt;1`) and
+   updates the summary counters (`Total: 3 / 3 pages`) beside its `FB Commands` strip.
+   It serves historical and instructional workflow analysis; it does not depict file
+   deletion or claim every `Recompute` choice was exercised.
+2. **Nature.** The visible content consists of functional status counters, short command
+   labels, timestamps, and synthetic filenames (`alpha.txt;1`, `beta.txt;1`,
+   `gamma.txt;1`); rendered fonts and layout are incidental.
+3. **Amount and substantiality.** One unscaled 602 × 244 contiguous upper-window crop
+   retains the enumeration message, three synthetic rows, and the adjacent `FB Commands`
+   strip down through `Recompute` and the menu foot. All paths are guest-relative to
+   synthetic test state, `Author` is blank, and unrelated windows, the Medley logo,
+   startup output, Help text, and file contents are excluded.
+4. **Market effect.** One static synthetic directory listing cannot replace live
+   enumeration, a Medley manual, reusable font assets, or a working file manager.
+
+**Licenses, attribution, and limits.** Checked against the pinned Medley and Maiko
+licenses and release inventory with no contrary image-specific restriction identified,
+without relying on a blanket software license over rendered pixels. Credit
+Interlisp.org, Xerox, Venue, John Sybalsky, and other historical contributors and
+respective rights holders; no affiliation or endorsement is implied; the PNG is excluded
+from repository-wide software and content licenses and grants no sublicense. See
+[capture provenance](assets/medley-screenshots/index.md#filebrowser-recomputed).
+
+### Medley Inspector tagged value
+
+The native-scale [Inspector tagged-value crop](assets/medley-screenshots/inspector-tagged-value.png)
+is approved for embedded placement in the Inspector workflow of
+[browsing and inspection](medley/browsing-and-inspection.md#inspector-return-a-live-selection-to-the-exec)
+under U.S. fair use (17 U.S.C. § 107) ([A first session in Medley Interlisp](tour/medley/guided-session.md)
+links to that dossier without embedding the image):
+
+1. **Purpose and character.** The crop supports source-grounded explanation of Inspector
+   selection and tagging by showing the updated title (`Museum: ((ALPHA 11) (BETA 22))`)
+   above the highlighted nested value `(11)`. It does not by itself establish evaluator
+   transfer (`IT`) or behavior for other inspected object types.
+2. **Nature.** The crop shows a functional title bar, inverse-video selection highlight,
+   and an entirely researcher-created synthetic list and tag, with no installed source
+   or introspection of system or user objects.
+3. **Amount and substantiality.** One unscaled 206 × 53 crop retains only the synthetic
+   title and two visible keyword/value rows (`:ALPHA (11)` and `:BETA (22)`), excluding
+   menus, documentation, desktop framing, logo, and private data.
+4. **Market effect.** This minimal static detail cannot substitute for Medley's
+   Inspector, full UI, manual, or reusable fonts.
+
+**Licenses, attribution, and limits.** Checked against the pinned Medley and Maiko
+licenses and release inventory with no contrary image-specific restriction identified,
+without relying on a blanket software license over rendered pixels. Credit
+Interlisp.org, Xerox, Venue, John Sybalsky, and other historical contributors and
+respective rights holders; no affiliation or endorsement is implied; the PNG is excluded
+from repository-wide software and content licenses and grants no sublicense. See
+[capture provenance](assets/medley-screenshots/index.md#inspector-tagged-value).
+
+### Medley Grapher boxed root
+
+The native-scale [Grapher boxed-root crop](assets/medley-screenshots/grapher-boxed-root.png)
+is approved for embedded placement in the Grapher node-editing workflow of
+[browsing and inspection](medley/browsing-and-inspection.md#grapher-make-one-node-stand-out)
+under U.S. fair use (17 U.S.C. § 107) ([A first session in Medley Interlisp](tour/medley/guided-session.md)
+links to that dossier without embedding the image):
+
+1. **Purpose and character.** The excerpt shows the smallest discriminating visual
+   result of applying Grapher's `Border` command to `ROOT`, retaining just enough edge
+   and layout context to distinguish node framing from label editing. No underlying Lisp
+   object mutation is inferred from the still.
+2. **Nature.** The image contains only a functional window title (`Synthetic tree`),
+   straight connecting lines, a plain rectangular border, and four researcher-entered
+   labels (`ROOT`, `RIGHT`, `LEFT`, `LEAF`); no shipped chart or artwork is reproduced.
+3. **Amount and substantiality.** One unscaled 182 × 54 crop retains the title, edges,
+   four synthetic labels, and root border while excluding menus, desktop, logo, startup
+   output, and source.
+4. **Market effect.** A tiny static synthetic tree cannot substitute for Grapher's
+   interactive layout and editing tool, documentation, or any reusable sample asset.
+
+**Licenses, attribution, and limits.** Checked against the pinned Medley and Maiko
+licenses and release inventory with no contrary image-specific restriction identified,
+without relying on a blanket software license over rendered pixels. Credit
+Interlisp.org, Xerox, Venue, John Sybalsky, and other historical contributors and
+respective rights holders; no affiliation or endorsement is implied; the PNG is excluded
+from repository-wide software and content licenses and grants no sublicense. See
+[capture provenance](assets/medley-screenshots/index.md#grapher-boxed-root).
+
+### Medley DInfo Lookup menu
+
+The native-scale [DInfo Lookup menu crop](assets/medley-screenshots/dinfo-lookup-menu.png)
+is approved solely for the DInfo navigation discussion in
+[Looking up the Interlisp-D Reference Manual in Medley](medley/help-workflow.md#browse-from-the-background-menu)
+under U.S. fair use (17 U.S.C. § 107):
+
+1. **Purpose and character.** The crop establishes from live runtime observation that
+   `Lookup` is an explicit navigation action in `IRM DInfo`'s held middle-button title
+   menu rather than an inference from manuals or a generic Help key. It does not claim
+   or depict a Lookup destination.
+2. **Nature.** The visible content consists of conventional popup controls with seven
+   short functional labels (`Top`, `Parent`, `Previous`, `Next`, `Find`, `Lookup`,
+   `Expanded Menu`), an inverse highlight, desktop stipple, and the `IRM DInfo` window
+   title—no Help exposition, manual excerpt, document body, or artwork.
+3. **Amount and substantiality.** One unscaled 168 × 99 crop terminates strictly above
+   the document pane (`y=276` exclusive), exposing zero rendered manual text and no
+   subsequent nodes or document payloads.
+4. **Market effect.** Seven short menu labels supply neither manual prose nor a
+   functional substitute for DInfo or the distributed Interlisp-D Reference Manual.
+
+**Licenses, attribution, and limits.** Checked against the pinned Medley and Maiko
+licenses and release inventory with no contrary image-specific restriction identified,
+without relying on a blanket software license over rendered pixels. Credit
+Interlisp.org, Xerox, Venue, John Sybalsky, and other historical contributors and
+respective rights holders; no affiliation or endorsement is implied; the PNG is excluded
+from repository-wide software and content licenses and grants no sublicense. See
+[capture provenance](assets/medley-screenshots/index.md#dinfo-lookup-menu).
+
+### Medley CLOS Browser synthetic class
+
+The native-scale [CLOS Browser crop](assets/medley-screenshots/clos-browser-synthetic-class.png)
+is approved solely for
+[CLOS: available at boot](medley/application-profiles.md#clos-available-at-boot) under
+U.S. fair use (17 U.S.C. § 107):
+
+1. **Purpose and character.** The crop provides runtime evidence that a live graphical
+   `CLOS-browser` window opens on a researcher-defined class (`MUSEUM-SAMPLE`) in a
+   fresh packaged `apps.sysout` boot, distinguishing an active browser display from mere
+   symbol availability. Absence of Rooms or NoteCards activation at capture time rests
+   on the recorded action sequence rather than the cropped pixels alone.
+2. **Nature.** The crop shows only a functional inverse title bar (`CLOS-browser`) and
+   one museum-authored synthetic class label (`MUSEUM-SAMPLE`).
+3. **Amount and substantiality.** One unscaled 125 × 40 crop retains solely the browser
+   title and single synthetic node, omitting the desktop, Exec, Medley logo, Help, and
+   other applications.
+4. **Market effect.** A 125 × 40 label of one synthetic class supplies no source code,
+   manual prose, reusable font, or interactive class browser to substitute for Medley
+   or its documentation.
+
+**Licenses, attribution, and limits.** Checked against the pinned Medley and Maiko
+licenses and release inventory with no contrary image-specific restriction identified,
+without relying on a blanket software license over rendered pixels. Credit
+Interlisp.org, Xerox, Venue, John Sybalsky, and other historical contributors and
+respective rights holders; no affiliation or endorsement is implied; the PNG is excluded
+from repository-wide software and content licenses and grants no sublicense. See
+[capture provenance](assets/medley-screenshots/index.md#clos-browser-synthetic-class).
+
+### Medley Rooms operations menu
+
+The native-scale [Rooms submenu crop](assets/medley-screenshots/rooms-operations-menu.png)
+is approved solely for
+[Rooms: from loaded code to a live workspace](medley/application-profiles.md#rooms-from-loaded-code-to-a-live-workspace)
+under U.S. fair use (17 U.S.C. § 107):
+
+1. **Purpose and character.** The excerpt establishes the live Rooms workspace submenu
+   and its highlighted `Make Door` action during the `apps.sysout` walkthrough,
+   separating menu presentation from later door installation and workspace return (not
+   visible in this still).
+2. **Nature.** The crop shows predominantly functional short command labels (`Go to Room`,
+   `Make Room`, `Edit Room`, `Delete Room`, `Retrieve Windows`, `Suites`, `Make Door`),
+   submenu chevrons, and inverse highlighting, with incidental bitmap typography and no
+   artwork.
+3. **Amount and substantiality.** One unscaled 121 × 106 crop retains only the
+   seven-item Rooms submenu, excluding the background menu, desktop backdrop, door
+   icons, world artwork, indicators, logo, and Help.
+4. **Market effect.** Seven short functional menu labels cannot substitute for Rooms
+   workspace switching, door graphics, a manual, or the Medley release.
+
+**Licenses, attribution, and limits.** Checked against the pinned Medley and Maiko
+licenses and release inventory with no contrary image-specific restriction identified,
+without relying on a blanket software license over rendered pixels. Credit
+Interlisp.org, Xerox, Venue, John Sybalsky, and other historical contributors and
+respective rights holders; no affiliation or endorsement is implied; the PNG is excluded
+from repository-wide software and content licenses and grants no sublicense. See
+[capture provenance](assets/medley-screenshots/index.md#rooms-operations-menu).
+
+### Medley NoteCards synthetic card
+
+The native-scale [NoteCards synthetic card crop](assets/medley-screenshots/notecards-synthetic-card.png)
+is approved solely for
+[NoteCards: activation does not create a note](medley/application-profiles.md#notecards-activation-does-not-create-a-note)
+under U.S. fair use (17 U.S.C. § 107):
+
+1. **Purpose and character.** The excerpt documents that a synthetic NoteFile and a
+   scratch Text card (`* Museum card`) are distinct visible levels created only after
+   explicit NoteFile creation, opening, card creation, and typing—not automatic products
+   of activating NoteCards. The `*` indicator precedes separate checkpoint testing; the
+   still does not prove save or subsequent reopening.
+2. **Nature.** The visible material consists of short functional title bands, a
+   guest-local synthetic NoteFile path (`{DSK}<state>notefiles>museum.note`), and
+   researcher-authored title and body text (`Synthetic card body`).
+3. **Amount and substantiality.** One unscaled 299 × 58 contiguous crop from the card
+   window retains only its NoteFile header, modified title bar, and single scratch body
+   line, omitting NoteCards control icons and artwork, the Medley logo, menus, sample
+   cards, Help prose, and any user documents.
+4. **Market effect.** A single synthetic scratch-card header and three-word test body
+   provide no reusable card library, file payload, manual prose, reusable font, or
+   substitute application.
+
+**Licenses, attribution, and limits.** Checked against the pinned Medley and Maiko
+licenses and release inventory with no contrary image-specific restriction identified,
+without relying on a blanket software license over rendered pixels. Credit
+Interlisp.org, Xerox, Venue, John Sybalsky, and other historical contributors and
+respective rights holders; no affiliation or endorsement is implied; the PNG is excluded
+from repository-wide software and content licenses and grants no sublicense. See
+[capture provenance](assets/medley-screenshots/index.md#notecards-synthetic-card).
+
+### Medley MasterScope refreshed callers
+
+The native-scale [MasterScope transcript crop](assets/medley-screenshots/masterscope-refreshed-callers.png)
+is approved solely for
+[Watch a call disappear](medley/program-analysis.md#watch-a-call-disappear) under U.S.
+fair use (17 U.S.C. § 107):
+
+1. **Purpose and character.** The excerpt provides direct runtime evidence of
+   MasterScope's update boundary in this pinned build: after redefining the synthetic
+   function `MUSEUM-ROOT`, repeating `. WHO CALLS MUSEUM-LEAF` returns `NIL` without a
+   second `ANALYZE`, and `. WHO DOES MUSEUM-ROOT CALL` returns `(CONS)`. It serves
+   historical and technical analysis, not decoration, and does not establish
+   whole-world analysis completeness.
+2. **Nature.** The crop displays functional prompts, a short redefinition notice
+   (`New FUNCTIONS definition for MUSEUM-ROOT.`), and computed cross-reference results
+   for two museum-authored forms—no installed source code or documentation.
+3. **Amount and substantiality.** One unscaled 300 × 193 crop spans only prompts `5>`
+   through `9>` from `. ANALYZE` through `(CONS)`, omitting earlier definitions,
+   startup notices, other client windows, the Medley logo, Help, and manual excerpts.
+   The proposed `EDIT`/SEdit companion capture is not approved; one transcript excerpt
+   is sufficient for this claim.
+4. **Market effect.** A narrow static cross-reference transcript for two synthetic
+   functions cannot substitute for MasterScope's interactive queries, reusable fonts,
+   the Medley release, or its manual.
+
+**Licenses, attribution, and limits.** Checked against the pinned Medley and Maiko
+licenses and release inventory with no contrary image-specific restriction identified,
+without relying on a blanket software license over rendered pixels. Credit
+Interlisp.org, Xerox, Venue, John Sybalsky, and other historical contributors and
+respective rights holders; no affiliation or endorsement is implied; the PNG is excluded
+from repository-wide software and content licenses and grants no sublicense. See
+[capture provenance](assets/medley-screenshots/index.md#masterscope-refreshed-callers).
+
+### Medley Sketch palette and rectangle
+
+The native-scale [Sketch viewer crop](assets/medley-screenshots/sketch-palette-rectangle.png)
+is approved solely for [Sketch](medley/optional-software.md#sketch) under U.S. fair use
+(17 U.S.C. § 107):
+
+1. **Purpose and character.** The excerpt documents Sketch's native attached command
+   palette alongside a live geometric object created in the editor, distinguishing an
+   active drawing session from merely loading `SKETCH.LCOM`. The still establishes the
+   resulting rectangle and attached palette, not the drag gesture or an export.
+2. **Nature.** The visible content consists of a plain researcher-drawn rectangle, a
+   short window title (`Viewer onto a sketch`), functional palette labels, and minimal
+   tool glyphs—no bundled sample artwork or documentation.
+3. **Amount and substantiality.** One unscaled 548 × 326 contiguous crop retains the
+   viewer title, the plain rectangle, and the attached command palette down to its
+   footer (`Get`), omitting the lower blank canvas, startup output, Medley logo, Help,
+   user data, and unrelated windows. The intervening white canvas is kept solely to
+   preserve the palette attachment and object in one unedited crop.
+4. **Market effect.** A static excerpt of one empty rectangle and a narrow tool strip
+   cannot substitute for a working drawing application, sample assets, reusable fonts,
+   or its manual.
+
+**Licenses, attribution, and limits.** Checked against the pinned Medley and Maiko
+licenses and release inventory with no contrary image-specific restriction identified,
+without relying on a blanket software license over rendered pixels. Credit
+Interlisp.org, Xerox, Venue, John Sybalsky, and other historical contributors and
+respective rights holders; no affiliation or endorsement is implied; the PNG is excluded
+from repository-wide software and content licenses and grants no sublicense. See
+[capture provenance](assets/medley-screenshots/index.md#sketch-palette-rectangle).
+
+### Medley Lafite unconfigured mail handler
+
+The native-scale [Lafite front-panel crop](assets/medley-screenshots/lafite-no-mail-handler.png)
+is approved solely for [Lafite](medley/optional-software.md#lafite) under U.S. fair use
+(17 U.S.C. § 107):
+
+1. **Purpose and character.** The excerpt documents the pinned release's explicitly
+   unconfigured mail-transport state (`No Mail Handler Loaded`) while showing its three
+   live front-panel controls (`Browse`, `Send Mail`, `Quit`) without implying live mail
+   delivery or active folder browsing.
+2. **Nature.** The crop shows only four short functional status and button labels plus
+   the spaced title `Lafite`, with bitmap lettering incidental.
+3. **Amount and substantiality.** One unscaled 200 × 58 crop retains strictly the front
+   panel, excluding folder listings, message bodies, addresses, subject lines, the
+   Medley logo, Help, and user or site data. No separate blank-folder crop is approved;
+   separately observed folder behavior remains in prose.
+4. **Market effect.** A tiny status panel cannot substitute for Lafite, a mail system,
+   mail data, reusable fonts, or manuals.
+
+**Licenses, attribution, and limits.** Checked against the pinned Medley and Maiko
+licenses and release inventory with no contrary image-specific restriction identified,
+without relying on a blanket software license over rendered pixels. Credit
+Interlisp.org, Xerox, Venue, John Sybalsky, and other historical contributors and
+respective rights holders; no affiliation or endorsement is implied; the PNG is excluded
+from repository-wide software and content licenses and grants no sublicense. See
+[capture provenance](assets/medley-screenshots/index.md#lafite-no-mail-handler).
+
+### Medley Debugger breakpoint OK menu
+
+The native-scale [Debugger breakpoint crop](assets/medley-screenshots/debugger-breakpoint-ok-menu.png)
+is approved solely for
+[Pause a call, then decide what to do with it](medley/debugging-and-tracing.md#pause-a-call-then-decide-what-to-do-with-it)
+under U.S. fair use (17 U.S.C. § 107):
+
+1. **Purpose and character.** The excerpt shows Medley's native held middle-button
+   `BREAKPOINT` menu highlighting `OK` while the adjacent stack pane identifies the
+   suspended synthetic call `(MUSEUM-DOUBLE 7.)`, separating live breakpoint state from
+   ordinary Exec output and from subsequent command execution. It serves scholarly and
+   instructional debugger analysis, not decoration, and does not show menu release or
+   the return value.
+2. **Nature.** The crop displays short functional command labels (`EVAL`, `EDIT`,
+   `REVERT`, `↑`, `PROCEED`, `OK`, `BT`, `BT!`, `? =`), synthetic function data, and
+   three brief stack lines (`APPLY`, `XCL::NOHOOK`, `(MUSEUM-DOUBLE 7.)`), with
+   incidental bitmap typography and no installed source or Help output.
+3. **Amount and substantiality.** One unscaled 533 × 150 crop spans from the popup's
+   top edge through the `Breakpoint at MUSEUM-DOUBLE.` notice and the first three stack
+   lines. Short fragments of the researcher's own underlying `Exec (XCL)` transcript are
+   unavoidable because the popup overlays it there; the rest of the stack, startup
+   output, Medley logo, manual or Help prose, credentials, and unrelated windows are
+   omitted. No secondary trace, step, or advise still is approved for this claim.
+4. **Market effect.** One static breakpoint menu and three-line synthetic stack cannot
+   substitute for Medley's debugger, reusable fonts, the release, or its documentation.
+
+**Licenses, attribution, and limits.** Checked against the pinned Medley and Maiko
+licenses and release inventory with no contrary image-specific restriction identified,
+without relying on a blanket software license over rendered pixels. Credit
+Interlisp.org, Xerox, Venue, John Sybalsky, and other historical contributors and
+respective rights holders; no affiliation or endorsement is implied; the PNG is excluded
+from repository-wide software and content licenses and grants no sublicense. See
+[capture provenance](assets/medley-screenshots/index.md#debugger-breakpoint-ok-menu).
 
 ### CADR and Genera captures
 
