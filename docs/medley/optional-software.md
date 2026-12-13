@@ -3,7 +3,7 @@ type: Application Dossier
 title: Optional Medley software — Sketch, Lafite, and LOOPS
 description: Bounded activation checks for the bundled Sketch and Lafite libraries and the externally distributed LOOPS class browser on the pinned Medley full image.
 tags: [medley, sketch, lafite, loops, interlisp]
-timestamp: 2026-12-13T04:59:00Z
+timestamp: 2026-12-13T05:45:00Z
 ---
 
 # Optional Medley software: Sketch, Lafite, and LOOPS
@@ -75,9 +75,13 @@ In that checkout, [`LOADLOOPS`][loops-loader] sets `LoopsVersion` to `Lyric/Medl
 
 `FILESLOAD` selected `LOADLOOPS.DFASL`, and core loading ran through `MEDLEY-PATCH.DFASL` before returning `NIL` to the prompt. Because `NIL` alone does not confirm a working load, the positive indicators were the newly registered **Loops Icon** background-menu entry and an active **Browse Class** window. Two small differences from the [upstream README][loops-readme] stood out: the README refers to the menu item as **Loops Logo** and discusses switching executives, whereas this witness remained in **Exec (XCL)** throughout installation and observed **Loops Icon**, matching the source. The README also notes caveats around source-first loading and Truckin’; neither path was attempted here.
 
+![Loops Icon background-menu row above DInfo beside its submenu with Browse Class highlighted above Browse File.](../assets/medley-screenshots/loops-icon-browse-class.png)
+
+*Runtime observation, pinned `full.sysout` with external LOOPS `8508dd0d` (2026-12-13 UTC): the registered background-menu row says **Loops Icon** (above `DInfo`), not the README’s **Loops Logo**, and cascades to **Browse Class** (above `Browse File`). This menu excerpt does not show command execution or the class graph. LOOPS credited to Venue & Xerox Corporation, Interlisp LOOPS restoration contributors, and respective rights holders; Medley interface credited to Interlisp.org, Xerox, Venue, John Sybalsky, and other historical contributors and respective rights holders. Reproduced for scholarship under U.S. fair use per the [capture-specific rights review](../screenshot-publication-rights-review.md#medley-external-loops-icon-menu); see [capture provenance](../assets/medley-screenshots/index.md#loops-icon-browse-class). No affiliation or endorsement is implied, and this PNG is excluded from repository-wide software and content licenses.*
+
 To open the browser, hold the right button on empty desktop, move into the **Loops Icon** submenu, and release on **Browse Class** before drifting farther right into that row’s own submenu. When the black Prompt Window asks for the root object, type `Object` and press Return without clicking back into Exec. Wait for the graph preview, move the pointer to where its **lower-left corner** should sit, and click the left button. Placing the preview at `(270,755)` fit the **Class browser** on screen and linked `Object` to descendants including `Class`, `Method`, `ActiveValue`, and `Window`; an earlier placement at `(615,325)` clipped both the upper and right extents. During a repeat attempt, a missed menu selection sent `Object` straight into Exec, which evaluated it as an unbound variable—so verify that the root prompt is waiting before typing. Browse File, class mutation, and alternate browsers were not tested.
 
-The LOOPS screenshot remains held locally pending a separate review of the external runtime’s attribution and license provenance and of the appropriate crop extent for the class graph.
+Only the narrow **Loops Icon** / **Browse Class** menu junction above (`loops-icon-browse-class.png`, cropped from `0013-lower-menu.png`) is reviewed for publication; the full Class browser graph capture (`0015-graph-positioned.png`) remains held locally pending a separate review of its broader crop extent and external LOOPS display content.
 
 ## Run evidence
 
@@ -91,7 +95,7 @@ All three sessions ran on release `medley-261130-635f9f8f_260319-9259716e`: Medl
 | --- | --- | --- |
 | Sketch | `SKETCH.LCOM`, 163,633 bytes, SHA-256 `22e654c1cc521ec2b267e6761c62666783b6913834ac536e9695065b8a5d3bf8`; identical to pinned checkout | `opt-t13r-sketch` / `000001-7b990923d34e`; `0010-drawn.png` ([hashes and ordered trace](../assets/medley-screenshots/index.md#sketch-palette-rectangle)) |
 | Lafite | `LAFITE.LCOM`, 47,571 bytes, SHA-256 `92c62307f68deb625fb7eb9e3b2168ea2d0aabb7fd131caf39abb6658f50bf53`; identical to pinned checkout | `opt-t13r-lafite` / `000001-762853193ad4`; `0008-turn-on.png` ([hashes and ordered trace](../assets/medley-screenshots/index.md#lafite-no-mail-handler)) |
-| LOOPS | `LOADLOOPS.DFASL`, 11,554 bytes, SHA-256 `ab8626d8a8634a72db5d268dd523fc604c5fb99d2609a0ef89518199ce948a12`; the sorted `sha256sum system/*` manifest for all 46 copied files hashes to `fd49d8f9fd21d7fa31f7f041021da9106c4e7faa96b18cdf62260a465ffce8f6` (`LC_ALL=C`) | `opt-t13r-loops` / `000001-c06dc34ac6b3`; `0015-graph-positioned.png`, 1222 × 822, PNG SHA-256 `1a45dbb0ff18a684f7fed7ded6866c00390920418a85619ebb6a8afa4d07ade4`, RGB8 SHA-256 `c8db6fa06248c7a0ec456be8f957162e8ec268a6416f0ec849f7a8a03fae6a41` |
+| LOOPS | `LOADLOOPS.DFASL`, 11,554 bytes, SHA-256 `ab8626d8a8634a72db5d268dd523fc604c5fb99d2609a0ef89518199ce948a12`; the sorted `sha256sum system/*` manifest for all 46 copied files hashes to `fd49d8f9fd21d7fa31f7f041021da9106c4e7faa96b18cdf62260a465ffce8f6` (`LC_ALL=C`) | `opt-t13r-loops` / `000001-c06dc34ac6b3`; `0015-graph-positioned.png`, 1222 × 822, PNG SHA-256 `1a45dbb0ff18a684f7fed7ded6866c00390920418a85619ebb6a8afa4d07ade4`, RGB8 SHA-256 `c8db6fa06248c7a0ec456be8f957162e8ec268a6416f0ec849f7a8a03fae6a41` (published menu crop from earlier state `0013-lower-menu.png` in [screenshot provenance](../assets/medley-screenshots/index.md#loops-icon-browse-class)) |
 
 The LOOPS capture began at `04:54:22 UTC` on `2026-12-13` from X window `2097153`, titled `Medley`, geometry 1222 × 822 at `(0,0)`. Its action sidecar records successful dispatch through intent/outcome `75/76`: initial Exec targeting and precheck (`1–4`); directory change, loader, activation, and Space inputs (`5–16`); first menu, `Object`, and placement (`17–36`); failed repeat (`37–56`); successful new menu (`57–66`), `Object` and Return (`67–70`), and final placement (`71–76`). The harness SHA-256 was `2a4656443df06a5116a903d1ff093493bb4dff69edca99203e0ebf16748bbbce`. Input and capture tools (Nix package versions): `xdotool` 4.20260303.1, `xdpyinfo` 1.4.0, and ImageMagick 7.1.2-35. Xvfb, Bubblewrap, launcher, tool, and library hashes are retained in each local generation’s run and capture records.
 

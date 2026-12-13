@@ -3,7 +3,7 @@ type: Guided Tour
 title: A first session in Medley Interlisp
 description: A linear hands-on tour through Medley's Exec (XCL), background menu gesture, SEdit live editing, TEdit save and reopen, FileBrowser, Inspector, Grapher, and safe logout and resume.
 tags: [medley, interlisp, common-lisp, sedit, tedit, filebrowser, inspector, grapher, tour, animation, user-story]
-timestamp: 2026-12-13T05:25:00Z
+timestamp: 2026-12-13T05:49:00Z
 ---
 
 # A first session in Medley Interlisp
@@ -478,13 +478,17 @@ example.)
    **`STOP`**, and release. The graph window closes cleanly. Because popup placement can
    shift between invocations, follow the **`STOP`** label rather than a fixed coordinate.
 
+![Three Grapher views: lower edit menu with Border available, unboxed ROOT after the menu disappears, and boxed ROOT after choosing the node.](../../assets/medley-screenshots/grapher-border-action-boundaries.gif)
+
+*Runtime observation, pinned `full.sysout` (2026-12-13 UTC): native-scale 182 × 89 teaching animation retaining three chronological action-boundary frames (90/85/115 cs, 2.90 s edited loop)—not a continuous real-time recording. The first frame precedes pointer motion to **Border**, so **STOP** is still highlighted and no command has been selected. After releasing on **Border**, `ROOT` remains unboxed until the separate left click on `ROOT` draws the box. The crop omits the prompt and cursor; no frame shows **Border** highlighted, and the loop reset is not a guest undo. Interface credited to Interlisp.org, Xerox, Venue, John Sybalsky, and other historical contributors and respective rights holders; reproduced for scholarship under U.S. fair use per the [capture-specific rights review](../../screenshot-publication-rights-review.md#medley-grapher-border-action-boundaries), with no affiliation or endorsement implied and excluded from repository-wide software and content licenses. See [capture and encoding provenance](../../assets/medley-screenshots/index.md#grapher-border-action-boundaries).*
+
 **Non-claim note:** In the recorded witness, trying `Directed` on this synthetic tree
 produced no clear visual change, so `Border` is the verified visual edit; other edit
 menu items (moving nodes, adding/deleting links, relabeling) were not exercised here.
 
-**Evidence:** See the full witness and reviewed boxed-root still
-(`grapher-boxed-root.png`) in
-[Grapher: make one node stand out](../../medley/browsing-and-inspection.md#grapher-make-one-node-stand-out).
+**Evidence:** See the full runtime trace, source comparison, and raw witness digests in
+[Grapher: make one node stand out](../../medley/browsing-and-inspection.md#grapher-make-one-node-stand-out)
+(which links back to this Stop 7 clip rather than repeating the superseded static still).
 
 **What you learned:** Inside an editable Grapher window, Right-hold in the body opens
 Grapher's own edit menu, `Border` arms a modal node pick, and `STOP` closes the graph.

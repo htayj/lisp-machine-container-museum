@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: Reopening a saved Medley NoteFile in a fresh process
 description: A hands-on apps.sysout round trip separating fresh-process NoteFile reopening, Text card recovery, and saved one-node Browser card redisplay from earlier single-session checks.
 tags: [medley, notecards, persistence, preservation]
-timestamp: 2026-12-13T05:14:00Z
+timestamp: 2026-12-13T05:45:00Z
 ---
 
 # Reopening a saved Medley NoteFile in a fresh process
@@ -88,6 +88,10 @@ Run both sessions through the [Medley computer-use harness](runtime.md) after co
    ```
 
    **Exec (XCL)** again printed the on-demand load of `NCBROWSERCARD.LCOM` and `NCGRAPHCARD.LCOM` and returned a window object. **Synthetic browser** displayed the boxed **Synthetic root** node under its own `RO:` band, with no **Recompute Browser** command issued. Finding a title and type in `NCP.AllCards` alone would not prove that the Browser editor reconstructed its graph; this separate rendered display is the positive Browser witness.
+
+   ![Read-only Synthetic browser card containing one boxed node labeled Synthetic root.](../assets/medley-screenshots/notecards-cold-browser.png)
+
+   *Runtime observation, pinned `apps.sysout` (2026-12-13 UTC): after the read-only cold reopen, the saved **Synthetic browser** displays **Synthetic root** under its `RO:` band. The recorded input journal establishes that no recompute command was issued, while the separate session records and file digests establish the cold process and byte-identical, unchanged NoteFile; this still does not establish multi-node or writable reopen. NoteCards credited to Venue & Xerox Corporation and respective contributors and rights holders; Medley interface credited to Interlisp.org, Xerox, Venue, John Sybalsky, and other historical contributors and respective rights holders. Reproduced for scholarship under U.S. fair use per the [capture-specific rights review](../screenshot-publication-rights-review.md#medley-notecards-cold-browser-reopen); see [capture provenance](../assets/medley-screenshots/index.md#notecards-cold-browser). No affiliation or endorsement is implied, and this PNG is excluded from repository-wide software and content licenses.*
 6. **Close and log out cleanly, then re-verify hashes.**
 
    ```lisp
@@ -117,7 +121,7 @@ Both evidence sessions booted with `--sysout apps` (`sysout_evidence="verified-l
 
 Outer launcher return codes are not direct observations of Maiko's exit status (`guest_exit.direct_status_observed=false`). No private `lisp.virtualmem` was rebooted (`guest_save_verified=null`, `guest_persistence_verified=false` in the harness record); this round trip specifically verifies a separate NoteFile rather than sysout resume. Ordered XTEST intent and outcome records live in the capture sidecars and generation input logs, and visible guest responses—not XTEST dispatch alone—establish acceptance.
 
-**Local-only screenshot caveat.** The five raw captures below were verified locally and remain with their sidecars in the ignored session tree; none was selected for capture-specific publication review, and no new images are published here. The already-reviewed [Text card image](application-profiles.md#notecards-activation-does-not-create-a-note) comes from an earlier, pre-checkpoint single-session run and is not evidence of reopening. Pixel hashes below cover decoded row-major RGB8 bytes without alpha.
+**Screenshot publication status.** Only the reviewed Browser window excerpt (`notecards-cold-browser.png`, cropped from `reader` / `0004-browser-reopen`) above is published under [the screenshot publication rights review](../screenshot-publication-rights-review.md#medley-notecards-cold-browser-reopen). All five raw captures below and their sidecars remain local and unpublished in the ignored session tree; any additional capture from these runs requires its own image-specific review. The already-reviewed [Text card image](application-profiles.md#notecards-activation-does-not-create-a-note) comes from an earlier, pre-checkpoint single-session run and is not evidence of reopening. Pixel hashes below cover decoded row-major RGB8 bytes without alpha.
 
 | Session suffix / capture | Input journal through sequence | PNG SHA-256 | Pixel SHA-256 |
 | --- | ---: | --- | --- |

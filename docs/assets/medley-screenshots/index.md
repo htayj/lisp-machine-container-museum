@@ -1,19 +1,28 @@
 # Curated Medley runtime screenshots
 
-This catalog records the reviewed, native-scale Medley runtime excerpts and teaching
-animation published in the museum: an Exec transcript for
+This catalog records 23 active reviewed, native-scale Medley runtime visuals (21 stills
+and 2 teaching animations) plus 1 retained superseded historical still
+(`grapher-boxed-root.png`, 24 cataloged files total) published in the museum: an Exec
+transcript for
 [A first session in Medley Interlisp](../../tour/medley/guided-session.md) and
 [Finding your way around Medley Interlisp](../../tour/medley/orientation.md), two editor
 details for the [pinned-release editor comparison](../../medley/software.md#editor-launch-probes)
-and [application atlas](../../tour/medley/applications.md), a staged background-menu
-gesture animation for the Medley guided tour and atlas, ten `full.sysout` workflow
-stills for [editor workflows](../../medley/editor-workflows.md),
+and [application atlas](../../tour/medley/applications.md), two staged action-boundary
+teaching animations (the background-menu gesture for the guided tour and atlas, and the
+Grapher `Border` modal edit for
+[Stop 7 of the guided session](../../tour/medley/guided-session.md#7-draw-and-box-a-node-in-grapher)),
+fourteen active `full.sysout` workflow and follow-up stills (plus the retained
+superseded Grapher boxed-root still) for [editor workflows](../../medley/editor-workflows.md),
 [browsing and inspection](../../medley/browsing-and-inspection.md),
+[FileBrowser See](../../medley/filebrowser-see.md),
+[File Package](../../medley/file-package.md),
+[system observation](../../medley/system-observation.md),
 [DInfo online help](../../medley/help-workflow.md),
 [program analysis](../../medley/program-analysis.md),
 [optional software](../../medley/optional-software.md), and
-[debugging and tracing](../../medley/debugging-and-tracing.md), and three `apps.sysout`
-stills for [Medley application profiles](../../medley/application-profiles.md).
+[debugging and tracing](../../medley/debugging-and-tracing.md), and four `apps.sysout`
+stills for [Medley application profiles](../../medley/application-profiles.md) and
+[NoteFile cold reopen](../../medley/notecards-reopen.md).
 
 | Curated asset | Size | Embedded in | What it establishes |
 | --- | --- | --- | --- |
@@ -25,7 +34,7 @@ stills for [Medley application profiles](../../medley/application-profiles.md).
 | [`tedit-put-completed.png`](tedit-put-completed.png) | 400 × 67 | [Editor workflows](../../medley/editor-workflows.md#tedit-put-a-native-document-and-get-it-into-a-new-editor) (linked from [Guided session](../../tour/medley/guided-session.md)) | TEdit status `Put to {UNIX}<state>museum-tedit-witness.tedit...done`, updated title bar, and two synthetic lines |
 | [`filebrowser-recomputed.png`](filebrowser-recomputed.png) | 602 × 244 | [Browsing and inspection](../../medley/browsing-and-inspection.md#filebrowser-make-a-directory-listing-current) (linked from [Guided session](../../tour/medley/guided-session.md)) | FileBrowser after `Recompute` listing `alpha.txt;1`, `beta.txt;1`, and `gamma.txt;1` (`Total: 3 / 3 pages`) beside `FB Commands` |
 | [`inspector-tagged-value.png`](inspector-tagged-value.png) | 206 × 53 | [Browsing and inspection](../../medley/browsing-and-inspection.md#inspector-return-a-live-selection-to-the-exec) (linked from [Guided session](../../tour/medley/guided-session.md)) | Inspector title `Museum: ((ALPHA 11) (BETA 22))` over `:ALPHA` and `:BETA` rows with `(11)` highlighted |
-| [`grapher-boxed-root.png`](grapher-boxed-root.png) | 182 × 54 | [Browsing and inspection](../../medley/browsing-and-inspection.md#grapher-make-one-node-stand-out) (linked from [Guided session](../../tour/medley/guided-session.md)) | Grapher `Synthetic tree` showing `ROOT` boxed after `Border`, with edges to `RIGHT`, `LEFT`, and `LEAF` |
+| [`grapher-boxed-root.png`](grapher-boxed-root.png) | 182 × 54 | Superseded for active embedding (retained historically; formerly in [Browsing and inspection](../../medley/browsing-and-inspection.md#grapher-make-one-node-stand-out); see [`grapher-border-action-boundaries.gif`](#grapher-border-action-boundaries)) | Historical final-frame crop showing `ROOT` boxed after `Border` (matches top 54 px of the Stop 7 clip's final frame) |
 | [`dinfo-lookup-menu.png`](dinfo-lookup-menu.png) | 168 × 99 | [DInfo help workflow](../../medley/help-workflow.md#browse-from-the-background-menu) | Held `IRM DInfo` title menu highlighting `Lookup` above `Expanded Menu`, with zero manual body retained |
 | [`clos-browser-synthetic-class.png`](clos-browser-synthetic-class.png) | 125 × 40 | [Application profiles](../../medley/application-profiles.md#clos-available-at-boot) | `CLOS-browser` in `apps.sysout` displaying the single synthetic class node `MUSEUM-SAMPLE` |
 | [`rooms-operations-menu.png`](rooms-operations-menu.png) | 121 × 106 | [Application profiles](../../medley/application-profiles.md#rooms-from-loaded-code-to-a-live-workspace) | Rooms submenu in `apps.sysout` from `Go to Room` through highlighted `Make Door` |
@@ -34,11 +43,19 @@ stills for [Medley application profiles](../../medley/application-profiles.md).
 | [`sketch-palette-rectangle.png`](sketch-palette-rectangle.png) | 548 × 326 | [Optional software](../../medley/optional-software.md#sketch) | Sketch viewer showing a plain synthetic rectangle beside its attached right-hand command palette |
 | [`lafite-no-mail-handler.png`](lafite-no-mail-handler.png) | 200 × 58 | [Optional software](../../medley/optional-software.md#lafite) | Lafite front panel displaying `No Mail Handler Loaded` above `Browse`, `Send Mail`, and `Quit` |
 | [`debugger-breakpoint-ok-menu.png`](debugger-breakpoint-ok-menu.png) | 533 × 150 | [Debugging and tracing](../../medley/debugging-and-tracing.md#pause-a-call-then-decide-what-to-do-with-it) | Held `BREAKPOINT` menu highlighting `OK` beside the suspended `(MUSEUM-DOUBLE 7.)` stack frame |
+| [`filebrowser-see-font-error.png`](filebrowser-see-font-error.png) | 179 × 31 | [FileBrowser See](../../medley/filebrowser-see.md#what-the-guest-did) | `Failed because Illegal font family` diagnostic and `{DEFAULTFONT/...}` from **See** on synthetic plain text |
+| [`file-package-cold-load.png`](file-package-cold-load.png) | 476 × 168 | [File Package](../../medley/file-package.md#restore-from-the-source-file-alone) | Cold-reader Exec transcript showing `(NIL NIL)` before `IL:LOAD` and `(T (IL:MUSEUMFP29) 141)` afterward |
+| [`psw-exec-backtrace.png`](psw-exec-backtrace.png) | 208 × 347 | [System observation](../../medley/system-observation.md#psw-inspect-the-keyboard-owner-and-its-stack) | Shaded `EXEC` row above the PSW command grid and attached `Process backtrace` guest Lisp frames |
+| [`notecards-cold-browser.png`](notecards-cold-browser.png) | 340 × 266 | [NoteCards cold reopen](../../medley/notecards-reopen.md#part-2-reopen-a-byte-identical-copy-in-a-fresh-reader-session) | Saved one-node `Synthetic browser` card redisplaying `Synthetic root` under its `RO:` band |
+| [`loops-icon-browse-class.png`](loops-icon-browse-class.png) | 192 × 29 | [Optional software](../../medley/optional-software.md#loops) | Highlighted `Loops Icon` (above `DInfo`) cascading into `Browse Class` (above `Browse File`) |
+| [`inspector-property-menu.png`](inspector-property-menu.png) | 146 × 57 | [Browsing and inspection](../../medley/browsing-and-inspection.md#inspector-property-menu-routing) (linked from [window-menu spec](../../medley/window-menu-reimplementation-specification.md#inspector-alist-with-list-valued-cells)) | Selected `:ALPHA` key with the two-item `Set`/`Inspect` property popup |
+| [`grapher-border-action-boundaries.gif`](grapher-border-action-boundaries.gif) | 182 × 89 (3 frames, 2.90 s loop) | [Guided session, Stop 7](../../tour/medley/guided-session.md#7-draw-and-box-a-node-in-grapher) (linked from [Browsing and inspection](../../medley/browsing-and-inspection.md#grapher-make-one-node-stand-out)) | Lower Grapher edit menu, unboxed `ROOT` after `Border` is armed, and boxed `ROOT` after a separate node click |
 
 **Rights and exclusion.** Each image and animation relies on
 [capture-specific U.S. fair use](../../screenshot-publication-rights-review.md#capture-specific-conclusion).
 Credit Interlisp.org, Xerox, Venue, John Sybalsky, and other historical contributors
-and respective rights holders. No affiliation or endorsement is implied, and
+and respective rights holders (see the individual reviews for NoteCards and external
+LOOPS component credits). No affiliation or endorsement is implied, and
 publication grants no sublicense in the underlying interface or software. All curated
 PNG and GIF assets in this directory are excluded from any repository-wide software or
 content license; raw captures, logs, sidecars, cookies, and guest state remain
@@ -468,11 +485,15 @@ base `full.sysout` matched its launch digest.
 
 ## Grapher boxed root
 
-This native-scale Grapher excerpt is embedded in the node-editing workflow in
+**Superseded for active embedding (retained historically).** This native-scale Grapher
+excerpt was previously embedded in
 [browsing and inspection](../../medley/browsing-and-inspection.md#grapher-make-one-node-stand-out)
-([A first session in Medley Interlisp](../../tour/medley/guided-session.md) links to
-that dossier without embedding the image); see the
-[image-specific review](../../screenshot-publication-rights-review.md#medley-grapher-boxed-root).
+and is now superseded for active display by the three-frame
+[Grapher Border action-boundary clip](#grapher-border-action-boundaries) embedded at
+[Stop 7 of A first session in Medley Interlisp](../../tour/medley/guided-session.md#7-draw-and-box-a-node-in-grapher)
+(its 182 × 54 pixels match the top 54 rows of that clip's final frame); see the
+[superseded historical review](../../screenshot-publication-rights-review.md#medley-grapher-boxed-root).
+The original provenance record below is preserved verbatim.
 It shows the visible rectangular border applied to `ROOT` inside the synthetic
 four-node tree; no underlying Lisp object mutation is inferred from the still.
 
@@ -899,3 +920,348 @@ RGB8 bytes in row-major order without alpha.
 `31fa426dfa34b4fd8d1043c17eefde81f6bafd97948d75e25b79d33d3ca1eaab`); direct Maiko exit
 status and sysout resume were not separately observed. The read-only base `full.sysout`
 matched its launch digest.
+
+## Follow-up studies: shared capture conditions
+
+All six follow-up source captures below are schema-2 records from the
+[Medley Xvfb computer-use harness](../../../scripts/medley-computer-use.py) at
+1222 × 822 in `Medley` (XID `2097153`, screen 0, origin `(0,0)`). Each ran on Linux
+x86-64 kernel `7.3.0` inside a private Xvfb `1280 × 960 × 24` display with XTEST
+advertised, MIT-SHM not advertised, cookieless connections rejected, and no TCP
+listener requested. Bubblewrap launch plans (not independent kernel traces) specify
+separate user, mount, PID, IPC, network, and UTS namespaces, read-only release and X
+resources, and writable per-generation `/state`. The pinned
+[Medley release `medley-261130-635f9f8f_260319-9259716e`](https://github.com/Interlisp/medley/releases/tag/medley-261130-635f9f8f_260319-9259716e)
+pins Medley `635f9f8fa16766529d24b1d09987369b2bdfcc57` and classic X11 Maiko
+`9259716e9a797fefcdb59b6418b00f434c48dc40`, `RELEASE=351`, `LDEKBDTYPE=X`. The
+read-only base sysout digest was unchanged at exit in every generation.
+
+| Input | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `medley-full-linux-x86_64-261130-635f9f8f_260319-9259716e.tgz` | 183306570 | `c33741e2dfd023672686ad43ab2bb44cef26a6f4b515ca0ed3e917594b567af1` |
+| `full.sysout` | 11510272 | `895cf07709bed03c6f8c299ea465571ce1025d95ec193deda85aea57e22d2c1b` |
+| `MEDLEYDIR-INIT.LCOM` | 2489 | `73cc4e57a3bab08803bea4a6dc5efcf3bbb9b826f4705447035a1874b9499034` |
+| `apps.sysout` | 13567488 | `ad8df51476b73d5b13353a28c8f90a3aa64936af803710de7e0b0e60a197f1c7` |
+| `APPS-INIT.LCOM` | 10240 | `4fc7d5834b2e9c19923e6bba038ba7442c4f0e7caf330bfe10b9c15dca0f6933` |
+| `ldex` | 1285520 | `f7e13d228bd77558d57543b5129ce9700cc92599dd3380bf70b287a7b73802dc` |
+
+| Tool | Version | Bytes | SHA-256 |
+| --- | --- | ---: | --- |
+| `Xvfb` | 21.1.24 | 2469192 | `492845a50620393ce0dab733c40e09c24a10d188e1df241831253fe6de3de6b5` |
+| `bwrap` | 0.12.0 | 97112 | `5616498792a5737c97e535d064461fb68c44d03420d6a9c69eb7b7fbcd8ff0bb` |
+| `medley-computer-use.py` | session build | 40320 | `2a4656443df06a5116a903d1ff093493bb4dff69edca99203e0ebf16748bbbce` |
+| `medley-computer-use.py` | later session build | 44433 | `98e925e2b11060686683a2f20b2f5d6894d75cfe282cf023f39b3dfd836629e1` |
+| `run.py` | session build | 13832 | `7eab70c83903f25719ade9c0c83c31d26887880a7a846c25d553a22194b999ac` |
+| `fetch.py` | session build | 4075 | `2ec9f5237d5dea21891c48e1f51ee8e5c1f7d53615457791f7ae2b268d385358` |
+| `magick` | 7.1.2-35 | 21624 | `e9c890e762be480f62bbfd330fd55b20e5927f84c93baf7e72dd8332ccde384d` |
+| `python3.14` | 3.14.8 | 15776 | `5c4a05f602b2e901adf6065899af4659229fb7e1290d6da3c3eb8f07e9a1f4a5` |
+| `xdotool` | 4.20260303.1 | 100048 | `2576da9b9e3ec315ef6e7670cfad9f8d303d974d70a9187282fb0cd78c23a20a` |
+| `xdpyinfo` | 1.4.0 | 50152 | `608fca5b3118d7f0b7e4e46d09222dfbda6d8b66a8f2fb402fd197d7a7267711` |
+
+Every crop below is one contiguous native-scale region with no resampling, annotation,
+or compositing: `magick SOURCE -crop GEOMETRY +repage -strip OUTPUT` (zero-based
+origin). Pixel SHA-256 digests hash decoded row-major RGB8 bytes without alpha; each
+crop matches the corresponding source rectangle bit-for-bit. Raw PNGs and sidecars
+remain unpublished. Listed input intents have linked `dispatched` XTEST outcomes at
+consecutive even sequences; host dispatch alone does not prove guest acceptance.
+Credit Interlisp.org, Xerox, Venue, John Sybalsky, and other historical contributors
+and respective rights holders (with component-specific NoteCards and LOOPS credits in
+their reviews). No endorsement is implied and these pixels are excluded from
+repository-wide software and content licenses.
+
+## FileBrowser See font error
+
+[`filebrowser-see-font-error.png`](filebrowser-see-font-error.png) supports
+[What the guest did](../../medley/filebrowser-see.md#what-the-guest-did); see the
+[image-specific review](../../screenshot-publication-rights-review.md#medley-filebrowser-see-font-error).
+
+**Capture:** `t147-fbsee-fail` / `000001-8c4835531648`, `2026-12-13T05:05:12.276 UTC`,
+`full.sysout`, through sequence `10`. Crop geometry `179x31+440+210`. Launch, all
+inputs through capture, and this capture used the 40,320-byte harness revision above.
+
+**Inputs (client-relative):** Type
+`(il:filebrowser "{DSK}/state/browser-demo/*" nil (list 440 220 600 370))` (intent
+`1`), button 1 down/up at `(475,326)` on `beta.txt` (`3/5`), then button 1 down/up on
+**See** at `(994,340)` (`7/9`). The
+[dossier](../../medley/filebrowser-see.md#what-the-guest-did) documents the separate
+controls; no workaround is shown.
+
+| PNG | Dimensions | Bytes | PNG SHA-256 | Pixel SHA-256 |
+| --- | --- | ---: | --- | --- |
+| `0003-see-error.png` (unpublished source) | 1222 × 822 | 7902 | `7c37e9a8d0e4e369a738cf1edbe0113a0ab41dc53b59439a5d598c592b7e71a5` | `b991aeaee3ec4958b69a1185754a59f4b02d37522e970a5c20d4c7039e4310c6` |
+| [`filebrowser-see-font-error.png`](filebrowser-see-font-error.png) | 179 × 31 | 358 | `dd15faa7e86467ab664935faf6b3303ec51d66f82624447e731a228cb97af6b4` | `5385ca9dbb74082c167305905313c5c1186fab2491cd962dc340b68e8fecf966` |
+
+**Local join digests (SHA-256):** capture sidecar
+`b756d95ee77821f9443433cd9b3196c825dd5ab3b1440cd24fb261c52581fc60`; final `run.json`
+`20f0751158caa08110075b2f86f27de5215e306fb95c63261aeee49b425f7dab`; full `actions.jsonl`
+`f7dff7cc6bd53fd0a4c2d913d00e8e5d53ea18a3fdf1f86ebbfb22741053aadd`.
+
+**Termination (`05:08:00.566 UTC`):** Joined from `run.json`: harness host stop
+(`termination_reason=stop_requested`), launcher `SIGTERM` (`−15`) and Xvfb `0`,
+`forced_stop=true`, `state_may_be_incomplete=true`, `wrapper_kill_escalated=false`,
+`guest_exit.kind=not_observed`, `guest_save_verified=null`,
+`guest_persistence_verified=false`, and `private_sysout.status=absent`.
+
+## File Package cold load
+
+[`file-package-cold-load.png`](file-package-cold-load.png) supports
+[Restore from the source file alone](../../medley/file-package.md#restore-from-the-source-file-alone);
+see the
+[image-specific review](../../screenshot-publication-rights-review.md#medley-file-package-cold-load).
+
+**Capture:** `med-filepkg-t29-reader` / `000001-7be7ea54bf2b`,
+`2026-12-13T05:10:10.938 UTC`, `full.sysout`, through sequence `6`. Crop geometry
+`476x168+8+237`. Launch used the 40,320-byte harness revision above; all reader inputs
+and this capture used the 44,433-byte revision.
+
+**Inputs (client-relative):** Replay the
+[reader procedure](../../medley/file-package.md#restore-from-the-source-file-alone)
+with only `MUSEUMFP29` (581 bytes, SHA-256
+`412d3a20c7ccbd8a6e75ce7fc14b0589e39c7631be06085ab1f13c10f13efd4b`) transferred from
+the stopped writer. Intent `1` queries `FBOUNDP` and `WHEREIS`; `3` types
+`(il:load "{DSK}<state>MUSEUMFP29.;1")`; `5` repeats the queries and evaluates
+`(museum-filepkg-witness 8)`. `(il:logout)` was submitted after capture.
+
+| PNG | Dimensions | Bytes | PNG SHA-256 | Pixel SHA-256 |
+| --- | --- | ---: | --- | --- |
+| `0003-restored.png` (unpublished source) | 1222 × 822 | 6192 | `1f4e961a142bb2cc6eacde4cc84d63a673edd641e494f0cabeca19d1803db176` | `a4d939d201613e7191fb736450edf17778efbbea1e13aedd75c8137cea965ef1` |
+| [`file-package-cold-load.png`](file-package-cold-load.png) | 476 × 168 | 2055 | `e5647547e2830cdd00ac66e5f4c6146a1bfd1579746246d566eaf05884e4170f` | `eac371ec120db3b14631899002089dcba7ae39d5acf9eef6474a5749c8eb1d90` |
+
+**Local join digests (SHA-256):** capture sidecar
+`a5c90cc249078d3547433366bcf20cbc47f39376f43cbdf866f9a33d25a152b0`; final `run.json`
+`fd4c3287203cce833292003e3047d2031a27fb8730ee156aaf3c825fa8448df9`; full `actions.jsonl`
+`9ebe376b7772fd62434c265b450a6c1e74b688a19ad05fab148ff217c50e02cb`.
+
+**Termination (`05:10:11.336 UTC`):** Joined from `run.json`: after guest logout,
+`termination_reason=launcher_exited`, launcher/Xvfb `0/0`, `forced_stop=false`,
+`wrapper_kill_escalated=false`, `state_may_be_incomplete=false`,
+`guest_exit.kind=natural_wrapper_exit` (`direct_status_observed=false`),
+`guest_save_verified=null`, and `guest_persistence_verified=false`. Unreused private
+`lisp.virtualmem`: 11,548,672 bytes, SHA-256
+`031385c780f486e1c8bf12830fa3c29b28f8be27a1ccba2dd2818a53867c69df`.
+
+## PSW Exec backtrace
+
+[`psw-exec-backtrace.png`](psw-exec-backtrace.png) supports
+[PSW: inspect the keyboard owner and its stack](../../medley/system-observation.md#psw-inspect-the-keyboard-owner-and-its-stack);
+see the
+[image-specific review](../../screenshot-publication-rights-review.md#medley-psw-exec-backtrace).
+
+**Capture:** `obs-t14c` / `000001-33f9c2bfd39d`, `2026-12-13T05:09:09.005 UTC`,
+`full.sysout`, through sequence `32`. Crop geometry `208x347+700+227`. Launch, all
+inputs through capture, and this capture used the 40,320-byte harness revision above
+(the working-copy harness changed later in this generation: 40,320-byte revision
+through sequence `40` and capture `0009`, 44,433-byte revision from intent `41` and
+capture `0010` onward).
+
+**Inputs (client-relative):** The initial background attempt missed (`1–8`); in the
+[successful attempt](../../medley/system-observation.md#psw-inspect-the-keyboard-owner-and-its-stack),
+button 3 down at `(750,270)`, move held to `(798,250)` then release there (`9/11/13`);
+move and confirm placement with button 1 at `(700,350)` (`15/17/19`); click
+`BACKGROUND` at `(808,282)` (`21/23`), `WHO?` at `(805,299)` (`25/27`), and `BT` at
+`(739,300)` (`29/31`). `(il:logout)` was submitted after the later probes.
+
+| PNG | Dimensions | Bytes | PNG SHA-256 | Pixel SHA-256 |
+| --- | --- | ---: | --- | --- |
+| `0006-psw-who-bt.png` (unpublished source) | 1222 × 822 | 6872 | `d29700d8ddb15c42c8a07c876a7eec8422f12fbffd1e8bbb707b75c2ec0a84cf` | `40a3a6f6277b612d05a6899f84cfe660285923ce0174f7ce05784c7ca02f4416` |
+| [`psw-exec-backtrace.png`](psw-exec-backtrace.png) | 208 × 347 | 1800 | `3755805d1ecbea9fb65909ee88422edd4af4f1ed3277e8c5cf19c1ae41167742` | `b2b50c6b1197541b4a7648a14df0fed6298c08a10a9680445cd21cc34a8481ed` |
+
+**Local join digests (SHA-256):** capture sidecar
+`195f2fa60fda4c4acb1bc883ada57aa85f90361263f76934d69a064a453e3afe`; final `run.json`
+`3235acfd72a603a40ef6d07bf6bffe241f1312bc0eb475ef1b00d04bd3baa91d`; full `actions.jsonl`
+`52c6c431d5c6d3830c89426993c82e8ab49920918ed55c14a7575d20bd73f7c4`.
+
+**Termination (`05:11:34.808 UTC`):** Joined from `run.json`: after guest logout,
+`termination_reason=launcher_exited`, launcher/Xvfb `0/0`, `forced_stop=false`,
+`wrapper_kill_escalated=false`, `state_may_be_incomplete=false`,
+`guest_exit.kind=natural_wrapper_exit` (`direct_status_observed=false`),
+`guest_save_verified=null`, and `guest_persistence_verified=false`. Unreused private
+`lisp.virtualmem`: 15,790,080 bytes, SHA-256
+`1ccdc745ad53632451a8a1095ae7a0509316b22ecefa7cc713bb8afec89b7fd7`.
+
+## NoteCards cold Browser
+
+[`notecards-cold-browser.png`](notecards-cold-browser.png) supports
+[Part 2: Reopen a byte-identical copy in a fresh reader session](../../medley/notecards-reopen.md#part-2-reopen-a-byte-identical-copy-in-a-fresh-reader-session);
+see the
+[image-specific review](../../screenshot-publication-rights-review.md#medley-notecards-cold-browser-reopen).
+
+**Capture:** `nc-reopen-t146-reader` / `000001-f74454f9b935`,
+`2026-12-13T05:08:02.675 UTC`, `apps.sysout`, through sequence `34`. Crop geometry
+`340x266+650+434`. Launch, all inputs through capture, and this capture used the
+40,320-byte harness revision above.
+
+**Inputs (client-relative):** Follow the
+[verified write/reader sequence](../../medley/notecards-reopen.md#hands-on-appssysout-walkthrough-verified-sequence)
+using only the checkpointed `reopen.notefile` (43,434 bytes; SHA-256
+`3307b46a714b77cbf884aea097fcb366744a4dcf75134190a57b0e45069c19d0`). In the reader,
+activation and focus (`1–8`), unbound control (`9/10`), `NC.OpenNoteFile` read-only
+(`11/12`), inventory, card lookup, and Text reopen (`13–24`), and click/refocus
+(`25–32`) preceded `(il:|NC.EditNoteCard| bc t (il:createregion 650 100 340 245))`
+(`33/34`). The NoteFile was closed and `(il:logout)` submitted afterward. NoteCards
+pin: `3596e769bc9f8682f865d2bdec99fbd1cb5438b3`.
+
+| PNG | Dimensions | Bytes | PNG SHA-256 | Pixel SHA-256 |
+| --- | --- | ---: | --- | --- |
+| `0004-browser-reopen.png` (unpublished source) | 1222 × 822 | 13369 | `f60314ddfeac3759610d97af6103c01177a7ab7d5a44efd77773108de9ba7c8e` | `55381faf8638143dc39cddb517c7bcef38c42e03b0c62770d782382fd12b7c20` |
+| [`notecards-cold-browser.png`](notecards-cold-browser.png) | 340 × 266 | 651 | `4a5dcf209f012af629daaa54bda3de8e804c7e987b4f533cf89aac67726ffd2a` | `3e07915a0ac5ab8c906254f1b3831aa4d277944ee40df0a4985dfc5cf94a17ef` |
+
+**Local join digests (SHA-256):** capture sidecar
+`24a238b65c3386198d8c29aa21064949c7323e6fb0b066c9880f8ac54d0ca888`; final `run.json`
+`006dbc8ec5f9dde54815c4a63587c82b1b9f814ed32d56317e044684ef16ea75`; full `actions.jsonl`
+`3c31952d94eaf5200fe8ff7ffd5bdd60b3edb92cdd637254b397a7ad9a0c8c31`.
+
+**Termination (`05:08:15.347 UTC`):** Joined from `run.json`: after guest logout,
+`termination_reason=launcher_exited`, launcher/Xvfb `0/0`, `forced_stop=false`,
+`wrapper_kill_escalated=false`, `state_may_be_incomplete=false`,
+`guest_exit.kind=natural_wrapper_exit` (`direct_status_observed=false`),
+`guest_save_verified=null`, and `guest_persistence_verified=false`. Unreused private
+`lisp.virtualmem`: 14,099,968 bytes, SHA-256
+`8dd015c2c9720e8f7f02192c82df83765882b8c8bcb310e46fb155f5f2f54738`.
+
+## LOOPS Icon Browse Class
+
+[`loops-icon-browse-class.png`](loops-icon-browse-class.png) supports
+[LOOPS](../../medley/optional-software.md#loops); see the
+[image-specific review](../../screenshot-publication-rights-review.md#medley-external-loops-icon-menu).
+
+**Capture:** `opt-t13r-loops` / `000001-c06dc34ac6b3`, `2026-12-13T04:53:51.578 UTC`,
+`full.sysout`, through sequence `62`. Crop geometry `192x29+650+443`. Launch, all
+inputs through capture, and this capture used the 40,320-byte harness revision above.
+
+**Inputs (client-relative):** Use the
+[external LOOPS setup](../../medley/optional-software.md#loops), checkout
+`8508dd0d9af4b237c4f18c05d6655fefc621dfa3`, with the 46-file `system/*` manifest
+SHA-256 `fd49d8f9fd21d7fa31f7f041021da9106c4e7faa96b18cdf62260a465ffce8f6` and the
+11,554-byte `LOADLOOPS.DFASL` SHA-256
+`ab8626d8a8634a72db5d268dd523fc604c5fb99d2609a0ef89518199ce948a12`. The journal first
+targeted Exec and prechecked (`1–4`), set the directory, loaded/activated LOOPS, and
+sent Space (`5–16`); it then recorded the first placement and an unsuccessful repeat
+(`17–56`). The captured menu comes from button 3 down at `(650,600)` (`57`); the
+recorded moves to `(700,449)` and `(775,449)` each also issued button 2 up (`59/61`),
+not button 3 up. Selection and final graph placement happen later and are not shown.
+
+| PNG | Dimensions | Bytes | PNG SHA-256 | Pixel SHA-256 |
+| --- | --- | ---: | --- | --- |
+| `0013-lower-menu.png` (unpublished source) | 1222 × 822 | 10468 | `4a1fe06dd8bc2305e020d7588c0dbcca7ebd0b891f6abb86240b2669de1e64e0` | `4811616db600dce817f868c46db3fe6854cafc0db11b19fdc36f69d46ec573cc` |
+| [`loops-icon-browse-class.png`](loops-icon-browse-class.png) | 192 × 29 | 416 | `484b876003d665d2bbfb84de90e01c560114e0282a52a24e3e853ee842b7810d` | `ebdfa6c26c0d0c9e7e09cbaa686396396252d84ea8b9a857381ff5e64397c126` |
+
+**Local join digests (SHA-256):** capture sidecar
+`3e5a582cb6111c6fdb3e2e837737b74262e632bf9fca5466d71273d0f1960208`; final `run.json`
+`e3b6e20d3a1bb6cd9ca7d3128c79a847316ddade018d46c73fc07951cb57b3fc`; full `actions.jsonl`
+`2cc5315bb368603f14f4a0ba36a752b0ffe91d18aa0091f16819150350fcc9fc`.
+
+**Termination (`04:54:22.940 UTC`):** Joined from `run.json`: harness host stop
+(`termination_reason=stop_requested`), launcher `SIGTERM` (`−15`) and Xvfb `0`,
+`forced_stop=true`, `state_may_be_incomplete=true`, `wrapper_kill_escalated=false`,
+`guest_exit.kind=not_observed`, `guest_save_verified=null`,
+`guest_persistence_verified=false`, and `private_sysout.status=absent`.
+
+## Inspector property menu
+
+[`inspector-property-menu.png`](inspector-property-menu.png) supports
+[Inspector property-menu routing](../../medley/browsing-and-inspection.md#inspector-property-menu-routing)
+(linked from the
+[window-menu reimplementation specification](../../medley/window-menu-reimplementation-specification.md#inspector-alist-with-list-valued-cells));
+see the
+[image-specific review](../../screenshot-publication-rights-review.md#medley-inspector-property-popup).
+
+**Capture:** `t13y-menus-g` / `000001-4778c94572f4`, `2026-12-13T05:00:56.759 UTC`,
+`full.sysout`, through sequence `34`. Crop geometry `146x57+465+585`. Launch, all
+inputs through capture, and this capture used the 40,320-byte harness revision above.
+
+**Inputs (client-relative):** Use the
+[recorded window-menu fixture](../../medley/window-menu-reimplementation-specification.md#preserved-system-comparison-and-provenance),
+loaded by `(with-open-file (s "{UNIX}/state/museum-window-menus.lisp") (eval (read s)))`
+(intent `1`). The preceding background/plain-window probes, title cancellation, and
+unselected-middle probe were intents `3–27`. Select `:ALPHA` with button 1 down/up at
+`(495,609)` (`29/31`); press button 2 elsewhere in the client at `(543,640)` (`33`).
+After capture the mouse moved out to `(1138,543)` while held (`35`), then button 2 was
+released there (`37`); no property command was chosen.
+
+| PNG | Dimensions | Bytes | PNG SHA-256 | Pixel SHA-256 |
+| --- | --- | ---: | --- | --- |
+| `0007-inspector-property.png` (unpublished source) | 1222 × 822 | 8608 | `a451bfc8e7bf40116ebb685420fe40d651414e9ef436a690506bb7c00b414507` | `f9b74bb9f712020904c638795cdbc8b62f0eb455c2cf3e82aad2e54eb1ecfdbe` |
+| [`inspector-property-menu.png`](inspector-property-menu.png) | 146 × 57 | 480 | `5e5eaeab2997f8046e0a387622f9c62b1ab87a66a3580d4d50d79ab9eee3842b` | `77f3f20590769e3a9211e0b0f98c0bc458b579fbb2c6ce686cad52423b6a595c` |
+
+**Local join digests (SHA-256):** capture sidecar
+`4d4112f53cda9fd5727f81c4f056387ac312a4d174e888d4392164e89372963e`; final `run.json`
+`b5a59b8ee467ac56d51dc35ae6a7daf3a13f4c1f98709752c1954f7e3ccb5299`; full `actions.jsonl`
+`dfe9013c79fc76f6643a65bbfbaa9ae1ecaf76e62f3e788c00e3aac33e6cc09f`.
+
+**Termination (`05:01:12.313 UTC`):** Joined from `run.json`: harness host stop
+(`termination_reason=stop_requested`), launcher `SIGTERM` (`−15`) and Xvfb `0`,
+`forced_stop=true`, `state_may_be_incomplete=true`, `wrapper_kill_escalated=false`,
+`guest_exit.kind=not_observed`, `guest_save_verified=null`,
+`guest_persistence_verified=false`, and `private_sysout.status=absent`.
+
+## Grapher Border action boundaries
+
+[`grapher-border-action-boundaries.gif`](grapher-border-action-boundaries.gif)
+illustrates solely
+[Stop 7 of A first session in Medley Interlisp](../../tour/medley/guided-session.md#7-draw-and-box-a-node-in-grapher)
+(linked from
+[browsing and inspection](../../medley/browsing-and-inspection.md#grapher-make-one-node-stand-out)
+without re-embedding), superseding active embedding of the earlier static
+[Grapher boxed root](#grapher-boxed-root) still; see the
+[image-specific review and credits](../../screenshot-publication-rights-review.md#medley-grapher-border-action-boundaries).
+These are three chronological action-boundary snapshots, not a continuous real-time
+capture. No `Border` highlight was captured: the first frame retains a highlighted
+`STOP` from the right press before movement to `Border`. The prompt window lies outside
+the crop (the unpublished middle raw frame shows “Select node to have border
+inverted.”). The cursor is not recorded; the ordered input journal and unscaled states,
+rather than loop timing or pointer pixels, establish the two-stage modal edit.
+
+**Capture identity and tools:** Session `t13b-graph`, generation
+`000001-e5f88e331c80`, intermediate schema-2 record omitting the top-level `sysout` and
+`sysout_evidence` fields in `run.json`; `launch_plan.source_kind=full`, the `full.sysout`
+filename, and before/after base sysout SHA-256 digests establish the cold-launched
+pinned `full.sysout`. X11 client `Medley` (window ID `2097153`, screen 0, origin
+`(0,0)`, 1222 × 822). Same release, isolation, tool identities, and termination as
+[Grapher boxed root](#grapher-boxed-root) (no new guest session was launched for this
+clip). Local join digests (SHA-256): `run.json`
+`21b9c55e0bd1a910404e8071638a3f59010f14780f33f12517eb4a7d43e04ba4`; `actions.jsonl`
+`77febf22ab5f4b87b4e69e518b1a69f6360fe8044900c3e06b0a310ee96c36da`; frame sidecars
+`7262fac7e2724ce98e9ad8193cbff1eb612814359873ede9d691ff5ce4a706b6` (`0008`),
+`41d29f65bd8cc4a81f17fedb5f1e331dac2de0e486b58d4a46cf057dbdccc1f3` (`0009`), and
+`86ad7e2c549a7488512b50bd989c4e383560ff1946b1f944aadd349f9439a611` (`0010`). Harness
+revisions in this generation: launch
+`f91aa4ab84a5357a51ca2bc2c2351298c373c0f52f00f853f8ae6431e696bb09` (32,808 bytes);
+intents `1–15` and captures through `0007` used
+`480101f67aa9b77248f10eee61a4037116d575f8bd5d05ce629d2af99364fdb8` (35,355 bytes);
+intents `17–29` and all three selected captures (`0008–0010`) used
+`768b387ad29540a74a4f1b9587611bd7e6b656fa70ba1109ad5aef16f2039258` (38,761 bytes).
+
+**Input boundaries (client-relative):** After the earlier graph was closed with `STOP`,
+click `Exec (XCL)` at `(210,345)` and type
+`(il:showgraph (il:layoutsexpr '(root (left leaf) right)) (il:createw (il:createregion 575 300 350 220) "Synthetic tree") nil nil t t)`
+(intents `17/19`). Inside the opened graph:
+
+| Intent / outcome | Harness event | Frame |
+| --- | --- | --- |
+| `21/22` | Button 3 down in graph interior at `(680,360)` | `0008` |
+| `23/24`, `25/26` | Move held to `(682,334)` (`Border`); button 3 up there | `0009` |
+| `27/28`, `29/30` | Button 1 down/up on `ROOT` at `(597,315)` | `0010` |
+
+**Frames, crop, and encoding.** Identical spatial crop `182x89+575+280` on each frame
+with no resampling, annotation, or compositing:
+`magick SOURCE -crop 182x89+575+280 +repage -strip CROP.png`, then
+`magick -delay 90 CROP8.png -delay 85 CROP9.png -delay 115 CROP10.png -strip -loop 0 grapher-border-action-boundaries.gif`
+(ImageMagick `7.1.2-35`, SHA-256
+`e9c890e762be480f62bbfd330fd55b20e5927f84c93baf7e72dd8332ccde384d`). Published GIF:
+`182 × 89`, 3 frames, 2.90 s loop, 2492 bytes, SHA-256
+`db1c2a126bd8d72e486f73fe6edaa628df545c70222c34bb01d33b55726ac5aa`. Coalesced GIF
+frames match raw crop RGB8 pixels (row-major, without alpha) bit-for-bit.
+
+| Unpublished raw PNG (1222 × 822) | Captured 2026-12-13 UTC | Raw bytes | Raw PNG SHA-256 | Raw pixel SHA-256 | Decoded crop / GIF frame pixel SHA-256 | Delay |
+| --- | --- | ---: | --- | --- | --- | ---: |
+| `0008-menu3.png` | `04:41:43.703` | 7266 | `377d47c7d0274e6fcecd7b3ea22144713017ea245311795f81b1a3687a2933aa` | `3769e1e5fab8ee71b47471afd23eb26ef60e969884cd68f4be771643aa862072` | `2b0a9947ac021f136ee6847d0b385583094b50fc761f47e3e54280fa887046f5` | 90 cs |
+| `0009-border-prompt.png` | `04:41:55.646` | 6410 | `4352b1224fcfac19bee66bc3aa69335c22fd9ea9e2ba9b83671ce29d9b7cce68` | `75b17ead1255efccb785f1ff52395aa9a2727f9f363cbee4a2c3d5064b47d87c` | `c44a989f0295b40cb978fc0f2ceb0dae5e0ff330c0376f2a88705f5d4336a0e8` | 85 cs |
+| `0010-bordered.png` | `04:42:05.503` | 6424 | `693d3373cc8b901a5a1191f0de7e1ca0814f2ba678f83dc139461bc98370d99e` | `6fc9fa16f4ce4e5c26fc2a9c45e3cde6e3852dfe98801f9bd3040b5121f4abcc` | `06301fc2e9005be91c8b675413f5293510b92defc3d1baa6e465ae37e93b761a` | 115 cs |
+
+**Termination (`04:42:29.749 UTC`):** Joined from `run.json`: harness host stop
+(`termination_reason=stop_requested`), launcher `SIGTERM` (`−15`) and Xvfb `0`,
+`forced_stop=true`, `state_may_be_incomplete=true`, `wrapper_kill_escalated=false`,
+`guest_exit.kind=not_observed`, `guest_save_verified=null`,
+`guest_persistence_verified=false`, and `private_sysout.status=absent`; base
+`full.sysout` matched its launch digest.

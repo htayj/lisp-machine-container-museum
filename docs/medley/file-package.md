@@ -3,7 +3,7 @@ type: Runtime Evidence
 title: Saving Lisp definitions with Medley's File Package
 description: A private two-process test of filing, writing, and restoring a live Common Lisp definition with the native Interlisp File Package.
 tags: [medley, interlisp, file-package, runtime-evidence]
-timestamp: 2026-12-13T05:19:00Z
+timestamp: 2026-12-13T05:45:00Z
 ---
 
 # Saving Lisp definitions with Medley's File Package
@@ -68,6 +68,10 @@ Enter each parenthesized form separately in **Exec (XCL)** without pressing `Ret
 
 `IL:LOAD` printed `{DSK}<state>MUSEUMFP29.;1`, `File created 13-Dec-2026 05:09:41` (guest clock in UTC), and `MUSEUMFP29COMS`, returning `IL:|{DSK}<state>MUSEUMFP29.;1|`. The final check returned `(T (IL:MUSEUMFP29) 141)`: the function was bound, callable with the expected result, and registered with `MUSEUMFP29` in the File Package without calling `ADDTOFILE` again.
 
+![Reader Exec transcript showing NIL NIL before IL:LOAD and T, IL:MUSEUMFP29 membership, and 141 after loading.](../assets/medley-screenshots/file-package-cold-load.png)
+
+*Runtime observation, pinned `full.sysout` (2026-12-13 UTC): the fresh reader's transcript shows `(NIL NIL)` before `IL:LOAD` and `(T (IL:MUSEUMFP29) 141)` afterward. The separate process and byte-identical source transfer are established by the run and artifact records, not this image. Medley interface credited to Interlisp.org, Xerox, Venue, John Sybalsky, and other historical contributors and respective rights holders. Reproduced for scholarship under U.S. fair use per the [capture-specific rights review](../screenshot-publication-rights-review.md#medley-file-package-cold-load); see [capture provenance](../assets/medley-screenshots/index.md#file-package-cold-load). No affiliation or endorsement is implied, and this PNG is excluded from repository-wide software and content licenses.*
+
 Use `IL:LOAD` only on your own known scratch artifact: it evaluates Lisp forms from the file rather than passively inspecting text.
 
 ## How the manual, source, and UI substrate align
@@ -97,7 +101,7 @@ Last verified: 2026-12-13 UTC. Both runs used the [Medley computer-use harness](
 - **Reader session:** `med-filepkg-t29-reader`, generation `000001-7be7ea54bf2b` (`2026-12-13T05:08:36.928Z`–`05:10:11.336Z`). `(il:logout)` ([intent 7], 4 intents / 4 `dispatched` outcomes across sequences `1`–`8`) preceded shutdown. Final `run.json` SHA-256: `fd4c3287203cce833292003e3047d2031a27fb8730ee156aaf3c825fa8448df9`; `actions.jsonl` SHA-256: `9ebe376b7772fd62434c265b450a6c1e74b688a19ad05fab148ff217c50e02cb`. Its unused private `lisp.virtualmem` was `11,548,672` bytes, SHA-256 `031385c780f486e1c8bf12830fa3c29b28f8be27a1ccba2dd2818a53867c69df`.
 - **Shutdown boundary:** In each session, `wait` recorded `termination_reason=launcher_exited`, `guest_exit.kind=natural_wrapper_exit`, `direct_status_observed=false`, launcher return code `0`, Xvfb return code `0` after teardown `SIGTERM`, `forced_stop=false`, `wrapper_kill_escalated=false`, `state_may_be_incomplete=false`, `guest_save_verified=null`, and `guest_persistence_verified=false`. Subsequent `stop` calls confirmed both sessions were already stopped. The harness did not directly observe Maiko's exit status or independently verify either private `lisp.virtualmem` as a resumable checkpoint.
 
-**Screenshot publication status (TODO):** All raw Xvfb captures and sidecars were inspected locally and remain unpublished in ignored harness session trees. No per-image publication review under [the screenshot publication rights review](../screenshot-publication-rights-review.md) has been performed for this workflow yet; per-image review is required before embedding any still here. A candidate publication crop should isolate only the synthetic Exec transcript and exclude the unrelated boot banner and Medley desktop artwork. Stills witness discrete on-screen responses, not key timing, and cannot by themselves establish directory emptiness, byte identity of `MUSEUMFP29`, or process independence—those conclusions rely on host scratch inspection and the session run records. Local witness provenance (`1222 × 822`, decoded row-major RGB8 pixel hashes without alpha):
+**Screenshot publication status:** Only the reviewed reader transcript excerpt (`file-package-cold-load.png`, cropped from `0003-restored.png`) above is published under [the screenshot publication rights review](../screenshot-publication-rights-review.md#medley-file-package-cold-load); all six raw Xvfb captures and their sidecars remain unpublished in ignored harness session trees, and any additional writer or reader capture requires its own per-image review. Stills witness discrete on-screen responses, not key timing, and cannot by themselves establish directory emptiness, byte identity of `MUSEUMFP29`, or process independence—those conclusions rely on host scratch inspection and the session run records. Local witness provenance (`1222 × 822`, decoded row-major RGB8 pixel hashes without alpha):
 
 | Session / last input intent | Local capture (unpublished) | Bytes | PNG SHA-256 | RGB8 pixel SHA-256 |
 | --- | --- | ---: | --- | --- |

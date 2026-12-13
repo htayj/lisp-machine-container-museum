@@ -3,7 +3,7 @@ type: Runtime Evidence
 title: Observing processes and performance in Medley
 description: Safe Process Status Window and Who-Line inspections, a sampled SPY workload, and a reproduced BREAKDOWN compatibility failure in the pinned full.sysout.
 tags: [medley, interlisp, processes, profiling, runtime-evidence]
-timestamp: 2026-12-13T05:19:00Z
+timestamp: 2026-12-13T05:45:00Z
 ---
 
 # Observing processes and performance in Medley
@@ -30,6 +30,10 @@ The resulting untitled Process Status Window contains two native menus: an upper
 1. **Select another row, then query keyboard ownership.** Left down/up on **BACKGROUND** at `(808,282)`, then left down/up on **WHO?** at `(805,299)`. **WHO?** shaded `EXEC` in the upper list—identifying the process that currently owns the Lisp keyboard without transferring keyboard ownership to another process (which is what **KBD←** does).
 2. **Open a stack backtrace.** Left down/up on **BT** at `(739,300)`. An attached **Process backtrace** pane appeared below the command grid listing frames including `\TTYBACKGROUND`, `TTWAITFORINPUT`, `TTBIN`, `TTYIN`, `EXEC-READ`, and `EXEC`. That stack reflects an interactive Lisp process waiting for terminal input, not a host OS thread list and not a paused debugger breakpoint.
 3. **Close the attached pane, then the parent window.** Hold right on the **Process backtrace** title bar at `(762,358)`, move to **Close** at `(796,234)`, and release; the attached pane vanished while the process list remained open. Then hold right over the parent window's blank interior at `(710,244)`, move to **Close** at `(746,243)`, and release; the remaining PSW closed cleanly and left **Exec (XCL)** available.
+
+![PSW with EXEC shaded above the command grid and an attached Process backtrace listing guest Lisp frames.](../assets/medley-screenshots/psw-exec-backtrace.png)
+
+*Runtime observation, pinned `full.sysout` (2026-12-13 UTC): `WHO?` shaded the `EXEC` process and `BT` opened the attached **Process backtrace** below the command grid. These are guest Lisp frames, not host OS threads or a paused debugger breakpoint. Medley interface credited to Interlisp.org, Xerox, Venue, John Sybalsky, and other historical contributors and respective rights holders. Reproduced for scholarship under U.S. fair use per the [capture-specific rights review](../screenshot-publication-rights-review.md#medley-psw-exec-backtrace); see [capture provenance](../assets/medley-screenshots/index.md#psw-exec-backtrace). No affiliation or endorsement is implied, and this PNG is excluded from repository-wide software and content licenses.*
 
 Do not substitute **KILL**, **BREAK**, **RESTART**, **WAKE**, **SUSPEND**, or **KBD←** on guest system processes during routine observation. **INFO** can invoke a process-defined hook and was not exercised.
 
@@ -97,7 +101,7 @@ The baseline `(il::museum-obs-add 7)` returned `10`. Calling `(il:breakdown il::
 
 **Ordered inputs.** The action log records 54 intents paired with 54 `dispatched` outcomes across sequences `1`–`108` (`dispatched` records host XTEST delivery, not confirmation of guest interpretation): intents `1`–`43` cover PSW opening (including the first missed gesture), `WHO?`/`BT` inspection, and two-stage Close; intents `45`–`63` cover the Who-Line readtable menu, cancel, Close, and reinstall; intents `65`–`85` cover profiler availability, SPY sampling, graph placement, and bring-to-front; intents `87`–`97` cover Exec refocus, binding checks, and the `BREAKDOWN` probe; and intents `99`–`107` cover SPY graph Close and `(il:logout)`.
 
-**Screenshot publication status (TODO).** All raw Xvfb captures and JSON sidecars remain unpublished in the ignored local harness session tree. No per-image publication review under [the screenshot publication rights review](../screenshot-publication-rights-review.md) has been completed yet; per-image review is required before embedding any image here. A candidate PSW publication crop should isolate only the selected `EXEC` row, command grid, and attached backtrace pane, excluding unrelated boot text and desktop artwork. The table below records local witness digests (`1222 × 822`, decoded row-major RGB8 pixel hashes without alpha), not published assets:
+**Screenshot publication status.** Only the reviewed PSW and backtrace excerpt (`psw-exec-backtrace.png`, cropped from `0006-psw-who-bt.png`) above is published under [the screenshot publication rights review](../screenshot-publication-rights-review.md#medley-psw-exec-backtrace). All nine raw Xvfb captures and JSON sidecars remain unpublished in the ignored local harness session tree, and the Who-Line, SPY, and `BREAKDOWN` captures remain unreviewed and local (**Screenshot TODO:** complete capture-specific rights and crop reviews before publishing any Who-Line, SPY, or `BREAKDOWN` image). The table below records local witness digests (`1222 × 822`, decoded row-major RGB8 pixel hashes without alpha), not published assets:
 
 | Local capture (unpublished) | Bytes | PNG SHA-256 | RGB8 pixel SHA-256 |
 | --- | ---: | --- | --- |
