@@ -34,12 +34,26 @@ RELEASE_SPEC = importlib.util.spec_from_file_location("medley_release", FETCH_MO
 release = importlib.util.module_from_spec(RELEASE_SPEC)
 RELEASE_SPEC.loader.exec_module(release)
 RELEASE = release.RELEASE
-ARTIFACTS = {"release_archive": (release.DIST / release.ARCHIVE, release.SHA256)}
-for key, member in {"base_sysout": release.SYSOUTS["full"], "maiko_ldex": release.MAIKO,
-                    "greet_file": "medley/greetfiles/MEDLEYDIR-INIT.LCOM"}.items():
-    ARTIFACTS[key] = (release.DIST / RELEASE / member, release.COMPONENTS[member])
+DEFAULT_SYSOUT = "full"
+GUEST_RELEASE = Path("/opt/medley-release")
+
+
+def profile_members(sysout):
+    greet = "APPS-INIT.LCOM" if sysout == "apps" else "MEDLEYDIR-INIT.LCOM"
+    if sysout not in release.SYSOUTS:
+        raise HarnessError(f"unknown sysout profile: {sysout}")
+    return {"base_sysout": release.SYSOUTS[sysout], "maiko_ldex": release.MAIKO,
+            "greet_file": f"medley/greetfiles/{greet}"}
+
+
+def artifact_pins(sysout):
+    return {"release_archive": (release.DIST / release.ARCHIVE, release.SHA256), **{
+        name: (release.DIST / RELEASE / member, release.COMPONENTS[member])
+        for name, member in profile_members(sysout).items()}}
 TOOLS = ("Xvfb", "xdpyinfo", "xdotool", "magick", "bwrap")
 SCREEN = "1280x960x24"
+GEOMETRY = "1200x800"
+LOADER = "ld-linux-x86-64.so.2"
 SCHEMA = 2
 BOOT_ID = Path("/proc/sys/kernel/random/boot_id").read_text().strip()
 
@@ -125,13 +139,23 @@ def identity(path):
                 "sha256": hashlib.file_digest(stream, "sha256").hexdigest()}
 
 
-def provenance():
+def measure_artifacts(sysout, measured=None):
+    if measured is None:
+        measured = {}
     artifacts = {}
-    for key, (path, expected) in ARTIFACTS.items():
-        item = identity(path)
+    for key, (path, expected) in artifact_pins(sysout).items():
+        if path not in measured:
+            if path.resolve(strict=True) != path or not path.is_file():
+                raise HarnessError(f"expected a regular, non-symlink artifact: {path}")
+            measured[path] = identity(path)
+        item = measured[path]
         if item["sha256"] != expected:
             raise HarnessError(f"pinned digest mismatch: {path}")
         artifacts[key] = item
+    return artifacts
+
+
+def measure_tools():
     tools = {}
     for tool in TOOLS:
         executable = shutil.which(tool)
@@ -142,10 +166,27 @@ def provenance():
     for name, path in {"python": Path(sys.executable).resolve(), "harness": Path(__file__).resolve(),
                        "launcher": LAUNCHER, "launcher_fetch_module": FETCH_MODULE}.items():
         tools[name] = {"path": str(path), **identity(path)}
+    return tools
+
+
+def provenance(sysout):
     host = os.uname()
-    return {"profile": RELEASE, "maiko_revision": "9259716e", "artifacts": artifacts,
-            "tools": tools, "python_version": sys.version, "host_system": host.sysname,
-            "host_kernel": host.release, "host_architecture": host.machine}
+    return {"profile": RELEASE, "sysout": sysout, "maiko_revision": "9259716e",
+            "artifacts": measure_artifacts(sysout), "tools": measure_tools(), "python_version": sys.version,
+            "host_system": host.sysname, "host_kernel": host.release, "host_architecture": host.machine}
+
+
+def doctor():
+    """Check local inputs and tool identities without starting Xvfb or a session."""
+    host = os.uname()
+    if host.sysname != "Linux" or host.machine != "x86_64":
+        raise HarnessError("the pinned Medley release needs x86_64 Linux")
+    if not shutil.which("ldd"):
+        raise HarnessError("missing launcher prerequisite on PATH: ldd")
+    measured = {}
+    profiles = {name: measure_artifacts(name, measured) for name in release.SYSOUTS}
+    return {"check": "offline artifact and tool identities; not a display, sandbox, or boot test",
+            "release": RELEASE, "default_sysout": DEFAULT_SYSOUT, "profiles": profiles, "tools": measure_tools()}
 
 
 def process_record(pid):
@@ -368,15 +409,45 @@ def read_launch_plan(fd):
     return plan
 
 
-def verify_launch_plan(plan, provenance_record):
+def launch_command_sections(run, display, base, members, libs):
+    """The exact sandbox and Maiko grammar accepted by this harness."""
+    socket = f"/tmp/.X11-unix/X{display[1:]}"
+    before_fd = ["--unshare-user", "--unshare-pid", "--unshare-ipc", "--unshare-net", "--unshare-uts",
+                 "--hostname", "medley", "--cap-drop", "ALL", "--die-with-parent", "--clearenv",
+                 "--proc", "/proc", "--dev", "/dev", "--tmpfs", "/tmp", "--ro-bind", socket, socket,
+                 "--perms", "0600", "--ro-bind-data"]
+    after_fd = ["/run/Xauthority", "--ro-bind", str(base), str(GUEST_RELEASE),
+                "--bind", str(run / "guest"), "/state", "--chdir", "/state"]
+    source = str(GUEST_RELEASE / members["base_sysout"])
+    env = {"PATH": "/runtime", "HOME": "/state", "USER": "medley", "LOGNAME": "medley", "TZ": "UTC", "LANG": "C",
+           "DISPLAY": display, "XAUTHORITY": "/run/Xauthority", "MEDLEYDIR": str(GUEST_RELEASE / "medley"),
+           "MEDLEY_LOADUPS_DIR": str(GUEST_RELEASE / "medley/loadups"), "LOGINDIR": "/state",
+           "LDESOURCESYSOUT": source, "LDEDESTSYSOUT": "/state/lisp.virtualmem",
+           "LDEINIT": str(GUEST_RELEASE / members["greet_file"]), "LDEKBDTYPE": "X"}
+    for name, value in env.items():
+        after_fd.extend(("--setenv", name, value))
+    for name, identity in sorted(libs.items()):
+        after_fd.extend(("--ro-bind", identity["path"], f"/runtime/{name}"))
+    maiko = [f"/runtime/{LOADER}", "--inhibit-cache", "--library-path", "/runtime",
+             str(GUEST_RELEASE / members["maiko_ldex"]), source,
+             "-NF", "-id", "museum", "-title", "Medley", "-g", GEOMETRY, "-sc", GEOMETRY]
+    return before_fd, after_fd, maiko
+
+
+def verify_launch_plan(plan, provenance_record, run, display):
     artifacts = provenance_record["artifacts"]
     tools = provenance_record["tools"]
-    pinned_values = {"archive_sha256": artifacts["release_archive"]["sha256"],
+    sysout = provenance_record["sysout"]
+    members = profile_members(sysout)
+    base = release.DIST / RELEASE
+    pinned_values = {"release": RELEASE, "archive": release.ARCHIVE,
+                     "archive_sha256": artifacts["release_archive"]["sha256"],
+                     "source_kind": sysout, "source_sysout": str(base / members["base_sysout"]),
                      "source_sysout_sha256": artifacts["base_sysout"]["sha256"],
-                     "maiko_sha256": artifacts["maiko_ldex"]["sha256"],
-                     "greet_sha256": artifacts["greet_file"]["sha256"],
+                     "maiko": str(base / members["maiko_ldex"]), "maiko_sha256": artifacts["maiko_ldex"]["sha256"],
+                     "greet_file": str(base / members["greet_file"]), "greet_sha256": artifacts["greet_file"]["sha256"],
                      "launcher_sha256": tools["launcher"]["sha256"],
-                     "fetch_sha256": tools["launcher_fetch_module"]["sha256"], "source_kind": "full"}
+                     "fetch_sha256": tools["launcher_fetch_module"]["sha256"]}
     for key, value in pinned_values.items():
         if plan.get(key) != value:
             raise HarnessError(f"launcher execution plan does not match measured {key}")
@@ -385,12 +456,27 @@ def verify_launch_plan(plan, provenance_record):
     wrapper = plan.get("bwrap")
     if not (isinstance(argv, list) and argv and all(isinstance(arg, str) for arg in argv)
             and isinstance(wrapper, dict) and wrapper.get("path") == argv[0]
+            and Path(argv[0]).resolve() == Path(tools["bwrap"]["path"])
             and wrapper.get("sha256") == tools["bwrap"]["sha256"]):
         raise HarnessError("launcher execution plan has inconsistent Bubblewrap identity")
-    if not (isinstance(libs, dict) and libs and all(isinstance(item, dict)
-            and isinstance(item.get("path"), str) and isinstance(item.get("sha256"), str)
-            and re.fullmatch(r"[0-9a-f]{64}", item["sha256"]) for item in libs.values())):
+    if not (isinstance(libs, dict) and {LOADER, "libc.so.6", "libX11.so.6", "libbsd.so.0"}.issubset(libs)
+            and all(re.fullmatch(r"[\w.+-]+", name, re.ASCII) and name not in (".", "..")
+                    and isinstance(item, dict) and isinstance(item.get("path"), str)
+                    and Path(item["path"]).is_absolute() and isinstance(item.get("sha256"), str)
+                    and re.fullmatch(r"[0-9a-f]{64}", item["sha256"]) for name, item in libs.items())):
         raise HarnessError("launcher execution plan has no complete runtime library identities")
+    if argv.count("--") != 1:
+        raise HarnessError("launcher execution plan must identify one Maiko command")
+    boundary = argv.index("--")
+    options, command = argv[1:boundary], argv[boundary + 1:]
+    before_fd, after_fd, maiko = launch_command_sections(run, display, base, members, libs)
+    cookie_fd = len(before_fd)
+    if (options[:cookie_fd] != before_fd or len(options) <= cookie_fd
+            or not re.fullmatch(r"[0-9]{1,10}", options[cookie_fd]) or int(options[cookie_fd]) < 3
+            or options[cookie_fd + 1:] != after_fd):
+        raise HarnessError("launcher execution command does not match the sandbox mounts and environment")
+    if command != maiko:
+        raise HarnessError("launcher execution command does not match the selected Maiko invocation")
 
 
 def final_status(reason, cleanup, saved, *, error=False):
@@ -430,8 +516,9 @@ def supervise(run):
     reason = "startup_failed"
     phase = "provenance"
     try:
+        sysout = state["sysout"]
         write_json(state_path, state)
-        state["provenance"] = provenance()
+        state["provenance"] = provenance(sysout)
         if stop:
             raise StopRequested
         phase = "xvfb"
@@ -445,7 +532,7 @@ def supervise(run):
         plan_fd = os.memfd_create("medley-launch-plan", os.MFD_CLOEXEC)
         argv = [tool(state, "python"), str(LAUNCHER), "--display", state["display"],
                 "--xauthority", str(run / "Xauthority"), "--state-dir", str(guest),
-                "--plan-fd", str(plan_fd)]
+                "--sysout", sysout, "--geometry", GEOMETRY, "--plan-fd", str(plan_fd)]
         state["launcher_argv"] = argv
         if stop:
             raise StopRequested
@@ -470,8 +557,9 @@ def supervise(run):
             raise StopRequested
         phase = "launch_plan"
         state["launch_plan"] = read_launch_plan(plan_fd)
-        verify_launch_plan(state["launch_plan"], state["provenance"])
-        state.update(status="running", window=window, window_detected_at=now())
+        verify_launch_plan(state["launch_plan"], state["provenance"], run, state["display"])
+        state.update(status="running", window=window, window_detected_at=now(),
+                     sysout_evidence="verified-launch-plan")
         write_json(state_path, state)
         phase = "running"
         while not stop and not exited(launcher) and not exited(xvfb):
@@ -504,7 +592,7 @@ def supervise(run):
                 cleanup[name] = {"started": child is not None, "cleanup_error": str(error)}
         saved = private_sysout(run) if launcher and not is_live(state["processes"]["launcher"]) else {"status": "not_measured"}
         try:
-            base_after = identity(ARTIFACTS["base_sysout"][0]) if launcher else None
+            base_after = identity(artifact_pins(sysout)["base_sysout"][0]) if launcher else None
         except OSError as error:
             base_after = {"error": str(error)}
         state.update(final_status(reason, cleanup, saved, error=bool(state.get("error"))))
@@ -515,6 +603,20 @@ def supervise(run):
 
 def status(run):
     state = read_json(run / "run.json")
+    if "sysout_evidence" not in state:
+        # Legacy schema 1/2 records predate selection. Preserve the distinction
+        # between a launcher's own plan, a separate preflight, and inference.
+        for field in ("launch_plan", "launcher_preflight"):
+            record = state.get(field)
+            if isinstance(record, dict) and "source_kind" in record:
+                kind = record["source_kind"]
+                state.setdefault("sysout", kind if isinstance(kind, str) and kind in release.SYSOUTS else None)
+                state["sysout_evidence"] = f"legacy-{field.replace('_', '-')}"
+                break
+        else:
+            evidence = "requested" if "sysout" in state else "legacy-default-inferred"
+            state.setdefault("sysout", DEFAULT_SYSOUT)
+            state["sysout_evidence"] = evidence
     live = {name: is_live(record) for name, record in state.get("processes", {}).items()}
     if state["status"] in {"starting", "running", "stopping"} and not live.get("supervisor"):
         state["observed_status"] = "supervisor_missing"
@@ -523,7 +625,7 @@ def status(run):
     return {**state, "live_processes": live}
 
 
-def start(session, timeout):
+def start(session, timeout, sysout):
     current = session / "current"
     counter = 1
     if current.exists():
@@ -534,7 +636,8 @@ def start(session, timeout):
         counter = int(previous.name.split("-", 1)[0]) + 1
     run = private_dir(session / f"{counter:06d}-{secrets.token_hex(6)}", create=True)
     write_json(run / "run.json", {"schema": SCHEMA, "session": session.name, "generation": run.name,
-                                 "created_at": now(), "status": "starting", "window_timeout_seconds": timeout})
+                                 "created_at": now(), "status": "starting", "sysout": sysout,
+                                 "sysout_evidence": "requested", "window_timeout_seconds": timeout})
     write_atomic(current, (run.name + "\n").encode())
     with (run / "supervisor.log").open("ab", buffering=0) as out:
         supervisor = subprocess.Popen([sys.executable, str(Path(__file__).resolve()), "_supervise", str(run)],
@@ -626,6 +729,7 @@ def capture(run, state, window, label):
                 "png_sha256": hashlib.sha256(png).hexdigest(), "pixel_sha256": hashlib.sha256(pixels).hexdigest(),
                 "pixel_encoding": "RGB8, row-major, no alpha", "actions": actions(run),
                 "provenance": state["provenance"], "xvfb_policy": state["xvfb_policy"],
+                "sysout": state["sysout"], "sysout_evidence": state["sysout_evidence"],
                 "capture_harness": identity(Path(__file__).resolve()), "launch_plan": state.get("launch_plan"),
                 "termination_evidence": "Join run.json in this generation after shutdown."}
     if state.get("launcher_preflight") is not None:
@@ -637,29 +741,54 @@ def capture(run, state, window, label):
     return {**evidence, "local_path": str(path)}
 
 
+def finished(state):
+    return state["status"] in {"stopped", "failed"} and not any(state["live_processes"].values())
+
+
+def wait_run(run, timeout):
+    deadline = time.monotonic() + timeout
+    while True:
+        state = status(run)
+        if finished(state):
+            return state
+        if state.get("observed_status") == "supervisor_missing":
+            # The final atomic write can race with a status read taken just
+            # before supervisor exit; reread before reporting an orphan.
+            state = status(run)
+            if finished(state):
+                return state
+            if state.get("observed_status") == "supervisor_missing":
+                raise HarnessError("supervisor missing before final teardown was recorded")
+        if time.monotonic() >= deadline:
+            raise HarnessError("supervisor did not record complete teardown before timeout")
+        time.sleep(0.1)
+
+
 def stop_run(run):
     state = status(run)
-    if state["status"] in {"stopped", "failed"} and not any(state["live_processes"].values()):
+    if finished(state):
         return state
     if not signal_exact(state.get("processes", {}).get("supervisor"), signal.SIGTERM):
-        raise HarnessError("no matching supervisor to stop; inspect session evidence")
-    deadline = time.monotonic() + 20
-    while time.monotonic() < deadline:
         state = status(run)
-        if state["status"] in {"stopped", "failed"} and not any(state["live_processes"].values()):
+        if finished(state):
             return state
-        time.sleep(0.1)
-    raise HarnessError("supervisor did not record complete teardown before timeout")
+        raise HarnessError("no matching supervisor to stop; inspect session evidence")
+    return wait_run(run, 20)
 
 
 def parser():
     p = argparse.ArgumentParser(description=__doc__)
     commands = p.add_subparsers(dest="cmd", required=True)
-    for name in ("start", "status", "key", "type", "mouse", "screenshot", "stop"):
+    commands.add_parser("doctor", help="check offline prerequisites for all packaged profiles")
+    for name in ("start", "status", "key", "type", "mouse", "screenshot", "stop", "wait"):
         sub = commands.add_parser(name)
         sub.add_argument("session", type=slug)
         if name == "start":
+            sub.add_argument("--sysout", choices=release.SYSOUTS, default=DEFAULT_SYSOUT,
+                             help="fresh packaged boot profile (default: %(default)s)")
             sub.add_argument("--timeout", type=seconds, default=35, help="seconds to wait for window after launch")
+        elif name == "wait":
+            sub.add_argument("--timeout", type=seconds, default=20, help="seconds to wait for final state without signaling")
         elif name == "key":
             sub.add_argument("keys", nargs="+")
         elif name == "type":
@@ -683,9 +812,20 @@ def main(argv=None):
                 raise HarnessError("invalid internal supervisor generation path")
             return supervise(private_dir(run, create=False))
         args = parser().parse_args(argv)
+        if args.cmd == "doctor":
+            print(json.dumps(doctor(), indent=2, sort_keys=True))
+            return 0
+        if args.cmd == "wait":
+            # Pin the current generation under lock, then allow input or stop
+            # from other callers while this command passively waits for exit.
+            with session_lock(args.session) as session:
+                run = current_run(session)
+            result = wait_run(run, args.timeout)
+            print(json.dumps(result, indent=2, sort_keys=True))
+            return int(result["status"] == "failed")
         with session_lock(args.session, create=args.cmd == "start") as session:
             if args.cmd == "start":
-                result = start(session, args.timeout)
+                result = start(session, args.timeout, args.sysout)
             else:
                 run = current_run(session)
                 if args.cmd == "status":

@@ -26,7 +26,7 @@ class HarnessTests(unittest.TestCase):
         self.window = {"id": 2097153, "title": "Medley", "geometry": {"width": 2, "height": 1}}
         self.state = {"session": "witness", "generation": "000001-0123456789ab", "provenance": {
             "tools": {name: {"path": f"/{name}"} for name in medley.TOOLS}},
-            "xvfb_policy": {}, "display": ":197"}
+            "xvfb_policy": {}, "display": ":197", "sysout": "full", "sysout_evidence": "verified-launch-plan"}
 
     def test_session_validation_and_owner_only_mode(self):
         with patch.object(medley, "STATE_ROOT", self.run_dir / "root"):
@@ -48,9 +48,31 @@ class HarnessTests(unittest.TestCase):
     def test_provenance_refuses_changed_artifact_before_launch(self):
         artifact = self.run_dir / "fake.sysout"
         artifact.write_bytes(b"modified")
-        with patch.object(medley, "ARTIFACTS", {"base": (artifact, "0" * 64)}):
+        with patch.object(medley, "artifact_pins", return_value={"base": (artifact, "0" * 64)}):
             with self.assertRaisesRegex(medley.HarnessError, "digest mismatch"):
-                medley.provenance()
+                medley.provenance("apps")
+
+    def test_profile_pins_and_cli_default(self):
+        parser = medley.parser()
+        self.assertEqual(parser.parse_args(["start", "witness"]).sysout, "full")
+        for name, greet in (("full", "MEDLEYDIR-INIT.LCOM"), ("lisp", "MEDLEYDIR-INIT.LCOM"),
+                            ("apps", "APPS-INIT.LCOM")):
+            with self.subTest(name=name):
+                self.assertEqual(parser.parse_args(["start", "witness", "--sysout", name]).sysout, name)
+                pins = medley.artifact_pins(name)
+                self.assertEqual(pins["base_sysout"][0].name, f"{name}.sysout")
+                self.assertEqual(pins["greet_file"][0].name, greet)
+        self.assertEqual(len({medley.artifact_pins(name)["base_sysout"][1] for name in medley.release.SYSOUTS}), 3)
+
+    def test_doctor_checks_all_profiles_without_starting_processes(self):
+        with patch.object(medley, "measure_artifacts", side_effect=lambda name, _: name), patch.object(
+                medley, "measure_tools", return_value={"Xvfb": {}}), patch.object(
+                medley.shutil, "which", return_value="/bin/ldd"), patch.object(
+                medley.os, "uname", return_value=type("Host", (), {"sysname": "Linux", "machine": "x86_64"})), patch.object(
+                medley.subprocess, "Popen", side_effect=AssertionError("doctor started a process")):
+            report = medley.doctor()
+        self.assertEqual(report["profiles"], {name: name for name in medley.release.SYSOUTS})
+        self.assertEqual(report["default_sysout"], "full")
 
     def test_xvfb_rejects_mit_shm_or_missing_xtest_or_public_access(self):
         for extensions, reject_no_cookie, error in (
@@ -171,19 +193,43 @@ class HarnessTests(unittest.TestCase):
 
     def test_execution_plan_must_match_measured_inputs_and_identify_libraries(self):
         checksum = "e" * 64
-        provenance = {"artifacts": {name: {"sha256": checksum} for name in medley.ARTIFACTS},
-                      "tools": {name: {"sha256": checksum} for name in ("bwrap", "launcher", "launcher_fetch_module")}}
-        plan = {name: checksum for name in ("archive_sha256", "source_sysout_sha256", "greet_sha256",
-                                            "maiko_sha256", "launcher_sha256", "fetch_sha256")}
-        plan.update(source_kind="full", command=["/bin/bwrap"], bwrap={"path": "/bin/bwrap", "sha256": checksum},
-                    libraries={"libX11.so.6": {"path": "/lib/libX11.so.6", "sha256": checksum}})
-        medley.verify_launch_plan(plan, provenance)
-        for override, error in (({"maiko_sha256": "wrong"}, "maiko_sha256"),
-                                ({"source_kind": "private-resume"}, "source_kind"),
-                                ({"libraries": {}}, "runtime library"),
-                                ({"command": ["/other/bwrap"]}, "Bubblewrap identity")):
-            with self.subTest(override=override), self.assertRaisesRegex(medley.HarnessError, error):
-                medley.verify_launch_plan({**plan, **override}, provenance)
+        base = medley.release.DIST / medley.RELEASE
+        guest = medley.GUEST_RELEASE
+        wrapper = str(self.run_dir / "bwrap")
+        for name in medley.release.SYSOUTS:
+            pins = medley.artifact_pins(name)
+            members = medley.profile_members(name)
+            provenance = {"sysout": name, "artifacts": {k: {"sha256": v[1]} for k, v in pins.items()},
+                          "tools": {k: {"path": wrapper, "sha256": checksum}
+                                    for k in ("bwrap", "launcher", "launcher_fetch_module")}}
+            greet = str(guest / members["greet_file"])
+            libs = {lib: {"path": f"/lib/{lib}", "sha256": checksum}
+                    for lib in (medley.LOADER, "libc.so.6", "libX11.so.6", "libbsd.so.0")}
+            before_fd, after_fd, command = medley.launch_command_sections(self.run_dir, ":197", base, members, libs)
+            argv = [wrapper, *before_fd, "3", *after_fd, "--", *command]
+            plan = {"release": medley.RELEASE, "archive": medley.release.ARCHIVE,
+                    "archive_sha256": pins["release_archive"][1], "source_kind": name,
+                    "source_sysout": str(pins["base_sysout"][0]), "source_sysout_sha256": pins["base_sysout"][1],
+                    "greet_file": str(pins["greet_file"][0]), "greet_sha256": pins["greet_file"][1],
+                    "maiko": str(pins["maiko_ldex"][0]), "maiko_sha256": pins["maiko_ldex"][1],
+                    "launcher_sha256": checksum, "fetch_sha256": checksum, "command": argv,
+                    "bwrap": {"path": wrapper, "sha256": checksum}, "libraries": libs}
+            medley.verify_launch_plan(plan, provenance, self.run_dir, ":197")
+            boundary = argv.index("--")
+            source_index = boundary + 6
+            for override, error in (({"maiko_sha256": "wrong"}, "maiko_sha256"),
+                                    ({"greet_sha256": "wrong"}, "greet_sha256"),
+                                    ({"source_kind": "private-resume"}, "source_kind"),
+                                    ({"libraries": {}}, "runtime library"),
+                                    ({"command": ["/other/bwrap"]}, "Bubblewrap identity"),
+                                    ({"command": [*argv[:source_index], "/state/lisp.virtualmem", *argv[source_index + 1:]]}, "Maiko invocation"),
+                                    ({"command": [*argv, "-sysout", str(guest / "medley/loadups/full.sysout")]}, "Maiko invocation"),
+                                    ({"command": ["/wrong" if a == greet else a for a in argv]}, "sandbox mounts and environment"),
+                                    ({"command": [*argv[:boundary], "--ro-bind", "/wrong.LCOM", greet, *argv[boundary:]]}, "sandbox mounts and environment"),
+                                    ({"command": [*argv[:boundary], "--clearenv", *argv[boundary:]]}, "sandbox mounts and environment"),
+                                    ({"command": [*argv[:4], "--setenv", "LDEINIT", greet, *argv[4:]]}, "sandbox mounts and environment")):
+                with self.subTest(name=name, override=override), self.assertRaisesRegex(medley.HarnessError, error):
+                    medley.verify_launch_plan({**plan, **override}, provenance, self.run_dir, ":197")
 
     def test_final_status_keeps_wrapper_signals_distinct_from_guest_logout(self):
         for reason, was_live, code, term, escalated, output, expected in (
@@ -253,6 +299,29 @@ class HarnessTests(unittest.TestCase):
             self.assertEqual(medley.supervise(self.run_dir), 1)
         self.assertEqual(medley.status(self.run_dir)["status"], "failed")
         self.assertEqual(medley.status(self.run_dir)["error"]["type"], "RuntimeError")
+
+    def test_legacy_status_labels_inference_without_rewriting_historical_record(self):
+        for record, expected in (({}, ("full", "legacy-default-inferred")),
+                                 ({"launcher_preflight": {"source_kind": "full"}}, ("full", "legacy-launcher-preflight")),
+                                 ({"launch_plan": {"source_kind": "apps"}}, ("apps", "legacy-launch-plan")),
+                                 ({"launch_plan": {"source_kind": "private-resume"}}, (None, "legacy-launch-plan"))):
+            path = self.run_dir / "run.json"
+            original = {"status": "stopped", **record}
+            medley.write_json(path, original)
+            state = medley.status(self.run_dir)
+            self.assertEqual((state["sysout"], state["sysout_evidence"]), expected)
+            self.assertEqual(medley.read_json(path), original)
+
+    def test_passive_wait_never_signals_and_requires_final_process_state(self):
+        stopped = {"status": "stopped", "live_processes": {"supervisor": False}}
+        with patch.object(medley, "signal_exact", side_effect=AssertionError("wait attempted signal")), patch.object(
+                medley, "status", side_effect=[{**stopped, "live_processes": {"supervisor": True}}, stopped]), patch.object(
+                medley.time, "sleep"):
+            self.assertEqual(medley.wait_run(self.run_dir, 1), stopped)
+        orphaned = {"status": "running", "observed_status": "supervisor_missing", "live_processes": {}}
+        with patch.object(medley, "status", return_value=orphaned):
+            with self.assertRaisesRegex(medley.HarnessError, "supervisor missing"):
+                medley.wait_run(self.run_dir, 1)
 
     def test_status_missing_supervisor_and_stop_reports_refusal(self):
         medley.write_json(self.run_dir / "run.json", {**self.state, "status": "running", "processes": {

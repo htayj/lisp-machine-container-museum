@@ -113,17 +113,46 @@ not a host process checkpoint.
 The museum harness creates its own private authenticated `Xvfb` (`1280x960x24`,
 `-nolisten tcp -noreset -extension MIT-SHM`), cookie, and fresh per-generation state
 directory under ignored `build/medley-computer-use/`. It does not fall back to the host
-display and never silently restores another session's sysout. For example:
+display and never silently restores another session's sysout.
+
+Before starting a session, run `doctor` to verify local prerequisites offline (x86-64
+Linux, `ldd` and the harness tools on `PATH`, and pinned SHA-256 digests for the release
+archive, Maiko `ldex`, all three packaged sysouts, and both greet files):
 
 ```sh
-python3 scripts/medley-computer-use.py start demo
+python3 scripts/medley-computer-use.py doctor
+python3 scripts/medley-computer-use.py start demo --sysout full
 python3 scripts/medley-computer-use.py screenshot demo boot
 python3 scripts/medley-computer-use.py stop demo
 ```
 
-`stop` terminates the outer Bubblewrap launcher from the host; it is not a Lisp logout
-or save. See [Booting and probing Medley in private Xvfb](../../docs/medley/runtime.md)
-for `status`, `mouse`, `type`, and `key` commands and recorded session provenance.
+Key operational options and boundaries:
+
+- **`doctor` is offline-only:** It starts no processes, opens no display or network
+  connection, and does not create a sandbox or boot Medley (it works with `DISPLAY` and
+  `XAUTHORITY` unset). Display creation, Bubblewrap namespaces, shared-library resolution
+  against `ldex`, and Lisp boot are proved only by running a session.
+- **Packaged boot profiles (`start SESSION [--sysout full|apps|lisp] [--timeout SECONDS]`):**
+  Defaults to `full` (`apps` pairs with `APPS-INIT.LCOM`; `full` and `lisp` pair with
+  `MEDLEYDIR-INIT.LCOM`). Every `start` boots fresh in a new generation with no
+  `--resume` option, requires the launcher's pre-exec `launch_plan` to match the
+  selected profile (`sysout_evidence: "verified-launch-plan"`), and allows concurrent
+  runs under distinct session names. `start` waits for a unique, visible, stable
+  `Medley` X window—not proof that Lisp initialization or the Exec prompt has finished.
+- **Passive exit wait (`wait SESSION [--timeout SECONDS]`):** Waits up to `SECONDS`
+  (default `20`, range `(0, 180]`) for the current generation to record a final
+  `stopped` or `failed` state with no live tracked processes, without sending any
+  signal. After pinning the current generation, `wait` releases the session lock so
+  another command (such as sending `(IL:LOGOUT)` or `stop`) can run concurrently. It
+  exits `0` on `stopped` and `1` on `failed`, timeout, or a missing supervisor.
+- **Host `stop` versus guest logout:** After a natural `(IL:LOGOUT)` completes, `stop`
+  is idempotent and returns the same final state without signaling. Calling `stop` on a
+  live launcher terminates the outer Bubblewrap launcher from the host (`SIGTERM`, then
+  `SIGKILL` after grace); it is not a Lisp logout or save.
+
+See [Booting and probing Medley in private Xvfb](../../docs/medley/runtime.md) for the
+full command reference (`status`, `mouse`, `type`, `key`), legacy `sysout_evidence`
+interpretation, and recorded multi-profile provenance.
 
 ### Custom headless harness with `run.py`
 
@@ -233,9 +262,10 @@ Run the unit tests from the repository root:
 
 ```sh
 python3 -m unittest discover -s tests -p 'test_medley_launcher.py' -v
+python3 -m unittest discover -s tests -p 'test_medley_computer_use.py' -v
 ```
 
-These tests use synthetic inputs and do not connect to an X server.
+These tests use synthetic inputs and do not require the release archive or an X server.
 
 Live runs of the pinned release were also exercised on NixOS with Bubblewrap 0.12.0 and
 private `Xvfb`:

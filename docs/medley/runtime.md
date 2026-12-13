@@ -1,9 +1,9 @@
 ---
 type: Preservation Note
 title: Booting and probing Medley in private Xvfb
-description: A pinned Linux Medley boot, XCL arithmetic and guest-initiated logout, with separately observed host-stop behavior and reproducible capture provenance.
+description: Pinned Linux Medley boots across packaged sysouts in private Xvfb, XCL arithmetic, guest logout, host-stop behavior, doctor/wait commands, and legacy evidence boundaries.
 tags: [medley, maiko, runtime, preservation]
-timestamp: 2026-12-13T04:29:13Z
+timestamp: 2026-12-13T04:47:11Z
 ---
 
 # Booting and probing Medley in private Xvfb
@@ -18,20 +18,23 @@ private `lisp.virtualmem`. In a separate run, host-side `stop` terminated the
 launcher with `SIGTERM` and produced no private sysout. **A host stop is not a
 Lisp logout or save.**
 
-This page explains how the headless harness works, how host termination differs
-from guest-initiated logout, what the two witness runs actually prove (and do
-not prove), and how to interpret current schema 2 session records alongside
-older schema 1 experiments.
+This page explains how the headless harness works—including offline `doctor`
+checks, fresh packaged `--sysout` profile selection (`full`, `apps`, `lisp`),
+and passive `wait`—how host termination differs from guest-initiated logout,
+what the established witness runs and concurrent three-profile probes actually
+prove (and do not prove), and how to interpret current schema 2 session records
+alongside older schema 1 and pre-selection experiments.
 
 ## Target profile and prerequisites
 
 All observations on this page target one pinned distribution:
 [Medley release `medley-261130-635f9f8f_260319-9259716e`](https://github.com/Interlisp/medley/releases/tag/medley-261130-635f9f8f_260319-9259716e),
-paired with Maiko `9259716e` and the packaged `full.sysout`. Prepare the ignored
-release archive and extracted tree first by following the
+paired with Maiko `9259716e` and its three packaged sysouts (`full.sysout` by
+default, plus `apps.sysout` and `lisp.sysout`). Prepare the ignored release
+archive and extracted tree first by following the
 [launcher guide](../../containers/medley/README.md).
 
-In addition to the runtime libraries required by
+In addition to the runtime libraries and `ldd` required by
 [`containers/medley/run.py`](../../containers/medley/run.py), the computer-use
 harness requires:
 
@@ -41,17 +44,33 @@ harness requires:
   (`bwrap`) on `PATH`.
 
 The harness starts its own private Xvfb server and does not connect to or depend
-on the host's active desktop display.
+on the host's active desktop display. To check local prerequisites before
+launching a session, run:
+
+```sh
+python3 scripts/medley-computer-use.py doctor
+```
+
+`doctor` verifies x86-64 Linux, `ldd` and the five harness tools on `PATH`, and
+the pinned SHA-256 digests of the release archive, Maiko `ldex`, all three
+packaged sysouts, and both greet files (`MEDLEYDIR-INIT.LCOM` and
+`APPS-INIT.LCOM`). It is strictly offline—it starts no processes, opens no
+display or network connection, creates no session, and runs even with `DISPLAY`
+and `XAUTHORITY` unset. Passing `doctor` does **not** prove that `Xvfb`,
+Bubblewrap namespaces, Maiko's `ldd` library closure, or Lisp boot will succeed;
+those are established only by running a session.
 
 ## How the harness workflow works
 
 A session is identified by a short name (1–48 ASCII letters, digits, underscores,
 or hyphens, starting with a letter or digit). Each successful `start` creates a
 new generation directory (`000001-<12-hex>`, incrementing on subsequent runs)
-and always boots fresh from the pinned base `full.sysout`—it never silently
-restores a sysout left behind by an earlier run or another session. `start`
-refuses to replace a session that still has live processes; use distinct session
-names when running experiments in parallel.
+and always boots fresh from the selected pinned packaged sysout (`full` by
+default, or `--sysout apps` / `--sysout lisp`)—there is no `--resume` flag, and
+it never silently restores a sysout left behind by an earlier run or another
+session. `start` refuses to replace a session that still has live processes; use
+distinct session names when running experiments—including different packaged
+profiles—in parallel.
 
 ### Worked example: boot, evaluate, and log out
 
@@ -81,25 +100,31 @@ Two operational habits matter when driving Medley this way:
    appeared on screen.
 
 In the example above, `210 304` targets the Exec pane in coordinates relative to
-the selected `Medley` X window under the observed default layout. Right after
-sending `(IL:LOGOUT)`, `status` may briefly still report a live launcher while
-the guest finishes exiting and the supervisor completes teardown.
+the selected `Medley` X window under the observed default layout (for `--sysout
+apps`, the right-side button panels shift the initial Exec pane lower; the
+profile probe below clicked `210 449`). Right after sending `(IL:LOGOUT)`,
+`status` may briefly still report a live launcher while the guest finishes
+exiting and the supervisor completes teardown; use `wait medley-logout --timeout
+15` (either afterward or started concurrently before sending `(IL:LOGOUT)`) to
+wait passively for final teardown without sending a host signal.
 
 ### Command reference
 
-All subcommands of
+`doctor` takes no session argument; all other subcommands of
 [`scripts/medley-computer-use.py`](../../scripts/medley-computer-use.py) operate
-on a named `SESSION` and print JSON to stdout:
+on a named `SESSION`. Every subcommand prints JSON to stdout:
 
 | Command | Purpose and verified constraints |
 | --- | --- |
-| `start SESSION [--timeout SECONDS]` | Launches private Xvfb and the Bubblewrap launcher in a fresh generation. `--timeout` sets the window-wait limit in `(0, 180]` seconds (default `35`). Fails if `SESSION` already has live processes. |
-| `status SESSION` | Reports the current generation's `run.json` plus live process checks (`supervisor`, `xvfb`, `launcher`) and completion fields. |
-| `screenshot SESSION LABEL` | Captures only the originally selected `Medley` top-level window (never falling back to the root window) into `captures/NNNN-<label>.png` with a paired `.json` sidecar. `LABEL` uses the same 1–48 character slug rule as `SESSION`. |
+| `doctor` | Checks x86-64 Linux, `ldd` and harness tools on `PATH`, and pinned digests of the release archive, Maiko `ldex`, all three packaged sysouts (`full`, `apps`, `lisp`), and both greet files offline. Starts no processes and tests no display, sandbox, or boot. |
+| `start SESSION [--sysout full\|apps\|lisp] [--timeout SECONDS]` | Launches private Xvfb and the Bubblewrap launcher in a fresh generation with the chosen packaged profile (default `full`; `apps` uses `APPS-INIT.LCOM`, while `full` and `lisp` use `MEDLEYDIR-INIT.LCOM`; no `--resume`). `--timeout` sets the window-wait limit in `(0, 180]` seconds (default `35`). Fails closed if `SESSION` already has live processes or the launcher's pre-exec `launch_plan` does not match the selected profile. |
+| `status SESSION` | Reports the current generation's `run.json` plus live process checks (`supervisor`, `xvfb`, `launcher`) and completion fields. Derives normalized `sysout` and `sysout_evidence` for older records without rewriting `run.json` on disk. |
+| `screenshot SESSION LABEL` | Captures only the originally selected `Medley` top-level window (never falling back to the root window) into `captures/NNNN-<label>.png` with a paired `.json` sidecar (including `sysout` and `sysout_evidence`). `LABEL` uses the same 1–48 character slug rule as `SESSION`. |
 | `mouse SESSION X Y [--button 1..5] [--phase click\|down\|up]` | Moves the pointer to `(X, Y)` inside the selected `Medley` window (`0 <= X < width`, `0 <= Y < height`). Without `--button`, moves without clicking. `--button` defaults to `--phase click`; `--phase down` and `--phase up` require `--button` and can bracket held-button gestures (for example `--button 3 --phase down` and `--button 3 --phase up`), with captures allowed in between. |
 | `type SESSION TEXT` | Focuses the selected window and types 1–256 printable ASCII characters (`--clearmodifiers`). Use `key` for `Return` or other non-printable keys. |
 | `key SESSION KEYS [KEYS ...]` | Focuses the selected window and sends 1–32 X keysyms or modifier chords (such as `Return` or `Control+a`) with `--clearmodifiers`. |
-| `stop SESSION` | Signals the recorded supervisor for bounded host teardown and waits for recorded cleanup to finish. |
+| `wait SESSION [--timeout SECONDS]` | Passively waits up to `SECONDS` in `(0, 180]` (default `20`) for the current generation to record a final `stopped` or `failed` state with no live tracked processes. Pins the current generation under the session lock, then releases the lock so concurrent input or `stop` commands can run. Never sends a signal; exits `0` on `stopped` and `1` on `failed`, timeout, or a missing supervisor. |
+| `stop SESSION` | Signals the recorded supervisor for bounded host teardown and waits for recorded cleanup to finish. Idempotent (sends no signal) if the current generation has already reached a final state with no live tracked processes. |
 
 ## Isolation boundary and X11 window layout
 
@@ -121,11 +146,25 @@ sandbox boundaries:
   `Medley`, at `(0,0)` on screen 0, measuring `1222 × 822`. All visible Lisp
   prompts and panels rendered inside that one X window.
 
-**Source versus capture boundary:** The
+**Source versus capture and plan boundaries:** The
 [pinned Medley README](https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/README.md)
 separately states that Medley manages its own window system and does not use X
-fonts. That is an upstream source statement, not something inferred from the
-runtime capture alone.
+fonts. For profile boot behavior, the pinned Medley source (`635f9f8f`) selects
+`APPS-INIT.LCOM` for `apps` and `MEDLEYDIR-INIT.LCOM` otherwise in
+[`scripts/medley/medley_run.sh`](https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/scripts/medley/medley_run.sh),
+[`greetfiles/APPS-INIT`](https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/greetfiles/APPS-INIT)
+loads `MEDLEYDIR-INIT` and adds the application buttons, and
+[`sources/APUTDQ`](https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/sources/APUTDQ)
+uses `LDEINIT` if it names an existing file (with fallback greeting lookups), so
+supplying `LDEINIT` alone is not proof that Medley loaded that file. In pinned
+Maiko source (`9259716e`),
+[`src/main.c`](https://github.com/Interlisp/maiko/blob/9259716e9a797fefcdb59b6418b00f434c48dc40/src/main.c)
+prioritizes `-sysout` ahead of the positional sysout argument and
+`LDESOURCESYSOUT`; the harness therefore verifies the exact Bubblewrap option
+sequence and Maiko `argv` in `launch_plan`, rejecting extra Maiko arguments,
+late `--clearenv`, or greet overmounts. Even so, `launch_plan` is pre-exec
+provenance emitted by the launcher, not an instruction trace or direct
+observation of Maiko's `open` calls.
 
 ## Host stop versus guest logout and saving
 
@@ -136,7 +175,9 @@ and ending a run from **outside on the host**:
   itself to shut down. When the guest exits cleanly, the outer Bubblewrap
   launcher exits with status `0` without receiving a host signal, the supervisor
   then stops Xvfb, and the final record sets `forced_stop=false` and
-  `state_may_be_incomplete=false`.
+  `state_may_be_incomplete=false`. Use `wait SESSION [--timeout SECONDS]` to
+  wait passively for that teardown record without signaling; once finished, an
+  optional `stop SESSION` is idempotent and returns the same final state.
 - **Host-side `stop SESSION`:** Use `stop` when a guest interaction stalls or
   when you want to tear down a session from the host without asking Lisp to
   save. The supervisor sends `SIGTERM` to the outer Bubblewrap launcher only,
@@ -245,6 +286,43 @@ pinned release and received host-side `stop` with no guest input.
   subprocess test with a `TERM`-ignoring fixture rather than observed against
   this Medley release.
 
+### Concurrent three-profile boot and logout witness (`lisp`, `full`, `apps`)
+
+On `2026-12-13` UTC, after adding `doctor`, `--sysout`, and `wait`, all three
+packaged profiles were booted concurrently in independent sessions on separate
+authenticated private `Xvfb` displays (`MIT-SHM` absent, `XTEST` present,
+unauthenticated access rejected; no host desktop used). Offline `doctor` also
+succeeded with `DISPLAY` and `XAUTHORITY` removed.
+
+Each session captured a `1222 × 822` `0001-boot.png` (window ID `2097153`,
+title `Medley`) with no prior input, ran `wait SESSION --timeout 15`
+concurrently while clicking into **Exec (XCL)** and typing `(IL:LOGOUT)`
+(closing parenthesis submitted without Return), and confirmed the same final
+state via an optional idempotent `stop SESSION`. Raw captures stay in ignored
+`build/medley-computer-use/` without a publication rights review.
+
+| Profile | Session / generation (display) | Base sysout & greet file | Boot frame `0001-boot.png` (bytes, PNG / RGB8 SHA-256) | Natural logout `lisp.virtualmem` (bytes, SHA-256) | Observed boot screen differences |
+| --- | --- | --- | --- | --- | --- |
+| `lisp` (`--sysout lisp`) | `med-profiles-t130-lisp` / `000001-e79857f93432` (`:725`) | `lisp.sysout` + `MEDLEYDIR-INIT.LCOM` | `4,344` B; PNG `7ceb0a97d7aecdedacc8c7ffaa4c2503bb6dfe59ddcfc13cb593896d68e9a2b6`; RGB8 `8e9655df992c684c791b64e1b602cd1c317a905212d1d55a4cd87c3e201649bf` | `9,251,328` B; `dd384808b09f7570b523fba707496a47441877c664174496e690b7012772b604` | `LISP` logo panel, `PromptWindow`, **Exec (XCL)** with `MEDLEYDIR-INIT.LCOM`, `BACKGROUND-YIELD.LCOM`, `Good morning`, and `2>` prompt; no top status strip in the recorded frame. |
+| `full` (default) | `med-profiles-t130-full` / `000001-8fe38654d991` (`:882`) | `full.sysout` + `MEDLEYDIR-INIT.LCOM` | `4,834` B; PNG `2ba9fa845fdba6ca5a81b6f009ff22737da2dc5ba72e87cb19912d8253cab5e1`; RGB8 `fcdf800f9fdf2d0b122e5c8f19b0f78d80c22fd023eb6027a9ff55ecbc0cf1ea` | `11,548,672` B; `691d5ec016970d9efb8a06f245e255163ccbe08a2a1197c8ff8d2ff38605cf24` | `FULL` logo panel, top status strip, `PromptWindow`, **Exec (XCL)** with `MEDLEYDIR-INIT.LCOM`, `BACKGROUND-YIELD.LCOM`, `Good morning`, and `2>` prompt. |
+| `apps` (`--sysout apps`) | `med-profiles-t130-apps` / `000001-83d5c9684f56` (`:766`) | `apps.sysout` + `APPS-INIT.LCOM` | `7,341` B; PNG `453a3bc944be4b647f902b07c98ecd43ed130e2b9a408b10de66e0ef2b8099a5`; RGB8 `76178a0195575330e9c24ea2e1e671e427ce379edfdc6f365fe64216a78636a7` | `13,797,376` B; `52f96e08887ab332afcff313f86fe65756779397f970cc76ce4136c583110336` | Starts `APPS-INIT.LCOM` (no `APPS` banner on the logo panel), then shows `MEDLEYDIR-INIT.LCOM`, `BACKGROUND-YIELD.LCOM`, `HELPSYS.LCOM`, an IRM graph read, and right-side **Documentation** (`PRIMER`, `DOCS`, `MANUAL`, `NOTECARDS`, `ROOMS`) and **Activate Features** (`NOTECARDS`, `ROOMS`) buttons. |
+
+- **Observed outcomes:** All three runs recorded `sysout_evidence="verified-launch-plan"`,
+  outer launcher exit `0` with `termination_reason="launcher_exited"`, Xvfb exit
+  `0` after `SIGTERM`, `forced_stop=false`, `state_may_be_incomplete=false`, no
+  live tracked processes, unchanged base sysout digests before and after the
+  run, and a measured private `lisp.virtualmem`. Clicking `(210, 300)` (`lisp`
+  and `full`) or `(210, 449)` (`apps`) and typing `(IL:LOGOUT)` each recorded a
+  linked `"dispatched"` outcome.
+- **Limits:** This witness establishes independent boot and natural wrapper
+  exit for the three packaged profiles under the pinned release and launcher.
+  It is not an inventory of everything resident in any image, does not test
+  clicking any of the `apps` Documentation or Activate Features buttons, does
+  not directly observe Maiko's child exit status, and does not test reopening
+  the resulting `lisp.virtualmem` files (`guest_save_verified=null`,
+  `guest_persistence_verified=false`). PNG and RGB8 pixel hashes vary with
+  clock or caret state.
+
 ## Recorded provenance and tool identities
 
 The pinned runtime inputs verified for the witness runs are:
@@ -253,8 +331,11 @@ The pinned runtime inputs verified for the witness runs are:
 | --- | ---: | --- |
 | `medley-full-linux-x86_64-261130-635f9f8f_260319-9259716e.tgz` | 183,306,570 | `c33741e2dfd023672686ad43ab2bb44cef26a6f4b515ca0ed3e917594b567af1` |
 | `medley/loadups/full.sysout` | 11,510,272 | `895cf07709bed03c6f8c299ea465571ce1025d95ec193deda85aea57e22d2c1b` |
+| `medley/loadups/apps.sysout` | 13,567,488 | `ad8df51476b73d5b13353a28c8f90a3aa64936af803710de7e0b0e60a197f1c7` |
+| `medley/loadups/lisp.sysout` | 9,193,472 | `280a4a3bde7c146f392f0726c940747711f4b8aae81816262d9a89604a060f90` |
 | `maiko/linux.x86_64/ldex` | 1,285,520 | `f7e13d228bd77558d57543b5129ce9700cc92599dd3380bf70b287a7b73802dc` |
 | `medley/greetfiles/MEDLEYDIR-INIT.LCOM` | 2,489 | `73cc4e57a3bab08803bea4a6dc5efcf3bbb9b826f4705447035a1874b9499034` |
+| `medley/greetfiles/APPS-INIT.LCOM` | 10,240 | `4fc7d5834b2e9c19923e6bba038ba7442c4f0e7caf330bfe10b9c15dca0f6933` |
 
 Host toolchain recorded for `medley-logout`:
 
@@ -263,10 +344,14 @@ Host toolchain recorded for `medley-logout`:
 - **X11 and capture tools:** Xvfb (X.Org server `21.1.24`), `xdpyinfo` `1.4.0`,
   `xdotool` `4.20260303.1`, ImageMagick `7.1.2-35`
 - **Sandbox:** Bubblewrap `0.12.0`
-- **Harness SHA-256:**
+- **Harness SHA-256 (`medley-logout` / `medley-host-stop`):**
   `0e61c58282b9fccefee9380e7e952082cf9c017d71a3b847c0ab290aa3bc2650`
-- **Launcher SHA-256:**
+- **Harness SHA-256 (three-profile witness runs):**
+  `2a4656443df06a5116a903d1ff093493bb4dff69edca99203e0ebf16748bbbce`
+- **Launcher SHA-256 (`run.py`):**
   `7eab70c83903f25719ade9c0c83c31d26887880a7a846c25d553a22194b999ac`
+- **Fetch module SHA-256 (`fetch.py`, three-profile witness runs):**
+  `2ec9f5237d5dea21891c48e1f51ee8e5c1f7d53615457791f7ae2b268d385358`
 
 ## Reading session evidence: schema 2 versus schema 1
 
@@ -307,6 +392,28 @@ Interpret older schema 1 sessions directly from their individual process and
 input records; do not substitute schema 2's definition for the legacy
 `forced_stop` flag.
 
+### Profile provenance and legacy record interpretation
+
+New `run.json` records and capture sidecars expose `sysout` and
+`sysout_evidence`. A fresh `start` initially records
+`sysout_evidence: "requested"` and fails closed unless the pre-exec
+`launch_plan` passes strict verification, promoting the run to
+`"verified-launch-plan"`.
+
+When `status`, `wait`, or `stop` reads an older schema 1 or earlier schema 2
+`run.json` that predates profile selection, it **never rewrites the historical
+file on disk**. Instead, it normalizes `sysout` and `sysout_evidence` in its
+JSON output so callers can separate verified plans from legacy or inferred
+values:
+
+| `sysout_evidence` value | Meaning and evidentiary boundary |
+| --- | --- |
+| `verified-launch-plan` | Current harness verified the launching process's pre-exec `launch_plan` against the selected profile's pinned digests, Bubblewrap options, and Maiko `argv`. |
+| `requested` | `sysout` was requested at `start` (for example in an interrupted or failed startup), but no verified launch plan completed; **not** verified profile evidence. |
+| `legacy-launch-plan` | Derived read-only from `launch_plan.source_kind` in an earlier schema 2 record (for example, `status medley-logout` on generation `000002-7cc7455a9a9f` reports `sysout: "full"` and `sysout_evidence: "legacy-launch-plan"`). If `source_kind` is not one of `full`, `apps`, or `lisp` (such as `private-resume`), `sysout` is reported as `null`. |
+| `legacy-launcher-preflight` | Derived read-only from a schema 1 `launcher_preflight.source_kind` collected in a separate invocation; do not treat it as actual-launch provenance. |
+| `legacy-default-inferred` | Neither `launch_plan` nor `launcher_preflight` carried `source_kind` and no `sysout` field existed; defaults to `"full"` because earlier harness revisions launched only `full.sysout`. Treat as explicit inference, not launch proof. |
+
 ## Sources and related pages
 
 Last verified: 2026-12-13.
@@ -314,11 +421,18 @@ Last verified: 2026-12-13.
 - Interlisp Project,
   [Medley release `medley-261130-635f9f8f_260319-9259716e`](https://github.com/Interlisp/medley/releases/tag/medley-261130-635f9f8f_260319-9259716e)
   (with Maiko `9259716e`), verified 2026-12-13.
-- Interlisp Project,
-  [Medley `README.md`](https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/README.md),
-  commit `635f9f8f`, verified 2026-12-13.
+- Interlisp Project, pinned Medley source (`635f9f8f`):
+  [`README.md`](https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/README.md),
+  [`scripts/medley/medley_run.sh`](https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/scripts/medley/medley_run.sh),
+  [`greetfiles/APPS-INIT`](https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/greetfiles/APPS-INIT), and
+  [`sources/APUTDQ`](https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/sources/APUTDQ),
+  verified 2026-12-13.
+- Interlisp Project, pinned Maiko source (`9259716e`):
+  [`src/main.c`](https://github.com/Interlisp/maiko/blob/9259716e9a797fefcdb59b6418b00f434c48dc40/src/main.c),
+  verified 2026-12-13.
 - Repository launch and harness files:
   [Medley launcher guide](../../containers/medley/README.md),
+  [`containers/medley/fetch.py`](../../containers/medley/fetch.py),
   [`containers/medley/run.py`](../../containers/medley/run.py), and
   [`scripts/medley-computer-use.py`](../../scripts/medley-computer-use.py).
 - Museum documentation and policy:
