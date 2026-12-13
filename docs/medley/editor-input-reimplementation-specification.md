@@ -3,7 +3,7 @@ type: Reimplementation Specification
 title: Medley SEdit and TEdit input reimplementation specification
 description: Native scratch-editor input, live binding inventories, rich-document Put, and SEdit completion and compiler recovery in the pinned Medley release.
 tags: [medley, sedit, tedit, input, reimplementation]
-timestamp: 2026-12-13T05:50:04Z
+timestamp: 2026-12-13T06:27:29Z
 ---
 
 # Medley SEdit and TEdit input reimplementation specification
@@ -232,7 +232,13 @@ Expanded Menu -> Expanded Menu / Character Looks / Paragraph Formatting / Page L
 | TEdit Expanded Menu | 33 | Quit; Page Layout/Char Looks/Para Looks; Select All; Get/Put/Include plus filename fields; Unformatted; Find/Substitute with pattern/replacement; Confirm and Use New Looks; Hardcopy and server/copies/duplex/message controls. Fields may own more than one image object. |
 | TEdit Character Looks / Paragraph Formatting / Page Layout | 31 / 31 / 124 | Includes embedded fields and alternatives of native multi-choice controls. Character includes device, family, offset and character styles; paragraph includes justification, leading, spacing, tabs and margins; page includes paper, folio, geometry, columns, headings/footings. This is the descriptor inventory, not a record of their post-selection state transitions. |
 
-`LIVE`/`SRC` ([TEdit Buttons][tk-buttons]): the displayed order and operand pairs are **Bold** `578/610`, **Italic** `579/611`, **Case** `580/612`, **Strikeout** `581/613`, **Underline** `582/614`, **Super/Sub** `587/588`, **Larger/Smaller** `616/584`, **Justify** `577/577`, **Defaults** `589/589`, **Show** `513/513`, **Redo** `370/370`. The callback takes the first without Shift and second with Shift, checks that the current TTY is a TEdit editor, then calls its function dispatcher directly. A source comment says it injects characters, but the inspected body calls the dispatcher instead; do not route this through the text body `CHARFN` or fallback insertion. These are menu gestures, not additional keyboard accelerators. `RUN`/`REPLAY`: physical left click on Bold with and without Shift (separate test actuations in the controlled Xvfb menu fixture) reached the correct active scratch stream and logged codes 578 unshifted, 610 shifted. Only the two command effects were neutralized in that older probe. `RUN` (stock Buttons): On `Sparrow`, selecting characters 1–3 and clicking the same Button changes only those characters from `MEDIUM` to `BOLD`. Shift-left restores all seven weights to `MEDIUM`, and plain left restores the mixed run. The frozen action journal has one Shift stroke and no alternate Bold Off input before the guest weight trace. A separate trial required a bounded second gesture or alternate keyboard path; the callback samples guest Shift state, and the harness does not hold Shift past mouse release. Do not treat a successful fallback run as proof of which late gesture or key caused the change. Other modifier combinations and Buttons with a non-TEdit TTY remain source-only. The top-level menu callback allows pane-specific replacement, refuses while the document is busy and catches errors. `Meta,d/D` enters manpage lookup, not the generic Help interrupt; the editor disarms selected interrupts while editing and rearms on exit.
+`LIVE`/`SRC` ([TEdit Buttons][tk-buttons]): the displayed order and operand pairs are **Bold** `578/610`, **Italic** `579/611`, **Case** `580/612`, **Strikeout** `581/613`, **Underline** `582/614`, **Super/Sub** `587/588`, **Larger/Smaller** `616/584`, **Justify** `577/577`, **Defaults** `589/589`, **Show** `513/513`, **Redo** `370/370`. The callback takes the first without Shift and second with Shift, checks that the current TTY is a TEdit editor, then calls its function dispatcher directly. A source comment says it injects characters, but the inspected body calls the dispatcher instead; do not route this through the text body `CHARFN` or fallback insertion. These are menu gestures, not additional keyboard accelerators.
+
+`RUN`/`REPLAY`: In the controlled Xvfb menu fixture, plain left reached the active scratch stream with `578`; Shift-left reached it with `610`. The stock selection callback samples live Shift state when it runs, not a modifier snapshot taken at button-down. With immediate Shift release after mouse-up, a successfully dispatched stroke can still produce `578`. The current probe neutralizes only those two command effects and requires one actual `610` with a fixed 0.25-second post-mouse-up Shift hold. This changes harness timing, not guest dispatch; the journal alone never proves the guest sampled Shift.
+
+`RUN` (stock Buttons): On `Sparrow`, selecting characters 1–3 and clicking the same Button changes only those characters from `MEDIUM` to `BOLD`. Shift-left restores all seven weights to `MEDIUM`, and plain left restores the mixed run. The frozen action journal has one Shift stroke and no alternate Bold Off input before the guest weight trace. A historical trial without a post-release hold used a keyboard fallback, which does not certify the Shift-button branch. The current stock probe uses exactly one delayed-release Shift stroke and no keyboard fallback. Other modifier combinations and Buttons with a non-TEdit TTY remain source-only.
+
+`SRC`: The top-level menu callback allows pane-specific replacement, refuses while the document is busy and catches errors. `Meta,d/D` enters manpage lookup, not the generic Help interrupt; the editor disarms selected interrupts while editing and rearms on exit.
 
 ### Prompt input belongs to a separate process
 
@@ -261,9 +267,9 @@ The [editor workflow dossier](editor-workflows.md) exercises the positive paths 
 | `EDITOR-L1-REPLAY` | Replace only the dispatch leaves and selected SEdit input/redraw helpers in disposable editors; exercise all 65,536 guest codes in each with the six-input SEdit shadow/escape/external tail. | Match replay digest, exact sentinel routes and default counts, TEdit handled despite a NIL leaf, and special-case control rows. |
 | `EDITOR-L1-PROMPT` | In a dirty TEdit scratch document, ask as a separate process, send Tab/Escape/Control-X and a caller-requested semicolon, then issue two dirty finish confirmations. | Retained literal codes vs acceptance distinctions above, ownership and body flag restoration, right refusal and left close without save. |
 | `EDITOR-L1-ABORT` | Dirty the SEdit expression, Meta-a right release, Meta-a left release, log around native confirmation and at completion. | First result retains dirty root/undo with no completion; second results in `:ABORT` with restored root and reset history. |
-| `EDITOR-L1-MENUS` | Enumerate both native popup paths and each real FreeMenu/action/image control tree. Focus the scratch document and activate the Bold button plain and with Shift, with inert command effects. | Match positional tree projection and count per context, reject orphan child paths, and observe the pair `578/610` on the selected stream. |
+| `EDITOR-L1-MENUS` | Enumerate both native popup paths and each real FreeMenu/action/image control tree. Focus the scratch document and activate the Bold button plain and with Shift, with inert command effects. | Match the exact positional tree digest and counts and reject orphan child paths. Require plain `578` and `610` from exactly one physical Shift-left stroke on the selected stream, holding the button for 0.20 seconds and Shift for another 0.25 seconds after mouse-up. Fail on missing or unexpected results; do not retry or substitute a keyboard binding. |
 | `EDITOR-L1-STOCK-SEDIT` | Type `41` with the scratch function's `17` selected; Control-C, abort the real compiler debugger with `^`, then Control-C again. | Compare the edited form, hook/compile order, dirty/undo flags, TTY ownership and callable value/compiled status before failure, after unwind, and after successful retry. |
-| `EDITOR-L1-STOCK-TEDIT` | Type filtered inputs; select three characters and use plain/shifted Bold; cancel root Put with blank Return, then deliver a private filename using Control-X and reopen the result; veto, obstruct, fail After and retry on private destinations. | Compare real insertion/delete, per-character weights, prompt/TTY state, return/error outcomes, Before/After ordering, backing and dirty state, absent failure outputs and readable native formatted file. A rerun using keyboard fallback tests the resulting document and fault path, not the Shift-button branch. |
+| `EDITOR-L1-STOCK-TEDIT` | Type filtered inputs; select three characters and use plain/shifted Bold; cancel root Put with blank Return, then deliver a private filename using Control-X and reopen the result; veto, obstruct, fail After and retry on private destinations. | Compare real insertion/delete, per-character weights, prompt/TTY state, return/error outcomes, Before/After ordering, backing and dirty state, absent failure outputs and readable native formatted file. Use the same one-shot delayed-release Shift stroke as `EDITOR-L1-MENUS`; never use the keyboard to substitute for the stock gesture effect. |
 | `TODO-RUNTIME-DISPATCH` (remaining) | Compare stock SEdit unbound/escape and syntax effects across structure, atom and string; test TEdit `LOOPFN`, interrupt, pointer hold and X11 repeat separately. | Distinguish event delivery from handler choice and mutation. The exact map and neutralized replay do not close stock effects across arbitrary contexts. |
 | `TODO-RUNTIME-MENU` (remaining) | Exercise nested popup/linked fields, remaining Button effects, copy/move chords, split/read-only panes and embedded objects. | Require a discriminating real effect per claim; submenu/control records alone are insufficient. |
 | `TODO-RUNTIME-PROMPT` (remaining) | Send LF and a mouse/cancel gesture in TEdit search and SEdit find/substitute/package/base prompts; toggle exact-char mode on a fresh session. | Establish termination and each caller's return policy; separate startup from `TTYIN.USE.EXACT.CHARS`. |
@@ -320,9 +326,100 @@ All four follow-up generations used a fresh session, the final gesture-capable h
 
 All four ended with bounded host stop (launcher −15, Xvfb 0, no escalated kill, `forced_stop=true`, `state_may_be_incomplete=true`); no guest save, direct guest exit or private sysout was observed. Base hash after stop still matches the pinned release. Test reports check no live process and no private sysout. Intermediate experiments, raw journals and frames are not publication assets.
 
+### Historical Shift sampling without a post-release hold
+
+The original Menu/Buttons witness above is a distinct fixture. In serial QA
+session `editor-test-e5d7eb20da0b` / `000001-f2aaa3c3e2ce`, its one Shift-left
+stroke was dispatched (journal intent/outcome 11/12), but the two recorded
+codes were `578, 578`. The menu digest was unchanged. This is consistent with
+sampling Shift after its release, not evidence that the `610` leaf was absent.
+
+The recorder introduced for bounded retries, retained by the current `--menus`, restores the original dispatcher after
+observing `610` following the baseline click, not unconditionally after the
+second sample. It does not change the stock Buttons selection callback. The
+historical host probe allowed up to eight attempts, retrying only a sampled
+`578`. This eventually worked in the run below, but all eight Shift strokes in
+serial QA run `editor-test-55832ff5d736` / `000001-fcea3557e94e` recorded `578`
+again after the plain `578`, and correctly failed the test. That failed run's
+`actions.jsonl` SHA-256 was `7db010ecd689b49c0aa699903c5ba79396d11d63edb70ce0b530e2e6fea0bf37`;
+its final `run.json` SHA-256 was `449580074ae1720c5525ee035853ec58ff491759603f6f22c3d8f3ae630ddc91`.
+The pinned base sysout remained unchanged. Neither retry count nor host dispatch
+success can substitute for the guest observing `610`.
+
+Successful bounded-retry sample (historical): `editor-t14z-menu-retry-1797142310-1` /
+`000001-71f1f256bd76`, museum checkout `49082d9`, same verified Full artifacts,
+isolation, toolchain and 1222×822 `Medley` window (`2097153`, at `(0,0)`) as above.
+Harness and launcher unchanged. After the balanced Exec loader (intent 1) and
+left focus at `(608,465)` (intents 3/5), plain left down/up at `(230,772)`
+(intents 7/9) recorded `578`. Five physical `Shift_L`+left strokes there
+(intents 11, 13, 15, 17 and 19, each with a dispatch outcome; holds 0.20,
+0.23, 0.31, 0.27 and 0.37 seconds) recorded `578, 578, 578, 578, 610`.
+No keyboard fallback ran. The captured inventory precedes those strokes; the
+per-click in-guest records are the routing witness.
+
+- Amended guest form: 5,316 bytes, SHA-256
+  `01f8acd1a4fc334ec3f06ff1d939cba4442345aea616ba77db78ee6d2e833bf0`.
+  Raw and canonical menu TSV SHA-256 both remain
+  `87dc66209707f93bff6d1fe61688cbca3dcc3c7ee8c48dd35d916ebab958e724`.
+- `actions.jsonl` SHA-256 `675205f28a964f42dc35ce7481a28a91bc9c9e5ae66b75a230cb6e6a9a77fa66`;
+  final `run.json` SHA-256 `c47d7a3f5cc06bff6f34aa49c1f6c85286f743880b14b7dc0d83cd574035cd36`.
+- Private `0001-editor-menu-inventory.png`, PNG SHA-256
+  `d8efca8329b0a71ab60b9d0257b6bfb6a9df07b11caf2b9d0cd5399b50e88e2f`, decoded
+  RGB8 SHA-256 `c0ebe35539280d3776e082fb7eb701c50579b21ff870f3f1e2779dbeea8f5686`.
+  No publication or modifier-state claim from the image.
+- Host stop ended the wrapper (−15) and Xvfb (0) without escalation. No live
+  tracked process or private sysout remained; both `forced_stop` and
+  `state_may_be_incomplete` were true. The base sysout hash was unchanged.
+
+### One-shot Shift routing and formatting with delayed key release
+
+The current harness SHA-256 is
+`b9b04201c9119221b3dba050ac6e46c6277423ba9fa356fd1ca08bd4ed9bf273`. It adds
+opt-in `--post-release-hold`; previous zero-delay callers retain their old
+plan shape. Both editor probes use `--hold 0.20 --post-release-hold 0.25` once,
+at `(230,772)`. The intent records `keydown Shift_L`, left-down and 0.20-second
+hold, `mouseup 1`, host `sleep 0.25`, then `keyup Shift_L`. The linked outcome
+records both releases dispatched; it does not independently time the guest
+callback. The controlled case requires `578` from the preceding plain click and
+`610` from that single Shift-left. The stock case requires the selected prefix's
+weights to change from `MEDIUM` to `BOLD`, back to `MEDIUM` on Shift-left, and
+back to `BOLD` on the final plain click, without changing characters 4–7. No
+retry or keyboard fallback is used in either case.
+
+Two serial QA passes each passed all 12 editor tests, including both Shift
+fixtures. They used museum checkout `68a638f`, the same launcher and Full
+artifacts, schema-2 verified launch plans, private Xvfb and Bubblewrap described
+above, and `Medley` window `2097153`, 1222×822 at `(0,0)`. The menu recorder
+form is unchanged from the historical retry witness (`01f8acd1…83bf0`); the
+stock TEdit form is unchanged from the historical stock witness (`a49c2cb9…1889a`).
+Every controlled run retained the exact menu TSV digest and all descriptor
+counts. Every stock run also read back `Sparrow` and the mixed weights from the
+native saved document. Each run stopped through the host harness (wrapper −15,
+Xvfb 0, no escalation or live process, no private sysout, unchanged base,
+`forced_stop=true`, `state_may_be_incomplete=true`).
+
+| QA pass / fixture | Session / generation and Shift intent | SHA-256 (`actions.jsonl` / final `run.json`) |
+| --- | --- | --- |
+| 1 / controlled menu | `editor-test-7d447cd6d235` / `000001-301c730f9ed4`, 11 | `231b5ec71b48a3a7269bdf2ff391e22f800ad7312066c9a7c06f7432603143c9` / `98db69a4242cfcd6d6d19243a05d833ec406c4143720722ee840e6a0f614db3b` |
+| 1 / stock formatting | `editor-test-4acbedc0eb1c` / `000001-dee5a536cf38`, 15 | `ade2ccf8371e0be62a0e9e7d9a8a37d4f811c1c6ef657649bb21362686096f3b` / `1a46c095285df4c59b4f2ee23e5b1c1817d31e41b29dcdf803c667916de69722` |
+| 2 / controlled menu | `editor-test-63e0db930e56` / `000001-8235d94c835a`, 11 | `2b06b47160713ad8ce0641dc2d55eca390941ca95958214c63dbd22033074180` / `01bb8b78896a1fefcb07e2797c4c8214a20e1cb292976e3f8b95624df8e528ba` |
+| 2 / stock formatting | `editor-test-77a45fb86870` / `000001-369eceb6448a`, 15 | `ec1f87c718e7eccfb3e933ea9aca43a0aeeff7ba63f67f0b8266a6a31a30052f` / `7c59bcbba5c01095c1336f3fbcecffdb2990171da0837eef86480b025d2d4f99` |
+
+Representative private QA pass 1 frames (1222×822) are
+`0001-editor-menu-inventory.png` (PNG SHA-256
+`90d90b4d9a6f40640248f63efa031d31aed2a460b0709b95e9b97cb548c65394`, RGB8
+`0c1b9e59e6b5ec8c9ad8ed5b2b5b33104586a7f6e890df0a266671d985d49c60`) and
+`0001-bold-selected-run.png` (PNG SHA-256
+`42e2541bf7f33e61e7183a2ee5a3ffd501dcb7b18245bbb1d7fe44dc9a48f7d8`, RGB8
+`0bbd88cd78a8d95badcccbe93bd8d9401c88cad08732abf769e146fd551bc803`). Both
+frames precede the Shift stroke; they show the context, not the guest's sampled
+code or post-Shift weights. The journals and guest records are the routing and
+mutation evidence. This fixed delay is the tested harness procedure, not a
+universal timing requirement on TEdit or a guarantee for other device backends.
+
 ### Stock-handler witness generations
 
-Both generations used the unmodified gesture-capable harness from
+Both historical generations used the unmodified gesture-capable harness from
 [`e3129fa`][stock-harness] (SHA-256
 `6cd73ad989abbc8af36f86b351a959c4cfd30d5aac63a2ae61976cb6979d439a`), with the
 same launcher SHA-256 and pinned Full artifacts above and below. The museum checkout

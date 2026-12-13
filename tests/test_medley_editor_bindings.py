@@ -94,6 +94,39 @@ class EditorBindingTests(unittest.TestCase):
             with self.subTest(index=index), self.assertRaises(ValueError):
                 parse(sample.replace("1.1", index).encode())
 
+    def test_menu_shift_requires_real_bold_off_from_one_delayed_release(self):
+        sample = ORACLE["sample_bold_gesture"]
+        args = ORACLE["shifted_bold_args"]("fixture")
+        self.assertEqual(args, ("gesture", "fixture", "230", "772", "--button", "1",
+                                "--key", "Shift_L", "--hold", "0.20",
+                                "--post-release-hold", "0.25"))
+        strokes = []
+
+        def stroke():
+            strokes.append(args)
+
+        recorded = [578, 610]
+        self.assertEqual(sample(lambda n: recorded[n - 1], stroke), recorded)
+        self.assertEqual(strokes, [args])
+        for recorded, error, count in (([610], "plain Bold", 0),
+                                       ([578, 579], "did not dispatch code 610", 1),
+                                       ([578, 578], "did not dispatch code 610", 1)):
+            with self.subTest(error=error, recorded=recorded):
+                strokes.clear()
+                with self.assertRaisesRegex(ValueError, error):
+                    sample(lambda n: recorded[n - 1], stroke)
+                self.assertEqual(len(strokes), count)
+
+        def no_guest_record(n):
+            if n == 1:
+                return 578
+            raise TimeoutError("no Bold result")
+
+        strokes.clear()
+        with self.assertRaises(TimeoutError):
+            sample(no_guest_record, stroke)
+        self.assertEqual(strokes, [args])
+
     def live_fixture(self, probe_name):
         result = ORACLE[probe_name](f"editor-test-{uuid.uuid4().hex[:12]}")
         stop = result["stop"]
@@ -169,8 +202,7 @@ class EditorBindingTests(unittest.TestCase):
     @LIVE
     def test_live_stock_tedit_filters_formats_prompts_and_put_failures(self):
         result = self.live_fixture("probe_stock_tedit")
-        records = dict(result["records"])
-        self.assertIn(records.pop("unbold-input"), {"shift-button", "meta-shift-b"})
+        records = result["records"]
         regular = "(MEDIUM MEDIUM MEDIUM MEDIUM MEDIUM MEDIUM MEDIUM)"
         bold = "(BOLD BOLD BOLD MEDIUM MEDIUM MEDIUM MEDIUM)"
         before_open = '("Sparrow!" T NIL NIL NIL T "museum-stock-rich")'

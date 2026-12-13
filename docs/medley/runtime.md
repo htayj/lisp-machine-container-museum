@@ -3,7 +3,7 @@ type: Preservation Note
 title: Booting and probing Medley in private Xvfb
 description: Pinned Linux Medley boots across packaged sysouts in private Xvfb, XCL arithmetic, guest logout, host-stop behavior, doctor/wait/gesture commands, and legacy evidence boundaries.
 tags: [medley, maiko, runtime, preservation]
-timestamp: 2026-12-13T05:16:34Z
+timestamp: 2026-12-13T06:28:00Z
 ---
 
 # Booting and probing Medley in private Xvfb
@@ -123,7 +123,7 @@ on a named `SESSION`. Every subcommand prints JSON to stdout:
 | `status SESSION` | Reports the current generation's `run.json` plus live process checks (`supervisor`, `xvfb`, `launcher`) and completion fields. Derives normalized `sysout` and `sysout_evidence` for older records without rewriting `run.json` on disk. |
 | `screenshot SESSION LABEL` | Captures only the originally selected `Medley` top-level window (never falling back to the root window) into `captures/NNNN-<label>.png` with a paired `.json` sidecar (including `sysout` and `sysout_evidence`). `LABEL` uses the same 1–48 character slug rule as `SESSION`. |
 | `mouse SESSION X Y [--button 1..5] [--phase click\|down\|up]` | Moves the pointer to `(X, Y)` inside the selected `Medley` window (`0 <= X < width`, `0 <= Y < height`). Without `--button`, moves without clicking. `--button` defaults to `--phase click`; `--phase down` and `--phase up` require `--button` and can bracket held-button gestures (for example `--button 3 --phase down` and `--button 3 --phase up`), with captures allowed in between. |
-| `gesture SESSION X Y --key KEY --button 1..5 [--point X Y ...] [--hold SECONDS]` | Holds one allowlisted keysym (`Shift_L`, `Shift_R`, `Control_L`, `Control_R`, `Alt_L`, `Alt_R`, `Meta_L`, `Meta_R`, or `Insert`) across a single-button stroke inside the selected `Medley` window: moves to `(X, Y)`, presses `KEY`, presses `--button`, optionally dwells `--hold` in `[0, 2]` seconds and drags through up to 32 `--point X Y` waypoints in order, then releases button and key in independent calls. No persistent `keydown` subcommand exists; all other harness commands remain unchanged. |
+| `gesture SESSION X Y --key KEY --button 1..5 [--point X Y ...] [--hold SECONDS] [--post-release-hold SECONDS]` | Holds one allowlisted keysym (`Shift_L`, `Shift_R`, `Control_L`, `Control_R`, `Alt_L`, `Alt_R`, `Meta_L`, `Meta_R`, or `Insert`) across a single-button stroke inside the selected `Medley` window: moves to `(X, Y)`, presses `KEY`, presses `--button`, optionally dwells `--hold` in `[0, 2]` seconds and drags through up to 32 `--point X Y` waypoints in order, releases `--button`, optionally waits `--post-release-hold` in `[0, 0.5]` seconds (default `0`, leaving the five-step plan unchanged) after a successful stroke and first `mouseup`, and releases `KEY` in an independent call. No persistent `keydown` subcommand exists; all other harness commands remain unchanged. |
 | `type SESSION TEXT` | Focuses the selected window and types 1–256 printable ASCII characters (`--clearmodifiers`). Use `key` for `Return` or other non-printable keys. |
 | `key SESSION KEYS [KEYS ...]` | Focuses the selected window and sends 1–32 X keysyms or modifier chords (such as `Return` or `Control+a`) with `--clearmodifiers`. |
 | `wait SESSION [--timeout SECONDS]` | Passively waits up to `SECONDS` in `(0, 180]` (default `20`) for the current generation to record a final `stopped` or `failed` state with no live tracked processes. Pins the current generation under the session lock, then releases the lock so concurrent input or `stop` commands can run. Never sends a signal; exits `0` on `stopped` and `1` on `failed`, timeout, or a missing supervisor. |
@@ -144,28 +144,44 @@ python3 scripts/medley-computer-use.py gesture SESSION 1000 150 \
   fall inside the selected `Medley` window (`0 <= X < width`,
   `0 <= Y < height`), `--key` is one of the nine allowlisted keysyms
   (`Shift_L`, `Shift_R`, `Control_L`, `Control_R`, `Alt_L`, `Alt_R`, `Meta_L`,
-  `Meta_R`, `Insert`), `--button` is `1..5`, and `--hold` is a finite duration
-  in `[0, 2]` seconds (default `0.0`). Invalid arguments fail without writing to
-  `actions.jsonl`. On a live session, the harness acquires the session lock,
-  flushes the full five-step intent to `actions.jsonl`, focuses the selected
-  window (`windowfocus --sync`), moves to `(X, Y)`, sends `keydown KEY`, runs
-  one bounded `xdotool` stroke (`mousedown BUTTON`, optional `sleep HOLD`, and
-  ordered `mousemove` waypoints), and finishes with independent `mouseup BUTTON`
-  and `keyup KEY` calls. Each `xdotool` invocation has a 5-second timeout and
-  treats any stderr diagnostic as a failure even if `xdotool` exits `0`.
-- **Failure, signal deferral, and recovery:** Release actions are queued
-  *before* their corresponding `keydown` or `mousedown` runs, so even a
+  `Meta_R`, `Insert`), `--button` is `1..5`, `--hold` is a finite duration in
+  `[0, 2]` seconds (default `0.0`), and `--post-release-hold` is a finite
+  duration in `[0, 0.5]` seconds (default `0.0`). Invalid arguments fail
+  without writing to `actions.jsonl`. On a live session, the harness acquires
+  the session lock, flushes the planned single-gesture intent to `actions.jsonl`
+  (the unchanged five-step plan when `--post-release-hold` is `0`, or six steps
+  with `["sleep", "<seconds>"]` inserted between `mouseup` and `keyup` when
+  nonzero), focuses the selected window (`windowfocus --sync`), moves to
+  `(X, Y)`, sends `keydown KEY`, runs one bounded `xdotool` stroke (`mousedown
+  BUTTON`, optional `sleep HOLD`, and ordered `mousemove` waypoints), and
+  finishes with independent `mouseup BUTTON` and `keyup KEY` calls—performing
+  a bounded host-side `time.sleep(POST_RELEASE_HOLD)` between them **only**
+  when `--post-release-hold` is nonzero, the stroke and first `mouseup`
+  succeeded, and no trapped signal is pending (so guests that sample a live
+  modifier slightly after button-up can observe `KEY` still held without adding
+  any persistent `keydown` command). Each `xdotool` invocation has a 5-second
+  timeout and treats any stderr diagnostic as a failure even if `xdotool` exits
+  `0`.
+- **Failure, signal deferral, and recovery:** Release tracking is armed
+  *before* the corresponding `keydown` or `mousedown` runs, so even a
   timed-out client triggers cleanup. Because `mouseup` and `keyup` run as
   separate `xdotool` processes, a failed `mouseup` cannot skip `keyup`; after
   both first attempts complete, any unconfirmed release is retried once
-  independently. If a release fails initially and succeeds on retry, `gesture`
-  still exits `1` and marks the outcome `"failed_or_partial"`. While `gesture`
-  is active, `SIGINT`, `SIGTERM`, and `SIGHUP` are caught temporarily to defer
-  exit through the current bounded `xdotool` call and the release attempts,
-  restoring prior handlers afterward. Deferral is **not** instantaneous
-  mid-command cancellation: an already running dwell or drag `xdotool` call can
-  finish before the signal check runs, after which releases are dispatched and
-  the command exits `1`.
+  independently. `--post-release-hold` is **never** executed during emergency
+  cleanup, stroke-failure handling, failed `mouseup` handling, or release
+  retries, and is skipped immediately if a trapped signal is already pending
+  before the dwell. If a release fails initially and succeeds on retry,
+  `gesture` still exits `1` and marks the outcome `"failed_or_partial"`. While
+  `gesture` is active, `SIGINT`, `SIGTERM`, and `SIGHUP` are caught temporarily
+  to defer exit through the current bounded `xdotool` call or host dwell and
+  the release attempts, restoring prior handlers afterward. If a trapped signal
+  arrives during the host dwell, or the dwell raises `OSError`, `keyup` still
+  runs in the cleanup `finally` block (with its independent retry if needed)
+  and `gesture` exits `1` with `"result": "failed_or_partial"`. Deferral is
+  **not** instantaneous mid-command cancellation: an already running dwell or
+  drag `xdotool` call—or a bounded host `time.sleep`—can finish before the
+  signal check runs, after which releases are dispatched and the command exits
+  `1`.
 - **When to stop the session:** `SIGKILL` cannot be caught, and external X
   server or client failures can also interrupt cleanup. If an `actions.jsonl`
   intent has no linked outcome, or an outcome reports an unconfirmed release
@@ -174,23 +190,27 @@ python3 scripts/medley-computer-use.py gesture SESSION 1000 150 \
   collect evidence from that generation.
 - **Structured action logs (`actions.jsonl`):** Every `gesture` writes one
   `"event": "intent"` (`"action": "gesture"`, `"arguments"` holding the planned
-  five steps, `"input_harness"` digest, and selected `"window"`) followed by one
-  linked `"event": "outcome"` (`"intent_sequence"` pointing to the intent) with
-  a `"releases"` array recording each `mouseup`/`keyup` attempt and its
-  `"dispatched"` or `"failed_or_partial"` result. On stroke failure or signal
-  interruption, `"result"` is `"failed_or_partial"` and `"stroke_error"`
-  preserves the primary error alongside any per-release `"error"` fields;
-  trapped signals also record `"interrupted_by"` (`SIGTERM`, `SIGHUP`, or
-  `SIGINT`).
+  five steps, or six steps including `["sleep", "<seconds>"]` between `mouseup`
+  and `keyup` when `--post-release-hold` is nonzero, `"input_harness"` digest,
+  and selected `"window"`) followed by one linked `"event": "outcome"`
+  (`"intent_sequence"` pointing to the intent) with a `"releases"` array
+  recording each `mouseup`/`keyup` attempt and its `"dispatched"` or
+  `"failed_or_partial"` result (the optional host sleep is not a release entry).
+  On stroke failure, a dwell `OSError`, or a trapped signal, `"result"` is
+  `"failed_or_partial"`; `"stroke_error"` preserves stroke-stage errors
+  alongside any per-release `"error"` fields, and trapped signals record
+  `"interrupted_by"` (`SIGTERM`, `SIGHUP`, or `SIGINT`).
 - **Actual limits:** Start with the chosen key and button already released. The
   harness does not read back X or guest keymap state and does not restore
   preexisting held state, prior pointer coordinates, or guest side effects.
   `gesture` supports one allowlisted physical keysym plus one mouse button—not
   multi-key chords or simultaneous mouse buttons. `Insert` is included only as a
-  candidate for Medley's guest `Copy` key, not as an X modifier. As with
-  `mouse`, `type`, and `key`, `"result": "dispatched"` confirms XTEST delivery
-  only, not Maiko's modifier mapping, guest hook routing, or screen result;
-  verify guest behavior visually with `screenshot`.
+  candidate for Medley's guest `Copy` key, not as an X modifier. Both `--hold`
+  (bounded at `2` seconds) and `--post-release-hold` (bounded at `0.5` seconds)
+  schedule host/XTEST timing only and do not guarantee guest polling intervals.
+  As with `mouse`, `type`, and `key`, `"result": "dispatched"` confirms XTEST
+  delivery only, not Maiko's modifier mapping, guest hook routing, or screen
+  result; verify guest behavior visually with `screenshot`.
 
 ## Isolation boundary and X11 window layout
 
@@ -436,6 +456,53 @@ signals against the running Medley X11 environment:
   guest logout (`guest_exit.direct_status_observed=false`,
   `guest_save_verified=null`).
 
+### Optional `--post-release-hold` verification (harness `b9b04201`)
+
+After adding the optional `gesture --post-release-hold SECONDS` (`[0, 0.5]`,
+default `0`) flag to
+[`scripts/medley-computer-use.py`](../../scripts/medley-computer-use.py)
+(SHA-256 `b9b04201c9119221b3dba050ac6e46c6277423ba9fa356fd1ca08bd4ed9bf273`),
+the expanded 32-test offline suite in
+[`tests/test_medley_computer_use.py`](../../tests/test_medley_computer_use.py)
+(SHA-256 `e3bc887d3d5bcebe6e9c742595a71a0025349e67bbdff0713bcd14be6fd307b1`;
+`python3 -B -m unittest discover -s tests -p test_medley_computer_use.py -q`)
+passed all 32 tests without modifying older recorded session journals:
+
+- **Default compatibility and six-step intent journaling:** Verified that
+  omitting `--post-release-hold` or passing `0` produces the exact unchanged
+  five-step plan, whereas nonzero values up to `0.5` insert
+  `["sleep", "<seconds>"]` between `mouseup` and `keyup` inside one `gesture`
+  intent while keeping `outcome["releases"]` restricted to `mouseup`/`keyup`.
+- **Bounds and safety invariants:** Verified rejection of `nan`, `inf`,
+  negative values, and values above `0.5`; verified that `--post-release-hold`
+  is skipped on `mousedown` failure, `mouseup` failure, pending `SIGINT` at
+  `mouseup`, and release retries; verified that a trapped `SIGTERM` or `OSError`
+  during the host dwell still executes `keyup` and restores signal handlers
+  (recording `"failed_or_partial"` and `"interrupted_by"` for signals); and
+  verified that a combined dwell `OSError` plus initial `keyup` failure still
+  retries `keyup` once.
+- **Scoped illustrative live dispatch sample (`editor-test-7d447cd6d235`):**
+  During an isolated `full.sysout` editor conformance run on `2026-12-13` UTC
+  (`editor-test-7d447cd6d235`, generation `000001-301c730f9ed4`,
+  `sysout_evidence="verified-launch-plan"`; `run.json` SHA-256
+  `98db69a4242cfcd6d6d19243a05d833ec406c4143720722ee840e6a0f614db3b`,
+  `actions.jsonl` SHA-256
+  `231b5ec71b48a3a7269bdf2ff391e22f800ad7312066c9a7c06f7432603143c9`), sole
+  `Shift_L` `gesture` intent `11` (`input_harness` `b9b04201...`, `--hold 0.20
+  --post-release-hold 0.25`) flushed the six-step plan with `["sleep", "0.25"]`
+  between `mouseup 1` and `keyup Shift_L`, logged linked outcome `12` as
+  `"dispatched"` with `releases` limited to `mouseup 1` and `keyup Shift_L`,
+  left base `full.sysout` unchanged, and exited via bounded host `stop`
+  (outer launcher `-15`, Xvfb `0`, `wrapper_kill_escalated=false`,
+  `forced_stop=true`, `state_may_be_incomplete=true`, no private
+  `lisp.virtualmem`). See the
+  [editor input specification](editor-input-reimplementation-specification.md#preserved-system-comparison-and-provenance)
+  for the full editor-side behavioral interpretation and repeated witness set.
+- **Scope limit:** This section does not replace the earlier
+  `med-gesture-t13h-signals-03` live signal-recovery probe (`6cd73ad9...`) and
+  does not claim a live Xvfb signal-interruption run on `b9b04201...` (signal
+  deferral during `--post-release-hold` rests on the 32-test offline suite).
+
 ## Recorded provenance and tool identities
 
 The pinned runtime inputs verified for the witness runs are:
@@ -463,6 +530,10 @@ Host toolchain recorded for `medley-logout`:
   `2a4656443df06a5116a903d1ff093493bb4dff69edca99203e0ebf16748bbbce`
 - **Harness SHA-256 (gesture signal-recovery probe):**
   `6cd73ad989abbc8af36f86b351a959c4cfd30d5aac63a2ae61976cb6979d439a`
+- **Harness SHA-256 (optional `--post-release-hold` revision, offline 32-test suite & illustrative `editor-test-7d447cd6d235` sample):**
+  `b9b04201c9119221b3dba050ac6e46c6277423ba9fa356fd1ca08bd4ed9bf273`
+- **Offline harness test suite SHA-256 (`test_medley_computer_use.py`, 32 tests):**
+  `e3bc887d3d5bcebe6e9c742595a71a0025349e67bbdff0713bcd14be6fd307b1`
 - **Launcher SHA-256 (`run.py`):**
   `7eab70c83903f25719ade9c0c83c31d26887880a7a846c25d553a22194b999ac`
 - **Fetch module SHA-256 (`fetch.py`, three-profile and gesture runs):**
@@ -488,9 +559,12 @@ Each schema 2 generation splits evidence across three files with distinct roles:
   selected `window`) is flushed to disk before XTEST dispatch; a linked outcome
   follows on success or failure, or remains absent if the client was killed
   (for example by `SIGKILL`) before it could write an outcome. `gesture`
-  outcomes additionally record `releases` (each `mouseup`/`keyup` attempt and
-  result), plus `stroke_error` and `interrupted_by` when a stroke fails or a
-  trapped signal interrupts it.
+  intents record the planned five steps (or six steps with
+  `["sleep", "<seconds>"]` between `mouseup` and `keyup` when
+  `--post-release-hold` is nonzero), while `gesture` outcomes additionally
+  record `releases` (each `mouseup`/`keyup` attempt and result), plus
+  `stroke_error` for stroke-stage failures and `interrupted_by` when a trapped
+  signal arrived during the stroke or host dwell.
 - **`captures/NNNN-<label>.json`:** Each capture sidecar records the selected
   window, the action prefix already logged, and the PNG and RGB8 pixel hashes.
   Because a screenshot is taken while the session is still running, the sidecar

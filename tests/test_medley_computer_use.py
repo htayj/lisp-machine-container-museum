@@ -118,12 +118,13 @@ class HarnessTests(unittest.TestCase):
             with self.assertRaisesRegex(medley.HarnessError, "unknown keysym"):
                 medley.xdo(self.run_dir, self.state, "key", "bogus")
 
-    def drag_plan(self):
+    def drag_plan(self, *options):
         args = medley.parser().parse_args([
             "gesture", "witness", "0", "0", "--key", "Shift_L", "--button", "3",
-            "--hold", "0.25", "--point", "1", "0", "--point", "0", "0",
+            "--hold", "0.25", "--point", "1", "0", "--point", "0", "0", *options,
         ])
-        return medley.gesture_plan(self.window, args.x, args.y, args.key, args.button, args.point, args.hold)
+        return medley.gesture_plan(self.window, args.x, args.y, args.key, args.button, args.point, args.hold,
+                                   args.post_release_hold)
 
     def test_gesture_orders_focus_press_drag_and_independent_releases(self):
         plan = self.drag_plan()
@@ -148,6 +149,91 @@ class HarnessTests(unittest.TestCase):
         self.assertEqual(outcome["result"], "dispatched")
         self.assertEqual(outcome["releases"], [{"arguments": argv, "result": "dispatched"} for argv in plan[-2:]])
 
+    def test_post_release_hold_orders_and_journals_one_gesture(self):
+        default = self.drag_plan()
+        self.assertEqual(self.drag_plan("--post-release-hold", "0"), default)
+        plan = self.drag_plan("--post-release-hold", "0.5")
+        self.assertEqual(plan, [*default[:-1], ["sleep", "0.5"], default[-1]])
+        issued = []
+
+        def dwell(seconds):
+            intent, = medley.actions(self.run_dir)
+            self.assertEqual(intent["arguments"], plan)
+            self.assertEqual(intent["input_harness"], medley.identity(SCRIPT))
+            issued.append(["sleep", str(seconds)])
+
+        with (patch.object(medley, "session_lock"), patch.object(medley, "current_run", return_value=self.run_dir),
+              patch.object(medley, "running", return_value={**self.state, "window": self.window}),
+              patch.object(medley, "window_details", return_value=self.window), patch.object(sys, "stdout"),
+              patch.object(medley, "xdo", side_effect=lambda run, state, *args: issued.append(list(args))),
+              patch.object(medley.time, "sleep", side_effect=dwell)):
+            self.assertEqual(medley.main([
+                "gesture", "witness", "0", "0", "--key", "Shift_L", "--button", "3", "--hold", "0.25",
+                "--point", "1", "0", "--point", "0", "0", "--post-release-hold", "0.5",
+            ]), 0)
+        self.assertEqual(issued, [["windowfocus", "--sync", self.window["id"]], *plan])
+        intent, outcome = medley.actions(self.run_dir)
+        self.assertEqual(outcome["intent_sequence"], intent["sequence"])
+        self.assertEqual(outcome["result"], "dispatched")
+        self.assertEqual([r["arguments"] for r in outcome["releases"]], default[-2:])
+
+    def test_post_release_hold_skips_emergency_releases_and_retries(self):
+        plan = self.drag_plan("--post-release-hold", "0.25")
+        for stage in ("mousedown", "mouseup", "signal-at-up", "keyup"):
+            with self.subTest(stage=stage):
+                (self.run_dir / "actions.jsonl").unlink(missing_ok=True)
+                issued = []
+
+                def xdo(run, state, *args):
+                    issued.append(args[0])
+                    if stage == "signal-at-up" and args[0] == "mouseup":
+                        os.kill(os.getpid(), signal.SIGINT)
+                    if stage == args[0] and issued.count(stage) == 1:
+                        raise medley.HarnessError("dispatch failed")
+
+                with patch.object(medley, "xdo", side_effect=xdo), patch.object(medley.time, "sleep") as sleep:
+                    with self.assertRaises(medley.HarnessError):
+                        medley.dispatch_gesture(self.run_dir, self.state, self.window, plan)
+                self.assertEqual(sleep.call_count, int(stage == "keyup"))
+                retries = [stage] if stage in ("mouseup", "keyup") else []
+                self.assertEqual(issued[4:], ["mouseup", "keyup", *retries])
+                self.assertEqual(medley.actions(self.run_dir)[-1]["result"], "failed_or_partial")
+
+    def test_post_release_hold_interruption_still_releases_key(self):
+        plan = self.drag_plan("--post-release-hold", "0.25")
+        original = signal.getsignal(signal.SIGTERM)
+        for interrupt, error in ((lambda seconds: os.kill(os.getpid(), signal.SIGTERM), medley.HarnessError),
+                                 (OSError("sleep failed"), OSError)):
+            with self.subTest(error=error):
+                (self.run_dir / "actions.jsonl").unlink(missing_ok=True)
+                with patch.object(medley, "xdo") as xdo, patch.object(medley.time, "sleep", side_effect=interrupt):
+                    with self.assertRaises(error):
+                        medley.dispatch_gesture(self.run_dir, self.state, self.window, plan)
+                self.assertIs(signal.getsignal(signal.SIGTERM), original)
+                self.assertEqual([call.args[2] for call in xdo.call_args_list[-2:]], ["mouseup", "keyup"])
+                _, outcome = medley.actions(self.run_dir)
+                self.assertEqual(outcome["result"], "failed_or_partial")
+                if error is medley.HarnessError:
+                    self.assertEqual(outcome["interrupted_by"], "SIGTERM")
+
+    def test_failed_post_release_hold_still_retries_failed_keyup(self):
+        plan = self.drag_plan("--post-release-hold", "0.25")
+        issued = []
+
+        def xdo(run, state, *args):
+            issued.append(args[0])
+            if args[0] == "keyup" and issued.count("keyup") == 1:
+                raise medley.HarnessError("ambiguous keyup")
+
+        with patch.object(medley, "xdo", side_effect=xdo), patch.object(medley.time, "sleep", side_effect=OSError):
+            with self.assertRaisesRegex(medley.HarnessError, "retry dispatched"):
+                medley.dispatch_gesture(self.run_dir, self.state, self.window, plan)
+        self.assertEqual(issued[4:], ["mouseup", "keyup", "keyup"])
+        _, outcome = medley.actions(self.run_dir)
+        self.assertEqual(outcome["result"], "failed_or_partial")
+        self.assertEqual([r["result"] for r in outcome["releases"]],
+                         ["dispatched", "failed_or_partial", "dispatched"])
+
     def test_gesture_bounds_and_unmodified_existing_mouse_api(self):
         parser = medley.parser()
         argv = ["gesture", "witness", "0", "0", "--key", "Control_L", "--button", "3"]
@@ -156,6 +242,8 @@ class HarnessTests(unittest.TestCase):
         self.assertEqual(plain[2], ["mousedown", "3"])
         self.assertEqual(parser.parse_args(["mouse", "witness", "0", "0", "--phase", "down"]).phase, "down")
         for invalid in (["--hold", "nan"], ["--hold", "inf"], ["--hold", "-1"], ["--hold", "2.01"],
+                        ["--post-release-hold", "nan"], ["--post-release-hold", "inf"],
+                        ["--post-release-hold", "-0.01"], ["--post-release-hold", "0.5001"],
                         ["--key", "Control_L+Shift_L"], ["--key", "Caps_Lock"], ["--button", "6"]):
             with self.subTest(invalid=invalid), patch.object(sys, "stderr"):
                 with self.assertRaises(SystemExit):

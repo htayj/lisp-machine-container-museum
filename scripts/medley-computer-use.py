@@ -721,7 +721,14 @@ def gesture_hold(value):
     return duration
 
 
-def gesture_plan(window, x, y, key, button, points, hold):
+def gesture_post_release_hold(value):
+    duration = float(value)
+    if not math.isfinite(duration) or not 0 <= duration <= 0.5:
+        raise argparse.ArgumentTypeError("expected a finite post-release hold between 0 and 0.5 seconds")
+    return duration
+
+
+def gesture_plan(window, x, y, key, button, points, hold, post_release_hold=0.0):
     if len(points) > MAX_GESTURE_POINTS:
         raise HarnessError(f"gesture accepts at most {MAX_GESTURE_POINTS} drag points")
     geom = window["geometry"]
@@ -736,7 +743,10 @@ def gesture_plan(window, x, y, key, button, points, hold):
         stroke.extend(["sleep", str(hold)])
     for point in points:
         stroke.extend(move(*point))
-    return [move(x, y), ["keydown", key], stroke, ["mouseup", str(button)], ["keyup", key]]
+    plan = [move(x, y), ["keydown", key], stroke, ["mouseup", str(button)]]
+    if post_release_hold:
+        plan.append(["sleep", str(gesture_post_release_hold(post_release_hold))])
+    return [*plan, ["keyup", key]]
 
 
 @contextlib.contextmanager
@@ -759,9 +769,10 @@ def gesture_signals():
 
 
 def dispatch_gesture(run, state, window, plan):
-    move, press_key, stroke, release_button, release_key = plan
+    move, press_key, stroke, release_button, *dwell, release_key = plan
+    post_hold = gesture_post_release_hold(dwell[0][1]) if dwell else 0.0
     with gesture_signals() as received, input_attempt(run, state, window, "gesture", plan) as outcome:
-        releases = []
+        key_attempted = button_attempted = stroke_ok = False
         outcome["releases"] = []
 
         def check_signal():
@@ -775,12 +786,13 @@ def dispatch_gesture(run, state, window, plan):
             check_signal()
             # Mark before dispatch: even a timed-out client may already have
             # delivered its down event to the server.
-            releases.append(release_key)
+            key_attempted = True
             xdo(run, state, *press_key)
             check_signal()
-            releases.insert(0, release_button)
+            button_attempted = True
             xdo(run, state, *stroke)
             check_signal()
+            stroke_ok = True
         except INPUT_ERRORS as error:
             outcome["stroke_error"] = str(error) or type(error).__name__
             raise
@@ -798,14 +810,25 @@ def dispatch_gesture(run, state, window, plan):
 
             # Independent clients: a failed mouseup cannot skip keyup. Retry
             # unconfirmed releases only after both first attempts were made.
-            retry = [argv for argv in releases if not release_one(argv)]
-            unconfirmed = [argv[0] for argv in retry if not release_one(argv)]
-            if received:
-                outcome["interrupted_by"] = received[0]
-            if unconfirmed:
-                raise HarnessError(f"gesture release unconfirmed ({', '.join(unconfirmed)}); stop this session")
-            if retry:
-                raise HarnessError("gesture release initially failed; retry dispatched")
+            retry = []
+            try:
+                if button_attempted:
+                    if not release_one(release_button):
+                        retry.append(release_button)
+                    elif post_hold and stroke_ok and not received:
+                        # Some guests sample the live modifier after button up.
+                        # Never delay emergency releases or retry the dwell.
+                        time.sleep(post_hold)
+            finally:
+                if key_attempted and not release_one(release_key):
+                    retry.append(release_key)
+                unconfirmed = [argv[0] for argv in retry if not release_one(argv)]
+                if received:
+                    outcome["interrupted_by"] = received[0]
+                if unconfirmed:
+                    raise HarnessError(f"gesture release unconfirmed ({', '.join(unconfirmed)}); stop this session")
+                if retry:
+                    raise HarnessError("gesture release initially failed; retry dispatched")
         check_signal()
     return outcome
 
@@ -919,6 +942,8 @@ def parser():
                              help=f"add a drag point (up to {MAX_GESTURE_POINTS}; repeat in order)")
             sub.add_argument("--hold", type=gesture_hold, default=0.0, metavar="SECONDS",
                              help="dwell after button down before dragging or releasing (0 to 2 seconds)")
+            sub.add_argument("--post-release-hold", type=gesture_post_release_hold, default=0.0, metavar="SECONDS",
+                             help="keep the key down after successful button up (0 to 0.5 seconds; default 0)")
         elif name == "screenshot":
             sub.add_argument("label", type=slug)
     return p
@@ -970,7 +995,8 @@ def main(argv=None):
                             raise HarnessError("key accepts up to 32 X keysyms or modifier+keysym chords")
                         result = dispatch(run, state, window, "key", ["key", "--clearmodifiers", *args.keys])
                     elif args.cmd == "gesture":
-                        plan = gesture_plan(window, args.x, args.y, args.key, args.button, args.point, args.hold)
+                        plan = gesture_plan(window, args.x, args.y, args.key, args.button, args.point, args.hold,
+                                            args.post_release_hold)
                         result = dispatch_gesture(run, state, window, plan)
                     else:
                         geom = window["geometry"]

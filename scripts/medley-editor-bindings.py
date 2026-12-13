@@ -338,7 +338,7 @@ MENU_GUEST = r'''(progn
         (with-open-file (s (format nil "{UNIX}/state/editor-button-~D.sexp" *museum-menu-button-count*)
                            :direction :output :if-exists :error)
            (format s "~D~%" code))
-        (when (= *museum-menu-button-count* 2)
+        (when (and (> *museum-menu-button-count* 1) (= code 610))
           (setf (symbol-function 'il::|\\TEDIT.COMMAND.FUNCTION?|) *museum-menu-original-dispatch*))
         t)
       (funcall *museum-menu-original-dispatch* text code)))
@@ -907,6 +907,25 @@ def describe_menus(raw):
             "raw_tsv_sha256": sha256(raw).hexdigest()}
 
 
+def shifted_bold_args(session):
+    # Stock WHENSELECTEDFN samples live Shift after mouseup. Hold the key
+    # for a fixed interval after the click; do not retry a missing modifier.
+    return ("gesture", session, "230", "772", "--button", "1", "--key", "Shift_L",
+            "--hold", "0.20", "--post-release-hold", "0.25")
+
+
+def sample_bold_gesture(read_code, shift_stroke):
+    """Require plain Bold On and exactly one observed physical Bold Off."""
+    plain = read_code(1)
+    if plain != 578:
+        raise ValueError(f"plain Bold did not dispatch code 578: {plain}")
+    shift_stroke()
+    shifted = read_code(2)
+    if shifted != 610:
+        raise ValueError(f"physical Shift+Bold did not dispatch code 610: {shifted}")
+    return [plain, shifted]
+
+
 def probe_menus(session):
     started = invoke("start", session)
     try:
@@ -932,11 +951,10 @@ def probe_menus(session):
         invoke("mouse", session, "230", "772", "--button", "1", "--phase", "down")
         time.sleep(0.18)
         invoke("mouse", session, "230", "772", "--button", "1", "--phase", "up")
-        plain = read_witness(guest, "editor-button-1.sexp")
-        invoke("gesture", session, "230", "772", "--button", "1", "--key", "Shift_L",
-               "--hold", "0.2")
-        shifted = read_witness(guest, "editor-button-2.sexp")
-        result["button_codes"] = [int(plain), int(shifted)]
+        result["button_codes"] = sample_bold_gesture(
+            lambda n: int(read_witness(guest, f"editor-button-{n}.sexp")),
+            lambda: invoke(*shifted_bold_args(session)),
+        )
     except (TimeoutError, ValueError):
         invoke("screenshot", session, "unfinished-editor-menu-inventory")
         raise
@@ -1008,23 +1026,8 @@ def probe_stock(session, *, editor):
             held(230, 772, 1)
             witness("bold")
             capture("bold-selected-run")
-            for _ in range(2):
-                invoke("gesture", session, "230", "772", "--button", "1", "--key", "Shift_L",
-                       "--hold", "0.2")
-                try:
-                    records["unbold"] = read_witness(guest, "stock-unbold.sexp", timeout=0.8)
-                    records["unbold-input"] = "shift-button"
-                    break
-                except TimeoutError:
-                    # Shift is sampled by the guest callback, possibly after
-                    # the harness has released it. The journal retains retries.
-                    pass
-            else:
-                # Physical Meta-B is the distinct stock keyboard Bold Off
-                # leaf. Never report a modifier-menu success on this branch.
-                key("Scroll_Lock+Shift_L+b")
-                witness("unbold")
-                records["unbold-input"] = "meta-shift-b"
+            invoke(*shifted_bold_args(session))
+            witness("unbold")
             held(230, 772, 1)
             witness("bold-again")
             held(890, 336, 2, (940, 211))
