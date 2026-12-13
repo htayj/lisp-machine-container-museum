@@ -3,7 +3,7 @@ type: Historical Article
 title: From EINE to ZWEI and Zmacs
 description: An evidence-bounded guide to the MIT and Symbolics Lisp-machine editor lineage, its architecture, and the editors represented in this museum.
 tags: [lisp-machine, eine, zwei, zmacs, editor, history]
-timestamp: 2026-07-19T12:23:53-04:00
+timestamp: 2026-12-13T01:06:00-05:00
 ---
 
 # From EINE to ZWEI and Zmacs
@@ -31,6 +31,16 @@ features, modes, and release-bounded key inventories are in:
   specification](eine-zwei-and-zmacs-editor-family-reimplementation-specification.md)
   defines the release profiles, complete effective input-tree boundary, semantic
   operations, lifecycle/failure rules, visuals, and conformance tests.
+
+For Xerox's separate Interlisp-D workstation lineage, Medley splits live
+in-memory Lisp structure editing (**SEdit**, succeeding **DEdit**) from
+formatted document editing (**TEdit**) rather than unifying both in a
+ZWEI-style buffer-and-mode editor; see
+[Committing a Lisp definition and reopening a TEdit document in Medley](medley/editor-workflows.md),
+the [Medley SEdit and TEdit input specification](medley/editor-input-reimplementation-specification.md),
+and the [workstation comparison](medley/comparing-lisp-workstations.md). Keep
+those Medley profiles distinct from the MIT/Symbolics EINE/ZWEI/Zmacs family
+documented below.
 
 ## Names and scope
 

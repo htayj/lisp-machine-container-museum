@@ -2,8 +2,8 @@
 type: Preservation Note
 title: Publishing the museum documentation site
 description: Build, visual-profile, interaction, font-provenance, validation, and GitHub Pages publication contract for the Lisp Machine Museum knowledge base.
-tags: [documentation, github-pages, genera, fonts, preservation]
-timestamp: 2026-07-26T14:31:35-04:00
+tags: [documentation, github-pages, genera, medley, fonts, preservation]
+timestamp: 2026-12-13T06:04:00Z
 ---
 
 # Publishing the museum documentation site
@@ -33,10 +33,21 @@ captures behind that guide:
 - responsive rearrangement that preserves the same roles rather than introducing
   mobile cards or navigation chrome.
 
-The left navigator calls the canonical collection **Knowledge Base** and gives the
-beginner manual its own **Tour** topic. Tour breadcrumbs retain both levels, for
-example `Knowledge Base › Tour › Genera › Finding your way around Genera 8.5`;
-technical Genera and MIT CADR collections remain separate peers.
+The left navigator (`scripts/build-docs-site.py`) lists **Knowledge Base** (`index.html`),
+**Tour** (`tour/index.html`), **Genera** (`genera/index.html`), **MIT CADR**
+(`mit-cadr/index.html`), **Medley** (`medley/index.html`), **Applications**
+(`software-application-dossiers.html`), **Specifications**
+(`reimplementation-specification-coverage.html`), and **Style Guide**
+(`cadr-and-genera-interface-style-guide.html`). The transient **Museum System Menu**
+(`site/template.html`) mirrors those routes under **Collections** (**Guided Tour**,
+**Genera**, **MIT CADR**, **Medley**, **Applications**) and **Reference** (**Style
+Guide**, **Specifications**, **Evidence Rights**). Tour breadcrumbs retain both levels
+across `Genera`, `MIT CADR`, and `Medley`—for example
+`Knowledge Base › Tour › Genera › Finding your way around Genera 8.5` and
+`Knowledge Base › Tour › Medley › A first session in Medley Interlisp`—while the
+technical Genera, MIT CADR, and Medley collections remain separate peers. The site
+retains the Genera 8.5 Documentation Examiner visual profile across all collections
+rather than switching themes for Medley or CADR.
 
 There are no CRT scanlines, glow, green phosphor, rounded cards, pill controls,
 blurred shadows, wallpaper, or generic arcade typography.
@@ -55,7 +66,7 @@ presentation. It adds these Genera-like operations:
 | Up/Down in search | Change the outlined current result |
 | Enter in search | Follow the current result presentation |
 | `Home` or `top` | Move to the beginning of the current document |
-| `open genera`, `open cadr`, or `home` | Select the named collection or museum activity |
+| `open genera`, `open cadr`, `open medley`, or `home` | Select the named collection or museum index (`genera/index.html`, `mit-cadr/index.html`, `medley/index.html`, or `index.html`); also accepts `genera`, `cadr`, `medley`, `open interlisp`, `interlisp`, and `open museum`; unrecognized input opens Select Documentation search |
 | Empty outlined boxes at the vertical margin ends | Move by one text line |
 | Hold a directional end control | Repeat after a short delay until released |
 | Click above or below the vertical car | Move backward or forward by one display page |
@@ -65,20 +76,25 @@ presentation. It adds these Genera-like operations:
 | Focus a shaft; Arrow/Page/Home/End | Line/cell, page, beginning, or end navigation without a wheel |
 
 Pointing at or focusing a link, button, or input updates the stable bottom
-documentation line. Keyboard and pointer users receive the same description.
+documentation line. Keyboard and pointer users receive the same description. The
+command-pane discovery hint in [`site/template.html`](../site/template.html) prompts
+`Try “open medley”, “search window system”, or “help”.`, surfacing the `open medley`
+command directly in the chrome alongside the navigator and System Menu routes.
 JavaScript is progressive: canonical page links and the collection indexes remain
 usable when scripting is disabled.
 
 Tour animations are tracked evidence assets, copied without resampling along with
 the reviewed stills. CSS leaves every raster image at its intrinsic dimensions, so a
 narrow document pane scrolls rather than fractionally shrinking bitmap lettering.
-The ten CADR and ten Genera runtime animations use native-size frames from coherent
-interactions. Two CADR clips are continuous 10-frame-per-second recordings; the
-remaining clips retain ordered action-boundary captures and say so in their captions
-and asset catalogs. Endpoint-only alternations are not published as demonstrations.
-The linear working-session pages show the loops in narrative order. The application
-atlases repeat a smaller key-and-gesture subset inside square, collapsed disclosure
-rows so the exhaustive tables remain scannable.
+The ten CADR, ten Genera, and two Medley runtime animations use native-size frames from
+coherent interactions. Two CADR clips are continuous 10-frame-per-second recordings; the
+remaining CADR, Genera, and Medley clips retain ordered action-boundary captures and
+say so in their captions and asset catalogs. Endpoint-only alternations are not
+published as demonstrations. The linear working-session pages show the loops in
+narrative order. The application atlases repeat a smaller key-and-gesture subset inside
+square, collapsed disclosure rows so the exhaustive tables remain scannable (for Medley,
+the atlas embeds the background-menu loop and links to Stop 7 for the Grapher `Border`
+clip rather than re-embedding it).
 
 The active margin follows the historical role rather than merely drawing a browser
 scrollbar. Genera margin scrollbars divide into start, shaft, car, and end hit
@@ -209,7 +225,7 @@ The public target is
 
 ## Visual and behavioral verification
 
-The final local review used Chromium 150.0.7871.124 at 1440 by 1000, 390 by 844,
+The local browser review (2026-07-26) used Chromium 150.0.7871.124 at 1440 by 1000, 390 by 844,
 and 1200 by 900 CSS pixels; the last viewport used device-pixel ratio 2. The review
 checked:
 
@@ -277,4 +293,4 @@ fallback.
   guide](cadr-and-genera-interface-style-guide.md), for the normative visual and
   interaction evidence used here.
 
-Last verified: 2026-07-26.
+Last verified: 2026-12-13 (routes, Medley discovery hint, and static-site test suite; Chromium visual/font browser review from 2026-07-26 was not re-run for the Medley route and command-hint updates).

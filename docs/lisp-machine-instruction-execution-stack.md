@@ -3,7 +3,7 @@ type: Technical Article
 title: What executes on CADR and Genera Lisp machines
 description: A release-bounded map from Lisp source through compiled functions, processor instructions, microcode or emulation, and host hardware for MIT CADR and Symbolics Ivory/Open Genera.
 tags: [lisp-machine, mit-cadr, genera, compiler, instruction-set, microcode, virtual-machine]
-timestamp: 2026-07-27T08:38:56-04:00
+timestamp: 2026-12-13T01:06:00-05:00
 ---
 
 # What executes on CADR and Genera Lisp machines
@@ -45,6 +45,15 @@ This is why calling either system “a Lisp VM” needs qualification. The CADR 
 microprogrammed physical processor whose macroinstruction layer resembles a
 language-specific VM. Ivory is a physical Lisp processor with an architectural
 instruction set. Open Genera is a virtual machine implementation of Ivory.
+
+Xerox's Interlisp-D and maintained Medley lineage occupies a separate peer
+profile rather than CADR macroinstructions or Ivory's 40-bit ISA: compiled
+Medley Lisp runs as Interlisp-D bytecode on the **Maiko** virtual machine
+(`RELEASE=351`) over page-mapped `.sysout` images. See
+[From Xerox Interlisp-D workstations to Medley on Maiko](medley/history-and-architecture.md),
+the [Maiko virtual-machine specification](medley/virtual-machine-reimplementation-specification.md),
+and the [Medley sysout specification](medley/sysout-reimplementation-specification.md);
+keep those Medley profiles distinct from the CADR and Ivory stacks below.
 
 ## The layers and their units
 

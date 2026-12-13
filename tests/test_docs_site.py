@@ -166,7 +166,7 @@ class DocsSiteTests(unittest.TestCase):
         self.assertIn('href="https://example.test/readme.md"', result)
         self.assertIn('src="assets/screen.png"', result)
 
-    def test_site_navigation_and_command_menu_include_medley(self) -> None:
+    def test_site_navigation_and_command_hint_include_medley(self) -> None:
         template = (REPOSITORY / "site" / "template.html").read_text(
             encoding="utf-8"
         )
@@ -174,6 +174,7 @@ class DocsSiteTests(unittest.TestCase):
         self.assertIn(
             '<a href="@@ROOT@@medley/index.html">Medley</a>', template
         )
+        self.assertRegex(template, r'<span id="command-hint">[^<]*“open medley”')
         self.assertIn("medley/index.html", javascript)
         for alias in ("open medley", "medley", "open interlisp", "interlisp"):
             self.assertIn(f'"{alias}"', javascript)

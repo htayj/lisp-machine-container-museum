@@ -3,7 +3,7 @@ type: Research Guide
 title: Open questions in the museum documentation
 description: A reproducible, item-level inventory of research questions, evidence gaps, and TODO references across the museum, with source locations and results of the December 2026 evidence review.
 tags: [preservation, research, evidence, inventory]
-timestamp: 2026-12-06T16:22:59-05:00
+timestamp: 2026-12-13T01:06:00-05:00
 ---
 
 # Open questions in the museum documentation
@@ -13,6 +13,8 @@ timestamp: 2026-12-06T16:22:59-05:00
 The current inventory covers **2,348 passages on 192 of 221 pages** at revision [`01396aa4d`](https://github.com/htayj/lisp-machine-container-museum/tree/01396aa4d79c24419551a69c767cd7454a4ccf88/docs). It includes 826 passages with TODO or FIXME markers, 35 other question markers, 362 explicit statements of uncertainty, 178 headings and 947 passages of context. Each passage is counted once. Several pages can refer to one missing observation, and a paragraph can describe both a verified result and a remaining question.
 
 The [opening inventory](https://github.com/htayj/lisp-machine-container-museum/blob/b1b1cbc/docs/assets/research/open-questions.csv) recorded 2,098 passages at `731aad9`. During the review we extended the scanner to include untagged statements such as “remains unverified” and the contents of additional verification sections. With the current rules the opening tree has 2,404 entries, including 1,049 explicit marker passages.
+
+**Separate Medley Interlisp register:** The pinned December 6 CSV snapshot above predates the museum's separate Xerox Interlisp-D and maintained Medley collection. For Medley's verified evidence, runtime boundaries, and open test obligations across `lisp.sysout`, `full.sysout`, and `apps.sysout`, consult the [Medley coverage and evidence register](medley/coverage.md) and [Medley historical release profiles](medley/historical-release-profiles.md) rather than folding Medley into the CADR/Genera D01–D60 register.
 
 ## Questions answered in the December review
 
