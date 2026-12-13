@@ -3,7 +3,7 @@ type: Coverage Index
 title: Reimplementation specification coverage
 description: The finite D01-D60 worklist for release-bounded, implementation-ready specifications of the CADR, LM-3, and Genera software areas documented by this museum.
 tags: [lisp-machine, mit-cadr, lm-3, genera, reimplementation, specification, coverage]
-timestamp: 2026-12-13T01:45:00-05:00
+timestamp: 2026-12-13T02:55:00-05:00
 ---
 
 # Reimplementation specification coverage
@@ -36,13 +36,15 @@ for the pinned modern Linux x86-64 classic X11 release
 rather than folded into the CADR/Genera D01–D60 worklist below. Reaching
 practical museum visitor and operator parity (runnable launchers, quickstart,
 offline CI workflow definition, M01–M40 census, native monochrome style guide,
-dual tours, 24 reviewed fair-use visuals, 14 live dossiers, and 14 bounded
-specifications backed by a local 148/148 serial all-opt-in acceptance run across
-all 25 Medley test modules on source bytes verified blob-equivalent to
+dual tours, 24 reviewed fair-use visuals, 16 live dossiers, and 14 bounded
+specifications backed by an earlier local 148/148 serial all-opt-in acceptance
+run across the 25 Medley test modules on source bytes verified blob-equivalent to
 `d5a5192`, `2026-12-13T06:27:48Z–06:42:25Z`, `unittest` `874.638 s`, 31 owned generations
 stopped as 24 natural `0/0` wrapper exits and 7 deliberate Full host `-15/0`
-cleanup stops—with static-site checks run separately and no hosted GitHub
-Actions claim) is distinct from behavioral completeness. Its **fourteen bounded
+cleanup stops—with static-site checks run separately, subsequent Phase 1
+application-dossier opt-in regressions tracked separately outside that
+`d5a5192` baseline, and no hosted GitHub Actions claim) is distinct from
+behavioral completeness. Its **fourteen bounded
 contracts** are governed by
 their own profile levels and named open obligations on the Medley register
 rather than by the CADR/Genera D01–D60 `Specified`/`Partial` completion rule
@@ -157,6 +159,22 @@ layers (targeting `full.sysout` + `MEDLEYDIR-INIT.LCOM` unless noted):
   current harness;
   narrowed `O-ACT-ENV`, `O-ROOM-CHORDS`, `O-NC-DYNAMIC-RO`, and
   `O-CARD-POINTER` remain open).
+
+**Bounded Phase 1 application-dossier addenda (no specification closure in this
+wave):** Five post-`d5a5192` live workflow studies—[Rooms multi-room routes and
+shared window placements](medley/rooms-workflow.md)
+([`tests/test_medley_rooms_routes.py`](../tests/test_medley_rooms_routes.py)),
+[Linked NoteCards nested FileBoxes and inline-icon traversal](medley/notecards-linked.md)
+([`tests/test_medley_notecards_nested.py`](../tests/test_medley_notecards_nested.py)),
+[FileBrowser See private-metrics paired control](medley/filebrowser-see.md)
+([`tests/test_medley_see_metrics.py`](../tests/test_medley_see_metrics.py)),
+[EDITBM transactional monochrome bitmap editing](medley/bitmap-editor.md)
+([`tests/test_medley_editbm.py`](../tests/test_medley_editbm.py)), and
+[MasterScope Browser `SHOW PATHS` invalidation and redraw](medley/program-analysis.md)
+([`tests/test_medley_masterscope_update.py`](../tests/test_medley_masterscope_update.py))—add
+separate opt-in application evidence outside the earlier 25-module / 148-test
+baseline without closing any `TODO-*` or `O-*` specification obligations or
+adding new reimplementation specifications.
 
 None of these fourteen contracts claims full Medley compatibility or exhaustive
 effective binding parity across unexercised command bodies, physical key

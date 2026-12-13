@@ -61,6 +61,12 @@ machine-readable metadata layer while retaining ordinary Markdown as the source.
   documents reproducible `full.sysout` stops for FileBrowser (`Recompute` and
   the witnessed `See` font failure), Inspector (`As an ALIST`, `IT←selection`,
   and tagging), and Grapher (`Border` and `STOP`).
+- [Why Medley FileBrowser See fails on plain text](medley/filebrowser-see.md)
+  isolates `full.sysout`'s stock plain-text `See` failure to omitted PostScript
+  metrics for TEdit's `PDF` font component, verifies that one private upstream
+  Courier metrics file restores the unpatched native **See** button in a
+  configured profile, and contrasts that with a scoped display-only `TEDIT-SEE`
+  workaround.
 - [Looking up the Interlisp-D Reference Manual in Medley](medley/help-workflow.md)
   records live `full.sysout` and `apps.sysout` HelpSys and DInfo workflows—including
   background-menu and `IRM.LOOKUP` hits, **Find!** hit/Middle-repeat/miss/reset
@@ -68,8 +74,10 @@ machine-readable metadata layer while retaining ordinary Markdown as the source.
   dispatch, and the unconfigured `IRM.HOST&DIR` warning.
 - [MasterScope program analysis in Medley](medley/program-analysis.md)
   cross-references live definitions via Exec `.` commands, documents automatic
-  reanalysis on redefinition, and separates MasterScope from SEdit and on-disk
-  DEdit.
+  reanalysis on redefinition, verifies native `Browser`/`Grapher` `. SHOW PATHS`
+  stippled invalidation and blank-interior click redraw after Interlisp
+  `DEFINEQ` redefinition with `BROWSER.LCOM` loaded, and separates MasterScope
+  from SEdit and on-disk DEdit.
 - [Debugging, tracing, stepping, and advising in Medley](medley/debugging-and-tracing.md)
   contrasts `XCL:BREAK-FUNCTION`, `TRACE`, `STEP`, and `XCL:ADVISE-FUNCTION` on
   a scratch Common Lisp function in `full.sysout`.
@@ -77,17 +85,30 @@ machine-readable metadata layer while retaining ordinary Markdown as the source.
   records bounded `full.sysout` activation checks for bundled Sketch and Lafite
   (`No Mail Handler Loaded`) alongside the separately distributed
   `Interlisp/loops` class browser.
+- [Multi-room routes, Back Doors, and shared window placements in Medley Rooms](medley/rooms-workflow.md)
+  traverses three named `apps.sysout` rooms (`Original`, `Amber`, `Blue`) via
+  native door clicks, verifying one-step inverted Back Door retargeting (not a
+  stack), room-local isolation, and independent per-room geometry for one shared
+  window.
 - [Linked NoteCards and writable cold reopen in Medley](medley/notecards-linked.md)
-  verifies a synthetic `FileBox`, labeled `FiledCard`/`MuseumLink` links,
-  writable cold reopen with Text edit and four-node/three-edge Browser
-  recompute, and byte-preserving read-only cold verification across three
-  independent `apps.sysout` processes—without claiming whole-UI parity, crash
-  recovery, or proof that the 2021 Browser-card report is fixed.
+  combines two multi-process `apps.sysout` studies: writable cold reopen with
+  Text edit, four-node/three-edge Browser recompute, and byte-preserving
+  read-only verification across three processes, plus nested `SubBox`/`FiledCard`
+  FileBoxes (`DN Root` → `DN Middle` → `DN Inner` → `DN Leaf`) traversed via
+  native left-button clicks on inline link icons after read-only cold reopen—without
+  claiming whole-UI parity, crash recovery, or proof that the 2021 Browser-card
+  report is fixed.
 - [Medley hardcopy to a PostScript file](medley/hardcopy.md) separates Medley's
   `VIEWER`/`PDF` default from stock PostScript missing-metrics truncation and
   verifies a completed one-page 16 × 8 PostScript bitmap export in private
   scratch using a hash-pinned upstream Courier metrics file via scoped
   `FONTDEVICEPROP`.
+- [Editing monochrome bitmaps interactively with Medley's EDITBM](medley/bitmap-editor.md)
+  exercises `full.sysout` `IL:EDITBM` as a transactional 16 × 8 pixel editor
+  with held left-drag paint, middle-button erase, 1:1 preview parity, in-place
+  `OK` commit returning the same `EQ` bitmap, and `Abort` error-exit rollback
+  (contrasting with the 1985 manual's `Stop` label and `lisp.sysout`'s
+  `MODERNWINDOW` failure).
 - [From date-format menu to Lisp value in Medley](medley/lispusers-workflow.md)
   walks through loading on-disk `DATEFORMAT-EDITOR.LCOM` (M39 LispUsers),
   editing a date format through native `FREEMENU`, applying the returned

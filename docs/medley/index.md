@@ -166,8 +166,11 @@ options, and headless Xvfb automation.
 - [MasterScope program analysis in Medley](program-analysis.md)
   cross-references live Common Lisp definitions through Exec `.` commands,
   observes automatic reanalysis after redefinition without a second `ANALYZE`,
-  and distinguishes MasterScope from SEdit (launched by `. EDIT`) and
-  non-preloaded on-disk DEdit.
+  verifies native `Browser`/`Grapher` `. SHOW PATHS` stippled invalidation and
+  same-window blank-interior left-click redraw after Interlisp `DEFINEQ` (`FNS`)
+  redefinition with bundled `BROWSER.LCOM` loaded (contrasting with bundled
+  `BROWSER.TEDIT`), and distinguishes MasterScope from SEdit (launched by
+  `. EDIT`) and non-preloaded on-disk DEdit.
 - [Debugging, tracing, stepping, and advising in Medley](debugging-and-tracing.md)
   demonstrates `XCL:BREAK-FUNCTION` (auto-backtrace, middle-title `OK`,
   `RETURN`, and `^`), `TRACE` (`*Trace-Output*`), `STEP` (`Space`, `n`, `f`),
@@ -179,22 +182,35 @@ options, and headless Xvfb automation.
   `No Mail Handler Loaded` and an empty local folder), and external
   `Interlisp/loops` (`8508dd0d`) loading and opening its `Object` class browser.
 - [Why Medley FileBrowser See fails on plain text](filebrowser-see.md)
-  isolates the `full.sysout` plain-text `TEDIT-SEE` failure to a missing PDF
-  font component (omitted PostScript metrics) and verifies a `LET`-scoped
-  display-only direct `TEDIT-SEE` workaround—without fixing the FileBrowser
-  **See** menu item or testing other file types or sysouts.
+  isolates the stock `full.sysout` plain-text `TEDIT-SEE` failure to omitted
+  PostScript metrics for TEdit's `PDF` font component, verifies via a controlled
+  paired test that supplying one pinned upstream Courier metrics file through a
+  temporary PostScript `FONTDIRECTORIES` override makes the unpatched native
+  **See** button open a read-only TEdit view (as a distinct configured profile,
+  while the stock control still fails), and contrasts that with a `LET`-scoped
+  display-only direct `TEDIT-SEE` workaround.
+- [Multi-room routes, Back Doors, and shared window placements in Medley Rooms](rooms-workflow.md)
+  traverses three named `apps.sysout` rooms (`Original`, `Amber`, `Blue`) via
+  six real left-button clicks on unmodified native doors, verifying one-step
+  inverted Back Door retargeting (not a navigation stack), room-local sentinel
+  isolation, and independent per-room geometry for one shared native window—without
+  testing suite persistence, room inclusions, or interactive move/copy menus.
 - [Reopening a saved Medley NoteFile in a fresh process](notecards-reopen.md)
   exercises a cold-process read-only reopen of a synthetic `apps.sysout`
   NoteFile via direct Lisp calls, recovering a Text card and a one-node Browser
   card—without proving the 2021 Browser-card report fixed or testing linked
   graphs, writable reopen, or historical NoteFiles.
 - [Linked NoteCards and writable cold reopen in Medley](notecards-linked.md)
-  exercises three independent `apps.sysout` processes on a synthetic NoteFile
-  with a `FileBox`, labeled `FiledCard`/`MuseumLink` links, writable cold
-  reopen (opening the saved graph before recompute, editing Text, and
-  explicitly recomputing a four-node/three-edge Browser), and read-only cold
-  verification leaving NoteFile bytes unchanged—without claiming whole-UI
-  parity, crash recovery, or proving the 2021 Browser-card report fixed.
+  combines two independent multi-process `apps.sysout` studies: (1) three
+  processes verifying a synthetic `FileBox`, labeled `FiledCard`/`MuseumLink`
+  links, writable cold reopen (opening the saved graph before recompute, editing
+  Text, and explicitly recomputing a four-node/three-edge Browser), and
+  byte-preserving read-only cold verification; and (2) two processes verifying
+  three nested FileBoxes (`SubBox` → `SubBox` → `FiledCard` plus `MuseumLink`),
+  cold six-node/five-edge Browser display without recompute, and three-hop
+  forward native left-click inline-icon traversal after read-only cold reopen—without
+  claiming writable nested reopen, cyclic/multi-parent filing, whole-UI parity,
+  crash recovery, or proof that the 2021 Browser-card report is fixed.
 - [Saving Lisp definitions with Medley's File Package](file-package.md)
   runs multi-process `full.sysout` Exec tests of `ADDTOFILE` (in-memory
   membership before any file exists), initial `MAKEFILE` and versioned `REMAKE`,
@@ -213,6 +229,13 @@ options, and headless Xvfb automation.
   16 × 8 PostScript bitmap export in private scratch using one hash-pinned
   upstream Courier metrics file via scoped `FONTDEVICEPROP`—without invoking a
   printer, PDF converter, or network service.
+- [Editing monochrome bitmaps interactively with Medley's EDITBM](bitmap-editor.md)
+  verifies `full.sysout` `IL:EDITBM` as a transactional 16 × 8 monochrome pixel
+  editor—held left-button drag painting, middle-button erasing, 1:1 preview
+  parity, in-place `OK` commit returning the `EQ` bitmap, and `Abort` nonlocal
+  `ERROR!` rollback (contrasting with the 1985 manual's `Stop` label and
+  `lisp.sysout`'s `MODERNWINDOW` failure)—without covering `EDIT.BITMAP`,
+  `Paint`, `Snap`, or non-ordinary bitmap inputs.
 - [From date-format menu to Lisp value in Medley](lispusers-workflow.md) walks
   through loading on-disk `DATEFORMAT-EDITOR.LCOM` (M39 LispUsers) in
   `full.sysout`, configuring a native `FREEMENU` date format with live preview,

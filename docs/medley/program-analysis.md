@@ -1,9 +1,9 @@
 ---
 type: Artifact Analysis
 title: MasterScope program analysis in Medley
-description: Cross-reference a pair of live Lisp definitions, observe automatic update after redefinition, and distinguish MasterScope from Exec and the display editors it can call.
-tags: [medley, interlisp, masterscope, program-analysis, dedit, sedit]
-timestamp: 2026-12-13T05:55:00Z
+description: Cross-reference live Lisp definitions in Exec, observe automatic query refresh and Browser/Grapher SHOW PATHS invalidation and click-to-redraw, and distinguish MasterScope from SEdit and on-disk DEdit.
+tags: [medley, interlisp, masterscope, program-analysis, browser, grapher, dedit, sedit]
+timestamp: 2026-12-13T07:52:00Z
 ---
 
 # MasterScope program analysis in Medley
@@ -15,26 +15,39 @@ boot of the museum's [pinned Medley `full.sysout`][release]—a *sysout* is a
 saved Lisp virtual-memory image—MasterScope is already loaded and ready behind
 the `.` command in `Exec (XCL)`.
 
-In the museum's live `full.sysout` session, MasterScope analyzed two scratch
-Common Lisp functions, reported `MUSEUM-ROOT` as a caller of `MUSEUM-LEAF`,
-dropped that caller edge automatically after `MUSEUM-ROOT` was redefined, and
-reported `(CONS)` as the new callee. The operator ran no second `ANALYZE` and
-never called either function.
+Two live `full.sysout` workflows show both textual and graphical analysis paths:
 
-That workflow crosses four distinct layers of the Medley workbench that are
+- **Textual Exec cross-reference (`t13q-mscope`):** MasterScope analyzed two
+  scratch Common Lisp `DEFUN` functions, reported `MUSEUM-ROOT` as a caller of
+  `MUSEUM-LEAF`, dropped that caller edge automatically after `MUSEUM-ROOT` was
+  redefined, and reported `(CONS)` as the new callee—with no second `ANALYZE`
+  and without calling either function.
+- **Graphical Browser/Grapher path update (`deep-devtools-01f516ec90c9`):**
+  With `{MEDLEY}/library/BROWSER.LCOM` loaded, `. SHOW PATHS FROM DD-ROOT`
+  opened a native Grapher window (`PATHS FROM DD-ROOT`) showing
+  `DD-ROOT`—`DD-MID`—`DD-OLD`. Redefining `DD-MID` with Interlisp `DEFINEQ`
+  (`FNS`) to call `DD-NEW` invalidated and stippled the displayed graph, left
+  hover-only pointer motion stale, and redrew the **same guest window** with a
+  newly constructed `DD-ROOT`—`DD-MID`—`DD-NEW` graph on a held left click in
+  the blank interior—clearing MasterScope's dirty entry without reissuing
+  `SHOW PATHS` or `ANALYZE`, contrary to the [*Browser* library manual's][browser-manual]
+  statement that the user must reissue `SHOW PATHS`.
+
+These workflows cross five distinct layers of the Medley workbench that are
 easy to conflate from historical summaries alone:
 
-| Workbench layer | Role in this workflow | Observed status on pinned `full.sysout` |
+| Workbench layer | Role in these workflows | Observed status on pinned `full.sysout` |
 | --- | --- | --- |
 | **Exec (`Exec (XCL)`)** | Native Interlisp command window where expressions and `.` line commands are typed | Open at boot in package `XCL-USER` with readtable `XCL`; dispatches `.` and `? .` |
-| **MasterScope** | Static cross-reference parser, analyzer, and relation database | Preloaded at boot; answered `. ANALYZE`, `. WHO CALLS`, `. WHO DOES … CALL`, and `. EDIT` without a `LOAD` |
+| **MasterScope** | Static cross-reference parser, analyzer, and relation database | Preloaded at boot; answered `. ANALYZE`, `. WHO CALLS`, `. WHO DOES … CALL`, `. SHOW PATHS FROM …`, and `. EDIT` without a `LOAD` |
+| **Browser + Grapher** | Graphical call-path viewer over MasterScope (`BROWSER.LCOM` over resident `Grapher`) | `BROWSER.LCOM` loaded explicitly from `{MEDLEY}/library/BROWSER.LCOM`; rendered `PATHS FROM DD-ROOT`, stippled on `DEFINEQ` change, and redrew in place on click |
 | **SEdit** | Active graphical structure editor for Lisp definitions | Default editor (`(il:editmode)` returned `SEDIT:SEDIT`); opened by `. EDIT MUSEUM-ROOT` |
 | **DEdit** | Older display structure editor superseded by SEdit in Lyric (1987) | Present on disk (`medley/library/DEDIT.LCOM`), **not** loaded at boot (`IL:DEDITL` and `IL:DEDITIT` unbound) |
 
 These conclusions apply to the pinned Linux x86-64 `full.sysout` release and
 the inspected source revision; they do not establish whole-image completeness,
 behavior on `lisp.sysout` or historical Xerox D-machines, or every branch of
-MasterScope's query grammar.
+MasterScope's query grammar or Browser's menus.
 
 ## Watch a call disappear
 
@@ -156,6 +169,89 @@ confirming three distinct states without invoking the function body:
 - **Explicit `. FORGET <name>`:** Removes the function's indexed forward and
   inverse edges without undefining the live Lisp function.
 
+## Graphical path browser: invalidation and click-to-redraw
+
+**Runtime observation (2026-12-13 UTC, [`tests/test_medley_masterscope_update.py`](../../tests/test_medley_masterscope_update.py)).**
+With `{MEDLEY}/library/BROWSER.LCOM` loaded in a fresh `full.sysout` session,
+`. SHOW PATHS FROM DD-ROOT` routes MasterScope's call-path traversal through
+Medley's native Browser and Grapher window layer—not CLIM—and exercises
+incremental invalidation and click-triggered redraw in place.
+
+1. **Load Browser and draw initial paths.** Load
+   `(il:load "{MEDLEY}/library/BROWSER.LCOM")`, define four scratch Interlisp
+   `FNS` (`DD-ROOT` calling `DD-MID`, `DD-MID` calling `DD-OLD`, plus leaf
+   functions `DD-OLD` and `DD-NEW`) with `IL:DEFINEQ`, run
+   `. ANALYZE (DD-ROOT DD-MID DD-OLD DD-NEW)`, and enter
+   `. SHOW PATHS FROM DD-ROOT`. Medley asks for a window box position; a held
+   left click at `(680,460)` (0.35 s hold; an instantaneous XTEST click can miss
+   guest polling) opens one native Grapher window titled `PATHS FROM DD-ROOT`
+   displaying `DD-ROOT`—`DD-MID`—`DD-OLD` as plain links. Guest inspection of
+   the window confirms `BUTTONEVENTFN = APPLYTOSELECTEDNODE` and outgoing
+   `GRAPHNODE` `TONODES` adjacency `((DD-MID DD-OLD) (DD-OLD) (DD-ROOT DD-MID))`
+   (direction refers to guest outgoing adjacency, not rendered arrowheads).
+2. **Invalidate with Interlisp `DEFINEQ`.** Redefining `DD-MID` to call
+   `DD-NEW` via `(il:defineq (dd-mid (lambda (x) (dd-new x))))` (type `FNS`,
+   distinct from Common Lisp `DEFUN` `FUNCTIONS`) visibly stipples the old
+   graph. Guest state shows a split state: the Browser record's cached graph
+   slot `(second (first il::browserwindows))` becomes `NIL`, `WINDOWPROP GRAPH`
+   still holds the old graph object, `BUTTONEVENTFN` switches to
+   `REDRAWBROWSEGRAPH`, and `DD-MID` is non-`NIL` in `IL::MSCHANGEDARRAY`.
+3. **Hover-only negative control.** Moving the pointer into the blank interior
+   at `(735,410)` and back to `Exec` without clicking leaves both the old
+   `WINDOWPROP GRAPH` object and `REDRAWBROWSEGRAPH` intact—pointer entry/exit
+   alone does not refresh the graph.
+4. **Held left click redraws in the same window.** A held left click at the
+   same blank interior `(735,410)` repopulates that **exact same guest window**
+   (`length il::browserwindows = 1`, `EQ` window identity) with a **newly
+   constructed graph object** (`not EQ` to the old graph, now shared by both
+   `WINDOWPROP GRAPH` and the Browser record slot), replaces `DD-OLD` with
+   `DD-NEW` (`((DD-MID DD-NEW) (DD-NEW) (DD-ROOT DD-MID))`), restores
+   `BUTTONEVENTFN` to `APPLYTOSELECTEDNODE`, and clears `DD-MID` from
+   `IL::MSCHANGEDARRAY`—with **no repeated `SHOW PATHS` or `ANALYZE`**. (The
+   redraw capture also displays a `TTY window for MOUSE` showing a progress
+   dot; that transient window is observed visually and not asserted or
+   generalized.)
+
+**Mechanism, manual contrast, and compiled files (`S`, `M`).** This is
+incremental invalidation plus targeted MasterScope reanalysis followed by
+building a replacement graph for the saved path arguments—**not** an in-place
+edge patch of the old graph layout:
+
+- **Source chain (`635f9f8f`):** MasterScope's [`PATHS` interpreter][ms-paths]
+  and [`MSPATHS2`][ms-paths2] call through [`MSPATHS.DISPATCH`][browser-dispatch]
+  when [`BROWSER`][browser-load] is loaded, choosing `NUMSPATHS` only when
+  defined, in `WINDOWWORLD`, and with current `OUTPUT = T` (otherwise falling
+  back to `OLDMSPATHS`, not exercised here). [`BRPATHS1`][browser-paths]
+  stores outgoing targets in `GRAPHNODE` `TONODES` and displays them via
+  Grapher's [`SHOWGRAPH`][grapher-show], [`APPLYTOSELECTEDNODE`][grapher-apply],
+  and [`GRAPH`/`GRAPHNODE` records][grapher-rec]. On `FNS` redefinition,
+  [`BROWSER.WHENFNSCHANGED`][browser-dispatch] stipples matching Browser
+  windows, clears the Browser record's cached graph slot, and installs
+  [`REDRAWBROWSEGRAPH`][browser-redraw], which rebuilds from saved `FROM`/`TO`
+  arguments (via `STBROWSER` reuse), restores `APPLYTOSELECTEDNODE`, and
+  delegates to the ordinary handler.
+- **Manual contrast:** Xerox's [*Interlisp Reference Manual*, §19.2 `SHOW PATHS`][irm]
+  (Git blob `ee895e4e1cf94d9d615fe4545ca80cf385b6edb9`, SHA-256
+  `93a7e9c6631927cfcbf0afc37e5d8beab30f296f5cdb754f978c6ca3b9fb4b55`) separates
+  textual path trees from Browser's graphical output. The
+  [*Browser* library manual][browser-manual] (Git blob
+  `a9d492a71f85eeaae06961580fd6660cbebbd1cb`, SHA-256
+  `4d4a080a24a42da35c557dde37b4e66b122b8332475d9e6237f893a5ff1db5a3`) states
+  that a changed function is not automatically reflected and that the user must
+  issue `SHOW PATHS` again. The first clause matches this run (redefinition
+  stipples instead of auto-redrawing); the claimed need to reissue `SHOW PATHS`
+  does **not** hold in this pinned build for an Interlisp `DEFINEQ` (`FNS`)
+  change, where clicking the stippled window redraws it in place. Do not infer
+  how historical releases behaved.
+- **Compiled files:** `{MEDLEY}/library/BROWSER.LCOM` (11,692 bytes, SHA-256
+  `ca6f91cae8e63c4f9c17c0404737d0603af35bb87cac05576de5558298f1b6e2`, Git blob
+  `d7aab0164c422fd0bfaa9efb9e1e5b979e5fc1ff`) and `GRAPHER.LCOM` (64,990 bytes,
+  SHA-256 `55d707e56a63b3b215660f14128c9c458c602d81567e18394589610596159f37`,
+  Git blob `dc21e426f114d9f997ce55b7598972853c1b2c40`) match the local source
+  checkout byte-for-byte; this runtime test does not independently establish
+  how Grapher entered `full.sysout` or prove that source was recompiled for
+  this release.
+
 ## Exec input and the editor handoff
 
 **UI substrate (native Medley/Interlisp, not CLIM).** MasterScope's query
@@ -196,14 +292,17 @@ CLIM application frame.
   documentation and printed `Masterscope query (COMMANDS)`. Submitting a
   malformed sentence, `. WHO MUSEUM-LEAF`, printed
   `Sorry, couldn't parse that!` and returned cleanly to the next Exec prompt.
-- **Scope boundary:** on the inspected read/analyze/query path, MasterScope
-  creates no window, keymap, mouse menu, or menu accelerators of its own. The
-  subset grammar, test summaries, and replay/provenance records live in the
+- **Scope boundary:** on the textual read/analyze/query path, MasterScope
+  creates no window, keymap, mouse menu, or menu accelerators of its own. With
+  `BROWSER.LCOM` loaded, `. SHOW PATHS FROM <name>` opens a native
+  Browser/Grapher window whose exercised interactions here cover only initial
+  button-1 box placement, blank-interior hover (no redraw), and blank-interior
+  button-1 redraw after `DEFINEQ` invalidation—not node menus, middle/right or
+  modified clicks, or clicking a node while stale. The subset grammar, test
+  summaries, and replay/provenance records live in the
   [Medley development tools specification](development-tools-reimplementation-specification.md#follow-up-cases-run-c),
   while raw guest exports and captures stay local in ignored session trees,
-  rather than being duplicated here. The [1992 introduction][intro] (p. 18-2)
-  describes `SHOW PATHS` and graph-node interaction via Grapher, which neither
-  study exercised.
+  rather than being duplicated here.
 
 **Editor handoff (`. EDIT` → SEdit).** MasterScope's [`EDIT` branch][interpret]
 calls [`MSEDITF`][msedit] for a bare analyzed name, which delegates through
@@ -332,27 +431,107 @@ cross-reference refresh does not require publishing an interaction sequence.
 | `0004-bindings.png` | 5,287 | `5ec6617215a800265bcadbecff36b386495c85409f173995b9f6fac139d291c2` | `335686d702d792271d680aebf55107e53ecbcc9e01be54177081665e4f6ba681` |
 | `0011-edit-hold.png` | 5,942 | `fa974af466a3905f9e96ad0f7c91fc6ac7c8532f068459a87e72b92f30e961b7` | `5a0ea5db824fe32c4820ed8ed151aca7fd8ab84274410dc1150a9f460cd14f38` |
 
+### Graphical Browser invalidation witness (`deep-devtools-01f516ec90c9`)
+
+Run the opt-in native oracle offline from the repository root with the cached
+release archive and the [private Xvfb harness prerequisites](runtime.md#target-profile-and-prerequisites)
+on `PATH` (default without opt-in: `1 skipped`; live opt-in passed `1 test` in
+`42.076 s`):
+
+```sh
+MEDLEY_MASTERSCOPE_UPDATE_LIVE=1 python3 -m unittest discover -v -s tests -p test_medley_masterscope_update.py
+```
+
+- **Session, toolchain, and isolation:** `deep-devtools-01f516ec90c9`,
+  generation `000001-1c73c2de1602` (`2026-12-13T07:42:40.158Z–07:43:21.926Z`,
+  window detected `07:42:41.224Z`), schema 2, `sysout_evidence=verified-launch-plan`,
+  same pinned `full.sysout`, `MEDLEYDIR-INIT.LCOM`, and Maiko `ldex` digests as
+  above. Test [`tests/test_medley_masterscope_update.py`](../../tests/test_medley_masterscope_update.py)
+  SHA-256 `09e71829e2a54413db11e8c1d615ba57e3a792de23dd8115998d026a1102e1a1`;
+  harness `b9b04201c9119221b3dba050ac6e46c6277423ba9fa356fd1ca08bd4ed9bf273`,
+  launcher `7eab70c83903f25719ade9c0c83c31d26887880a7a846c25d553a22194b999ac`,
+  `fetch.py` `2ec9f5237d5dea21891c48e1f51ee8e5c1f7d53615457791f7ae2b268d385358`
+  (launch-plan helper only; no network fetch). Host: Linux x86-64 kernel
+  `7.3.0`, Python `3.14.8` (`5c4a05f602b2e901adf6065899af4659229fb7e1290d6da3c3eb8f07e9a1f4a5`),
+  Xvfb `21.1.24` (`492845a50620393ce0dab733c40e09c24a10d188e1df241831253fe6de3de6b5`),
+  Bubblewrap `0.12.0` (`5616498792a5737c97e535d064461fb68c44d03420d6a9c69eb7b7fbcd8ff0bb`),
+  `xdotool` `4.20260303.1` (`279f4fad9a9a868577062059a0cf93f63d4216114e0b6799fd98e1a9ef54450c`),
+  `xdpyinfo` `1.4.0` (`608fca5b3118d7f0b7e4e46d09222dfbda6d8b66a8f2fb402fd197d7a7267711`),
+  ImageMagick `7.1.2-34` (`90ff65b0488b82000cf05dc6aedadfae89b53af095edb91a101a05298919c0f7`).
+  Private Xvfb `:284` (`1280 × 960 × 24`, XTEST advertised, MIT-SHM absent, no
+  TCP listener, cookieless connections rejected); selected `Medley` X window
+  `2097153` (`0x200001`), `(0,0)`, `1222 × 822` on screen 0; Bubblewrap
+  isolated user, mount, PID, IPC, network, and UTS namespaces with read-only
+  release and writable private `/state`.
+- **Actions, guest exports, and shutdown:** `actions.jsonl` (98 rows: 49
+  intent/outcome pairs, all `dispatched`; SHA-256
+  `2ddd505dbc5ef5e94f90b7ad9f6be5d5b58b885789a87b7c72ba74c52e31e1b8`) ran Exec
+  focus `(156,300)` → load `BROWSER.LCOM` → `IL:DEFINEQ` for
+  `DD-ROOT`/`DD-MID`/`DD-OLD`/`DD-NEW` → `. ANALYZE` → `. SHOW PATHS FROM DD-ROOT`
+  → held button-1 placement `(680,460)` → export `initial.out` → redefine
+  `DD-MID` to call `DD-NEW` → export `invalidated.out` → hover `(735,410)` and
+  back without click → export `after-hover.out` → held button-1 click `(735,410)`
+  → export `redrawn.out` → `(il:logout)`. Clean natural wrapper exit:
+  `status=stopped`, `termination_reason=launcher_exited`, launcher/Xvfb return
+  codes `0/0`, `forced_stop=false`, `state_may_be_incomplete=false`,
+  `guest_exit.kind=natural_wrapper_exit` (`direct_status_observed=false`),
+  unchanged base `full.sysout`, unresumed private `lisp.virtualmem`
+  (`11,564,032` bytes, SHA-256
+  `0a525ea511ad15559766f80f70d1bc7f10d6717eb2429efac7a1e20edd96c81e`,
+  `guest_save_verified=null`, `guest_persistence_verified=false`). Final
+  `run.json` SHA-256
+  `b0829aac8e224745b2f9acb5044e390e467e3d21a64a23dd3289fee6c145c2b3`.
+
+| Synthetic guest export | Bytes | SHA-256 | ASCII data (before trailing newline) |
+| --- | ---: | --- | --- |
+| `initial.out` | 50 | `9d76daf27775fee7567a6d179eda3a83e04dd99f323c7d9931fd4594d901caea` | `(T T ((DD-MID DD-OLD) (DD-OLD) (DD-ROOT DD-MID)))` |
+| `invalidated.out` | 12 | `c768ead32c760ac8d18f69aa428affe10bce035640bff8e3199b4a78d09a6c02` | `(NIL T T T)` |
+| `after-hover.out` | 6 | `07224c3e1d60cb8b759e8e827713a94d30be122be2c4c7410848ba83647b9fcc` | `(T T)` |
+| `redrawn.out` | 60 | `ef88206889e8f8708c86d58e03f15a3a2048ed2c9e1723ab4cb7208e0414d327` | `(1 T T T T ((DD-MID DD-NEW) (DD-NEW) (DD-ROOT DD-MID)) NIL)` |
+
+| Unpublished Browser capture (`1222 × 822`) | UTC time | Last input | Bytes | PNG SHA-256 | RGB8 pixel SHA-256 |
+| --- | --- | ---: | ---: | --- | --- |
+| `0001-placement.png` | `07:42:47.518` | 18 | 6,421 | `3c5888c4aee913f5c85ed9c60350b6f11e6d3f9f59529a9662e57ddca5bc3706` | `b92edb3e4ace3809d402844ca803144f35dae538bc08e9c5ea002c1ce871917a` |
+| `0002-before.png` | `07:43:00.685` | 48 | 8,394 | `c554930b2bfd1c21500c5cc548a1782ee08e1f31c75f1757e2e608701d2c537b` | `4ca6a861f1c87578a4c42ab38a2c9fd1ea4d6cebc7ad0b24e2ddf6408a1cba32` |
+| `0003-invalidated.png` | `07:43:08.036` | 62 | 8,815 | `f948c50b369d3935ae8941c5be4961956dfd7c24edfda4a647d7958e587b05bc` | `61ed2eac932241e4ee9e9a1c0cac166dcd2e165d29b2308a43cbb245d8b442ab` |
+| `0004-redrawn.png` | `07:43:21.538` | 96 | 8,488 | `e63aad9d89bd5ef4a5d030a5217263596c96fb0f00548e90da339c2f4905145e` | `9e414d4df1c7575592826549d6807633a46c731e18e7dc29341fcde250ee23f9` |
+
+No reviewed screenshot is published for these Browser states yet (**Screenshot
+TODO:** complete a separate capture-specific four-factor fair-use review and
+native-scale crop around the synthetic path/stipple region near
+`x=680..875, y=380..460` in frames 2–4 before publishing any Browser visual).
+
 **Open points.** This article is not a complete MasterScope command-language
-specification or a DEdit specification (for the normative subset contract,
-follow-up `MS-GRAMMAR`/`MS-INDEX` result summaries, and summarized session
-provenance and digests, see the
+specification, an exhaustive binding inventory, or a DEdit specification (for
+the normative subset contract, follow-up `MS-GRAMMAR`/`MS-INDEX` result
+summaries, and summarized session provenance and digests, see the
 [Medley development tools specification](development-tools-reimplementation-specification.md#known-unknowns-and-closure-probes);
 raw guest exports and captures remain local).
 File-based analysis sets, compiled-only definitions, indirect or higher-order
 calls, deletions and undo, custom synonyms/type aliases, database save and
-resume, Grapher `SHOW PATHS` output, and selecting DEdit after explicitly
-loading `DEDIT.LCOM` remain unexercised. The runtime witnesses cover automatic
-and explicit refresh following Common Lisp `DEFUN`, not every way a program
-definition can change.
-Last verified: 2026-12-13.
+resume, `fuller.database` queries, and selecting DEdit after explicitly loading
+`DEDIT.LCOM` remain unexercised. On the Browser/Grapher path, node selection
+and node menus, middle/right/modified pointer events, clicking a node rather
+than blank interior while stale, cancellation, window close/reshape and graph
+editing, `TO`/inverted trees, path filters, repeated `SHOW PATHS` commands with
+differing options, `BROWSER NIL`, textual `OUTPUT` fallback, graph
+cycles/branching/depth, multi-window invalidation, unrelated redefinitions, and
+whether Common Lisp `DEFUN` (`FUNCTIONS`) triggers the same Browser
+invalidation as Interlisp `DEFINEQ` (`FNS`) all remain untested—do not
+generalize the click-to-redraw result to `DEFUN`, every definition edit, or
+historical releases.
+Last verified: 2026-12-13 UTC.
 
 [release]: https://github.com/Interlisp/medley/releases/tag/medley-261130-635f9f8f_260319-9259716e
 [intro]: https://bitsavers.trailing-edge.com/pdf/xerox/interlisp-d/199202_Medley_2.0/An_Introduction_to_Medley_Release_2.0_Feb92.pdf
 [irm]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/docs/dinfo/CHAPMASTERSCOPE.TEDIT
+[browser-manual]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/library/BROWSER.TEDIT
 [lyric]: https://bitsavers.trailing-edge.com/pdf/xerox/interlisp-d/198706_Lyric/198706_3102434_Lyric_Release_Notes.pdf
 [full]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/internal/loadups/LOADUP-FULL#L82-L94
 [parser]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/library/MSPARSE#L1487-L1496
 [interpret]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/library/MASTERSCOPE#L3220-L3395
+[ms-paths]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/library/MASTERSCOPE#L3392-L3454
+[ms-paths2]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/library/MASTERSCOPE#L2140-L2207
 [common]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/library/MSCOMMON#L45-L130
 [analyze]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/library/MASTERSCOPE#L276-L342
 [tables]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/library/MASTERSCOPE#L817-L892
@@ -360,6 +539,13 @@ Last verified: 2026-12-13.
 [filepkg]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/sources/FILEPKG#L1033-L1046
 [mark]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/library/MASTERSCOPE#L2411-L2434
 [check]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/library/MASTERSCOPE#L3562-L3573
+[browser-load]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/library/BROWSER#L14-L40
+[browser-dispatch]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/library/BROWSER#L56-L153
+[browser-paths]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/library/BROWSER#L155-L201
+[browser-redraw]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/library/BROWSER#L419-L501
+[grapher-apply]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/library/GRAPHER#L128-L140
+[grapher-show]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/library/GRAPHER#L1854-L1923
+[grapher-rec]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/library/GRAPHER#L3128-L3136
 [exec]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/sources/CMLEXEC#L448-L552
 [maiko-event]: https://github.com/Interlisp/maiko/blob/9259716e9a797fefcdb59b6418b00f434c48dc40/src/xwinman.c#L181-L237
 [maiko-blit]: https://github.com/Interlisp/maiko/blob/9259716e9a797fefcdb59b6418b00f434c48dc40/src/xbbt.c#L15-L85
