@@ -80,6 +80,12 @@ machine-readable metadata layer while retaining ordinary Markdown as the source.
   guest character codes in SEdit and TEdit plus source-derived routing—bounded
   to startup lookup tables, not full effective keyboard reachability,
   command-body, or pointer-chord coverage.
+- [Medley native window menu dispatch reimplementation specification](medley/window-menu-reimplementation-specification.md)
+  specifies ordered popup and attached-menu trees, shadowing, and gesture
+  routing for five `full.sysout` fixtures (background, `CREATEW`, idle
+  FileBrowser, ALIST Inspector, editable Grapher)—bounded to live menu-record
+  enumeration and discriminating held/cancel traces, not exhaustive gesture
+  injection or all command bodies.
 - [CADR and Genera interface style guide](cadr-and-genera-interface-style-guide.md)
   turns source, preserved-font, and reviewed runtime evidence into separate,
   release-profiled visual, typographic, layout, and interaction guidance for

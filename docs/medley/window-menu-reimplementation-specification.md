@@ -1,0 +1,612 @@
+---
+type: Reimplementation Specification
+title: Medley native window menu dispatch reimplementation specification
+description: Ordered menu paths and gesture routing for the pinned Medley full image and three native application fixtures.
+tags: [medley, interlisp, window-system, menus, reimplementation]
+timestamp: 2026-12-13T05:15:00Z
+---
+
+# Medley native window menu dispatch reimplementation specification
+
+## Status and reconstruction claim
+
+**Right is not a universal “context menu” binding.** In the packaged Medley full
+image, background right presents desktop commands, and ordinary window right
+presents commands targeting a window. The FileBrowser table and editable Grapher
+can take right before that default; Inspector uses middle for its own menu and
+inherits right for the window itself. The same window-command menu can also have
+different targets for different items on the same attached pane.
+
+Target: Linux x86-64 release [`medley-261130-635f9f8f_260319-9259716e`][release],
+packaged `full.sysout`, default greet file, fresh login directory, Maiko's classic
+X11 backend with the harness `X` keyboard. One finite profile, **Full-menu**, covers
+native popup and attached-menu dispatch for the default background, standalone
+`CREATEW`, idle default FileBrowser with two plain files, ordinary ALIST Inspector
+with two one-element list values, and editable Grapher with no client left, middle,
+or copy callback. **MUST** statements apply to these contexts at the specified
+interaction boundaries. This does not claim compatibility for every GUI or application command, alternate
+image/backend, physical keyboard, pixel placement, API signature, Lisp representation,
+compiled body, or binary interface. A dispatch
+leaf is identified even if its subsequent command body is outside the profile.
+
+## Normative language and evidence ledger
+
+`MUST` and `MUST NOT` denote requirements at the specified compatibility level.
+Unexercised source paths are explicitly separate from live conformance.
+
+| Code | Evidence | Scope and limit |
+| --- | --- | --- |
+| `S-W` | Pinned [window dispatcher][window], [attachments][attached], [menu tracker][menu], and [Maiko X input][maiko] | Source-visible routing, state and cleanup; not proof every compiled branch ran |
+| `S-A` | Pinned [FileBrowser][fb], [TableBrowser][tb], [Inspector][ins], and [Grapher][graph] | Default handler bodies and app-specific calls; see the section-specific spans below |
+| `A` | Release archive, shipped `full.sysout`, `ldex`, greet file, and `full.dribble` | Artifact identities and build-log evidence, not exact source-to-image correspondence |
+| `R` | [Live probe](../../scripts/medley-window-menus.py) on isolated Xvfb; ordered actions and guest table/return trace | Actual objects, selected branches, and selected outcomes in this fixture; not exhaustive gesture injection |
+| `R-SUP` | Separate modifier, secondary-menu and synthetic error runs of the same probe | Held XTEST modifiers; physical input reaches real dispatch, but callbacks or `MENU` return are deliberately stubbed where noted |
+| `D` | [Input and windows](input-and-windows.md), [browsing and inspection](browsing-and-inspection.md) | Independent hands-on checks, manual links and documented release differences; not a substitute for `R` |
+| `M` | [Interlisp-D Reference Manual, User Input/Output Packages][irm], [FileBrowser][fb-man], [Grapher][graph-man] library manuals | Historical public behavior, not the current compiled inventory |
+
+### Compatibility levels
+
+**L0 (menu model):** reproduce the finite ordered trees, trigger contexts,
+shadowing, action descriptors, action targets and nesting. `R` exhaustively reads
+*item descriptors* on the selected menu records, not every possible input event.
+**L1 (observed behavior):** in addition, reproduce the discriminating held-button,
+release/cancel and persistent-panel traces below. Source-derived unexercised
+branches are requirements for the source model, not certified live behavior.
+For the tested release prefer `R` when it differs from `M` or a source initializer:
+for example, the FileBrowser initial table alone misses **Thin** and the background
+base entries alone do not reproduce the loaded menu order.
+
+## Architecture, state and precedence
+
+Classic Maiko translates X buttons 1/2/3 to guest Left/Middle/Right. Lisp hit-tests
+window regions and owns the menus; these are neither X popup widgets nor CLIM
+frames, command tables or presentation translators (`S-W`, `S-A`). X harness
+coordinates are top-down in the selected X window; Lisp applies live display and
+window-relative transforms and clips client regions separately from title/border.
+Do not use the witness coordinates as generic menu hit boxes.
+
+A routing state consists of the previous window/button sample, current pointer hit
+(including no window), current guest button bitset and modifier state, candidate
+window's button/copy/entry hooks and associated TTY process, and its central/attached
+window relationships. A menu owns a *sequence* of item identities. Each item has a
+label, optional action, optional delayed hover detail, and optional ordered submenu
+with an opening policy. Labels may repeat in one tree; path and owning menu, not
+text equality, identify a choice. Guest menus also retain image/grid and placement
+state. `WindowMenu` and `BackgroundMenu` reuse a typed menu already in their caches;
+a changed registration list is not necessarily a new effective menu until the cache
+is invalidated. Do not flatten a column layout, submenu, or pane attachment into a
+single string-keyed dispatch map (`S-W` `WINDOW`:540–769, `MENU`:64–150,407–644,
+748–785,1184–1199,1223–1340).
+
+Apply these gates in order (`S-W` `WINDOW`:535–684,688–769,1405–1408):
+
+1. Perform window-boundary/scroll checks before ordinary button routing. Crossing
+   with the same button state held must not act like initiating another press at
+   the destination. Cursor-entry/exit hooks and release at a new hit window can
+   suppress delivery of the transition to the newly entered window.
+2. Right-*only* with no window right-hook enters `DOWINDOWCOM` before the ordinary
+   TTY-entry/button-hook logic. Exception: in the background, a down Copy key with
+   a callable `BACKGROUNDCOPYRIGHTBUTTONEVENTFN` takes that path instead. `.COPYKEYDOWNP.`
+   is Lisp Left Shift, Right Shift or Copy; it is not Ctrl.
+3. Otherwise, on a changed button state in a window, an associated process not
+   owning the TTY may take the entry hook first for a press, except when Copy is
+   down. If that gate does not fire, use a present copy hook while Copy is down,
+   else the right-hook for right-*only*, else the ordinary button hook. The special
+   right-only path in step 2 outranks this copy hook. Do not map all multi-button
+   states to right-only. The default handler catches ordinary callback errors at
+   the protected invocation boundary and resamples after a handled operation.
+4. In the background, ordinary/copy transition callbacks are separately optional;
+   both were NIL in `R`. Middle alone did not post a native desktop menu. An empty
+   space is not a window with an empty title. `DOWINDOWCOM` with a window checks
+   its `DOWINDOWCOMFN`; otherwise it checks the caret, raises the window, reads the
+   shared popup, evaluates a returned list or applies a returned atom to the
+   window. No choice is not an action. `DOBACKGROUNDCOM` evaluates the returned form
+   under an error trap, with no window target.
+5. `DOATTACHEDWINDOWCOM` exposes the same `WindowMenu` but chooses the central
+   window **after** reading the result. `PASSTOMAINCOMS = T` passes all commands;
+   a list passes matching commands after synonym lookup (e.g. interactive Close
+   maps to `CLOSEW` for the test); otherwise use the attachment. Set the dynamic
+   `WINDOW` target before evaluating a form. Propagated close runs attachment
+   cleanup, not session exit (`ATTACHEDWINDOW`:239–285,2026–2033).
+
+## Popup lifecycle, failure and recovery
+
+1. `MENU` builds or reuses the menu image for the current screen, positions/clamps
+   it, opens it temporarily, and delegates to `MENU.HANDLER`. A pressed pointer
+   tracks highlighted items. A process-menu invocation can start before any
+   press, hold a boxed candidate instead, and wait for a user press (`S-W`
+   `MENU`:96–147,407–635,1110–1170).
+2. A normal submenu arrow denotes a separate route: while on that item's row,
+   move out through its right edge. A `POPUP` submenu marker can instead open on
+   highlighting the parent. Do not make the presence of children suppress the
+   parent's independent action. A leftward escape from a nested call can resume
+   the previous menu. Parent/child positions can overlap near a screen edge;
+   the selection contract is not a statement of exact clamp pixels (`S-W`
+   `MENU`:465–519,1223–1263,1304–1342).
+3. Release commits the current valid item and button. Moving away, waiting for
+   the new hit sample, then releasing outside cancels the held-button popup in
+   `R`. Sending movement and release in one host call can commit the previous
+   sampled item (an exploratory attempt did so). Some process menus remain active
+   for another press after an outside release rather than returning immediately;
+   the Sort witness includes a separate outside click. Cleanup reverses selection
+   highlights and closes temporary images before the outer popup dispatches.
+   A nested call returns an item/button pair to its parent; the outer dispatch
+   invokes `WHENSELECTEDFN` or the default decoder. Dummy items are skipped. A
+   callback error after commit is not specified to roll back its side effects
+   (`S-W` `MENU`:96–147,357–405,485–644; `R`).
+4. Hover/help is item-local: the delay and `WHENHELDFN` control prompt text; the
+   held/unheld path resets when the choice changes or leaves. `PPROMPT3` uses the
+   item's third element for the desktop and generic window menus; ordinary menus
+   supply their own held hook or default. It is not a keyboard command tree or a
+   Help accelerator. Exact dwell and prompt text are not conformance targets
+   (`S-W` `WINDOW`:1032–1042, `MENU`:344–355,542–562,1345–1408,1634).
+
+## Input and menu inventories
+
+See [input and windows](input-and-windows.md#x-keyboard-to-guest-tty) for the
+separate Maiko-to-TTY route and the [startup Exec input specification](exec-input-reimplementation-specification.md)
+when `Exec (XCL)` retains that TTY. That specification does not establish which
+TTYIN mode an app-opened prompt will acquire. The four witnessed window fixtures had `PROCESS = NIL`
+and no independent app keyboard dispatcher in the selected window handlers. In
+these surfaces there are **no application-owned direct keys, key prefixes, repeat
+counts, numeric arguments, keyboard menu accelerators, or CLIM presentation
+bindings** in the inspected routes. Typing with the pointer over them does not by
+itself create a new keyboard owner; the TTY owner and its bindings remain separate.
+Prompts opened by commands can acquire the TTY and use a line reader, Lisp reader,
+or editor; those are distinct input contexts, not permanent menu accelerators.
+Outside the enumerated pointer/modifier cases there is no extra menu command;
+fall through to the substrate hooks above, not to a guessed command from the label.
+No exhaustive keyboard injection or prompt-editor inventory is claimed (`S-W`,
+`S-A`, `R`, `D`).
+
+### Background and generic window
+
+Notation: ordered siblings appear in listing order, indentation means an arrow
+submenu, and arrows point to operation IDs or meaningful semantic operands. Those
+IDs are not public API signatures. Selecting the parent's label does not enter the
+submenu. `R` traced the normal background and generic row trees. The four Copy background descriptors were originally generated from the live
+backing list; `R-SUP` later witnessed Shift+right select the menu route, without
+drawing that popup or executing its entries.
+
+```text
+Right-only on background
+  DInfo => DINFO.SELECT.GRAPH
+  FileBrowser => FILEBROWSER
+  Chat => SPAWN.CHAT
+    No Login => SPAWN.CHAT(NONE)
+  PS Orientation => separate orientation menu, then assign preference
+    Ask => preference ASK
+    Landscape => preference T
+    Portrait => preference NIL
+  Idle => IDLE
+    Show Profile => display idle options
+    Set Timeout => prompt for TIMEOUT
+      Never => TIMEOUT 0
+    Choose Display => set DISPLAYFN
+    Forget => display FORGET
+      Do => set FORGET T
+      Don't => set FORGET NIL
+    Allowed Logins => display ALLOWED.LOGINS
+      Unlocked => set UNLOCKED
+      Locked => set (T)
+      Any Login => set (*)
+      Group => set ADD
+        Include Previous User => set T
+        Add Member => set ADD
+        Remove Member => set REMOVE
+    Authenticate => display AUTHENTICATE
+      Do => set T
+      Unix => set UNIX
+      NS => set NS
+      GV => set GV
+      Don't => set NIL
+  SaveVM => SAVEVM
+  Snap => SNAPW (no window argument)
+  Hardcopy => capture selected region for default printer
+    To a file => capture region, ask image file
+    To a printer => capture region, ask printer
+  EXEC => ADD-EXEC with TTY, default profile
+    Xerox Common Lisp => profile XCL, own TTY
+    Common Lisp => profile LISP, own TTY
+    Interlisp => profile INTERLISP, own TTY
+      Old-Interlisp => profile OLD-INTERLISP-T, EVALQT, own TTY
+  PSW => PROCESS.STATUS.WINDOW
+  TEdit => TEDIT
+
+Copy-key + right-only on background (live route, intercepted before drawing)
+  SNAP => BITMAPOBJ.SNAPW()
+  Snap 50% => BITMAPOBJ.SNAPW(0.5)
+  Snap 50% & Save => BITMAPOBJ.SNAPW(0.5, T)
+  Insert saved => COPYINSERT(*INSERT-BITMAP*)
+
+Right-only on ordinary window (also when invoked by a fallback)
+  Close => INTERACTIVE.CLOSEW
+  Snap => SNAPW
+  Paint => PAINTW
+  Clear => CLEARW
+  Bury => BURYW
+  Redisplay => REDISPLAYW
+  Hardcopy => send window to default printer
+    To a file => convert window to image file
+    To a printer => send window to chosen printer
+  Move => MOVEW
+  Shape => SHAPEW
+  Shrink => SHRINKW
+```
+
+The generic fixture's left/middle ordinary transition hook is `TOTOPW`, not a menu.
+Copy modifier alone is not a popup binding. For command selection versus the command's
+next stage, `D` independently observed background **PSW** opening a placement
+outline before any status window was placed. The separate **Default Orientation** record in `R-SUP` has no nested leaves: Ask
+returns `ASK`, Landscape returns `T`, Portrait returns `NIL`. The record was read,
+not selected, so cancel versus Portrait preference mutation is not a live claim.
+The source initializer contains base registrations and extension points; treat the realized live menu,
+not source definition order across files, as the selected release order (`R`, `D`,
+`S-W` `WINDOW`:3955–4001, [`IDLER`:738–803][idler], [`POSTSCRIPTSTREAM`:3992–4002][ps]).
+
+### FileBrowser: table, attached command panel, generated Sort
+
+Right inside the table goes to `TB.BUTTONEVENTFN`, not the title menu. Left replaces,
+middle adds, right extends/contracts an existing range; Ctrl+left/middle removes,
+and Ctrl+right may extend to deleted-but-selectable rows. Substrate Copy instead
+selects `TB.COPYBUTTONEVENTFN`, which tracks an eligible name until Copy release.
+Selection requires a ready browser and lock; an interior drag has provisional
+highlighting, commits on release inside, and restores provisional display on exit.
+Right outside the client area of the table falls back to the generic menu. The
+other title is on an *attached window* and reaches the same generic menu by a
+different route. `R` read `PASSTOMAINCOMS` on four attachments: one `T` and the
+others lists including `CLOSEW`, `MOVEW`, `SHAPEW`, `SHRINKW`, `BURYW`, and
+`HARDCOPYIMAGEW` (one list also has `REDISPLAYW`). (`S-A` `TABLEBROWSER`:258–311;
+`FILEBROWSER`:531–659, `R`.)
+
+The default persistent **FB Commands** strip owns the following tree. The trace
+exercised left on Sort, not every button on every item. Source passes the actual
+selector button to the item's handler; do not replace it with a synthetic left
+button or pass a submenu's parent action in place of the leaf. The attached strip
+has `MENUBUTTONFN` for the ordinary transition hook but no right-only override, so
+right on it takes window commands, not the FileBrowser strip's ordinary path.
+
+```text
+Delete => FB.DELETECOMMAND
+  Delete Selected Files => FB.DELETECOMMAND
+  Delete Old Versions => FB.DELVERCOMMAND
+Undelete => FB.UNDELETECOMMAND
+  Undelete ALL Files => FB.UNDELETEALLCOMMAND
+Copy => FB.COPYCOMMAND
+  Copy using TEXT FileType => FB.COPYTEXTCOMMAND
+  Copy using BINARY FileType => FB.COPYBINARYCOMMAND
+Rename => FB.RENAMECOMMAND
+Hardcopy => FB.HARDCOPYCOMMAND
+  To a file => FB.HARDCOPYCOMMAND(FILE)
+  To a printer => FB.HARDCOPYCOMMAND(PRINTER)
+See => FB.EDITCOMMAND(READONLY)
+Browse => FB.BROWSECOMMAND
+Edit => FB.EDITCOMMAND
+  TEdit => FB.EDITCOMMAND(TEDIT)
+  Lisp Edit => FB.EDITCOMMAND(LISP)
+Load => FB.LOADCOMMAND
+  IL:LOAD => FB.LOADCOMMAND
+  CL:LOAD => FB.LOADCOMMAND(CL:LOAD)
+  Load PROP => FB.LOADCOMMAND(PROP)
+  Load SYSLOAD => FB.LOADCOMMAND(SYSLOAD)
+  LOADFROM => FB.LOADCOMMAND(LOADFROM)
+  LOADCOMP => FB.LOADCOMMAND(LOADCOMP)
+Compile => FB.COMPILECOMMAND
+  TCOMPL => FB.COMPILECOMMAND(TCOMPL)
+  BCOMPL => FB.COMPILECOMMAND(BCOMPL)
+  COMPILE-FILE => FB.COMPILECOMMAND(CL:COMPILE-FILE)
+Expunge => FB.EXPUNGECOMMAND
+Recompute => FB.UPDATECOMMAND
+  Same Pattern => FB.UPDATECOMMAND
+  New Pattern => FB.NEWPATTERNCOMMAND
+  New Info => FB.NEWINFOCOMMAND
+  Set Depth => FB.DEPTHCOMMAND
+  Shape to Fit => FB.SHAPECOMMAND
+  Fix directory dates => FB.FIX-DIRECTORY-DATES
+Sort => FB.SORTCOMMAND, then a separate attribute popup for this completed listing:
+  Name => NAME
+    Decreasing version => NAME
+    Increasing version => (NAME T)
+  SIZE => SIZE
+    Decreasing => SIZE
+    Increasing => (SIZE T)
+  CREATIONDATE => CREATIONDATE
+    Newer first => CREATIONDATE
+    Older first => (CREATIONDATE T)
+  AUTHOR => AUTHOR
+Thin => FB.THINCOMMAND
+```
+
+Selecting a strip item forks a command process, locates the main browser and the
+parent item (for busy shading), obtains the browser lock and invokes the selected
+leaf with the browser, button, item, menu and optional extra argument. Failure to
+acquire the busy state follows the flashing branch. Cleanup removes transient
+busy/Abort UI; the source-only `--Abort--` menu is conditional and kills the
+recorded running update once if not already aborting. Do not infer transaction
+rollback from removing Abort. No destructive action was run. A separate dossier
+observed **Same Pattern** behavior via the **Recompute** parent and the pinned
+image's `See` font-family failure; these are distinct from command enumeration.
+Sort depends on current columns; an early exploratory read before population had
+only Name, not a conflicting fixed schema (`S-A` `FILEBROWSER`:302–400,609–625,
+932–1048,2880–3009; `R`; `D`).
+
+### Inspector: ALIST with list-valued cells
+
+Left tracks and highlights a key or value item. Middle in the interior commands the
+**current selection**, not the cell under the middle press. With no selection it
+posts a diagnostic and waits for release, without a popup (`R`). The property
+callback gets property/datum/window; the value callback gets value/property/
+datum/window. Middle on title/border uses the title callback or its default. Right
+inherits the generic window menu. Copy takes the copy hook in the ordinary route
+but not ahead of the right-only window-command shortcut (`S-A` `INSPECT`:494–611,
+718–835,1383–1442,1484–1514; `R`).
+
+```text
+Middle on title/border
+  ReFetch => REFETCH
+  IT←datum => SETIT (datum)
+  IT←selection => SETITTOSEL (selected item)
+  Add tag => ADDTAG (then Tag> line input)
+Middle in client with selected property
+  Set => SET (then Eval> expression, can mutate object)
+  Inspect => INSPECT(property)
+Middle in client with selected (11) list value
+  DisplayEdit => DEDITE
+  TtyEdit => STANDARDEDITE
+  Inspect => INSPECT/TOP/LEVEL/LIST
+  As a record => INSPECT/AS/RECORD (then record-type chooser)
+```
+
+The title labels are rendered from `IT_datum`, `IT_selection` and `"Add  tag"`.
+The selected value `(11)` is itself **not** an ALIST: this popup does not contain
+**As an ALIST**, unlike the first format chooser for the whole synthetic datum in
+`D`. Source adds an ALIST option, else PLIST option, and possibly a typed-record
+option depending on the object. `R-SUP` called the actual constructor with a fresh
+ALIST and a fresh PLIST, intercepting the constructed menu before drawing. The
+same four choices shown for `(11)` were followed by **As an ALIST** →
+`INSPECT/ALIST` and **As a PLIST** → `INSPECT/PLIST`, respectively. Other value types can skip menus entirely, e.g.
+a small integer displays a diagnostic and NIL cannot be inspected. With no
+current item, **IT←selection** warns rather than replacing `IT`. `D` established
+actual selected-value transfer and Add tag; the `R` run canceled the menus and did
+not evaluate a Set expression. There is no claim of undo (`S-A`, `D`).
+
+### Grapher: editable Lisp window, no client callbacks
+
+Ordinary left/middle with no selected client callback does not post the edit menu.
+A right-only press inside the client area routes to `GRAPHEDITEVENTFN`; outside the
+client area (including title) the handler falls back to the generic window menu.
+Inside, Ctrl+right selects `TRACKNODE` instead of showing the edit popup, below the
+substrate's Copy priority. Copy dispatches `GRAPHERCOPYBUTTONEVENTFN` (no client copy
+callback in the fixture). Arming a command such as **Border** is a different state:
+the modal picker can use any Lisp mouse button inside the client area and returns
+the node on release. The command can abort on no selection. `D` exercised left to
+choose `ROOT`; it did not test every modal button. No callback-based variants or
+embedded image objects are part of this profile (`S-A` `GRAPHER`:961–1004,1041–1081,
+1576–1600,1854–1886,3093–3120; `R`; `D`).
+
+```text
+Right-only, inside editable graph, unmodified
+  Move Node => MOVENODE
+    Move Single Node => MOVENODE
+    Move Node and Subtree => EDITMOVESUBTREE(graph window)
+    Move Region => EDITMOVEREGION(graph window)
+  Add Node => ADDNODE
+  Delete Node => DELETENODE
+  Add Link => ADDLINK
+  Delete Link => DELETELINK
+  Change label => CHANGELABEL
+  label smaller => SMALLER
+  label larger => LARGER
+  <-> Directed => DIRECTED
+  <-> Sides => SIDES
+  <-> Border => BORDER
+  <-> Shade => SHADE
+  STOP => STOP (close graph)
+```
+
+The standard menu path returns a symbolic operation to the graph handler; the two
+multi-node move leaves are forms evaluated by the menu under the dynamic graph
+window binding. **STOP** closes the graph view, not the image or session. The
+curated [Grapher example in the dossier](browsing-and-inspection.md#grapher-make-one-node-stand-out)
+shows the post-Border result; the new probe observes the menu and target split,
+not a second proof of graph mutation.
+
+## Modifier routing and synthetic error witnesses
+
+`R-SUP` uses one complete X gesture per chord: down modifier, down button, hold
+0.25 s, up button, up modifier. No modifier is intentionally left down between
+calls. The harness's release outcome is necessary evidence of host dispatch;
+the guest trace below distinguishes the cases. `MENU` logs the reached object
+and returns NIL without drawing it, and the graph's Track/Copy hooks log rather
+than editing or copying. Accordingly these counts are **routing witnesses**, not
+stock modal action, repeated-callback, graph movement or clipboard guarantees.
+The table row selector ran unmodified against the two private unmarked files.
+
+| Input and context | Observed discriminator |
+| --- | --- |
+| Right on background, then Shift+right | Normal background on the first press, Copy background on the second. |
+| Shift+left on standalone window with probe-owned Copy hook | Copy callback logged left-down bit 4 and release bit 0. |
+| Shift+right on same window, still without `RIGHTBUTTONFN` | Press took `WindowMenu`, not the Copy hook. The quickly returning stub let the subsequent no-button transition reach the Copy hook; do not require that extra callback after a stock modal popup. |
+| Right in Grapher body, then Ctrl+right in body, then Ctrl+right on title | Edit menu, `TRACKNODE`, generic menu respectively. The title/client gate wins over Ctrl. |
+| Shift+right in Grapher with `RIGHTBUTTONFN` installed | Copy callback, not edit menu; it observed bit 2 down and bit 0 up with the stub. |
+| FileBrowser left then Ctrl+left on first row; repeat with Ctrl+middle | Selection count 1→0 in each run of the pair. |
+| FileBrowser left on first row then Ctrl+right on second | Count 1→2. Deleted row inclusion is still source-only. |
+
+Three synthetic cases further distinguish dispatch from command outcomes:
+
+- Direct `DOSELECTEDITEM` with a dummy item returned NIL without reaching the
+  callback. A normal item reached the same callback with `LEFT` and returned
+  the probe's marker.
+- The standalone window's temporary ordinary button callback logged a mutation
+  then performed `ERROR!` (a nonlocal unwind). The following press reached the
+  replacement handler and the earlier mark survived. This tests ordinary
+  protected dispatch only, not whether `CL:ERROR` enters a debugger or whether an
+  arbitrary error in the higher-priority `DOWINDOWCOM` branch is swallowed.
+- For a new scratch attachment, direct `DOATTACHEDWINDOWCOM` received the same
+  harmless list-valued menu return under two different `PASSTOMAINCOMS` settings.
+  The command saw the central window with `T`, the child with NIL. The test
+  exercises actual evaluation and dynamic `WINDOW` binding, not physical target
+  selection or every synonym. These hooks and guest definitions are private.
+
+## Conformance tests and oracle limits
+
+| Test | Discriminates | Required result |
+| --- | --- | --- |
+| `T-INVENTORY` | Source list substitution, action/label error, reordered or missing nested leaf, wrong runtime context | Verify both pinned witness digests, including phase, ordered trees, attached and window properties, routed popup results, and command/selection rows. Offline tests reject malformed hierarchy and shape-consistent omission/action substitution. |
+| `T-TARGETS` | Right always means desktop menu or app menu | Middle on background does not open a popup. Right on background, right on plain title, middle on Inspector title, then right on Inspector title are distinct observations. Grapher inside vs title shows different records. FileBrowser counter/title and panel-title routes present generic menu. |
+| `T-CURRENT` | Inspector middle uses pointer cell, or FileBrowser treats right in interior as system menu | Middle on an unselected Inspector shows a diagnostic; left select a key, middle in blank client area opens property menu; repeat with a value opens list chooser. Left-select first file, right on second extends to two selected files. |
+| `T-NESTED` | Persistent click immediately invokes a sort, or arrow is merely decoration | Left **Sort** reaches `FB.SORTCOMMAND`; popup includes four attributes; move right from Name while down enters the two version-order leaves. Cancel, with nil returns from the nested and parent calls; no sort leaf dispatched. |
+| `T-ABORT` | Selecting by hover alone, or release outside still runs old candidate | Hold each sampled popup, move out separately, wait, release; all 12 popup results are NIL. The persistent Sort selection is an intentional dispatch and is recorded separately. |
+| `T-MODIFIER` | Copy always wins or never wins over right; Ctrl interpreted like ordinary right | Match the `supplement-chords` trace including the paired down/up callbacks and FileBrowser selection counts. |
+| `T-SECONDARY` | Stock item labels treated as an exhaustive chooser inventory | Both supplementary phase hashes include the resident PostScript record and the distinct ALIST/PLIST constructor output. |
+| `T-CALLBACK` | Dummy item dispatches, an ordinary protected unwind always kills routing, or attached commands always act on their own window | Both supplements witness NIL without dummy callback, marker retention across `ERROR!`, and actual dynamic target central then child. |
+
+## Known unknowns and runtime obligations
+
+- `TODO-RUNTIME-MODIFIER`: repeat with the physical key mapped to guest Copy
+  separately from Left Shift; add Right Shift, simultaneous buttons, modifier
+  combinations, cursor-boundary/scroll cases and the Ctrl+right range spanning a
+  marked-but-not-expunged row. A bounded one-key/one-button `gesture` does not
+  enumerate those cross-products. Compare routed callbacks/selection flags, not
+  just pixels.
+- `TODO-RUNTIME-SECONDARY`: instrument separately entered command prompts and dynamic
+  submenu constructors, with synthetic inputs, before expanding this profile to
+  actual selection and cancellation of PS Orientation's secondary chooser,
+  different FileBrowser columns and options, busy Abort, Inspector record/type
+  variants beyond ALIST and PLIST construction, or Grapher editing modes.
+  Cover prompt-owned keyboard maps, cancel/recovery, middle/right on persistent
+  menu rows, and default/negative cases there. This is a complete descriptor
+  enumeration of the selected menu records, **not** a complete application GUI or
+  effective keyboard/pointer inventory for subsequent modal commands.
+- `TODO-RUNTIME-ERROR`: exercise `CL:ERROR` and reset during already tracked popups
+  separately from the ordinary `ERROR!` callback. Compare temporary image teardown,
+  modal grabs, any debugger entry, and partial effects. Use harmless synthetic menu
+  leaves to test list membership after synonym lookup on attachments. Do not run
+  SaveVM, printer, destructive file commands, Chat or login/idle administration
+  to test routing.
+
+## Preserved-system comparison and provenance
+
+Run `python3 scripts/medley-window-menus.py --session UNIQUE` with the private
+[Medley harness](runtime.md) dependencies in `PATH`. The driver creates the fixture
+in that generation's private guest directory; it does not use an existing desktop.
+The form enters through `Exec (XCL)`, creates the four windows in fixed regions,
+projects live `WINDOWPROP` and `MENU` records, and installs temporary `MENU` and
+`DOSELECTEDITEM` wrappers in the disposable image. `MENU` calls the original and
+snapshots returned menu metadata; `DOSELECTEDITEM` logs before delegating (a log is
+not a proof of the action's outcome). The projection refuses non-NIL custom
+submenu callbacks and drops explanatory prose and executable lambda bodies. It
+never evaluates enumerated output. Hooks are restored before the final dump; on
+failure the host still stops the generation. The gesture order and relative
+coordinates are in `run_gestures`. They are for the disposable fixture only; drift
+in focus, geometry or sampling can land on a different item. The digest checks the
+trace after the gestures, not as a guard before individual dispatches. The final
+two popup rows are
+**inner then outer** because the trace is recorded on return. Use
+`--verify-tsv FILE --phase before` or `--verify-tsv FILE --phase after` for offline
+replay, and `python3 -m unittest discover -s tests -p test_medley_window_menus.py`
+for parser/gate checks without release media. Add `--supplement chords` (requires
+harness `gesture`) or `--supplement base` (secondary constructor and synthetic
+error/target cases only) to run the separate witnesses. Those produce
+`museum-window-menu-supplement.tsv`; replay it with `--phase supplement-chords`
+or `--phase supplement-base` respectively.
+
+| Identity | Bytes | SHA-256 |
+| --- | ---: | --- |
+| release `.tgz` | 183306570 | `c33741e2dfd023672686ad43ab2bb44cef26a6f4b515ca0ed3e917594b567af1` |
+| `full.sysout` | 11510272 | `895cf07709bed03c6f8c299ea465571ce1025d95ec193deda85aea57e22d2c1b` |
+| `ldex` | 1285520 | `f7e13d228bd77558d57543b5129ce9700cc92599dd3380bf70b287a7b73802dc` |
+| `MEDLEYDIR-INIT.LCOM` | 2489 | `73cc4e57a3bab08803bea4a6dc5efcf3bbb9b826f4705447035a1874b9499034` |
+| `alpha.txt`, `ALPHA` + LF | 6 | `1921b918b15842c7fdb115078e610263fac85f159c1d8e0ecec3d89a0faa4005` |
+| `beta.txt`, `BETA` + LF | 5 | `a0d89cbe67e84a23d7de399463e2e9a6fb702a6c8acaab0dcdf36b32c2656d82` |
+
+Final run `t13y-menus-g`, generation `000001-4778c94572f4`, 2026-12-13
+05:00:47.621–05:01:12.313 UTC. Probe form SHA-256
+`4732ce1191ad23da9dffdc53bac2eada0f975312db61df112066bacdfff69725`;
+`actions.jsonl` SHA-256
+`dfe9013c79fc76f6643a65bbfbaa9ae1ecaf76e62f3e788c00e3aac33e6cc09f`.
+All 54 action intents had a `dispatched` outcome. Intent 1 loads the probe; 3–17
+witness the background and plain window, 19–53 Inspector, 55–65 Grapher, 67–85
+FileBrowser title/panel and row selection, 87–101 Sort and nested Name cancellation,
+and 103–107 refocus Exec and restore hooks before the final dump. There were
+42 before and 268 after item rows (including repeated records) and 12 completed
+popup invocations. Before TSV SHA-256
+`1ba0464187662d75225781faeffb120b91f9331bc58897c85041bbca1ce3b207`;
+after `342f54a73fb61e1bd82cc58ecf967181ac57b8c023d3fd573b021827c7cfed61`.
+The draft run `t13y-menus-e` independently gave the same two table hashes. Hashes
+cover the ordered, text-normalized TSV representation, including action identifiers
+and child paths, not pixels or action implementations.
+
+`run.json`, actions and capture sidecars join the tool identities, input intents
+and outcomes, capture hashes and shutdown. Linux x86-64 kernel 7.3.0, Python 3.14.8,
+Xvfb 21.1.24 (`1280×960×24`), Bubblewrap 0.12.0, xdotool 4.20260303.1, xdpyinfo
+1.4.0, ImageMagick 7.1.2-35. Launch harness SHA-256
+`2a4656443df06a5116a903d1ff093493bb4dff69edca99203e0ebf16748bbbce`.
+Bubblewrap isolated mount, user, PID, network, IPC and hostname state, with
+read-only release and private writable `/state`; XTEST advertised, MIT-SHM absent,
+TCP not requested and connections without the cookie rejected. Target `Medley`,
+X ID `2097153`, screen 0, `(0,0)`, `1222×822`. Stop: wrapper `SIGTERM` (`-15`),
+Xvfb `0`, no escalation or separate Maiko exit status, no private sysout and
+unchanged base hash, `forced_stop=true`, `state_may_be_incomplete=true`. It was not
+an orderly guest exit or a save.
+
+**Screenshot TODO:** all 18 captures and sidecars from this run are local and not
+approved for publication; a separate image-specific review and narrow crop are
+required before publishing. Representative local witnesses (all `1222×822`, pixel
+hashes are row-major RGB8) are indexed here without linking the ignored payloads:
+
+| Capture | PNG SHA-256 | Pixel SHA-256 |
+| --- | --- | --- |
+| `0002-background.png` | `792d8a6b8711e78dcaa79f31ea64664ea28d578b5c2c934c227dfd2f8454e66e` | `3868e2b635eb570cf43d3786acfa035beafebac3f3b533669128a832da9ddf57` |
+| `0007-inspector-property.png` | `a451bfc8e7bf40116ebb685420fe40d651414e9ef436a690506bb7c00b414507` | `f9b74bb9f712020904c638795cdbc8b62f0eb455c2cf3e82aad2e54eb1ecfdbe` |
+| `0011-graph-edit.png` | `bb053be25a6ca061d10acaa063dd43473d24ab706fb6b8499cbe780b20d8931d` | `e04a6c393edba1169e2b8d6b66eacbc0e0f9f5fda9fcf8be964a309f1aa7c4d9` |
+| `0018-files-sort-name-submenu.png` | `ddad4c291aa1a8c3b93b9a6150d106e12ce476006456096fb3d54ac1729de648` | `d9877bb86f502584b9dae3c78fcbd9107620521062bc6381276bf922d51610bb` |
+
+### Supplemental generations
+
+The supplementary runs used the same pinned release, base and greet artifacts,
+X window identity/geometry and isolated Xvfb policies as above, but harness
+SHA-256 `6cd73ad989abbc8af36f86b351a959c4cfd30d5aac63a2ae61976cb6979d439a`.
+Their extra guest form SHA-256 was
+`a1542a12566b1e13633b8a01a7b697cadc9996170f95208b018a9642904178b0`;
+the baseline seed form and before-state digest were unchanged. Each produced 13
+item descriptors. No system menu action or graph edit/copy was selected in these
+interception runs. Both stopped by wrapper `SIGTERM` (`-15`), Xvfb `0`, no escalation,
+no live processes, no private sysout, unchanged base hash, `forced_stop=true`,
+`state_may_be_incomplete=true`. No separate Maiko status or orderly guest exit.
+
+| Session and generation (UTC) | Scope and actions | TSV SHA-256 | `actions.jsonl` SHA-256 |
+| --- | --- | --- | --- |
+| `t13y-supp-c` / `000001-9d167a83bfe7`, 05:12:59.635–05:13:27.216 | 49 dispatched intents. 1/3 seeds, 5–17 recovery, 19–37 background/window/graph including six modifier strokes, 39–91 row changes with modifier strokes at 49/67/85, 93–97 refocus, attachment-target check and restore. | `e36014afe003e5af2e510ea05112b41435edde5844f4976e113dedeec0968e23` | `45c0174b223ae61ed47dcd9467298b7b3548727082cb57cd361d824b99bf88ea` |
+| `t13y-supp-d` / `000001-a410e3a01c50`, 05:13:46.286–05:13:55.525 | 12 dispatched intents: 1/3 seeds, 5–17 recovery, 19–23 refocus, target check and restore; no modifier strokes. | `a2cbe49f09bef990cdac440cc788505642b7645d5498c86fe02fd3c30b07029f` | `49fec5d0558018a2446ce568ecd227e4b46c00bf59e08a5fe0eca3b908859236` |
+
+The unreviewed final `0001-supplement-complete.png` frames record the recovered
+synthetic workspace, not the intercepted menus. For `t13y-supp-c` the PNG/pixel
+SHA-256 values are `7e85021f08865c91828be43e000215804b2172d5695f8754b3a8daa91f0dc5a7`
+and `622b55bb4f4c47cac62dcd9ea6637e47742aa08bfda61b28e02ff81f68cea121`;
+for `t13y-supp-d`, `735566c7d305dc3d46a8ab07e28ee9dc17b727e9d26bd4e7f47a9b878172d507`
+and `c1d3f3592c0f5e0aba9ea1a472ba48f1fe2ea8c8e36127968b7745684c78404a`.
+Raw frames remain local under the screenshot TODO above.
+
+## Primary sources
+
+Last verified: 2026-12-13 UTC. Readable Medley pin:
+`635f9f8fa16766529d24b1d09987369b2bdfcc57`; Maiko pin:
+`9259716e9a797fefcdb59b6418b00f434c48dc40`. The source files and historical manuals
+are linked below; the [application dossier](browsing-and-inspection.md) distinguishes
+their signatures and historical claims from those of the shipped image.
+
+[release]: https://github.com/Interlisp/medley/releases/tag/medley-261130-635f9f8f_260319-9259716e
+[window]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/sources/WINDOW#L535-L769
+[menu]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/sources/MENU
+[attached]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/sources/ATTACHEDWINDOW#L239-L285
+[maiko]: https://github.com/Interlisp/maiko/blob/9259716e9a797fefcdb59b6418b00f434c48dc40/src/xwinman.c#L194-L235
+[idler]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/sources/IDLER#L738-L803
+[ps]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/library/POSTSCRIPTSTREAM#L3992-L4002
+[fb]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/library/FILEBROWSER
+[tb]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/library/TABLEBROWSER#L258-L311
+[ins]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/sources/INSPECT
+[graph]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/library/GRAPHER
+[irm]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/docs/medley-irm/25-USERIO-PACKAGES.TEDIT
+[fb-man]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/library/FILEBROWSER.TEDIT
+[graph-man]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/library/GRAPHER.TEDIT

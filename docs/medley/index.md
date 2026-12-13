@@ -152,6 +152,26 @@ options, and headless Xvfb automation.
   (drawing without the floppy loader), bundled `LAFITE.LCOM` (opening with
   `No Mail Handler Loaded` and an empty local folder), and external
   `Interlisp/loops` (`8508dd0d`) loading and opening its `Object` class browser.
+- [Why Medley FileBrowser See fails on plain text](filebrowser-see.md)
+  isolates the `full.sysout` plain-text `TEDIT-SEE` failure to a missing PDF
+  font component (omitted PostScript metrics) and verifies a `LET`-scoped
+  display-only direct `TEDIT-SEE` workaround—without fixing the FileBrowser
+  **See** menu item or testing other file types or sysouts.
+- [Reopening a saved Medley NoteFile in a fresh process](notecards-reopen.md)
+  exercises a cold-process read-only reopen of a synthetic `apps.sysout`
+  NoteFile via direct Lisp calls, recovering a Text card and a one-node Browser
+  card—without proving the 2021 Browser-card report fixed or testing linked
+  graphs, writable reopen, or historical NoteFiles.
+- [Saving Lisp definitions with Medley's File Package](file-package.md)
+  runs a two-process `full.sysout` Exec test of `ADDTOFILE` (in-memory
+  membership before any file exists), `MAKEFILE` (native symbolic source), and
+  `IL:LOAD` restoring both the function and `WHEREIS` membership—without
+  testing remakes, compilation, SEdit-to-`MAKEFILE`, or sysout resume.
+- [Observing processes and performance in Medley](system-observation.md)
+  records safe `full.sysout` observations of `PSW` (`WHO?`, `BT`), the top-edge
+  `Who-Line` (readtable menu dismissal, close, and restore), `SPY` stack
+  sampling (`SPY.TREE`), and `BREAKDOWN`'s reproduced `BREAK0`/`BRKDWN2`
+  failure—without mutating guest processes or claiming full binding coverage.
 
 ## Study the release artifacts
 
@@ -194,6 +214,13 @@ its own compatibility profile, exclusions, and remaining test obligations:
   guest character codes in SEdit's command hash and TEdit's stream readtable
   plus source-derived routing—not full effective keyboard reachability,
   command-body, prompt, expanded-menu, or pointer-chord coverage.
+- [Native window menu dispatch reimplementation specification](window-menu-reimplementation-specification.md)
+  covers the bounded `Full-menu` profile on `full.sysout`—ordered popup and
+  attached-menu item descriptors, shadowing, and gesture routing across the
+  default background, standalone `CREATEW`, idle FileBrowser, ALIST Inspector,
+  and editable Grapher fixtures—bounded to live menu-record enumeration and
+  discriminating held/cancel traces rather than exhaustive gesture injection or
+  all command bodies.
 
 ## Outside this release
 
