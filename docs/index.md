@@ -48,6 +48,10 @@ machine-readable metadata layer while retaining ordinary Markdown as the source.
   distinguishes exported names, resident code, desktop activation, and exercised
   capabilities across the three packaged sysouts (`EDITBM`, CLOS and
   `CLOS-browser`, Rooms, and NoteCards).
+- [Exploring CLOS, Rooms, and NoteCards in Medley's `apps.sysout`](tour/medley/apps-session.md)
+  walks through three separate independent `apps.sysout` hands-on sessions—CLOS
+  and `CLOS-browser`, Rooms **Go to Room** versus **Make Door**, and NoteCards
+  activation, creation, and cold-process read-only NoteFile reopening.
 - [Committing a Lisp definition and reopening a TEdit document in Medley](medley/editor-workflows.md)
   contrasts live in-memory definition commits via SEdit `Done` (`Ctrl+X`) with
   saving and reopening native `.tedit` files via TEdit `Put`, `Quit`, and `Get`.
@@ -56,9 +60,10 @@ machine-readable metadata layer while retaining ordinary Markdown as the source.
   the witnessed `See` font failure), Inspector (`As an ALIST`, `IT←selection`,
   and tagging), and Grapher (`Border` and `STOP`).
 - [Looking up the Interlisp-D Reference Manual in Medley](medley/help-workflow.md)
-  records live `full.sysout` HelpSys and DInfo lookup behavior, including
-  background-menu and compact `IRM.LOOKUP` hits, silent misses with recovery,
-  and the unconfigured `IRM.HOST&DIR` warning.
+  records live `full.sysout` and `apps.sysout` HelpSys and DInfo workflows—including
+  background-menu and `IRM.LOOKUP` hits, **Find!** hit/Middle-repeat/miss/reset
+  versus silent **Lookup!** misses, nuanced Exec `man` and case-sensitive `?`
+  dispatch, and the unconfigured `IRM.HOST&DIR` warning.
 - [MasterScope program analysis in Medley](medley/program-analysis.md)
   cross-references live definitions via Exec `.` commands, documents automatic
   reanalysis on redefinition, and separates MasterScope from SEdit and on-disk
@@ -70,6 +75,12 @@ machine-readable metadata layer while retaining ordinary Markdown as the source.
   records bounded `full.sysout` activation checks for bundled Sketch and Lafite
   (`No Mail Handler Loaded`) alongside the separately distributed
   `Interlisp/loops` class browser.
+- [Linked NoteCards and writable cold reopen in Medley](medley/notecards-linked.md)
+  verifies a synthetic `FileBox`, labeled `FiledCard`/`MuseumLink` links,
+  writable cold reopen with Text edit and four-node/three-edge Browser
+  recompute, and byte-preserving read-only cold verification across three
+  independent `apps.sysout` processes—without claiming whole-UI parity, crash
+  recovery, or proof that the 2021 Browser-card report is fixed.
 - [Medley startup XCL Exec input reimplementation specification](medley/exec-input-reimplementation-specification.md)
   enumerates startup `full.sysout` guest keyaction/interrupt data, terminal and
   XCL syntax classes, resident TTYIN edit/plain selector lookups, and the typed
@@ -96,10 +107,21 @@ machine-readable metadata layer while retaining ordinary Markdown as the source.
   overrides and doors, and NoteCards icon, per-file, Text, and one-root Browser
   controls—bounded to enumerated descriptors and exercised scratch paths, not
   all dynamic menus, modifier chords, or handler bodies.
+- [Medley HelpSys and DInfo reimplementation specification](medley/help-reimplementation-specification.md)
+  defines selectable `Help-Full` (`full.sysout`) and `Help-Apps` (`apps.sysout`)
+  `H0`/`H1` contracts for HelpSys index lookup, DInfo navigation and **Find!**
+  text search, nuanced Exec `man` and `?` help routing, and the separate Apps
+  Documentation strip—bounded to enumerated controls and offline-guarded
+  fixtures.
 - [CADR and Genera interface style guide](cadr-and-genera-interface-style-guide.md)
   turns source, preserved-font, and reviewed runtime evidence into separate,
   release-profiled visual, typographic, layout, and interaction guidance for
   recreating either system without importing a generic retro aesthetic.
+- [Medley Interlisp native interface style guide](medley/interface-style-guide.md)
+  quantifies Medley's pinned one-bit X11 monochrome (`MEDLEY-261130-X11-MONO`)
+  layout, raster typography, title bands, reverse-video popup highlights,
+  `Who-Line`, and press-and-hold interaction rules without importing CADR,
+  Genera, or generic retro aesthetics.
 - [Publishing the museum documentation site](site-publication.md) records the
   Genera-profile static build, interaction model, public font boundary, visual
   validation, and GitHub Pages deployment contract.
@@ -107,6 +129,11 @@ machine-readable metadata layer while retaining ordinary Markdown as the source.
   maps the listeners, editors, mail and communication tools, development
   environments, services, language products, system facilities, and demonstrations,
   with links to release-bounded exhaustive catalogs for each preserved system.
+- [Software areas and applications in the pinned Medley release](medley/software-areas-and-applications.md)
+  reconciles all 786 compiled modules, three sysout loadup dribbles, selected
+  source declarations, native UI substrates, and reviewed visual or open-gap
+  status across 40 stable Medley areas (`M01`–`M40`), separate from D01–D60 and
+  backed by the generated [pinned Medley software census data](medley/software-census-data.md).
 - [Application dossier coverage](software-application-dossiers.md) defines the
   finite 60-topic documentation boundary, the editor-depth evidence standard, and
   the exact completed, grouped, and runtime-blocked status for every catalog entry.

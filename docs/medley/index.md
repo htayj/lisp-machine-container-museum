@@ -74,7 +74,12 @@ options, and headless Xvfb automation.
   [A first session in Medley Interlisp](../tour/medley/guided-session.md)
   (a linear `full.sysout` walkthrough through `Exec (XCL)`, the Background
   menu, SEdit, TEdit, FileBrowser, Inspector, Grapher, and
-  `(IL:LOGOUT)`/`--resume`, grounded in separate fresh-boot witnesses), keep
+  `(IL:LOGOUT)`/`--resume`, grounded in separate fresh-boot witnesses), then
+  step into `apps.sysout` with
+  [Exploring CLOS, Rooms, and NoteCards in Medley's `apps.sysout`](../tour/medley/apps-session.md)
+  across three separate independent sessions (CLOS and `CLOS-browser`, Rooms
+  **Go to Room** versus **Make Door**, and NoteCards creation plus cold-process
+  read-only reopening). Keep
   [Finding your way around Medley Interlisp](../tour/medley/orientation.md)
   handy as a compact desktop and input reference, and use the
   [Medley Interlisp application atlas](../tour/medley/applications.md) for
@@ -102,6 +107,19 @@ options, and headless Xvfb automation.
   and `apps.sysout` (Rooms, NoteCards, CLOS) from loadable libraries and
   external packages such as LOOPS. Inclusion in the guide does not by itself
   establish that a program runs in this release.
+- **Browse all 40 software areas (M01–M40):** Read
+  [Software areas and applications in the pinned Medley release](software-areas-and-applications.md)
+  for the release-bounded semantic catalog reconciling all 786 compiled
+  modules, three loadup dribbles, selected source declarations, native UI
+  substrates, and reviewed visual or open-gap status (backed by the generated
+  [pinned software census data](software-census-data.md)), kept separate from
+  the CADR/Genera D01–D60 catalog.
+- **Recreate Medley's native monochrome look and feel:** Read the
+  [Medley Interlisp native interface style guide](interface-style-guide.md)
+  for quantified one-bit X11 monochrome (`MEDLEY-261130-X11-MONO`) layout,
+  raster typography, title bands, bitwise reverse-video popup highlights,
+  `Who-Line`, and press-and-hold interaction rules—without importing CADR,
+  Genera, or generic retro conventions.
 - **Trace keyboard, mouse, and menus:** Read
   [Medley input, window dispatch, and menu selection](input-and-windows.md) for
   how Maiko maps X11 keys once at startup, queues device state, and lets
@@ -134,10 +152,11 @@ options, and headless Xvfb automation.
   `As an ALIST` selection, `IT←selection` handoff to `Exec`, and title
   tagging, and Grapher editable-tree `Border` and `STOP`.
 - [Looking up the Interlisp-D Reference Manual in Medley](help-workflow.md)
-  documents live `full.sysout` HelpSys and DInfo lookups from both the
-  background menu and compact `IRM.LOOKUP` (including `NIL` return on hit,
-  silent lookup misses with recovery, and the unconfigured `IRM.HOST&DIR`
-  warning).
+  documents live `full.sysout` and `apps.sysout` HelpSys and DInfo workflows—including
+  background-menu and `IRM.LOOKUP` hits (`NIL` return on hit), **Find!**
+  in-node hit/Middle-repeat/miss/caret-reset versus silent **Lookup!** misses
+  with independent defaults, nuanced Exec `man` and case-sensitive `?`
+  command-help dispatch, and the unconfigured `IRM.HOST&DIR` warning.
 - [MasterScope program analysis in Medley](program-analysis.md)
   cross-references live Common Lisp definitions through Exec `.` commands,
   observes automatic reanalysis after redefinition without a second `ANALYZE`,
@@ -163,6 +182,13 @@ options, and headless Xvfb automation.
   NoteFile via direct Lisp calls, recovering a Text card and a one-node Browser
   card—without proving the 2021 Browser-card report fixed or testing linked
   graphs, writable reopen, or historical NoteFiles.
+- [Linked NoteCards and writable cold reopen in Medley](notecards-linked.md)
+  exercises three independent `apps.sysout` processes on a synthetic NoteFile
+  with a `FileBox`, labeled `FiledCard`/`MuseumLink` links, writable cold
+  reopen (opening the saved graph before recompute, editing Text, and
+  explicitly recomputing a four-node/three-edge Browser), and read-only cold
+  verification leaving NoteFile bytes unchanged—without claiming whole-UI
+  parity, crash recovery, or proving the 2021 Browser-card report fixed.
 - [Saving Lisp definitions with Medley's File Package](file-package.md)
   runs a two-process `full.sysout` Exec test of `ADDTOFILE` (in-memory
   membership before any file exists), `MAKEFILE` (native symbolic source), and
@@ -180,6 +206,9 @@ options, and headless Xvfb automation.
   and seven symbolic links shipped on disk—three release sysouts, an internal
   starter image, 310 display font files, and the bundled NoteCards tree—distinct
   from what boots by default or lives in separate historical repositories.
+- [Pinned software census data](software-census-data.md) groups all 786 compiled
+  module paths under stable Medley area IDs and reconciles the three loadup
+  dribbles and selected source declarations without inferring startup activation.
 - [Display fonts](display-fonts.md) inspects the 310 shipped display-font
   containers (306 version 2 and four version 1) and their direct, indirect, and
   missing-character fallback (*slug*) dispatch without extracting glyphs.
@@ -235,6 +264,13 @@ its own compatibility profile, exclusions, and remaining test obligations:
   session/per-file/Text/one-root Browser controls—bounded to enumerated
   descriptors and exercised scratch paths rather than all dynamic menus,
   modifier chords, or application bodies.
+- [HelpSys and DInfo reimplementation specification](help-reimplementation-specification.md)
+  defines selectable `Help-Full` (`full.sysout`) and `Help-Apps` (`apps.sysout`)
+  `H0`/`H1` contracts for HelpSys index lookup, DInfo graph/view navigation
+  and **Find!** text search, nuanced Exec `man` and `?` help routing, and the
+  separate Apps Documentation strip—bounded to enumerated controls and
+  offline-guarded fixtures without claiming full Exec/TEdit/Grapher or
+  external-service parity.
 
 ## Outside this release
 

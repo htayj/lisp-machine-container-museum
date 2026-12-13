@@ -1,41 +1,75 @@
 ---
 type: Runtime Evidence
 title: Looking up the Interlisp-D Reference Manual in Medley
-description: Live HelpSys and DInfo lookup observations on the pinned full Medley release, compared with Xerox's 1986 Primer and pinned source.
+description: Live HelpSys, DInfo Lookup!/Find!, and Exec man/? help observations across pinned full.sysout and apps.sysout Medley images, compared with Xerox's 1986 Primer and pinned source.
 tags: [medley, interlisp, documentation, helpsys, dinfo, tedit, runtime-evidence]
-timestamp: 2026-12-13T04:51:00Z
+timestamp: 2026-12-13T05:53:00Z
 ---
 
 # Looking up the Interlisp-D Reference Manual in Medley
 
-On a fresh boot of the pinned Linux `x86_64` `full.sysout` release, Medley's
-online manual tools—**HelpSys** (index lookup) and **DInfo** (topic-graph
-navigation and read-only TEdit document viewing)—are already loaded and pointed
-at the shipped *Interlisp-D Reference Manual* (IRM) files. Looking up a known
-term searches the index, jumps to the topic node in the manual's navigation
-graph, and scrolls the read-only TEdit pane straight to that entry rather than
-merely to the top of its chapter.
+On a fresh boot of either packaged **`full.sysout`** (`MEDLEYDIR-INIT.LCOM`) or
+**`apps.sysout`** (`APPS-INIT.LCOM`) in the pinned Linux `x86_64` release,
+Medley's online manual tools—**HelpSys** (index lookup) and **DInfo**
+(topic-graph navigation and read-only TEdit document viewing)—are already
+loaded, registered in the background menu, and pointed at the shipped
+*Interlisp-D Reference Manual* (IRM) directory `{MEDLEY}<docs>dinfo>`. Looking
+up a known term searches the index, jumps to the topic node in the manual's
+navigation graph, and scrolls the read-only TEdit pane straight to that entry
+rather than merely to the top of its chapter.
 
-Live probing also revealed two behaviors that are easy to misread from the
-screen or from historical manuals alone:
+Live probing across both images also separates four documentation routes and
+several behaviors that are easy to misread from the screen or from historical
+manuals alone:
 
-1. **Direct lookup returns `NIL` even when it succeeds.** Calling
-   `(il::irm.lookup "bitblt")` from `Exec (XCL)` opened the `IRM DInfo` window
-   at the `BITBLT` entry and still printed `NIL`, because the function's
-   top-level `PROG` falls through after displaying the match.
-2. **A DInfo menu miss fails silently—and does not wedge the viewer.**
-   Submitting a nonexistent term at DInfo's compact **Lookup** prompt left the
-   previous entry visible with no error message in the captured prompt or text
-   pane, yet immediately accepted a valid term on the next lookup. By contrast,
-   clearing `IRM.HOST&DIR` in a controlled session made `HELPSYS` print an
-   explicit warning to set that directory.
+1. **Direct lookup and Exec `man` return `NIL` even when they succeed.**
+   On `full.sysout` (`R0`), calling `(il::irm.lookup "bitblt")` directly from
+   `Exec (XCL)` opened the compact `IRM DInfo` window at the `BITBLT` entry and
+   printed `NIL`, because `IRM.LOOKUP`'s outer `PROG` falls through after
+   displaying the match. Across both `full.sysout` and `apps.sysout` (`R1`),
+   running `man "bitblt"` with offline recording stubs on external routes opened
+   compact `IRM DInfo` at node `27-5` (measured caret `CH#=165`, length `0`)
+   and likewise recorded `il::it = NIL`.
+2. **DInfo `Lookup!` and `Find!` search different domains, fail differently,
+   and keep separate defaults.** Index **Lookup!** searches the IRM index to
+   switch nodes, fails silently without disturbing the displayed entry or
+   selection, and stores its own last query (`LOOKUP.STRING`). Text **Find!**
+   searches forward inside the **currently displayed** TEdit node only, repeats
+   without reprompting on a **Middle** click of expanded **Find!** when a
+   non-`NIL` pattern is already cached (not on a first search, an uncached
+   reopened graph, or compact title-menu **Find**), prints visible not-found
+   feedback and resets the caret to the start of the current node (`CH#=1`,
+   length `0`) on a miss, and keeps its own default (`FIND.STRING`). By
+   contrast, clearing `IRM.HOST&DIR` in a controlled session made `HELPSYS`
+   print an explicit warning to set that directory.
+3. **Exec `man` is a multi-source dispatcher, not another name for `Lookup!` or
+   `?`.** With offline recording stubs replacing the external lookup backends,
+   string `man "bitblt"` displayed the native IRM entry *and* still invoked
+   CLHS, repository, and docs routes in order rather than short-circuiting on
+   the local hit; an absent Interlisp symbol (`man il::zzzmuseumzzznosuchtopiczzz`)
+   left the open viewer unchanged and dispatched only to repository and docs
+   (skipping CLHS). Separately, Exec's `?` command inspects Exec's own
+   documentation table without opening DInfo or calling `man` backends—and is
+   case-sensitive on the command key: bare `? man` folds to `MAN` and reports
+   no documentation, whereas quoted `? "man"` prints the `man` command
+   description.
+4. **The `apps.sysout` `DOCUMENTATION` strip is a fourth, external path
+   (source-derived; not clicked at runtime).** In pinned [`APPS-INIT`][apps-init]
+   source, the `DOCUMENTATION` strip buttons (`MANUAL`, `PRIMER`, `DOCS`,
+   `NOTECARDS`, `ROOMS`) route through `Apps.ShowDoc` to external web/PDF URLs
+   rather than opening native DInfo. External dispatch from that strip was
+   deliberately not executed at runtime, and outbound network fetches are
+   blocked by the museum's `--unshare-net` sandbox.
 
-These observations apply to the shipped `full.sysout` and greet file
-(`MEDLEYDIR-INIT.LCOM`) of the pinned release; they are not claims about
-`lisp.sysout`, `apps.sysout`, every command route, or historical D-machine
-releases. For the independent offline structural inspection of `IRM.HASHFILE`
-and the shipped DInfo files, see
-[Medley online help and the IRM DInfo index](online-help.md).
+These observations apply to cold boots of the shipped `full.sysout`
+(`MEDLEYDIR-INIT.LCOM`) and `apps.sysout` (`APPS-INIT.LCOM`) in the pinned
+release; they are not claims about `lisp.sysout`, unstubbed external services,
+every command route, or historical D-machine releases. For the independent
+offline structural inspection of `IRM.HASHFILE` and the shipped DInfo files,
+see [Medley online help and the IRM DInfo index](online-help.md). For the full
+application-owned input trees, state invariants, and `H0`/`H1` conformance
+contract, see the
+[Medley HelpSys and DInfo reimplementation specification](help-reimplementation-specification.md).
 
 ## Browse from the background menu
 
@@ -133,6 +167,96 @@ This is a controlled in-memory guard test, not a fresh installation procedure,
 a missing-or-corrupt hashfile test, or a cold lookup with every internal cache
 cleared.
 
+## Exec `man`, `?` command help, and `Find!` across `full.sysout` and `apps.sysout`
+
+Two additional isolated generations—Session C on cold `full.sysout`
+(`MEDLEYDIR-INIT.LCOM`) and Session D on cold `apps.sysout`
+(`APPS-INIT.LCOM`)—exercised the opt-in `R1` oracle
+([`tests/test_medley_help_dispatch.py`](../../tests/test_medley_help_dispatch.py))
+and recorded identical guest state transitions on both images (full step-by-step
+trace in
+[observed transition trace (`R1`)](help-reimplementation-specification.md#observed-transition-trace-r1-same-outcomes-in-both-profiles)).
+
+### Cold post-greet parity and offline route guards
+
+Before installing any test hook, both cold images exposed the same post-greet
+registration:
+
+- `IL::HELPSYS`, `IL::DINFO`, and `IL::XHELPSYS` were all `fboundp`.
+- `IL::IRM.HOST&DIR` resolved to `"{MEDLEY}<docs>dinfo>"`.
+- `IL::DINFO.GRAPHS` registered one graph: `("Interlisp-D Reference Manual")`.
+- `IL::|BackgroundMenuCommands|` contained one `DInfo` entry.
+- `Exec (XCL)` registered the `man` command as
+  `((IL:ENTRY) IL:|exec-man| :EVAL)`.
+
+Before invoking `man`, the probe replaced the three external lookup functions
+(`IL::CLHS.LOOKUP`, `IL::REPO.LOOKUP`, `IL::DOCS.LOOKUP`) with inert in-guest
+recording stubs returning `NIL`, so no outbound browser or network path was
+attempted inside the offline sandbox. These stubs verify dispatch order and
+argument passing only; they are not claims about live external services.
+
+### Exec `?` command help is distinct from `man`—and case-sensitive
+
+In startup `Exec (XCL)` on both `full.sysout` and `apps.sysout`, submitting
+`? man` (followed by Return) folded the unquoted token to uppercase `MAN` and
+reported no documentation, whereas submitting quoted `? "man"` matched the
+lowercase command-documentation key and printed the `man` command description
+(matching the direct probe `(list (not (null (documentation "man" 'il::commands))) (documentation "MAN" 'il::commands))` → `(T NIL)`). Neither form opened DInfo, changed
+any DInfo graph state, or called any `man` backend stub.
+
+### Nuanced Exec `man` dispatch: strings versus symbols
+
+- **String query (`man "bitblt"`):** After placing the requested window outline
+  at `(621,660)`, compact `IRM DInfo` opened at node `27-5` with TEdit
+  selection `CH#=165`, length `0`, and `Exec` recorded `il::it = NIL`. Unlike a
+  first-hit short circuit, the string branch *also* called all three downstream
+  stubs in order: `(:CLHS "bitblt")`, `(:REPO "bitblt")`, and
+  `(:DOCS "bitblt")`.
+- **Absent Interlisp symbol (`man il::zzzmuseumzzznosuchtopiczzz`):** Run later
+  when DInfo was already displaying node `28-4-2`, this query left the viewer
+  unchanged (`28-4-2`, `CH#=28`, length `0`) and called only
+  `(:REPO IL:ZZZMUSEUMZZZNOSUCHTOPICZZZ)` then
+  `(:DOCS IL:ZZZMUSEUMZZZNOSUCHTOPICZZZ)`—skipping CLHS entirely.
+- **Unexercised `man` branches (source-grounded only):** In pinned source,
+  [`GENERIC.MAN.LOOKUP`][generic-man] consults exact-only CLHS plus eligible
+  Interlisp-name IRM lookup when given an identical `XCL` external/inherited
+  symbol, and converts non-string/non-symbol inputs to printable text (stripping
+  outer list delimiters) before redispatching. Those two branches were not
+  executed at runtime here.
+
+### Expanding compact DInfo and comparing `Find!` with `Lookup!`
+
+From the compact `IRM DInfo` window opened by `man "bitblt"`, holding the
+**middle** button on the title bar at `(690,269)`, moving to `(737,261)`
+(**Expanded Menu**), and releasing attached DInfo's expanded FreeMenu above the
+text pane. Live descriptor inspection on both images confirmed the exact
+ordered control trees: 7 compact title-menu items (`Top`, `Parent`, `Previous`,
+`Next `, `Find`, `Lookup`, `Expanded Menu`) and 17 expanded FreeMenu entries
+(including display-only labels alongside momentary navigation/search buttons and
+the four `Display:` toggles).
+
+With node `27-5` displayed, alternating **Find!** (Left/Middle at `(639,250)`)
+and **Lookup!** (Left at `(689,250)`) proved how their state machines differ
+(selection pairs `(CH#, length)` come from the guest's `TEDIT.GETSEL` stream
+query, not from decoded pixels or raw file byte offsets):
+
+| Step | Action on expanded FreeMenu | Node ID | TEdit selection `(CH#, length)` | Stored `Find` / `Lookup` defaults | Observed feedback |
+| --- | --- | --- | --- | --- | --- |
+| 1. **Find! hit** | Left `(639,250)`, type `BITBLT`, Return | `27-5` | `(44, 6)` | `"BITBLT"` / `NIL` | Selects match inside current node |
+| 2. **Find! repeat** | Middle `(639,250)` (no prompt) | `27-5` | `(53, 6)` | `"BITBLT"` / `NIL` | Advances past prior match because caret sits at match right |
+| 3. **Find! miss** | Left `(639,250)`, type `zzzmuseumzzznosuchtopiczzz`, Return | `27-5` | `(1, 0)` | `"zzzmuseumzzznosuchtopiczzz"` / `NIL` | Visible not-found feedback; caret resets to start of node |
+| 4. **Find! recovery** | Left `(639,250)`, type `BITBLT`, Return | `27-5` | `(44, 6)` | `"BITBLT"` / `NIL` | Searches from reset start and recovers first match |
+| 5. **Lookup! miss** | Left `(689,250)`, type `zzzmuseumzzznosuchtopiczzz`, Return | `27-5` | `(44, 6)` | `"BITBLT"` / `"zzzmuseumzzznosuchtopiczzz"` | Silent miss; prior node, selection, and `Find` default stay intact |
+| 6. **Lookup! recovery** | Left `(689,250)`, type `createw`, Return | `28-4-2` | `(28, 0)` | `"BITBLT"` / `"createw"` | Switches node and caret; `Find` default stays `"BITBLT"` |
+
+**Screenshot TODO (`R1` local captures only):** The 11 ordered captures per
+session (`0001-help-symbol` through `0011-lookup-recover` on both `full.sysout`
+and `apps.sysout`) remain local under ignored `build/medley-computer-use/`
+because they contain readable IRM prose and have not undergone capture-specific
+publication rights review. The already-reviewed
+[`dinfo-lookup-menu.png`](../assets/medley-screenshots/index.md#dinfo-lookup-menu)
+crop above documents the compact title menu only, not `Find!` or `man` results.
+
 ## Manual and implementation comparison
 
 Keeping primary manual guidance, pinned source, and live runtime behavior
@@ -159,7 +283,12 @@ release diverges:
 - **Pinned Medley source explains every live observation.**
   - [`LOADUP-FULL`][loadup] includes both `HELPSYS` and `DINFO` when building
     `full.sysout`, and [`MEDLEYDIR`][medleydir] initializes `IRM.HOST&DIR` to
-    `(MEDLEYDIR "docs/dinfo")` via `MEDLEY-INIT-VARS`.
+    `(MEDLEYDIR "docs/dinfo")` via `MEDLEY-INIT-VARS`. `apps.sysout` extends
+    `full.sysout` via [`LOADUP-APPS`][loadup-apps], and its separate greet file
+    [`APPS-INIT`][apps-init] visibly loads `HELPSYS.LCOM` while separately
+    building the external-URL **DOCUMENTATION** button strip (`Apps.ShowDoc`).
+    Post-greet parity establishes availability after boot, not which
+    definitions were resident before greet.
   - [`HELPSYS`][helpsys] checks `(NOT IRM.HOST&DIR)` before dispatch and prints
     its unavailability notice if unset.
   - [`IRM.LOOKUP`][lookup] probes the expression hashfile first through
@@ -169,25 +298,43 @@ release diverges:
     falls off its body without returning the inner `LET*` expression's
     `(LIST REF)` value, the call evaluates to `NIL` even after displaying the
     entry.
+  - [`GENERIC.MAN.LOOKUP`][generic-man] implements `man`'s type-sensitive dispatch
+    (appending external CLHS/repository/docs calls on strings rather than
+    short-circuiting on a native IRM hit, skipping CLHS for non-XCL symbols),
+    while [`CMLEXEC`][exec-doc] implements `?` command documentation lookup
+    against case-sensitive string/symbol keys without calling HelpSys.
   - [`IRM.DINFOGRAPH`][graph] registers `IRM.SMART.LOOKUP` as the graph's
     `LOOKUPFN`. [`DINFO.LOOKUP`][dinfo-lookup] saves the last prompt string in
     `LOOKUP.STRING` (explaining the pre-filled default after a miss) and calls
     `LOOKUPFN` without printing a generic not-found message of its own.
+    Separately, [`DINFO.FIND`][dinfo-find] saves `FIND.STRING`, repeats without
+    reprompting only when decoded buttons include `MIDDLE` and `FIND.STRING` is
+    already non-`NIL` (not on a first search, an uncached graph, or compact
+    title-menu **Find**, which passes no button list), searches forward in the
+    current TEdit stream with wildcard mode enabled, sets a right-point
+    selection on hit, and prints not-found feedback while resetting the caret
+    to stream start (`CH#=1`) on miss.
   - [`DINFO.UPDATE.TEXT.DISPLAY` and `DINFO.SHOWSEL`][display] open the node's
     TEdit text range read-only and normalize the caret to the entry.
 - **UI substrate (native Medley/TEdit, not CLIM).** DInfo's title-bar dispatch
   via [`\TEDIT.BUTTONEVENTFN.INTITLE`][title], `WINDOWPROP`, native popup
-  menus, and TEdit stream/window calls establish that HelpSys and DInfo run on
-  Interlisp's native window and TEdit substrate—not CLIM.
-  [Maiko's X11 frontend (`clipping_Xbitblt`)][maiko] copies the guest display
-  bitmap to X11 and is not the HelpSys or DInfo implementation.
+  menus, FreeMenu controls, and TEdit stream/window calls establish that
+  HelpSys and DInfo run on Interlisp's native window and TEdit substrate—not
+  CLIM. [Maiko's X11 frontend (`clipping_Xbitblt`)][maiko] copies the guest
+  display bitmap to X11 and is not the HelpSys or DInfo implementation.
 
 **Limits and open questions.** These live sessions do not extract, decode for
-redistribution, or republish any manual text. The Primer's `?` + Return and
-`HELP` gestures, the pinned source's generic `man` command, wildcard queries,
-spelling correction, multi-reference choice menus, alternate DInfo graphs,
-**Find!** text-search behavior, `lisp.sysout`/`apps.sysout` registration, and
-historical D-machine releases remain untested here.
+redistribution, or republish any manual text. The Primer's contextual
+`(fn ?` + Return and `?=` TTYIN routes, physical `HELP` key mapping, unexercised
+`man` branches (`XCL` external/inherited symbols and non-string/non-symbol
+expressions), unstubbed external CLHS/repository/docs and Apps-strip browser
+dispatch, wildcard `*` and spelling correction in smart lookup, wildcard
+`Find!` selection width versus matched span, multi-reference choice menus,
+alternate DInfo graphs, `Previous!`/`Next!`/`History` runtime gestures,
+`lisp.sysout` registration, and historical D-machine releases remain untested
+here; see
+[known unknowns and closure probes](help-reimplementation-specification.md#known-unknowns-and-closure-probes)
+for exact discriminating checks.
 
 ## Reproduce and identify the observations
 
@@ -232,33 +379,63 @@ parenthesized XCL forms (which evaluate when the closing `)` arrives) and
    `bitblt`, and send `Return`. Click **Top!** with left down/up at `(638,176)`,
    refocus `Exec (XCL)` at `(145,398)`, and evaluate
    `(il::helpsys 'il::bitblt nil)` again.
-3. **Logout and teardown.** In each session, refocus `Exec (XCL)`, type
-   `(IL:LOGOUT)`, run harness `stop`, and retain the generation's `run.json`.
-   In both sessions the launcher exited naturally (`returncode=0`,
-   `term_sent=false`, `forced_kill=false`) before harness teardown; the harness
-   stopped Xvfb with `SIGTERM` (`returncode=0`, no forced kill) and recorded
-   `termination_reason=launcher_exited`, `forced_stop=false`,
-   `wrapper_kill_escalated=false`, and `state_may_be_incomplete=false`. The
-   harness observed wrapper exit (`natural_wrapper_exit`), not direct guest
-   exit status (`direct_status_observed=false`). A private `lisp.virtualmem`
-   was present after each logout—`11,709,440` bytes, SHA-256
-   `0b8387afcebfc3cf70110d8abc83a1046dc5bc0fdcd1e69f1f5d856710141022` in
-   Session A, and `11,805,696` bytes, SHA-256
-   `b1c364f6ade4b5c805280e1a0f90df3e7ef6826cf14c4fd3c5ddfef367f89116` in
-   Session B—while the read-only base `full.sysout` matched its launch digest
-   after both runs. Neither private image was reopened, so
+3. **Sessions C and D (`R1` opt-in regression across `full.sysout` and `apps.sysout`).**
+   With offline prerequisites verified via `scripts/medley-computer-use.py doctor`,
+   replay the exact ordered `R1` probe across fresh cold generations of both
+   images:
+
+   ```sh
+   RUN_MEDLEY_HELP_DISPATCH=1 python3 -m unittest discover -s tests \
+     -p test_medley_help_dispatch.py -v
+   ```
+
+   Session C (`med-help-full-3458c009f98f`, generation `000001-22fa7f0bea38`)
+   booted `full.sysout` (`Exec` refocus at `(210,304)`); Session D
+   (`med-help-apps-9cedc81d4f95`, generation `000001-1105768c2db9`) booted
+   `apps.sysout` (`Exec` refocus at `(325,420)`). Each generation used the
+   exact sequence in
+   [`tests/test_medley_help_dispatch.py`](../../tests/test_medley_help_dispatch.py):
+   cold registration dump, offline stub installation for `CLHS`/`REPO`/`DOCS`,
+   `? man` and `? "man"`, `man "bitblt"` with outline placement at `(621,660)`,
+   held-middle title expansion `(690,269) → (737,261)` + release, expanded
+   **Find!** hit/Middle-repeat/miss/recovery at `(639,250)`, **Lookup!**
+   miss/recovery at `(689,250)`, and absent-symbol
+   `man il::zzzmuseumzzznosuchtopiczzz`.
+4. **Logout and teardown.** In all four sessions, refocus `Exec (XCL)`, type
+   `(IL:LOGOUT)`, run passive `wait`/harness `stop`, and retain each
+   generation's `run.json`. In every session the launcher exited naturally
+   (`returncode=0`, `term_sent=false`, `forced_kill=false`) before harness
+   teardown; the harness stopped Xvfb with `SIGTERM` (`returncode=0`, no forced
+   kill) and recorded `termination_reason=launcher_exited`,
+   `forced_stop=false`, `wrapper_kill_escalated=false`, and
+   `state_may_be_incomplete=false`. The harness observed wrapper exit
+   (`natural_wrapper_exit`), not direct guest exit status
+   (`direct_status_observed=false`). A private `lisp.virtualmem` was present
+   after each logout:
+   - Session A (`full`): `11,709,440` bytes, SHA-256
+     `0b8387afcebfc3cf70110d8abc83a1046dc5bc0fdcd1e69f1f5d856710141022`
+   - Session B (`full`): `11,805,696` bytes, SHA-256
+     `b1c364f6ade4b5c805280e1a0f90df3e7ef6826cf14c4fd3c5ddfef367f89116`
+   - Session C (`full`): `11,774,976` bytes, SHA-256
+     `1e3f521117ec0c2d12cdf7fa5bae567d33b1f27ae34c54accdc24630a679afae`
+   - Session D (`apps`): `14,034,944` bytes, SHA-256
+     `93441ef56627dc9894c4c66d0be0043930167d670c8305df4ba55be025f747e2`
+
+   In every run the read-only base sysout (`full.sysout` or `apps.sysout`)
+   matched its launch digest after exit. No private image was reopened, so
    `guest_persistence_verified=false` and `guest_save_verified=null`.
 
 ### Environment, tool, and capture provenance
 
-Both runs took place on **2026-12-13 UTC** against release profile
+All four runs took place on **2026-12-13 UTC** against release profile
 [`medley-261130-635f9f8f_260319-9259716e`][release] (Medley
 `635f9f8fa16766529d24b1d09987369b2bdfcc57`, Maiko
 `9259716e9a797fefcdb59b6418b00f434c48dc40`). Session A used an intermediate
 schema-2 record omitting the top-level `sysout` field, so
 `launch_plan.source_kind=full` and `launch_plan.source_sysout_sha256` joined
-with `run.json` establish its cold-launched `full.sysout`; Session B recorded
-schema-2 top-level `sysout=full` with `sysout_evidence=verified-launch-plan`.
+with `run.json` establish its cold-launched `full.sysout`. Sessions B, C, and D
+recorded schema-2 top-level `sysout` (`full`, `full`, and `apps`, respectively)
+with `sysout_evidence=verified-launch-plan`.
 
 Host environment: Linux `x86_64` kernel `7.3.0`, Python `3.14.8`, Xvfb
 `21.1.24` (`1280×960×24`, MIT-SHM absent, XTEST advertised, no TCP listener,
@@ -266,12 +443,12 @@ unauthenticated connections without the session cookie rejected), Bubblewrap
 `0.12.0` (separate user, mount, PID, IPC, network, and UTS/hostname namespaces;
 read-only release and private writable guest state in the launch plan),
 `xdotool` `4.20260303.1`, `xdpyinfo` `1.4.0`, and ImageMagick `7.1.2-35`. In
-both sessions the selected X11 client window was `Medley`, XID `2097153`,
+all four sessions the selected X11 client window was `Medley`, XID `2097153`,
 `1222×822` at `(0,0)` on screen `0`.
 
 Because the harness script evolved during Session A, match individual actions
 and captures to their recorded sidecar/action digests rather than assuming one
-harness revision for the whole run:
+harness revision across runs:
 
 - **Session A launch and early captures (`0002`, `0003`):**
   `f91aa4ab84a5357a51ca2bc2c2351298c373c0f52f00f853f8ae6431e696bb09`
@@ -284,20 +461,32 @@ harness revision for the whole run:
   `768b387ad29540a74a4f1b9587611bd7e6b656fa70ba1109ad5aef16f2039258`
 - **Session B launch and all captures (`0001`, `0004`, `0006`, `0007`):**
   `2a4656443df06a5116a903d1ff093493bb4dff69edca99203e0ebf16748bbbce`
+- **Sessions C and D launch, input, and all 11 captures each (`0001-help-symbol`
+  through `0011-lookup-recover`):**
+  `6cd73ad989abbc8af36f86b351a959c4cfd30d5aac63a2ae61976cb6979d439a` (45,756 bytes)
 
 | Shared artifact | Bytes | SHA-256 |
 | --- | ---: | --- |
 | Full Linux `x86_64` release archive | 183,306,570 | `c33741e2dfd023672686ad43ab2bb44cef26a6f4b515ca0ed3e917594b567af1` |
 | Base `full.sysout` | 11,510,272 | `895cf07709bed03c6f8c299ea465571ce1025d95ec193deda85aea57e22d2c1b` |
 | Greet file `MEDLEYDIR-INIT.LCOM` | 2,489 | `73cc4e57a3bab08803bea4a6dc5efcf3bbb9b826f4705447035a1874b9499034` |
+| Base `apps.sysout` | 13,567,488 | `ad8df51476b73d5b13353a28c8f90a3aa64936af803710de7e0b0e60a197f1c7` |
+| Greet file `APPS-INIT.LCOM` | 10,240 | `4fc7d5834b2e9c19923e6bba038ba7442c4f0e7caf330bfe10b9c15dca0f6933` |
 | Maiko `ldex` | 1,285,520 | `f7e13d228bd77558d57543b5129ce9700cc92599dd3380bf70b287a7b73802dc` |
 | Container `run.py` | 13,832 | `7eab70c83903f25719ade9c0c83c31d26887880a7a846c25d553a22194b999ac` |
 
-Selected unpublished raw `1222×822` captures retained locally under ignored
-`build/medley-computer-use/` (pixel digests hash decoded RGB8 row-major bytes
-without alpha; `A 0012-lookup-highlight` is the source frame for the curated
+Selected unpublished raw `1222×822` captures from Sessions A and B are retained
+locally under ignored `build/medley-computer-use/` (pixel digests hash decoded
+RGB8 row-major bytes without alpha; `A 0012-lookup-highlight` is the source
+frame for the curated
 [`dinfo-lookup-menu.png`](../assets/medley-screenshots/index.md#dinfo-lookup-menu)
-crop):
+crop). Sessions C and D each retain 11 unpublished local captures
+(`0001-help-symbol`, `0002-help-string`, `0003-man-irm`, `0004-compact-tree`,
+`0005-expanded`, `0006-find-hit`, `0007-find-repeat`, `0008-find-miss`,
+`0009-find-recover`, `0010-lookup-miss`, `0011-lookup-recover`) under their
+respective ignored generation directories, with complete joined session,
+compiled-module, and capture PNG/RGB8 hashes cataloged in
+[joined runtime provenance (`R1`, 2026-12-13 UTC)](help-reimplementation-specification.md#joined-runtime-provenance-r1-2026-12-13-utc).
 
 | Session / capture | PNG SHA-256 | RGB8 pixel SHA-256 |
 | --- | --- | --- |
@@ -318,12 +507,17 @@ Last verified: 2026-12-13.
 [primer]: https://bitsavers.trailing-edge.com/pdf/xerox/interlisp-d/198510_Koto/3102300_Interlisp-D_A_Friendly_Primer_Nov86.pdf#page=84
 [irm3]: https://bitsavers.trailing-edge.com/pdf/xerox/interlisp-d/198510_Koto/3101274_Interlisp-D_Vol_3_Input_Output_Oct85.pdf#page=172
 [loadup]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/internal/loadups/LOADUP-FULL#L82-L94
+[loadup-apps]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/internal/loadups/LOADUP-APPS#L22-L84
+[apps-init]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/greetfiles/APPS-INIT#L117-L339
 [medleydir]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/sources/MEDLEYDIR#L25-L46
-[helpsys]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/lispusers/HELPSYS#L95-L132
+[helpsys]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/lispusers/HELPSYS#L97-L132
 [lookup]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/lispusers/HELPSYS#L134-L161
+[generic-man]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/lispusers/HELPSYS#L163-L198
 [getref]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/lispusers/HELPSYS#L1555-L1611
+[exec-doc]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/sources/CMLEXEC#L429-L450
 [graph]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/docs/dinfo/IRM.DINFOGRAPH#L10-L11
 [previous]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/lispusers/DINFO#L239-L253
+[dinfo-find]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/lispusers/DINFO#L371-L404
 [dinfo-lookup]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/lispusers/DINFO#L405-L431
 [display]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/lispusers/DINFO#L1009-L1096
 [title]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/library/tedit/TEDIT-WINDOW#L1716-L1746

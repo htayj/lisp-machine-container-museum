@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: Medley Linux x86-64 release inventory
 description: An offline, metadata-only inventory of the selected Medley release's images, programs, fonts, documentation, and module files.
 tags: [medley, interlisp, maiko, preservation]
-timestamp: 2026-12-12T23:29:00-05:00
+timestamp: 2026-12-13T00:46:00-05:00
 ---
 
 # Medley Linux x86-64 release inventory
@@ -33,8 +33,10 @@ Four findings stand out from this offline inspection:
 
 This page catalogs **what is shipped on disk**, not which programs or resources
 are resident in a given Lisp image, initialized at startup, or verified in a
-running session. For image build logs and interactive checks, see the
-[software guide](software.md); for deeper offline format studies of the bundled
+running session. The [software census](software-census-data.md) groups all 786
+compiled module paths and separately reconciles loadup records and selected
+source declarations. For interactive checks, see the [software guide](software.md);
+for deeper offline format studies of the bundled
 fonts and manual index, see [display fonts](display-fonts.md) and
 [online help](online-help.md).
 

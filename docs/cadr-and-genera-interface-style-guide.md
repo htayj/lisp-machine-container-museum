@@ -66,6 +66,12 @@ Genera's drop shadow with CADR's portrait composition is a labeled hybrid, not a
 reconstruction of either system. A generic modern terminal font is not visually
 conforming to either profile merely because it is monospaced.
 
+For Xerox's separate Interlisp-D workstation lineage, use the dedicated
+[Medley Interlisp native interface style guide](medley/interface-style-guide.md)
+(`MEDLEY-261130-X11-MONO`). Keep Medley's overlapping stippled desktop, full-cell
+popup inversion, and top-center `Who-Line` strictly separate from the CADR and
+Genera profiles on this page.
+
 ## The controlled visual comparison
 
 ### CADR/LM-3 System 303
@@ -1191,6 +1197,9 @@ questions therefore remain limitations rather than silently guessed constants.
   [`892fa057622389b43cdd8f725dc5a2384ab656f8`](https://github.com/htayj/genera-fonts/commit/892fa057622389b43cdd8f725dc5a2384ab656f8),
   for the reproducible Genera 8.5 resident BDF and OTB profile and its bounded
   publication notice.
+- [Medley Interlisp native interface style guide](medley/interface-style-guide.md)
+  for the separate `MEDLEY-261130-X11-MONO` Interlisp-D / Maiko X11 profile (kept
+  distinct from CADR TV and Genera Dynamic Windows).
 - U.S. Copyright Office,
   [37 C.F.R. section 202.1(e)](https://www.copyright.gov/title37/202/37cfr202-1.html)
   and [Circular 33](https://www.copyright.gov/circs/circ33.pdf), for the
