@@ -106,6 +106,35 @@ class SelectorTest(unittest.TestCase):
             bindings.edit_selector(damaged, [(13, 13, None)])
 
 
+class SequencesTest(unittest.TestCase):
+    def test_plan_has_ordered_queue_and_record(self):
+        plan = bindings.sequence_plan()
+        self.assertEqual([case["case"] for case in plan], list(bindings.SEQUENCES))
+        for index, case in enumerate(plan):
+            name = case["case"]
+            codes, _ = bindings.SEQUENCES[name]
+            self.assertLessEqual(len(codes), 32)
+            self.assertIn(r"#'il::|\\PUTSYSBUF|", case["queue"])
+            self.assertIn("'(" + " ".join(map(str, codes)) + ")", case["queue"])
+            self.assertIn(":if-exists :error" if index == 0 else ":if-exists :append", case["record"])
+            self.assertIn(f'"{name} ~s~%" *', case["record"])
+
+    def test_check_sequences_rejects_truncation_reordering_and_wrong_values(self):
+        valid = [f"{name} {value}" for name, (_, value) in bindings.SEQUENCES.items()]
+        bindings.check_sequences("\n".join(valid) + "\n")
+        for damaged in (valid[:-1], valid + [valid[0]], list(reversed(valid)),
+                        [valid[0].replace('"abcXd"', '"abcdX"')] + valid[1:]):
+            with self.subTest(damaged=damaged), self.assertRaises(ValueError):
+                bindings.check_sequences("\n".join(damaged) + "\n")
+
+    @unittest.skipUnless(os.environ.get("MEDLEY_EXEC_SEQUENCES_EXPORT"), "needs private sequence export")
+    def test_live_sequences(self):
+        path = Path(os.environ["MEDLEY_EXEC_SEQUENCES_EXPORT"])
+        checked = subprocess.run([sys.executable, str(SCRIPT), "check-sequences", str(path)],
+                                 check=True, capture_output=True, text=True)
+        self.assertEqual(checked.stdout, f"{len(bindings.SEQUENCES)} logical sequences matched\n")
+
+
 @unittest.skipUnless(os.environ.get("MEDLEY_EXEC_BINDINGS_EXPORT"), "needs private guest export")
 class LiveExportTest(unittest.TestCase):
     def test_pinned_export(self):

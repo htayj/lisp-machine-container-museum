@@ -242,10 +242,54 @@ def parse_export(text):
             "edit": edit_selector(edit, normalized), "plain_special": plain_selector(read)}
 
 
+# These probes type only synthetic text into a fresh guest. Queue injection is
+# downstream of Maiko and the interrupt layer; the X harness still submits the
+# outer Exec forms. Keep cases short enough to fit in the guest typeahead ring.
+SEQUENCES = {
+    "negative": ((34, 97, 98, 99, 100, 301, 62, 88, 381, 34, 13), '"abcXd"'),
+    "two-digit": ((34, *map(ord, "abcdefghijklmnop"), 305, 50, 316, 88, 381, 34, 13),
+                  '"abcdXefghijklmnop"'),
+    "edit-escape": ((34, 97, 98, 99, 100, 283, 316, 318, 88, 381, 34, 13), '"Xabcd"'),
+    "back-search": ((34, *map(ord, "abXcXd"), 322, 120, 33, 381, 34, 13), '"abXc!Xd"'),
+    "forward-zap": ((34, *map(ord, "abXcXd"), 379, 318, 346, 120, 381, 34, 13), '"XcXd"'),
+    "repeat-search": ((34, *map(ord, "abXcXd"), 379, 339, 120, 321, 33, 381, 34, 13), '"abXc!Xd"'),
+    "wide-edit-fallback": ((34, 97, 306, 1025, 98, 34, 13), '"ab"'),
+    "retype-forward": ((34, 97, 18, 120, 98, 34, 13), '"axb"'),
+    "retype-twice": ((34, 97, 18, 18, 98, 34, 13), '"ab"'),
+    "balance": ((*map(ord, "(1+ 6"), 24), "7"),
+    "multiline": ((*map(ord, "(1+"), 13, *map(ord, " 8)")), "9"),
+}
+
+
+def sequence_plan():
+    cases = []
+    for index, (name, (codes, _)) in enumerate(SEQUENCES.items()):
+        initializer = ":error" if index == 0 else ":append"
+        wire = " ".join(map(str, codes))
+        cases.append({"case": name,
+                      "queue": rf"(progn (every #'il::|\\PUTSYSBUF| '({wire})))",
+                      "record": f'(with-open-file (s "{{UNIX}}/state/exec-sequences.out" '
+                                f':direction :output :if-exists {initializer}) '
+                                f'(format s "{name} ~s~%" *))'})
+    return cases
+
+
+def check_sequences(text):
+    lines = text.splitlines()
+    if len(lines) != len(SEQUENCES):
+        raise ValueError(f"sequence row count {len(lines)}; expected {len(SEQUENCES)}")
+    for line, (name, (_, expected)) in zip(lines, SEQUENCES.items()):
+        if line != f"{name} {expected}":
+            raise ValueError(f"sequence {name}: expected {expected}; got {line!r}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("probe", help="emit the single Lisp form to exec-bindings.lisp")
+    sub.add_parser("sequence-plan", help="emit the ordered safe logical input fixtures as JSON")
+    sequences = sub.add_parser("check-sequences", help="check closed synthetic guest results")
+    sequences.add_argument("file", type=Path)
     dump = sub.add_parser("check", help="validate against the pinned startup export; emit canonical JSON")
     dump.add_argument("file", type=Path)
     dump.add_argument("--structural-only", action="store_true",
@@ -254,7 +298,14 @@ def main():
     if args.command == "probe":
         print(GUEST_FORM, end="")
         return
+    if args.command == "sequence-plan":
+        print(json.dumps(sequence_plan(), indent=2))
+        return
     try:
+        if args.command == "check-sequences":
+            check_sequences(args.file.read_text(encoding="ascii"))
+            print(f"{len(SEQUENCES)} logical sequences matched")
+            return
         data = parse_export(args.file.read_text(encoding="ascii"))
         canonical = json.dumps(data, indent=2, sort_keys=True) + "\n"
         digest = hashlib.sha256(canonical.encode("ascii")).hexdigest()
