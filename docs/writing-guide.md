@@ -3,7 +3,7 @@ type: Editorial Guide
 title: Writing and research guide
 description: Conventions for evidence-based, preservation-conscious knowledge-base and guided-tour documentation in the repository's OKF bundle.
 tags: [documentation, okf, preservation, research]
-timestamp: 2026-07-26T14:31:35-04:00
+timestamp: 2026-12-13T00:42:00-05:00
 ---
 
 # Writing and research guide
@@ -78,21 +78,26 @@ evidence dossiers; it does not replace or weaken them.
   screen language, gestures, concepts, and applications when the story first needs
   them. End each step by making clear what the reader has learned.
 - Keep the exhaustive application atlas as a separate reference layer. The story
-  should visit the runnable and visually instructive core; the atlas must still
-  account for every D01-D60 area, including infrastructure, unavailable products,
-  destructive tools, and hardware-dependent paths.
+  should visit the runnable and visually instructive core; for CADR and Genera,
+  the atlas must still account for every D01-D60 area, including infrastructure,
+  unavailable products, destructive tools, and hardware-dependent paths. Medley
+  is outside the CADR/Genera D01-D60 catalog and keeps its own finite coverage
+  register in [Medley coverage and evidence](medley/coverage.md) alongside the
+  [Medley application atlas](tour/medley/applications.md).
 - Begin with what the reader sees and what to do next. Define unfamiliar Lisp-machine
   vocabulary at first use.
 - Give exact entry gestures and a safe first exercise. Say whether a gesture creates
   a new activity, selects an existing window, changes a mode, or invokes a transient
   command.
 - Use the release profile named by the page. Do not silently combine System 46,
-  maintained System 303, and Genera 8.5 behavior.
+  maintained System 303, Genera 8.5, or Medley (`lisp`, `full`, and `apps`
+  packaged sysouts) behavior.
 - Link each tour stop to its evidence dossier. When a program is unavailable,
   hardware-dependent, service-dependent, destructive, or source-only, explain that
   boundary instead of writing a fictional hands-on sequence.
-- Account for every D01-D60 application area in the tour atlas, including areas that
-  are infrastructure rather than independently launchable programs.
+- Account for every D01-D60 application area in the CADR and Genera tour atlases,
+  including areas that are infrastructure rather than independently launchable
+  programs.
 - Prefer one reviewed still for a stable layout and a short animation for a
   transition or key gesture. An animation must have the same capture-specific
   review, provenance, attribution, and license exclusion as a still.
@@ -108,9 +113,11 @@ evidence dossiers; it does not replace or weaken them.
 - Repeat the most useful key and gesture loops in an **Animated gesture guide**
   section of the relevant application atlas, so the narrative remains readable while
   the atlas remains useful as a quick control reference.
-- Put reviewed CADR animations with the CADR screenshot assets and reviewed Genera
-  animations with the Genera screenshot assets. Preserve intrinsic raster dimensions
-  in the published site; never resample bitmap text to a fractional size.
+- Put reviewed CADR animations with the CADR screenshot assets, reviewed Genera
+  animations with the Genera screenshot assets, and reviewed Medley animations
+  with the Medley screenshot assets (`docs/assets/medley-screenshots/`). Preserve
+  intrinsic raster dimensions in the published site; never resample bitmap text
+  to a fractional size.
 
 ## Source selection
 
@@ -177,25 +184,31 @@ credentials, host inventories, or other private machine state into the documenta
 
 ## Runtime screenshots and behavioral verification
 
-When a page documents a visible CADR or Genera application, subsystem, or
-interaction, use that system's Xvfb computer-use harness. Do not rely on recollection
-for uncertain window titles, menu entries, commands, interaction order, or displayed
-results. Reproduce the behavior, record the input sequence, and capture the relevant
-state. If the behavior cannot be reached with confidence, label it as an open
-question or `TODO` instead of guessing.
+When a page documents a visible CADR, Genera, or Medley application, subsystem,
+or interaction, use that system's Xvfb computer-use harness. Do not rely on
+recollection for uncertain window titles, menu entries, commands, interaction
+order, or displayed results. Reproduce the behavior, record the input sequence,
+and capture the relevant state. If the behavior cannot be reached with
+confidence, label it as an open question or `TODO` instead of guessing.
 
 Provide a representative screenshot for each distinct visible state discussed by the
 page. Use descriptive alt text and a nearby caption that identifies the image as a
-runtime observation and states the application, relevant action, load band, and
-verification date. Screenshots support a behavioral claim; they do not replace source
-or manual evidence for historical intent, lineage, or behavior on other releases.
+runtime observation and states the application, relevant action, load band, world,
+or sysout profile, and verification date. Screenshots support a behavioral claim;
+they do not replace source or manual evidence for historical intent, lineage, or
+behavior on other releases.
 
-For both systems, every raw PNG, JSON sidecar, log, disk, world, configuration,
-framebuffer dump, and session state remains in the appropriate ignored computer-use
-tree. A screenshot selected for publication requires an image- and use-specific
-copyright review. Permission is one possible basis, but a documented application of
-U.S. fair use may also support publication. Do not infer either a blanket ban from a
-licensed runtime or blanket permission from public source availability.
+For CADR, Genera, and Medley alike, every raw PNG, JSON sidecar, action log,
+disk, world, saved virtual-memory image, configuration, framebuffer dump, and
+session state remains in the appropriate ignored computer-use tree
+(`build/cadr-computer-use/`, `build/genera-computer-use/`, or
+`build/medley-computer-use/`), and fetched Medley release archives and extracted
+trees remain in ignored `build/research/medley-dist/`. A screenshot selected for
+publication requires an image- and use-specific copyright review. Permission is
+one possible basis, but a documented application of U.S. fair use may also
+support publication. Do not infer either a blanket ban from a licensed runtime or
+blanket permission from public source availability or permissive upstream
+software licenses.
 
 The canonical review and selection rules are in
 [Publishing runtime screenshots for museum documentation](screenshot-publication-rights-review.md).
@@ -205,14 +218,16 @@ the number and extent needed, and do not publish bulk sequences, decorative gall
 substantial Help or manual prose, artwork or third-party media, private data, or
 material subject to an unreviewed known contract restriction.
 
-Place a reviewed CADR image in `docs/assets/mit-cadr-screenshots/` and a reviewed
-Genera image in `docs/assets/genera-screenshots/`. Retain portable provenance in the
-article or asset catalog: session and generation, action sequence, release and
-artifact identities, dimensions, PNG and pixel hashes, and clean or forced shutdown
-status. Use a caption that identifies the runtime observation, underlying
-rightsholder interest, fair-use purpose, and lack of endorsement. Curated screenshot
-files are excluded from any repository-wide software or content license unless an
-asset-specific notice expressly says otherwise.
+Place a reviewed CADR image in `docs/assets/mit-cadr-screenshots/`, a reviewed
+Genera image in `docs/assets/genera-screenshots/`, and a reviewed Medley still or
+teaching animation in `docs/assets/medley-screenshots/`. Retain portable
+provenance in the article or asset catalog: session and generation, action
+sequence, release and artifact identities, dimensions, PNG and pixel hashes, and
+clean or forced shutdown status. Use a caption that identifies the runtime
+observation, underlying rightsholder interest, fair-use purpose, and lack of
+endorsement. Curated screenshot files are excluded from any repository-wide
+software or content license unless an asset-specific notice expressly says
+otherwise.
 
 Do not publish machine-specific paths or link documentation to ignored build output.
 If a capture has not passed review, retain it locally and add an explicit screenshot
@@ -224,10 +239,114 @@ checkpointed memory. Likewise, a shutdown confirmation accepted by the VLM does 
 by itself establish orderly process exit. Record prompt, confirmation, cleanup
 progress, and any bounded forced termination as separate observations.
 
+### Medley screenshot review path and provenance schema
+
+Publishing a Medley runtime still or teaching animation follows an explicit
+four-step path that does **not** broaden publication rights beyond the existing
+capture-specific U.S. fair-use policy:
+
+1. **Capture in private Xvfb:** Capture raw frames only through
+   [`scripts/medley-computer-use.py`](../scripts/medley-computer-use.py) on its
+   private authenticated `Xvfb` (`MIT-SHM` absent, `XTEST` advertised,
+   unauthenticated connections rejected), targeting the originally selected
+   `Medley` top-level X window (`1222 × 822` for default `1200 × 800` geometry;
+   never root fallback). Keep all raw captures, sidecars, logs, cookies, and
+   guest state under ignored `build/medley-computer-use/`.
+2. **Crop at native scale:** Cut the smallest contiguous native-scale rectangle
+   needed for the behavioral claim (`+repage -strip`; no resampling, overlays,
+   annotations, or compositing), omitting the Medley logo, startup paths,
+   unrelated desktop windows, Help or manual body prose, installed source, and
+   private data. For a staged teaching animation, apply an identical spatial crop
+   across ordered action-boundary frames from one coherent recorded interaction,
+   verify every decoded GIF frame's RGB8 pixel digest matches its native-scale
+   raw crop bit-for-bit, state the capture mode explicitly, and never imply
+   real-time latency or omitted cursor motion.
+3. **Record a capture- and placement-specific review:** Add a four-factor U.S.
+   fair-use analysis (17 U.S.C. § 107) and release/license check in
+   [Publishing runtime screenshots for museum documentation](screenshot-publication-rights-review.md)
+   before committing any asset. Even though the pinned upstream Medley
+   (`635f9f8f`) and Maiko (`9259716e`) repositories carry MIT and permissive
+   notices, **do not** treat a software license as blanket permission over
+   rendered pixels, typography, or bundled assets. Reusing an already-reviewed
+   Medley image in another page (such as a companion tour or atlas page) requires
+   its own explicit reassessment entry in the rights review.
+4. **Catalog provenance, attribution, and license exclusion:** Place the
+   reviewed file under `docs/assets/medley-screenshots/` and add a complete
+   portable entry in
+   [Curated Medley runtime screenshots](assets/medley-screenshots/index.md).
+   Credit Interlisp.org, Xerox, Venue, John Sybalsky, and other historical
+   contributors and respective rights holders, state that no affiliation,
+   endorsement, or sublicense is implied, and exclude the PNG or GIF from all
+   repository-wide software and content licenses.
+
+When recording or auditing Medley harness provenance, preserve the exact schema 2
+structure and evidentiary limits defined by
+[`scripts/medley-computer-use.py`](../scripts/medley-computer-use.py) and
+[`containers/medley/run.py`](../containers/medley/run.py):
+
+- **Three-file schema 2 split:**
+  - `run.json` records pinned artifact and tool SHA-256 digests, the pre-exec
+    `launch_plan` emitted directly by `containers/medley/run.py` to a private
+    `--plan-fd` closed before `exec` (pre-exec launch provenance, not a kernel or
+    syscall trace of guest execution), `sysout`, `sysout_evidence`, final outer
+    Bubblewrap launcher and `Xvfb` exit codes, `forced_stop`,
+    `wrapper_kill_escalated`, `state_may_be_incomplete`, before/after base sysout
+    digests, and `private_sysout` (`lisp.virtualmem`) status, byte size, and
+    SHA-256.
+  - `actions.jsonl` flushes each input `"event": "intent"` (with
+    `input_harness` SHA-256 and selected `window`) before XTEST dispatch,
+    followed by a linked `"event": "outcome"` (`intent_sequence`,
+    `"dispatched"` or `"failed_or_partial"`). `gesture` outcomes also record
+    `releases` (each `mouseup`/`keyup` attempt), `stroke_error`, and
+    `interrupted_by`. `"dispatched"` proves XTEST delivery only, not guest
+    acceptance; confirm visible results with a follow-up capture. If an intent
+    lacks an outcome or a `gesture` release is unconfirmed, stop the session
+    instead of collecting further evidence from that generation.
+  - `captures/NNNN-<label>.json` records `schema`, `session`, `generation`,
+    selected `window` (ID, title, screen, geometry), `png_bytes`, `width` and
+    `height`, `png_sha256`, `pixel_sha256` (`RGB8, row-major, no alpha`), logged
+    `actions` prefix, `provenance`, `xvfb_policy`, `sysout`, `sysout_evidence`,
+    `capture_harness`, `launch_plan`, and
+    `"termination_evidence": "Join run.json in this generation after shutdown."`
+    Because captures happen mid-run, always join termination and persistence
+    fields from the same generation's final `run.json`.
+- **Termination, save, and resume boundaries:** Outer Bubblewrap wrapper wait
+  status (for example `0` after natural `(IL:LOGOUT)` exit, `-15` after an
+  observed host `stop` `SIGTERM`, `-9` if host termination escalates to
+  `SIGKILL`, or the launcher's naturally produced exit status such as `0` if a
+  host `stop` races with natural launcher exit—always preserve the actual
+  recorded outer status) is not a direct observation of Maiko's own exit status
+  (`guest_exit.direct_status_observed: false`). Stopping a live wrapper via host
+  `stop` is never a guest logout or save (`forced_stop: true`,
+  `state_may_be_incomplete: true`); calling `stop` on an already-finalized
+  generation is idempotent and returns the same final state without signaling.
+  Measuring or hashing a present `lisp.virtualmem` proves only the written bytes,
+  not semantic save validity or resumability (`guest_save_verified: null`,
+  `guest_persistence_verified: false`). Because
+  `scripts/medley-computer-use.py start` has no `--resume` option, proving resume
+  requires a separate `containers/medley/desktop.py --resume` or
+  `containers/medley/run.py --resume` boot and new evaluation against restored
+  Lisp state.
+- **Schema 1 legacy records and `sysout_evidence`:** Do not apply schema 2
+  semantics to earlier local schema 1 records: in schema 1,
+  `launcher_preflight` came from a separate invocation rather than pre-exec
+  `launch_plan`, and `forced_stop: false` meant only no `SIGKILL` escalation
+  rather than ruling out host-initiated `SIGTERM`. Never rewrite historical
+  `run.json` files on disk to backfill profile fields; preserve the harness's
+  read-only `sysout_evidence` classification verbatim:
+  `verified-launch-plan` (strictly verified pre-exec plan), `requested`
+  (unverified startup), `legacy-launch-plan` (read-only derivation from earlier
+  schema 2 `launch_plan.source_kind`), `legacy-launcher-preflight` (read-only
+  schema 1 preflight; not actual-launch provenance), or `legacy-default-inferred`
+  (explicit fallback inference to `full` when neither existed).
+
 The system-specific provenance and execution boundaries are documented in
-[Operating CADR through the Xvfb computer-use harness](mit-cadr/cadr-computer-use-harness.md)
+[Operating CADR through the Xvfb computer-use harness](mit-cadr/cadr-computer-use-harness.md),
+[Operating Genera through the Xvfb computer-use harness](genera/genera-computer-use-harness.md),
 and
-[Operating Genera through the Xvfb computer-use harness](genera/genera-computer-use-harness.md).
+[Booting and probing Medley in private Xvfb](medley/runtime.md)
+(with reviewed Medley captures cataloged in
+[Curated Medley runtime screenshots](assets/medley-screenshots/index.md)).
 
 ## Markdown conventions
 

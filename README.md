@@ -15,7 +15,7 @@ The [UtiLisp/C container](containers/utilisp/README.md) runs the historical Unix
 
 The [MTS D6.0A launcher](containers/mts-utilisp/README.md) boots Hercules from operator-supplied media and opens local consoles for UtiLisp/360, its compiler and Prolog/KR.
 
-The [Interlisp Medley launcher](containers/medley/README.md) runs the Interlisp Project's Linux x86-64 release `medley-261130-635f9f8f_260319-9259716e` inside rootless Bubblewrap, booting `full.sysout` (a saved Lisp memory image) on the Maiko VM. Use that guide to fetch the verified release and open an isolated Xephyr desktop window or run the headless Xvfb harness; both delegate to [`containers/medley/run.py`](containers/medley/run.py). Background, first-launch notes, and compatibility research live in the [Interlisp and Medley collection](docs/medley/index.md).
+The [Interlisp Medley](#interlisp-medley) exhibit ([launcher guide](containers/medley/README.md)) runs the Interlisp Project's pinned Linux x86-64 release `medley-261130-635f9f8f_260319-9259716e` (Maiko `9259716e`) inside rootless Bubblewrap, booting `full.sysout` (a saved Lisp memory image) by default. Use the quickstart below to fetch or import the verified release, open an isolated `Xephyr` desktop window, or run the private `Xvfb` computer-use harness; both delegate to [`containers/medley/run.py`](containers/medley/run.py). Hands-on walkthroughs and research live in the [Medley Interlisp tour](docs/tour/medley/index.md) and the [Interlisp and Medley collection](docs/medley/index.md).
 
 If you only want one system to start exploring, use the CADR path first.
 
@@ -47,9 +47,14 @@ interface behavior, font provenance, build boundary, and validation procedure.
 
 ## What you need
 
-- Guix installed and working on the host
-- X11 available on the host
+- Guix installed and working on the host (for CADR / LM-3 and Open Genera)
+- X11 available on the host for interactive desktop use (headless Medley runs on
+  private `Xvfb` without an ambient host `DISPLAY`)
 - for Open Genera only: a local `opengenera2.tar.bz2`
+- for Interlisp Medley only: x86-64 Linux with unprivileged user namespaces,
+  Bubblewrap (`--ro-bind-data`), Python 3.11+, and the
+  [Medley host prerequisites](containers/medley/README.md#host-requirements-and-limitations)
+  (no Guix required)
 
 If X11 authentication fails, allow your user explicitly:
 
@@ -70,6 +75,15 @@ Use `Open Genera` if you want:
 - Symbolics Genera
 - your own commercial Open Genera world
 - a closer approximation of a later Symbolics workstation environment
+
+Use `Interlisp Medley` if you want:
+
+- Xerox's separate Interlisp-D workstation lineage (`Exec (XCL)`, SEdit, TEdit,
+  FileBrowser, Inspector, Grapher, and `apps.sysout` Rooms/NoteCards/CLOS)
+- a fully public pinned Linux x86-64 release running in rootless Bubblewrap
+  without Guix
+- either an isolated nested `Xephyr` desktop window or a private `Xvfb`
+  computer-use harness
 
 ## CADR / LM-3
 
@@ -600,6 +614,92 @@ you override the default `.VLM` configuration if needed.
   preload also answers the VLM's early RFC 868 time request locally, so no host
   `time` daemon or privileged UDP/37 listener is required.
 
+## Interlisp Medley
+
+Runs pinned Linux x86-64 release `medley-261130-635f9f8f_260319-9259716e`
+(Maiko `9259716e`) in rootless Bubblewrap (no guest networking or unsandboxed
+fallback). See [containers/medley/README.md](containers/medley/README.md) for
+packages, isolation, `--sysout full|apps|lisp`, and direct `run.py` options.
+
+### Fetch or import, then launch desktop or private Xvfb
+
+```bash
+python3 containers/medley/fetch.py
+# Or verify and import a local archive copy:
+python3 containers/medley/fetch.py --archive /path/to/medley-full-linux-x86_64-261130-635f9f8f_260319-9259716e.tgz
+```
+
+`fetch.py` verifies archive size (`183,306,570` B) and SHA-256
+(`c33741e2dfd023672686ad43ab2bb44cef26a6f4b515ca0ed3e917594b567af1`) before
+caching under ignored `build/research/medley-dist/`, then extracts with the
+`data` filter and verifies `ldex`, all three sysouts, and both greet files
+before publishing the extracted tree.
+
+```bash
+# Interactive desktop (nested authenticated Xephyr; needs outer DISPLAY, never binds host X):
+python3 containers/medley/desktop.py --state-dir build/research/medley-dist/desktop-state
+
+# Headless private Xvfb (no host desktop needed; state under ignored build/medley-computer-use/):
+python3 scripts/medley-computer-use.py doctor
+python3 scripts/medley-computer-use.py start demo --sysout full
+python3 scripts/medley-computer-use.py screenshot demo boot
+# Inspect boot capture and wait for the numbered Exec (XCL) prompt before input:
+python3 scripts/medley-computer-use.py mouse demo 210 304 --button 1
+python3 scripts/medley-computer-use.py type demo '(+ 19 23)'
+python3 scripts/medley-computer-use.py type demo '(IL:LOGOUT)'
+python3 scripts/medley-computer-use.py wait demo --timeout 15
+python3 scripts/medley-computer-use.py stop demo
+```
+
+`doctor` is offline-only and works with `DISPLAY`/`XAUTHORITY` unset (verifies
+tools and digests only, not boot or namespaces). `start` waits for the `Medley`
+X window, not Lisp readiness; confirm effects with `screenshot`.
+
+### Logout, host stop, and resume boundary
+
+In **Exec (XCL)**, `(IL:LOGOUT)` (closing `)` submits without Return) writes
+`lisp.virtualmem` to `--state-dir` (`/state`) and exits cleanly. Closing
+`Xephyr`, `Ctrl+C`, or harness `stop` on a live session is **not** a save and
+discards unsaved state (a live harness `stop` also records `forced_stop: true`
+and `state_may_be_incomplete: true`; after natural logout completes, `stop` is
+idempotent).
+
+```bash
+python3 containers/medley/desktop.py --state-dir build/research/medley-dist/desktop-state --resume
+```
+
+Fresh starts refuse to overwrite `lisp.virtualmem`. `--resume` (`desktop.py` and
+`run.py` only; harness `start` has **no `--resume`**) boots regular file
+`lisp.virtualmem` with the default `full` greet (`MEDLEYDIR-INIT.LCOM`) and
+rejects `--sysout apps|lisp`; verified persistence covers `full.sysout`.
+`lisp.virtualmem` is a guest VM image, not a host process checkpoint, and
+hashing it does not verify save integrity (`guest_save_verified: null`).
+
+### Offline CI, pinned smoke, and docs
+
+[`.github/workflows/medley.yml`](.github/workflows/medley.yml) runs offline
+tests on `push`/`pull_request` to `main` for Medley paths (Python 3.14 stdlib
+only; no archive, X server, guest launch, or Maiko checkout). Run the same
+clean-environment discovery locally so every private opt-in skip is reported:
+
+```bash
+env -i PATH="$PATH" HOME="${TMPDIR:-/tmp}" \
+  python3 -m unittest discover -v -s tests -p 'test_medley*.py'
+# Pinned local smoke (opt-in after fetch.py; full.sysout Stops 1-7 + (IL:LOGOUT), no --resume):
+python3 scripts/medley-tour.py med-tour-smoke
+MEDLEY_TOUR_LIVE_SESSION=med-tour-smoke2 python3 -m unittest -v tests/test_medley_tour.py
+```
+
+Guides: [launcher](containers/medley/README.md) ·
+[collection](docs/medley/index.md) · [tour](docs/tour/medley/index.md)
+([`full.sysout`](docs/tour/medley/guided-session.md),
+[`apps.sysout`](docs/tour/medley/apps-session.md),
+[orientation](docs/tour/medley/orientation.md),
+[atlas](docs/tour/medley/applications.md)) ·
+[Xvfb runtime](docs/medley/runtime.md) ·
+[curated screenshots](docs/assets/medley-screenshots/index.md) &
+[rights review](docs/screenshot-publication-rights-review.md).
+
 ## Font recovery
 
 Recover the public CADR font sources from a checkout of
@@ -683,5 +783,9 @@ The repo creates a few local working directories:
 - `./l/` for the LM-3 upstream working checkout
 - `./.lm-home/` for container home directories and runtime caches
 - `./*.fossil` for cached Fossil repositories
+- `./build/research/medley-dist/` for the verified Medley release archive,
+  extracted tree, and optional interactive desktop state
+- `./build/medley-computer-use/` for private Medley headless Xvfb sessions,
+  captures, sidecars, logs, and guest state
 
 These are intentionally ignored by git.
