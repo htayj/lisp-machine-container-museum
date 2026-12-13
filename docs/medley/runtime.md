@@ -1,9 +1,9 @@
 ---
 type: Preservation Note
 title: Booting and probing Medley in private Xvfb
-description: Pinned Linux Medley boots across packaged sysouts in private Xvfb, XCL arithmetic, guest logout, host-stop behavior, doctor/wait commands, and legacy evidence boundaries.
+description: Pinned Linux Medley boots across packaged sysouts in private Xvfb, XCL arithmetic, guest logout, host-stop behavior, doctor/wait/gesture commands, and legacy evidence boundaries.
 tags: [medley, maiko, runtime, preservation]
-timestamp: 2026-12-13T04:47:11Z
+timestamp: 2026-12-13T05:16:34Z
 ---
 
 # Booting and probing Medley in private Xvfb
@@ -20,10 +20,12 @@ Lisp logout or save.**
 
 This page explains how the headless harness works—including offline `doctor`
 checks, fresh packaged `--sysout` profile selection (`full`, `apps`, `lisp`),
-and passive `wait`—how host termination differs from guest-initiated logout,
-what the established witness runs and concurrent three-profile probes actually
-prove (and do not prove), and how to interpret current schema 2 session records
-alongside older schema 1 and pre-selection experiments.
+passive `wait`, and bounded key-modified `gesture` strokes with release
+recovery—how host termination differs from guest-initiated logout, what the
+established witness runs, concurrent three-profile probes, and gesture
+signal-recovery checks actually prove (and do not prove), and how to interpret
+current schema 2 session records alongside older schema 1 and pre-selection
+experiments.
 
 ## Target profile and prerequisites
 
@@ -121,10 +123,74 @@ on a named `SESSION`. Every subcommand prints JSON to stdout:
 | `status SESSION` | Reports the current generation's `run.json` plus live process checks (`supervisor`, `xvfb`, `launcher`) and completion fields. Derives normalized `sysout` and `sysout_evidence` for older records without rewriting `run.json` on disk. |
 | `screenshot SESSION LABEL` | Captures only the originally selected `Medley` top-level window (never falling back to the root window) into `captures/NNNN-<label>.png` with a paired `.json` sidecar (including `sysout` and `sysout_evidence`). `LABEL` uses the same 1–48 character slug rule as `SESSION`. |
 | `mouse SESSION X Y [--button 1..5] [--phase click\|down\|up]` | Moves the pointer to `(X, Y)` inside the selected `Medley` window (`0 <= X < width`, `0 <= Y < height`). Without `--button`, moves without clicking. `--button` defaults to `--phase click`; `--phase down` and `--phase up` require `--button` and can bracket held-button gestures (for example `--button 3 --phase down` and `--button 3 --phase up`), with captures allowed in between. |
+| `gesture SESSION X Y --key KEY --button 1..5 [--point X Y ...] [--hold SECONDS]` | Holds one allowlisted keysym (`Shift_L`, `Shift_R`, `Control_L`, `Control_R`, `Alt_L`, `Alt_R`, `Meta_L`, `Meta_R`, or `Insert`) across a single-button stroke inside the selected `Medley` window: moves to `(X, Y)`, presses `KEY`, presses `--button`, optionally dwells `--hold` in `[0, 2]` seconds and drags through up to 32 `--point X Y` waypoints in order, then releases button and key in independent calls. No persistent `keydown` subcommand exists; all other harness commands remain unchanged. |
 | `type SESSION TEXT` | Focuses the selected window and types 1–256 printable ASCII characters (`--clearmodifiers`). Use `key` for `Return` or other non-printable keys. |
 | `key SESSION KEYS [KEYS ...]` | Focuses the selected window and sends 1–32 X keysyms or modifier chords (such as `Return` or `Control+a`) with `--clearmodifiers`. |
 | `wait SESSION [--timeout SECONDS]` | Passively waits up to `SECONDS` in `(0, 180]` (default `20`) for the current generation to record a final `stopped` or `failed` state with no live tracked processes. Pins the current generation under the session lock, then releases the lock so concurrent input or `stop` commands can run. Never sends a signal; exits `0` on `stopped` and `1` on `failed`, timeout, or a missing supervisor. |
 | `stop SESSION` | Signals the recorded supervisor for bounded host teardown and waits for recorded cleanup to finish. Idempotent (sends no signal) if the current generation has already reached a final state with no live tracked processes. |
+
+### Bounded key-modified gestures (`gesture`), recovery, and limits
+
+Use `gesture` when a probe needs one held key across a mouse press, dwell, or
+drag without leaving a persistent key-down state in Xvfb:
+
+```sh
+python3 scripts/medley-computer-use.py gesture SESSION 1000 150 \
+  --key Control_L --button 3 --hold 0.25 --point 1005 145 --point 1010 140
+```
+
+- **Validation and dispatch order:** Before logging or sending any XTEST event,
+  `gesture` checks that `(X, Y)` and every `--point X Y` (at most 32 points)
+  fall inside the selected `Medley` window (`0 <= X < width`,
+  `0 <= Y < height`), `--key` is one of the nine allowlisted keysyms
+  (`Shift_L`, `Shift_R`, `Control_L`, `Control_R`, `Alt_L`, `Alt_R`, `Meta_L`,
+  `Meta_R`, `Insert`), `--button` is `1..5`, and `--hold` is a finite duration
+  in `[0, 2]` seconds (default `0.0`). Invalid arguments fail without writing to
+  `actions.jsonl`. On a live session, the harness acquires the session lock,
+  flushes the full five-step intent to `actions.jsonl`, focuses the selected
+  window (`windowfocus --sync`), moves to `(X, Y)`, sends `keydown KEY`, runs
+  one bounded `xdotool` stroke (`mousedown BUTTON`, optional `sleep HOLD`, and
+  ordered `mousemove` waypoints), and finishes with independent `mouseup BUTTON`
+  and `keyup KEY` calls. Each `xdotool` invocation has a 5-second timeout and
+  treats any stderr diagnostic as a failure even if `xdotool` exits `0`.
+- **Failure, signal deferral, and recovery:** Release actions are queued
+  *before* their corresponding `keydown` or `mousedown` runs, so even a
+  timed-out client triggers cleanup. Because `mouseup` and `keyup` run as
+  separate `xdotool` processes, a failed `mouseup` cannot skip `keyup`; after
+  both first attempts complete, any unconfirmed release is retried once
+  independently. If a release fails initially and succeeds on retry, `gesture`
+  still exits `1` and marks the outcome `"failed_or_partial"`. While `gesture`
+  is active, `SIGINT`, `SIGTERM`, and `SIGHUP` are caught temporarily to defer
+  exit through the current bounded `xdotool` call and the release attempts,
+  restoring prior handlers afterward. Deferral is **not** instantaneous
+  mid-command cancellation: an already running dwell or drag `xdotool` call can
+  finish before the signal check runs, after which releases are dispatched and
+  the command exits `1`.
+- **When to stop the session:** `SIGKILL` cannot be caught, and external X
+  server or client failures can also interrupt cleanup. If an `actions.jsonl`
+  intent has no linked outcome, or an outcome reports an unconfirmed release
+  (`gesture release unconfirmed (...); stop this session`), treat X and guest
+  key/button state as unknown and run `stop SESSION` rather than continuing to
+  collect evidence from that generation.
+- **Structured action logs (`actions.jsonl`):** Every `gesture` writes one
+  `"event": "intent"` (`"action": "gesture"`, `"arguments"` holding the planned
+  five steps, `"input_harness"` digest, and selected `"window"`) followed by one
+  linked `"event": "outcome"` (`"intent_sequence"` pointing to the intent) with
+  a `"releases"` array recording each `mouseup`/`keyup` attempt and its
+  `"dispatched"` or `"failed_or_partial"` result. On stroke failure or signal
+  interruption, `"result"` is `"failed_or_partial"` and `"stroke_error"`
+  preserves the primary error alongside any per-release `"error"` fields;
+  trapped signals also record `"interrupted_by"` (`SIGTERM`, `SIGHUP`, or
+  `SIGINT`).
+- **Actual limits:** Start with the chosen key and button already released. The
+  harness does not read back X or guest keymap state and does not restore
+  preexisting held state, prior pointer coordinates, or guest side effects.
+  `gesture` supports one allowlisted physical keysym plus one mouse button—not
+  multi-key chords or simultaneous mouse buttons. `Insert` is included only as a
+  candidate for Medley's guest `Copy` key, not as an X modifier. As with
+  `mouse`, `type`, and `key`, `"result": "dispatched"` confirms XTEST delivery
+  only, not Maiko's modifier mapping, guest hook routing, or screen result;
+  verify guest behavior visually with `screenshot`.
 
 ## Isolation boundary and X11 window layout
 
@@ -323,6 +389,53 @@ state via an optional idempotent `stop SESSION`. Raw captures stay in ignored
   `guest_persistence_verified=false`). PNG and RGB8 pixel hashes vary with
   clock or caret state.
 
+### Gesture signal-recovery probe (`med-gesture-t13h-signals-03`)
+
+On `2026-12-13` UTC, after adding `gesture`, the 28-test offline suite in
+[`tests/test_medley_computer_use.py`](../../tests/test_medley_computer_use.py)
+verified ordering, bounds, ambiguous press-failure cleanup, independent release
+retries and unconfirmed-release errors, combined stroke/release error logging,
+and delivered `SIGTERM`/`SIGHUP`/`SIGINT` deferral with handler restoration.
+
+A separate live isolated `full` generation (`med-gesture-t13h-signals-03`,
+generation `000001-1605f320c53e`, display `:379`, window ID `2097153`,
+`1222 × 822`, `sysout_evidence="verified-launch-plan"`) exercised trapped
+signals against the running Medley X11 environment:
+
+- **Trapped signals during dwell:** Three `gesture` invocations held
+  `Shift_L` + button `3` for `--hold 2` at window-relative `(1000, 150)`
+  (intents `1`, `3`, and `5`), and received `SIGTERM`, `SIGHUP`, and `SIGINT`
+  directly on the `gesture` CLI PID about `0.55` s after each intent flushed
+  (not on the supervisor or process group). Each exited `1` and logged a linked
+  `"failed_or_partial"` outcome (`2`, `4`, `6`) with `"interrupted_by"` and
+  `"stroke_error"` naming the signal and both `mouseup 3` and `keyup Shift_L`
+  recorded as `"dispatched"`.
+- **Subsequent drag and unmodified menu check:** A `Control_L` + button `3`
+  stroke with `--hold 0.25` and drag points `(1005, 145)` and `(1010, 140)`
+  recorded `"dispatched"` with both releases dispatched (intent `7`, outcome
+  `8`). A separate unmodified `mouse --button 3 --phase down` at `(1000, 150)`
+  (intent `9`, outcome `10`) then captured
+  `0001-plain-right-after-trapped-signals.png` (`5,225` bytes, `1222 × 822`;
+  PNG SHA-256
+  `c2595781329837948a212a79cb1899a33ed83091a406349806ccdc43014d7b55`; RGB8 pixel
+  SHA-256 `90f9c246c90e16a2f36b0a560c23ae3d0ea65cdec8278e8a216826601ffec5c2`;
+  raw capture retained in ignored `build/medley-computer-use/` without a
+  publication rights review), showing the ordinary Medley window menu (`Close`
+  through `Shrink`) on the logo panel, followed by button-3 release at
+  `(800, 450)` (intents/outcomes `11`/`12`).
+- **Host teardown:** Ended via `stop`: outer launcher exit `-15` (`SIGTERM`),
+  Xvfb exit `0` after `SIGTERM`, `wrapper_kill_escalated=false`,
+  `forced_stop=true`, `state_may_be_incomplete=true`, no live tracked
+  processes, unchanged base `full.sysout`, and no private `lisp.virtualmem`
+  (`status="absent"`).
+- **Limits:** This probe is CLI signal-deferral and release-dispatch evidence,
+  not proof of Maiko's modifier-key mappings, guest hook routing, exhaustive
+  input cleanup, or a guest keymap readback. Release retry, unconfirmed-release
+  errors, and combined stroke/release failures were exercised in the offline
+  unit suite rather than induced against live Xvfb, and host `stop` is not a
+  guest logout (`guest_exit.direct_status_observed=false`,
+  `guest_save_verified=null`).
+
 ## Recorded provenance and tool identities
 
 The pinned runtime inputs verified for the witness runs are:
@@ -348,9 +461,11 @@ Host toolchain recorded for `medley-logout`:
   `0e61c58282b9fccefee9380e7e952082cf9c017d71a3b847c0ab290aa3bc2650`
 - **Harness SHA-256 (three-profile witness runs):**
   `2a4656443df06a5116a903d1ff093493bb4dff69edca99203e0ebf16748bbbce`
+- **Harness SHA-256 (gesture signal-recovery probe):**
+  `6cd73ad989abbc8af36f86b351a959c4cfd30d5aac63a2ae61976cb6979d439a`
 - **Launcher SHA-256 (`run.py`):**
   `7eab70c83903f25719ade9c0c83c31d26887880a7a846c25d553a22194b999ac`
-- **Fetch module SHA-256 (`fetch.py`, three-profile witness runs):**
+- **Fetch module SHA-256 (`fetch.py`, three-profile and gesture runs):**
   `2ec9f5237d5dea21891c48e1f51ee8e5c1f7d53615457791f7ae2b268d385358`
 
 ## Reading session evidence: schema 2 versus schema 1
@@ -369,9 +484,13 @@ Each schema 2 generation splits evidence across three files with distinct roles:
   library digests to a private descriptor closed before `exec`. That record
   identifies the configuration submitted to `exec`, not a trace of guest
   execution.
-- **`actions.jsonl`:** Each input intent is flushed to disk before XTEST
-  dispatch; a linked outcome follows on success or failure, or remains absent if
-  the client was interrupted before it could write an outcome.
+- **`actions.jsonl`:** Each input intent (with its `input_harness` digest and
+  selected `window`) is flushed to disk before XTEST dispatch; a linked outcome
+  follows on success or failure, or remains absent if the client was killed
+  (for example by `SIGKILL`) before it could write an outcome. `gesture`
+  outcomes additionally record `releases` (each `mouseup`/`keyup` attempt and
+  result), plus `stroke_error` and `interrupted_by` when a stroke fails or a
+  trapped signal interrupts it.
 - **`captures/NNNN-<label>.json`:** Each capture sidecar records the selected
   window, the action prefix already logged, and the PNG and RGB8 pixel hashes.
   Because a screenshot is taken while the session is still running, the sidecar
@@ -433,8 +552,9 @@ Last verified: 2026-12-13.
 - Repository launch and harness files:
   [Medley launcher guide](../../containers/medley/README.md),
   [`containers/medley/fetch.py`](../../containers/medley/fetch.py),
-  [`containers/medley/run.py`](../../containers/medley/run.py), and
-  [`scripts/medley-computer-use.py`](../../scripts/medley-computer-use.py).
+  [`containers/medley/run.py`](../../containers/medley/run.py),
+  [`scripts/medley-computer-use.py`](../../scripts/medley-computer-use.py), and
+  [`tests/test_medley_computer_use.py`](../../tests/test_medley_computer_use.py).
 - Museum documentation and policy:
   [Medley collection index](index.md),
   [Medley coverage and evidence register](coverage.md), and

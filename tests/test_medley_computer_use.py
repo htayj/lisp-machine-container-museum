@@ -118,6 +118,125 @@ class HarnessTests(unittest.TestCase):
             with self.assertRaisesRegex(medley.HarnessError, "unknown keysym"):
                 medley.xdo(self.run_dir, self.state, "key", "bogus")
 
+    def drag_plan(self):
+        args = medley.parser().parse_args([
+            "gesture", "witness", "0", "0", "--key", "Shift_L", "--button", "3",
+            "--hold", "0.25", "--point", "1", "0", "--point", "0", "0",
+        ])
+        return medley.gesture_plan(self.window, args.x, args.y, args.key, args.button, args.point, args.hold)
+
+    def test_gesture_orders_focus_press_drag_and_independent_releases(self):
+        plan = self.drag_plan()
+        move0 = ["mousemove", "--window", str(self.window["id"]), "0", "0"]
+        move1 = ["mousemove", "--window", str(self.window["id"]), "1", "0"]
+        self.assertEqual(plan, [move0, ["keydown", "Shift_L"],
+                               ["mousedown", "3", "sleep", "0.25", *move1, *move0],
+                               ["mouseup", "3"], ["keyup", "Shift_L"]])
+        dispatched = []
+
+        def xdo(_run, _state, *args):
+            intent, = medley.actions(self.run_dir)
+            self.assertEqual((intent["event"], intent["action"], intent["arguments"]), ("intent", "gesture", plan))
+            dispatched.append(list(args))
+
+        with patch.object(medley, "xdo", side_effect=xdo):
+            result = medley.dispatch_gesture(self.run_dir, self.state, self.window, plan)
+        self.assertEqual(dispatched, [["windowfocus", "--sync", self.window["id"]], *plan])
+        intent, outcome = medley.actions(self.run_dir)
+        self.assertEqual(result, outcome)
+        self.assertEqual((intent["sequence"], outcome["intent_sequence"], outcome["sequence"]), (1, 1, 2))
+        self.assertEqual(outcome["result"], "dispatched")
+        self.assertEqual(outcome["releases"], [{"arguments": argv, "result": "dispatched"} for argv in plan[-2:]])
+
+    def test_gesture_bounds_and_unmodified_existing_mouse_api(self):
+        parser = medley.parser()
+        argv = ["gesture", "witness", "0", "0", "--key", "Control_L", "--button", "3"]
+        args = parser.parse_args(argv)
+        plain = medley.gesture_plan(self.window, args.x, args.y, args.key, args.button, args.point, args.hold)
+        self.assertEqual(plain[2], ["mousedown", "3"])
+        self.assertEqual(parser.parse_args(["mouse", "witness", "0", "0", "--phase", "down"]).phase, "down")
+        for invalid in (["--hold", "nan"], ["--hold", "inf"], ["--hold", "-1"], ["--hold", "2.01"],
+                        ["--key", "Control_L+Shift_L"], ["--key", "Caps_Lock"], ["--button", "6"]):
+            with self.subTest(invalid=invalid), patch.object(sys, "stderr"):
+                with self.assertRaises(SystemExit):
+                    parser.parse_args(argv + invalid)
+        for x, y, points, error in ((-1, 0, [], "outside"), (0, 0, [(2, 0)], "outside"),
+                                    (0, 0, [(1, 0)] * (medley.MAX_GESTURE_POINTS + 1), "at most")):
+            with self.assertRaisesRegex(medley.HarnessError, error):
+                medley.gesture_plan(self.window, x, y, "Control_L", 3, points, 0)
+        self.assertEqual(medley.actions(self.run_dir), [])
+
+    def test_gesture_attempts_releases_after_ambiguous_press_failures(self):
+        plan = self.drag_plan()
+        for fail_at, releases in (("windowfocus", []), ("mousemove", []), ("keydown", [plan[-1]]),
+                                  ("mousedown", plan[-2:])):
+            with self.subTest(fail_at=fail_at):
+                (self.run_dir / "actions.jsonl").unlink(missing_ok=True)
+
+                def xdo(_run, _state, *args):
+                    if args[0] == fail_at:
+                        raise subprocess.TimeoutExpired(args, 5)
+
+                with patch.object(medley, "xdo", side_effect=xdo) as dispatch:
+                    with self.assertRaises(subprocess.TimeoutExpired):
+                        medley.dispatch_gesture(self.run_dir, self.state, self.window, plan)
+                issued = [list(call.args[2:]) for call in dispatch.call_args_list]
+                self.assertEqual([argv for argv in issued if argv[0] in {"mouseup", "keyup"}], releases)
+                intent, outcome = medley.actions(self.run_dir)
+                self.assertEqual(outcome["intent_sequence"], intent["sequence"])
+                self.assertEqual(outcome["result"], "failed_or_partial")
+
+    def test_gesture_retries_releases_without_skipping_keyup_and_reports_uncertainty(self):
+        plan = self.drag_plan()
+        for retry_fails in (False, True):
+            with self.subTest(retry_fails=retry_fails):
+                (self.run_dir / "actions.jsonl").unlink(missing_ok=True)
+                attempted = []
+
+                def xdo(_run, _state, *args):
+                    if args[0] == "mousedown":
+                        raise KeyboardInterrupt
+                    if args[0] in {"mouseup", "keyup"}:
+                        attempted.append(args[0])
+                    if args[0] == "mouseup" and (attempted.count("mouseup") == 1 or retry_fails):
+                        raise medley.HarnessError("could not release button")
+
+                expected_error = "unconfirmed.*stop this session" if retry_fails else "retry dispatched"
+                with patch.object(medley, "xdo", side_effect=xdo):
+                    with self.assertRaisesRegex(medley.HarnessError, expected_error):
+                        medley.dispatch_gesture(self.run_dir, self.state, self.window, plan)
+                self.assertEqual(attempted, ["mouseup", "keyup", "mouseup"])
+                _, outcome = medley.actions(self.run_dir)
+                self.assertEqual(outcome["result"], "failed_or_partial")
+                self.assertEqual(outcome["stroke_error"], "KeyboardInterrupt")
+                self.assertEqual(outcome["releases"][0]["error"], "could not release button")
+                self.assertEqual([attempt["result"] for attempt in outcome["releases"]],
+                                 ["failed_or_partial", "dispatched", "failed_or_partial" if retry_fails else "dispatched"])
+
+    def test_gesture_defers_real_signals_through_cleanup_and_restores_handlers(self):
+        plan = self.drag_plan()
+        for signum, stage, expected in ((signal.SIGTERM, "keydown", ["keyup"]),
+                                       (signal.SIGHUP, "mousedown", ["mouseup", "keyup"]),
+                                       (signal.SIGINT, "mouseup", ["mouseup", "keyup"])):
+            with self.subTest(signal=signum):
+                (self.run_dir / "actions.jsonl").unlink(missing_ok=True)
+                original = signal.getsignal(signum)
+
+                def xdo(_run, _state, *args):
+                    if args[0] == stage:
+                        os.kill(os.getpid(), signum)
+
+                with patch.object(medley, "xdo", side_effect=xdo):
+                    with self.assertRaisesRegex(medley.HarnessError, f"interrupted by {signum.name}"):
+                        medley.dispatch_gesture(self.run_dir, self.state, self.window, plan)
+                self.assertIs(signal.getsignal(signum), original)
+                intent, outcome = medley.actions(self.run_dir)
+                self.assertEqual(outcome["intent_sequence"], intent["sequence"])
+                self.assertEqual(outcome["result"], "failed_or_partial")
+                self.assertEqual(outcome["interrupted_by"], signum.name)
+                self.assertEqual([attempt["arguments"][0] for attempt in outcome["releases"]], expected)
+                self.assertTrue(all(attempt["result"] == "dispatched" for attempt in outcome["releases"]))
+
     def fake_capture(self, width, height, pixels):
         png = b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR" + struct.pack(">II", width, height) + b"\0" * 9
         result = [subprocess.CompletedProcess([], 0, payload, b"") for payload in (png, pixels)]

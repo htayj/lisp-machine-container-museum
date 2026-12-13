@@ -36,6 +36,9 @@ RELEASE_SPEC.loader.exec_module(release)
 RELEASE = release.RELEASE
 DEFAULT_SYSOUT = "full"
 GUEST_RELEASE = Path("/opt/medley-release")
+# Insert is a candidate for the guest Copy key, not an X modifier.
+GESTURE_KEYS = ("Shift_L", "Shift_R", "Control_L", "Control_R", "Alt_L", "Alt_R", "Meta_L", "Meta_R", "Insert")
+MAX_GESTURE_POINTS = 32
 
 
 def profile_members(sysout):
@@ -683,7 +686,11 @@ def append_action(run, record):
         os.fsync(file.fileno())
 
 
-def dispatch(run, state, window, action, args):
+INPUT_ERRORS = (HarnessError, OSError, subprocess.SubprocessError, KeyboardInterrupt)
+
+
+@contextlib.contextmanager
+def input_attempt(run, state, window, action, args):
     events = actions(run)
     intent = {"event": "intent", "sequence": len(events) + 1, "at": now(), "window": window,
               "action": action, "arguments": args, "input_harness": identity(Path(__file__).resolve())}
@@ -692,13 +699,115 @@ def dispatch(run, state, window, action, args):
                "intent_sequence": intent["sequence"]}
     try:
         xdo(run, state, "windowfocus", "--sync", window["id"])
-        xdo(run, state, *args)
-    except (HarnessError, OSError, subprocess.SubprocessError, KeyboardInterrupt) as error:
-        append_action(run, {**outcome, "at": now(), "result": "failed_or_partial", "error": str(error)})
+        yield outcome
+    except INPUT_ERRORS as error:
+        append_action(run, {**outcome, "at": now(), "result": "failed_or_partial",
+                            "error": str(error) or type(error).__name__})
         raise
-    result = {**outcome, "at": now(), "result": "dispatched"}
-    append_action(run, result)
-    return result
+    outcome.update(at=now(), result="dispatched")
+    append_action(run, outcome)
+
+
+def dispatch(run, state, window, action, args):
+    with input_attempt(run, state, window, action, args) as outcome:
+        xdo(run, state, *args)
+    return outcome
+
+
+def gesture_hold(value):
+    duration = float(value)
+    if not math.isfinite(duration) or not 0 <= duration <= 2:
+        raise argparse.ArgumentTypeError("expected a finite hold duration between 0 and 2 seconds")
+    return duration
+
+
+def gesture_plan(window, x, y, key, button, points, hold):
+    if len(points) > MAX_GESTURE_POINTS:
+        raise HarnessError(f"gesture accepts at most {MAX_GESTURE_POINTS} drag points")
+    geom = window["geometry"]
+
+    def move(x, y):
+        if not (0 <= x < geom["width"] and 0 <= y < geom["height"]):
+            raise HarnessError("gesture position outside selected window")
+        return ["mousemove", "--window", str(window["id"]), str(x), str(y)]
+
+    stroke = ["mousedown", str(button)]
+    if hold:
+        stroke.extend(["sleep", str(hold)])
+    for point in points:
+        stroke.extend(move(*point))
+    return [move(x, y), ["keydown", key], stroke, ["mouseup", str(button)], ["keyup", key]]
+
+
+@contextlib.contextmanager
+def gesture_signals():
+    """Defer trappable termination through bounded XTEST calls and releases."""
+    received = []
+    previous = {}
+
+    def defer(signum, _frame):
+        if not received:
+            received.append(signal.Signals(signum).name)
+
+    try:
+        for signum in (signal.SIGINT, signal.SIGTERM, signal.SIGHUP):
+            previous[signum] = signal.signal(signum, defer)
+        yield received
+    finally:
+        for signum, handler in previous.items():
+            signal.signal(signum, handler)
+
+
+def dispatch_gesture(run, state, window, plan):
+    move, press_key, stroke, release_button, release_key = plan
+    with gesture_signals() as received, input_attempt(run, state, window, "gesture", plan) as outcome:
+        releases = []
+        outcome["releases"] = []
+
+        def check_signal():
+            if received:
+                outcome["interrupted_by"] = received[0]
+                raise HarnessError(f"gesture interrupted by {received[0]}")
+
+        try:
+            check_signal()
+            xdo(run, state, *move)
+            check_signal()
+            # Mark before dispatch: even a timed-out client may already have
+            # delivered its down event to the server.
+            releases.append(release_key)
+            xdo(run, state, *press_key)
+            check_signal()
+            releases.insert(0, release_button)
+            xdo(run, state, *stroke)
+            check_signal()
+        except INPUT_ERRORS as error:
+            outcome["stroke_error"] = str(error) or type(error).__name__
+            raise
+        finally:
+            def release_one(argv):
+                record = {"arguments": argv}
+                try:
+                    xdo(run, state, *argv)
+                except INPUT_ERRORS as error:
+                    record.update(result="failed_or_partial", error=str(error) or type(error).__name__)
+                else:
+                    record["result"] = "dispatched"
+                outcome["releases"].append(record)
+                return record["result"] == "dispatched"
+
+            # Independent clients: a failed mouseup cannot skip keyup. Retry
+            # unconfirmed releases only after both first attempts were made.
+            retry = [argv for argv in releases if not release_one(argv)]
+            unconfirmed = [argv[0] for argv in retry if not release_one(argv)]
+            if received:
+                outcome["interrupted_by"] = received[0]
+            if unconfirmed:
+                raise HarnessError(f"gesture release unconfirmed ({', '.join(unconfirmed)}); stop this session")
+            if retry:
+                raise HarnessError("gesture release initially failed; retry dispatched")
+        check_signal()
+    return outcome
 
 
 def capture(run, state, window, label):
@@ -780,7 +889,7 @@ def parser():
     p = argparse.ArgumentParser(description=__doc__)
     commands = p.add_subparsers(dest="cmd", required=True)
     commands.add_parser("doctor", help="check offline prerequisites for all packaged profiles")
-    for name in ("start", "status", "key", "type", "mouse", "screenshot", "stop", "wait"):
+    for name in ("start", "status", "key", "type", "mouse", "gesture", "screenshot", "stop", "wait"):
         sub = commands.add_parser(name)
         sub.add_argument("session", type=slug)
         if name == "start":
@@ -798,6 +907,18 @@ def parser():
             sub.add_argument("y", type=int)
             sub.add_argument("--button", type=int, choices=range(1, 6))
             sub.add_argument("--phase", choices=("click", "down", "up"), default="click")
+        elif name == "gesture":
+            sub.description = ("Hold one key for a bounded mouse stroke. Begin with the key and button released. "
+                               "INT/TERM/HUP defer exit until release attempts finish. SIGKILL cannot be caught; "
+                               "stop the session if an intent has no outcome or a release is unconfirmed.")
+            sub.add_argument("x", type=int)
+            sub.add_argument("y", type=int)
+            sub.add_argument("--key", choices=GESTURE_KEYS, required=True)
+            sub.add_argument("--button", type=int, choices=range(1, 6), required=True)
+            sub.add_argument("--point", type=int, nargs=2, metavar=("X", "Y"), action="append", default=[],
+                             help=f"add a drag point (up to {MAX_GESTURE_POINTS}; repeat in order)")
+            sub.add_argument("--hold", type=gesture_hold, default=0.0, metavar="SECONDS",
+                             help="dwell after button down before dragging or releasing (0 to 2 seconds)")
         elif name == "screenshot":
             sub.add_argument("label", type=slug)
     return p
@@ -848,6 +969,9 @@ def main(argv=None):
                                                      for k in args.keys):
                             raise HarnessError("key accepts up to 32 X keysyms or modifier+keysym chords")
                         result = dispatch(run, state, window, "key", ["key", "--clearmodifiers", *args.keys])
+                    elif args.cmd == "gesture":
+                        plan = gesture_plan(window, args.x, args.y, args.key, args.button, args.point, args.hold)
+                        result = dispatch_gesture(run, state, window, plan)
                     else:
                         geom = window["geometry"]
                         if not (0 <= args.x < geom["width"] and 0 <= args.y < geom["height"]):
