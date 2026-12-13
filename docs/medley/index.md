@@ -59,8 +59,9 @@ options, and headless Xvfb automation.
      launch refuses to overwrite an existing `lisp.virtualmem` in the same
      state directory; pass `--resume` or choose a new `--state-dir`.
    - CADR and Genera keystrokes do not apply here. Inside the single host X
-     window, Medley manages its own windows and menus—right-clicking the
-     background and clicking window title bars open different Interlisp menus.
+     window, Medley manages its own windows and menus—holding the right button
+     on the background opens the desktop menu, while holding right or middle on
+     window title bars opens different Interlisp menus.
 
 ## Choose a pathway
 
@@ -221,6 +222,19 @@ its own compatibility profile, exclusions, and remaining test obligations:
   and editable Grapher fixtures—bounded to live menu-record enumeration and
   discriminating held/cancel traces rather than exhaustive gesture injection or
   all command bodies.
+- [Development tools reimplementation specification](development-tools-reimplementation-specification.md)
+  specifies `full.sysout` `L0`/`L1` behavioral contracts for witnessed scratch
+  Common Lisp workflows in MasterScope (`.` subset grammar and deferred
+  refresh), `XCL:BREAK-FUNCTION` debugger (auto-backtrace, `OK`, `RETURN`, `^`),
+  `TRACE`, interpreted `STEP`, and `:before` `XCL:ADVISE-FUNCTION`—enumerating
+  debugger/Step registrations without claiming a complete debugger, full
+  MasterScope grammar, or tests of every leaf's side effects.
+- [Apps desktop activation and input dispatch reimplementation specification](apps-desktop-reimplementation-specification.md)
+  specifies cold `apps.sysout` (`APPS-INIT.LCOM`) `A0`/`A1` feature-button
+  activation, Rooms background/window overrides and doors, and NoteCards
+  session/per-file/Text/one-root Browser controls—bounded to enumerated
+  descriptors and exercised scratch paths rather than all dynamic menus,
+  modifier chords, or application bodies.
 
 ## Outside this release
 

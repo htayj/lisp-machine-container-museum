@@ -1,0 +1,445 @@
+---
+type: Reimplementation Specification
+title: Medley development tools reimplementation specification
+description: Behavioral contract for the witnessed MasterScope, breakpoint debugger, Trace, Step, and Advice workflows in the pinned full.sysout.
+tags: [medley, reimplementation, masterscope, debugger, trace, step, advise]
+timestamp: 2026-12-13T05:26:00Z
+---
+
+# Medley development tools reimplementation specification
+
+## Reconstruction claim
+
+Reproduce the scratch Common Lisp workflows in [MasterScope program analysis](program-analysis.md)
+and [Debugging, tracing, stepping, and advising](debugging-and-tracing.md), on the
+clean Linux x86-64 [Medley release `medley-261130-635f9f8f_260319-9259716e`][release],
+`full.sysout`, startup `Exec (XCL)` in `XCL-USER` with the `XCL` readtable. The
+contract is semantic and behavioral for the declared fixtures. It does not
+claim a complete Lisp debugger, MasterScope grammar, historical API, loadup,
+or binary, pixel, timing, or source compatibility. Do not extrapolate to other
+sysouts, non-XCL profiles, different break conditions, or historical images.
+
+## Compatibility profile and conformance levels
+
+- **L0 (semantic):** static direct-call index plus deferred refresh, suspended
+  call and continuation channels, non-pausing Trace, before-advice, and a
+  hook-driven interpreted Step. Exact implementation storage is not required.
+- **L1 (bounded interaction):** L0 plus the routes, scope and order below, and
+  the witness tests. Debugger command and menu registration and Step's five
+  application-owned leaves are enumerated; registering a leaf is not evidence
+  that all of its side effects or all effective device paths have been tested.
+
+## Normative language and evidence
+
+`MUST` denotes behavior required within this boundary. `RUN-M` and `RUN-D` are
+original runtime observations in the linked dossiers; `RUN-T` denotes new
+harness observations in this page. `IMG` means guest table or resident bytecode
+inspection (not proof that its source was used to build the image). `SRC` means
+pinned readable source; rules derived solely from that source are marked as
+such. `MAN` is historical documentation; it does not override the exercised
+profile (e.g., the Primer opens a backtrace on demand; this image auto-attaches
+one). `TODO` names an unclosed oracle, not an alternate compliant result.
+
+## Architecture and ownership
+
+| Layer | Witness and ownership |
+| --- | --- |
+| Exec line reader, Lisp reader, history, keyboard modifiers and interrupts | [`CMLEXEC`][exec]; incorporate the startup [Exec input specification](exec-input-reimplementation-specification.md) for inherited input. It is not an oracle for debugger-local TTY deltas. |
+| MasterScope | [`MSPARSE`][msparse], [`MASTERSCOPE`][msrun], `MSANALYZE`, [`MSCOMMON`][mscommon]; grammar, static relations and edit handoff. `RUN-M`, `RUN-T`. |
+| Break wrapper, inferior debugger Exec and attached stack | [`BREAK-AND-TRACE`][break], [`DEBUGGER`][dbg-entry], [`DEBUGEDIT`][dbg-edit]; stop context and continuations. `RUN-D`, `RUN-T`, `IMG`. |
+| Trace and Advice | [`BREAK-AND-TRACE`][trace] ([registration][trace-install]), [`ADVISE`][advise]; instrumentation, not command/gesture layers. `RUN-D`, `RUN-T`. |
+| Step | [`CMLSTEP`][step] owns the choice table; [`ASKUSER`][ask] owns matching/help. `RUN-D`, `RUN-T`, `IMG`. |
+| Guest display and pointing | Native Interlisp `CREATEW` / `WINDOWPROP`, `TTYDISPLAYSTREAM` and `MENU`, not CLIM; Maiko [X11 event loop][event] and [bitmap blit][blit] carry input and pixels, not these application commands. |
+
+## MasterScope: parse, refresh, answer or hand off
+
+**Input contract.** Focus the startup guest Exec by left-clicking; submit a
+space-delimited `.` command with Return. The Exec reads Lisp objects, not a
+MasterScope sequence of physical keys. `.` does not capture the next keystroke
+or install a new keyboard/pointer/menu map. Exec looks up the leading name by
+string/symbol name (case-insensitive table), and `.` passes the remaining
+objects, unevaluated, as the query. A parenthesized Lisp form instead goes
+through normal evaluation. `? .` is inherited documentation lookup, not a
+MasterScope query (`Masterscope query (COMMANDS)` in `RUN-M`). Empty operand
+list goes through `MASTERSCOPE`'s advice-to-use-`.` branch, not into a persistent
+subshell (`SRC`, [`MASTERSCOPE`][msentry]); `MASTERSCOPE1` is a separate legacy
+route outside this profile. No MasterScope-owned accelerator, modifier variant,
+repeat/numeric key argument, pointer chord or presentation translator exists in
+the selected textual path. `. EDIT` takes over no additional bindings: region
+placement and selection belong to the native window system, `Ctrl+X` to SEdit.
+
+```text
+Exec line
+  . ANALYZE <function-set>          -> analyze; fixture set = (name name ...)
+  . WHO CALLS <callee-name>         -> inverse direct-call query
+  . WHO DOES <caller-name> CALL     -> forward direct-call query
+  . EDIT <name>                     -> inherited editor handoff
+  . WHO <callee-name>               -> witnessed parse rejection (no relation)
+  ? .                               -> inherited Exec help for the line command
+```
+
+This is a subset grammar, not a description of what all other sentences do.
+`SRC` ([parser engine][msengine]): the parser tries `MSCOMMAND`, optionally
+consumes `OUTPUT` and its destination, rejects leftover input or an unresolved
+adverb, fixes types and resolves pending conjunctions before interpretation.
+Ordered top-level alternatives in `MSCOMMAND` are `DESCRIBE`;
+`ANALYZE`/`REANALYZE`; `ERASE`/`FORGET`; `SHOW` (first `PATHS`, then verb `OF`
+set, then optional `WHERE` with set/predicate); `EDIT` (optional `WHERE`,
+set, optional predicate and `-` tail); `FOR`; `CHECK`; `ARE`/`IS`; then the
+question fallback. For the selected questions, `WHO` is a set-word; the ordinary
+active predicate parses `CALLS <set>`, while the `MSDOES` branch consumes
+`DOES`/`DO`, the other set and the bare verb and marks the relation as reversed.
+The grammar uses its dictionary, synonyms and backtracking, not abbreviation
+of Exec commands. Failed initial parsing can retry with a correction before
+printing `Sorry, couldn't parse that!` and aborting the command. This failure
+precedes analysis and returns to Exec in `RUN-M`; do not create an entry just
+because a failed sentence named it.
+
+**State and order.** Keep current function definitions, analyzed-definition
+identities, forward outgoing edges, inverse edges, and pending reanalysis
+separate. Indexed coverage is not whole-world coverage. In this fixture:
+
+1. `ANALYZE` MUST resolve the target set and analyze each member's current
+   definition without invoking it; replace its recorded edges and maintain the
+   inverse view. Source checks for changes, resolves the set, validates an
+   explicit analyzable set type if supplied, rejects an indeterminate set,
+   then runs the updates in set iteration order; it specifies no whole-set
+   rollback. The pinned runtime shows one progress dot per fixture definition.
+2. The inbound query MUST find the analyzed caller. A new `DEFUN` replaces the
+   callable definition; the file-package hook marks reanalysis pending, not an
+   immediate guarantee that every table was rewritten. `SRC`: [`MSCOMMON`][mscommon],
+   [`MSMARKCHANGED`][mschanged], [`MSSTOREDATA`/`STORETABLE`][mstable].
+3. The next applicable query MUST refresh before solving; report `NIL` for the
+   old inbound edge and `(CONS)` for the revised outbound edge, without
+   another `ANALYZE` or calling either function. Do not equate this `NIL` with
+   a proof about unindexed callers. `CHECKFORCHANGED` selects and updates the
+   relevant changes; for an all-known dependency it can walk the changed set.
+4. `EDIT <name>` refreshes and resolves the name, prints its label and invokes
+   `MSEDITF`; `SRC` traps a failing handoff per item and can print `failed`.
+   In `RUN-M` the region selector then opens the active SEdit definition, and
+   SEdit's Done returns to Exec without edits. Do not hard-code DEdit or
+   treat initiation of region selection as an already open editor.
+
+## Breakpoint and debugger
+
+**Entry and exit.** `(xcl:break-function 'name)` wraps a scratch function and
+returns a list naming it. It is not `CL:BREAK`, which signals a break where it
+is evaluated. Invoke the wrapped function normally; in the selected context
+it MUST suspend the pending body, attach a `BREAKPOINT` terminal and stack
+pane, and wait. Track break-entry frame, current inspection frame, pending
+form/environment, cached values (distinguish none yet from zero values), and
+exit disposition separately. `SRC`: save/rebind terminal and stack state,
+create native window when `WBREAK` and image stream allow it, report condition,
+attach auto-backtrace as configured (`IMG`: startup `IL:ALWAYS`), then enter an
+inferior Exec over the debugger table followed by the ordinary Exec table. An
+actual `ERROR` entry can clear typed input; do not generalize that path to the
+breakpoint. Release windows and temporary stack references on exit before
+performing the final disposition. [`DEBUGGER`][dbg-entry], [`BREAK-AND-TRACE`][break].
+
+| Exit channel | Required result in the selected breakpoint |
+| --- | --- |
+| `OK`, typed or via middle menu | Evaluate pending body if uncached, then resume with its values; if a prior bare `EVAL` cached them, reuse rather than execute again. Do not remove breakpoint. |
+| `RETURN <expression>` | Evaluate replacement in debugger context and return its values from break-entry frame, not selected inspection frame. No implicit call of suspended body; omitted expression defaults to `NIL` (`SRC`). |
+| `^` / `STOP`, or closing the active owning debugger window (`SRC` for `STOP`/close) | Unwind the suspended evaluation via `ERROR!`, no fabricated return value or rollback of prior effects; debugger close only exits when its process/terminal ownership test passes. |
+| Remove via `(xcl:unbreak-function 'name)` in Exec | Change installed instrumentation, not an alternative way to resume a particular waiting call. In `RUN-D` returns the name list; next call runs directly. |
+
+### Failure and recovery
+
+A failure while evaluating in the debugger is not a successful continuation:
+`DEBUGGER-EVAL` has an abort-to-previous-debugger path and `EVAL`/`RETURN`/`OK`
+can report `:ABORTED` plus condition. Non-breakpoint `OK` tries the `CONTINUE`
+restart then offers proceed selection; it is not unrestricted error recovery.
+The exact nested and non-breakpoint cases are outside L1.
+
+### Effective debugger command and pointer bindings
+
+At the debugger prompt, use text + Return for command lines; `^` is a literal
+caret token, not shorthand for the Control key. **Ordered dispatch:**
+applicable debugger command → inherited Exec command → inherited evaluator
+(no command match, including ordinary Lisp forms). No debugger-specific physical
+key prefix or numeric/repeat argument is registered by these tables; numerical
+operands below belong to command syntax. The live breakpoint exported the expected active two-table order (`IMG`).
+Debugger supplies its own copy of a terminal table, so runtime
+keyboard/interrupt deltas cannot be inferred merely from sharing
+`EXEC-READ-LINE`. `?` or `? <command>` is Exec help in this context.
+
+The following are **all 20 names in the resident debugger table** (`IMG`), with
+source-derived action for untested leaves. Brackets denote optional operands;
+commands with no operand shown take none. `@` and `REVERT` accept a trailing
+place sequence, not a keyboard prefix tree. Command argument, lexical selection
+and error details outside the exercised subset are not promoted to L1.
+
+| Input | Leaf / source-visible behavior |
+| --- | --- |
+| `@ [place ...]` | Set and display current inspection frame. Place tokens include `@` (reuse current frame as origin), `= <expression>` (evaluate a frame designator), signed relative integers, or frame names; default starts at entry search; missing frame signals. |
+| `REVERT [place ...]` | Use current selected frame or resolve supplied place; unwind there and reenter debugger for the frame's saved call. Not a continuation equivalent to `OK`. |
+| `?=` | Print arguments for selected frame. |
+| `EVAL [expression]` | Evaluate supplied expression without changing the cached pending-body values, or evaluate pending body and cache its values when omitted. |
+| `VALUE` | Show cached values; report not yet evaluated when uncached. |
+| `UB [function]` | Unbreak the indicated function (default current breakpoint target). Does not itself choose a continuation. |
+| `BT`, `BT!`, `BTV`, `BTV!` | **Print** from the selected frame: filtered external frames; all frames; frames with special bindings; frames with variables and extra frame information, respectively. |
+| `DBT`, `DBT!` | **Attach** display backtrace, with filtering or without the skip flag, respectively. |
+| `EDIT` | `DEBUGEDIT` searches outward from selected frame for editable interpreted source; reports inability if none. Not MasterScope `EDIT`. |
+| `OK`, `RETURN [expression]`, `STOP`, `^` | Continuation/abort channels above. |
+| `PROCEED [name-or-number]`, `PR [name-or-number]`, `PR! [name-or-number]` | Same restart dispatcher; `PR!` keeps shadowed restarts, other two remove duplicate names (anonymous entries not equivalent). With argument, select symbol by identity or 1-based displayed number. Without argument, list choices and read a confirmed decimal number or `N` decline; no active choices diagnoses instead of prompting. |
+
+`SRC`: [command bodies][dbg-cmd], [backtrace commands][dbg-bt], [continuations
+and restart selectors][dbg-exits]. Restart choices come from the suspended
+context, in computed order, then `N` in the textual selector; digits may share a
+prefix and require confirmation. With active choices, an unknown symbol or
+out-of-range positive integer diagnoses; zero, negative integers, and other
+operand types fail the selector's type dispatch. This is a parameterized leaf
+family, not fixed numbered keybindings. The graphical
+restart menu has one `PRINC` label per active unshadowed restart and no `N` leaf;
+cancel selection or decline without invoking the restart.
+
+```text
+BREAKPOINT window / middle button held -> transient debugger menu
+  EVAL | EDIT | REVERT | ^           -> clear pending input, inject label + CR
+  PROCEED                           -> Ways to proceed... menu (dynamic, above)
+  OK                                -> clear pending input, inject OK + CR (witnessed hold/move/release)
+  BT | BT!                          -> attach stack pane filtered | unfiltered
+  ?=                                -> clear pending input, inject label + CR
+  no selection                      -> no debugger command
+attached backtrace pane
+  middle                           -> inspect/edit menu for selected frame, no reselection
+  non-middle accepted frame choice  -> change current frame, lexical context and inspector
+  release-only / no menu / no selection -> no frame activation
+```
+
+The menu lines above preserve the **resident registration order** `EVAL`,
+`EDIT`, `REVERT`, `^`, `PROCEED`, `OK`, `BT`, `BT!`, `?=`. The debugger
+builds and caches the menu object on demand from `XCL:*DEBUGGER-MENU-ITEMS*`;
+the export enumerates the registration variable, not a preexisting menu
+object. Text `BT` and menu `BT` are not interchangeable. Menu hold help uses command documentation; there are no
+application-assigned mnemonic keys or keyboard accelerators in its item list.
+The direct pane handler ignores up-only events, raises the pane, prioritizes
+middle state, and otherwise delegates to `MENU.HANDLER`; do not assume a right
+button or chord is identical to left selection simply from the non-middle
+branch. Frame activation updates the live frame pointer, menu selection and
+break environment before creating/attaching its inspector. Source for menu,
+close and fallthrough: [window handlers][dbg-ui], [backtrace handler][dbg-pane],
+[native menu input][menu]. Generic title controls, inspector and editor menus
+have their own bindings. The runtime table is structural evidence; only the
+recorded menu and terminal sequences are behaviorally confirmed.
+
+## Trace, Advice and Step
+
+**Trace.** `(trace name)` / `(untrace name)` are Lisp forms with an unquoted
+name in XCL, not a line-command keymap. Source defines these as `NLAMBDA`
+operators, not ordinary evaluated calls. In the one-name case successful
+install and removal each return a singleton name list. The source also supports
+explicit call-site operands, querying installed traces with bare `(trace)`,
+and removing traces with bare `(untrace)`; those branches are not L1.
+At a traced call the wrapper resolves
+`*TRACE-OUTPUT*`, prints entry and arguments, calls the target once with a
+higher dynamic trace depth, then prints exit and returns the original values.
+Exit output follows normal completion, not an unwind cleanup. Preserve the
+stream distinction: first output to the default display stream opens
+`*Trace-Output*`; a nonwindow stream is possible; removing the trace stops new
+records, not the window or its previous transcript. Window output is not an
+input prompt and has no Trace-specific keys, prefixes, menus or abort gestures
+in this path. The window inherits its native window handling (`SRC`: the
+constructor creates the window and enables scrolling, not a Trace callback).
+Generic Lisp interruption is not trace removal.
+
+**Advice.** `(xcl:advise-function 'name 'form :when :before)` and
+`(xcl:unadvise-function 'name)` use the evaluator and install/remove a wrapper;
+no Advice-owned key, pointer, prefix, menu, Help map or abort handler is installed.
+The selected before advice receives `XCL:ARGLIST`, not the target's lexical
+parameter bindings. It MUST execute before the body on each advised call;
+removal restores a direct call with the original value and no further advice
+side effect. `SRC`: a null advice form or unsafe target is rejected without
+installation, undefined targets signal, and the installer removes a matching
+breakpoint before adding advice. The reverse direction is not symmetric:
+`BREAK-FUNCTION` explicitly unadvises in its `:IN` branch, whereas the global
+branch saves the current definition and wraps it, without that explicit
+unadvise. Trace unbreaks a matching entry before replacing it; untrace uses
+unbreak machinery. Do not assume instrumentation combinations commute. Advice construction
+runs before forms, then the around-composed body, then after forms over its
+captured `IL:!VALUE`/`IL:!OTHER-VALUES`; after forms are not unconditional
+cleanup. Priorities, `XCL:INNER`, retained registries and installation failures
+are source leads, not claims of witnessed behavior. [`ADVISE`][advise],
+[wrapper construction][advise-body], [`BREAK-AND-TRACE`][break].
+
+**Step.** `(step form)` installs a dynamic evaluator hook and writes inline on
+`*QUERY-IO*` independently of the trace stream. Starting state is enabled with
+zero indentation. With stepping active, a symbol or constant prints/evaluates
+without waiting for a command; a stepped compound form prints and enters
+`ASKUSER` at `: `. This prompt shadows ordinary Exec line submission. The ordered
+resident five-entry table (`IMG`, `CL::STEP-COMMAND` disassembly) and its complete
+application-owned key tree are:
+
+```text
+Step prompt (one guest character; no trailing Return)
+  Space       -> Step: evaluate with hook enabled; increase nested indent; report values
+  n / N       -> Next: evaluate current form without descending, report values, resume parent
+  f / F       -> Finish: disable hook for remainder of this STEP; evaluate current form
+  d / D       -> Debugger: break on this form in its environment; on normal return prompt again
+  ^           -> ERROR!: abort the stepped evaluation, not a synthetic result
+  ?           -> inherited ASKUSER help, same prompt (no step taken)
+  other       -> inherited ASKUSER completion/no-match path (no application leaf)
+```
+
+`ASKUSER` supplies case-insensitive character matching and its own terminal
+context. Space is a real Step leaf before fallback completion. At initial empty match,
+Return is consumed by inherited `ASKUSER`; Escape attempts common completion,
+which cannot select among these distinct first characters. For unmatched input,
+source takes the wrong-input/bell path (with its terminal-buffer behavior), not
+Exec self-insert. One unmatched `z` was injected before the successful
+Space/Next/Finish sequence; no raw device modifier or repeat semantics are
+claimed beyond these guest characters. No nested key prefixes, numeric/repeat
+arguments, pointer choices or menu accelerators are installed by `CMLSTEP`.
+Preserve command gating: finishing does not mean skip evaluating the selected
+form; Next does not disable stepping for the parent; debugger return values
+are not substituted for the Step result. `D` with debugger `OK` can evaluate
+the same form once in the debugger and again when Next is selected at the
+reprompt. `F` need not print its own `= ...` line: an enclosing previously
+stepped frame can still report the returned values. [`CMLSTEP`][step],
+[`ASKUSER`][ask], `RUN-D`, `RUN-T`.
+
+## Conformance tests
+
+Run `MEDLEY_DEVTOOLS_LIVE=1 python3 tests/test_medley_development_tools.py` with
+private-harness prerequisites from [the runtime guide](runtime.md). This
+[executable test](../../tests/test_medley_development_tools.py) launches a new
+verified `full` session through the harness; it tests preserved behavior, not a
+candidate implementation or a Python mock of the contract. Replay the same
+UI inputs and compare structured semantic results against a candidate; do not
+compare prompt serial numbers or window pixels. The guest exports only small
+scratch data inside the private writable state; a failed assertion stops the
+session and leaves its evidence there. The test is skipped by default.
+
+| Test surface | Discriminating oracle |
+| --- | --- |
+| Registration | Compare all 20 live debugger names and all nine ordered menu labels; verify Exec contains `.`, the live auto-backtrace flag is `IL:ALWAYS`, and the breakpoint activates `[Debugger, Exec]` by table identity. Missing, extra and reordered debugger menu leaves are detectable. The executable Step check spot-checks the five known keys and their order in the disassembly, but does not reject an unfamiliar key. The full displayed and disassembled choice lists were also inspected directly. |
+| Static refresh | Drive line analysis, malformed line, inbound lookup and redefinition, then inbound and outbound lookups. Guest exports from the direct command evaluator must be `(DVT-ROOT)` then `NIL (CONS)`, not a stale caller or an empty index. The screen witnesses the line route; the export does not alone prove what that line printed. |
+| Suspension | With a target body counter, typed `OK` returns `14`; the full `EVAL` → `VALUE` → `OK` sequence returns `12`. `RETURN 99` returns `99`; `^` leaves no result binding. The cumulative counter is 2, unbreak names the function, and the next call returns `18`. This rejects duplicate execution across the three-command sequence but does not independently check when the body ran or what `VALUE` printed. The original dossier witnesses the middle-menu `OK` route separately. |
+| Trace and Advice | Trace to a string stream checks a single argument-entry/result-exit pair across two calls, of which the latter has been untraced; visible default stream is a separate probe. Before-advice records exactly `((7))` across the advised `(7)` and post-removal `(8)` calls, which return `14` and `16`. |
+| Step | Help, unmatched key, then Space → Next → Finish return `6`; `D` → debugger `OK` → `N` yields `8` with two body evaluations, and `^` leaves no result binding or additional evaluation. |
+
+## Known unknowns and closure probes
+
+The inventory is not certified as an exhaustive effective binding test. These
+precise blockers delimit the profile and stronger compatibility claims:
+
+| TODO | Setup, action and evidence needed |
+| --- | --- |
+| `TODO-RUNTIME-MS-GRAMMAR` | Dump resident `MSWORDS` and analyze installed semantic extensions; differentially parse type aliases, list and set operators, `DO`/passive queries, synonyms/corrections, tail garbage, output redirection and empty input. Bootstrap a small callable graph and test `SHOW PATHS` plus Grapher and the legacy subloop separately, including their effective menus and exit paths. Only the shown `. EDIT` delegation is witnessed, not cancellation or editor selection variants. |
+| `TODO-RUNTIME-MS-INDEX` | Use scratch undefined/compiled-only/higher-order targets, deletions, explicit `REANALYZE`, multi-target failure and undo; inspect both relation directions before/after each operation and verify pending state rather than inferring all invalidations from one `DEFUN`. File sets and database persistence are separate profiles. |
+| `TODO-RUNTIME-DEBUG-LEAVES` | In a fresh breakpoint, dump active Help and terminal/edit/interrupt settings against startup. Exercise each remaining text leaf (including no operand, wrong arity/type, invalid frame, unmatched command and restarts). Inject each of nine held-menu leaves, cancellation, frame/inspector selections, right-button and chord cases, and generic close during a break. Read the body counter after bare `EVAL` but before `OK`, and capture `VALUE` output to distinguish a real cache from a no-op followed by ordinary `OK`. Assert command identity, selected frame, lexical values and cleanup; table enumeration by itself is not behavioral closure. |
+| `TODO-RUNTIME-RESTART` | Create nested named/anonymous restarts including two equal names and at least ten choices. Exercise `PR`, `PR!`, `PROCEED`, literal numbers, invalid number/name, shared numeric prefixes, `N`, menu cancellation, `CONTINUE` and an abort from failed debugger evaluation. Verify computed choice order, shadowing and resumed values; do not test critical storage on the pinned artifact. |
+| `TODO-RUNTIME-STEP-DEVICE` | Check the complete resident choice literal for unexpected keys as well as known keys, exhaustively enumerate actual normalized character classes under the active `ASKUSER` table, and compare with Help and dispatch (Return/Escape/no-match, modifiers, all case aliases, repeat and buffered input, window focus, generic interrupts). Compiled callees and nondefault `STEP-SLEEP` require their own oracle. |
+| `TODO-RUNTIME-WRAPPERS` | Probe duplicate/undefined installs, `:IN`, conditional break, mixed wrappers and redefinitions; test trace nested values and nonlocal exit, distinct argument kinds, parallel processes, advice priorities/around/after/early return and failures after unbreak. Check target definitions, wrapper registries and streams before and after; observe partial effects instead of assuming atomicity. |
+
+## Artifact and runtime identities
+
+Source: Medley `635f9f8fa16766529d24b1d09987369b2bdfcc57`, Maiko
+`9259716e9a797fefcdb59b6418b00f434c48dc40` (verified pinned checkouts). The
+artifact ledger below distinguishes release bytes from resident tables and live
+results. The two companion dossiers retain their own independent session and
+capture provenance; no new raw image is published by this specification.
+
+| Artifact | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `medley-full-linux-x86_64-261130-635f9f8f_260319-9259716e.tgz` | 183306570 | `c33741e2dfd023672686ad43ab2bb44cef26a6f4b515ca0ed3e917594b567af1` |
+| `full.sysout` | 11510272 | `895cf07709bed03c6f8c299ea465571ce1025d95ec193deda85aea57e22d2c1b` |
+| `MEDLEYDIR-INIT.LCOM` | 2489 | `73cc4e57a3bab08803bea4a6dc5efcf3bbb9b826f4705447035a1874b9499034` |
+| Maiko Linux `ldex` | 1285520 | `f7e13d228bd77558d57543b5129ce9700cc92599dd3380bf70b287a7b73802dc` |
+
+### Harness session and provenance
+
+`RUN-T`/`IMG`: `devtools-test-d7ff2d2d10`, generation `000001-1e17a4174618`,
+2026-12-13 05:22:04–05:23:09 UTC, schema 2 `verified-launch-plan`.
+The `Medley` X11 client was `2097153`, 1222 × 822 at `(0,0)` on screen 0.
+Private Xvfb 21.1.24 (`1280 × 960 × 24`, no TCP, cookie required, XTEST
+advertised, MIT-SHM absent) and Bubblewrap 0.12.0 isolated user, mount, PID,
+IPC, network and UTS namespaces, with read-only release and private writable
+guest state (launch-plan evidence, not a separate kernel trace). Host Linux
+x86-64 7.3.0, Python 3.14.8, xdotool 4.20260303.1, xdpyinfo 1.4.0, and
+ImageMagick 7.1.2-35. Harness `medley-computer-use.py` (45756 bytes) SHA-256
+`6cd73ad989abbc8af36f86b351a959c4cfd30d5aac63a2ae61976cb6979d439a`;
+launcher `run.py` `7eab70c83903f25719ade9c0c83c31d26887880a7a846c25d553a22194b999ac`,
+fetch module `2ec9f5237d5dea21891c48e1f51ee8e5c1f7d53615457791f7ae2b268d385358`.
+
+Ordered inputs are reproducible from the test. Actions `1–20` focus Exec at
+`(156,300)` and export tables and Step bytecode; `21–62` define, analyze, query,
+redefine, and check direct query results; `63–120` exercise breakpoint entry,
+active tables, `OK`, cached `EVAL`/`VALUE`/`OK`, `RETURN`, `^` and unbreak;
+`121–138` exercise default-window and redirected Trace; `139–180` exercise
+Step Help, unmatched key, Space/Next/Finish, debugger round trip, and Step
+abort; `181–192` exercise Advice; `193–194` perform `(il:logout)`. Each odd
+intent has a matching even `dispatched` outcome (host transport, not proof of
+guest dispatch). `actions.jsonl` SHA-256
+`8485daebdaf9dbb438a6b0910c3dc9d4d3a66f3fa3fe3347b1cf0420be1b09e0`;
+`bindings.out` `31f665861bc38487d51d13edcc7a2a617ebb2f4c2834c1c5d66837f12838d03f`;
+`step-code.out` `3024d5cdc692f619db801ef03204c2b46465bd99d46c9fc25312fbabeb17c6ed`.
+
+Natural launcher exit, return code 0, no TERM or KILL sent to launcher;
+Xvfb returned 0 after teardown TERM. `forced_stop=false`,
+`wrapper_kill_escalated=false`, `state_may_be_incomplete=false`, base image
+hash unchanged. Direct Maiko exit status was not separately observed.
+Private `lisp.virtualmem` remained (11701760 bytes, SHA-256
+`5a6531498b540c5b2fad7750b992723550b01b478b16e1912ece2e9ddd1ebcdc`); no
+resume; `guest_save_verified=null`, `guest_persistence_verified=false`.
+Final `run.json` SHA-256
+`bb1268dde412da4cb9a55ccbbf712d4f31e11a23206b161b9669d21498ba6d6a`.
+The exploratory `t29-devtools-sol` generation `000001-dccb1fd38a88` used
+identical artifact and tool hashes, rediscovered the table after a failed
+unquoted-lambda probe, exercised Step Help, debugger entry/retry and abort,
+and ended naturally without forced stop or incomplete-state indication.
+Its initial failed probe is not counted as a behavior of the tools.
+
+Local witnesses below remain unpublished pending capture-specific review;
+pixels are RGB8 row-major without alpha. The existing dossier crops provide
+reviewed visual evidence for caller refresh and the held breakpoint menu.
+
+| Local capture | Outcome | Bytes | PNG SHA-256 | Pixel SHA-256 |
+| --- | ---: | ---: | --- | --- |
+| `0001-masterscope.png` | 54 | 5547 | `f80cb1d51b1d25f63c00008efcb78b1f5761f0a3eac49fa603d96f8dbda95e14` | `73abe5498ae90d2fc906d75897a61208b57a880932fa619cc09d1fd3abd21d37` |
+| `0002-breakpoint.png` | 68 | 6982 | `c7fba888f5c3610d64a469d1231999f615d5f3a4a219013ed9347b61c7971865` | `21c90d86b368b3a8047ef840bb7853d112096d2e87bfea5593cef07d17452c88` |
+| `0003-trace-window.png` | 128 | 6560 | `9e9e6ea4deeae19656dff995e4d9c200aa4318337642c0f2b9ad4aa2901bb892` | `c8c3b428a022cd24c9b4e0a06f80123790ecc05d9e35e228c18061025ca22eca` |
+| `0005-step-help.png` | 142 | 6421 | `943e4b2e33d92b8fbe2db35ee8cc118e11767521c0c5d611fc569343c67475e2` | `8c1a4df9dc5d67131372c58c6010d38cf0fcec497d7609c0dfa10c4fd916aa5b` |
+| `0007-step-debug.png` | 162 | 6530 | `81c9631e33b4de42e21958c04370fcc953bd8fb065f891ca429eabfaf2862a82` | `f130be9c3db9f77cad9b7525386bff9a9534d0f8fe2b1d932fcba4c383b6af26` |
+| `0008-step-reprompt.png` | 166 | 5742 | `8f811fd9c8c6497db25e2be58ce8a1be005adb3206232f77727a577cfc5c2927` | `e73f47847d8d1b10ffafae633a562e23669504b96928c5db51f53e1092a4346e` |
+
+## Primary sources
+
+Last verified: 2026-12-13 UTC. Primary historical references: Xerox's
+[*Interlisp Reference Manual*, ch. 19][irm] for change notification; Venue's
+[*An Introduction to Medley*, release 2.0][intro], ch. 18, for analysis commands
+and the explicit historical load step; Xerox's [*Interlisp-D: A Friendly Primer*][primer],
+ch. 14, for debugger controls; and the [*Medley 1.0 release notes*][notes],
+§§15.1–15.2, for Trace/Break separation and Advice argument handling. These
+manuals are separate witnesses, not selectable runtime profiles of this contract.
+
+[release]: https://github.com/Interlisp/medley/releases/tag/medley-261130-635f9f8f_260319-9259716e
+[exec]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/sources/CMLEXEC#L448-L552
+[msparse]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/library/MSPARSE#L684-L764
+[msengine]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/library/MSPARSE#L258-L376
+[msentry]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/library/MASTERSCOPE#L2578-L2644
+[msrun]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/library/MASTERSCOPE#L3220-L3395
+[mscommon]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/library/MSCOMMON#L45-L130
+[mschanged]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/library/MASTERSCOPE#L2411-L2434
+[mstable]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/library/MASTERSCOPE#L817-L892
+[dbg-entry]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/sources/DEBUGGER#L133-L266
+[dbg-ui]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/sources/DEBUGGER#L359-L520
+[dbg-cmd]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/sources/DEBUGGER#L523-L705
+[dbg-bt]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/sources/DEBUGGER#L886-L918
+[dbg-pane]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/sources/DEBUGGER#L1079-L1167
+[dbg-exits]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/sources/DEBUGGER#L1365-L1498
+[dbg-edit]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/sources/DEBUGEDIT#L18-L67
+[menu]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/sources/MENU#L394-L518
+[break]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/sources/BREAK-AND-TRACE#L410-L558
+[trace]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/sources/BREAK-AND-TRACE#L61-L114
+[trace-install]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/sources/BREAK-AND-TRACE#L324-L403
+[advise]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/sources/ADVISE#L195-L280
+[advise-body]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/sources/ADVISE#L511-L540
+[step]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/sources/CMLSTEP#L34-L122
+[ask]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/sources/ASKUSER#L134-L515
+[event]: https://github.com/Interlisp/maiko/blob/9259716e9a797fefcdb59b6418b00f434c48dc40/src/xwinman.c#L181-L237
+[blit]: https://github.com/Interlisp/maiko/blob/9259716e9a797fefcdb59b6418b00f434c48dc40/src/xbbt.c#L29-L83
+[irm]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/docs/dinfo/CHAPMASTERSCOPE.TEDIT
+[intro]: https://bitsavers.trailing-edge.com/pdf/xerox/interlisp-d/199202_Medley_2.0/An_Introduction_to_Medley_Release_2.0_Feb92.pdf
+[primer]: https://bitsavers.trailing-edge.com/pdf/xerox/interlisp-d/198510_Koto/3102300_Interlisp-D_A_Friendly_Primer_Nov86.pdf
+[notes]: https://bitsavers.trailing-edge.com/pdf/xerox/interlisp-d/198809_Medley_1.0/400006_Lisp_Release_Notes_Medley_Release_1.0_Sep88.pdf

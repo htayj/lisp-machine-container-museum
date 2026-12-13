@@ -86,6 +86,16 @@ machine-readable metadata layer while retaining ordinary Markdown as the source.
   FileBrowser, ALIST Inspector, editable Grapher)—bounded to live menu-record
   enumeration and discriminating held/cancel traces, not exhaustive gesture
   injection or all command bodies.
+- [Medley development tools reimplementation specification](medley/development-tools-reimplementation-specification.md)
+  defines `full.sysout` `L0`/`L1` behavioral contracts for witnessed scratch
+  MasterScope, `XCL:BREAK-FUNCTION` debugger, `TRACE`, interpreted `STEP`, and
+  `:before` `XCL:ADVISE-FUNCTION` workflows—without claiming a complete
+  debugger, full MasterScope grammar, or tests of every registered leaf.
+- [Medley apps.sysout desktop activation and input dispatch](medley/apps-desktop-reimplementation-specification.md)
+  defines cold `apps.sysout` `A0`/`A1` greeting activation, Rooms menu/window
+  overrides and doors, and NoteCards icon, per-file, Text, and one-root Browser
+  controls—bounded to enumerated descriptors and exercised scratch paths, not
+  all dynamic menus, modifier chords, or handler bodies.
 - [CADR and Genera interface style guide](cadr-and-genera-interface-style-guide.md)
   turns source, preserved-font, and reviewed runtime evidence into separate,
   release-profiled visual, typographic, layout, and interaction guidance for
