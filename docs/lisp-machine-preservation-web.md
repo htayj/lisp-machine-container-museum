@@ -3,7 +3,7 @@ type: Research Guide
 title: The Lisp-machine preservation web
 description: A linked field guide from Hamburg's Symbolics exhibition to original developers, software distributions, emulator projects, technical manuals, and neighboring Lisp-machine collections.
 tags: [lisp-machine, preservation, genera, mit-cadr, ti-explorer, interlisp, bibliography]
-timestamp: 2026-12-06T16:24:34-05:00
+timestamp: 2026-12-12T23:15:05-05:00
 ---
 
 # The Lisp-machine preservation web
@@ -85,6 +85,20 @@ Verified December 6, 2026. The local 2.2 archive and the CMU download had the sa
 | TI Explorer | Unlambda distinguishes **Meroko** and **Nevermore** for Explorer I from the historical **E3** project targeting Explorer II. Its design-note directory even separates E1 and E2 processor documents. Bitsavers catalogs both a 1985 Natural Language Menu manual and release 2.0 installation material. | The [Explorer investigation](ti-explorer.md) verifies a working Explorer I Listener and identifies Natural Language Menu source and compiled modules on TI cartridge 2537113-0001B. Record the Explorer model and software release before comparing behavior. [Meroko](https://www.unlambda.com/index.php?n=Main.Meroko) · [Nevermore](https://www.unlambda.com/index.php?n=Main.Nevermore) · [E3](https://www.unlambda.com/index.php?n=Main.E3) · [Design notes](https://www.unlambda.com/lispm/explorer-docs/e3-docs/) · [TI manual index](https://bitsavers.trailing-edge.com/pdf/ti/explorer/) |
 | Japanese ELIS and NUE | The project inventory names **ZEN** (editor), **KANZEN** (kana-to-kanji conversion for ZEN), **ZMM** (IMAP mail client for ZEN), **NUEX**, **NUELinda**, and **TOPS**. The KANZEN page points to dated design memoranda. | The [Japanese Lisp-machine study](japanese-lisp-machines.md) follows this suite to Celis and a later executable TAO compatibility package. ZEN, text entry and ZMM give three concrete comparison points with the museum's editor, input and mail studies. [NUE inventory](https://www.nue.org/nue/) · [KANZEN and the design memoranda](https://www.nue.org/nue/tao/kanzen/index.html) |
 | Xerox Medley | The Interlisp Project preserves **NoteCards 2.0** and **LOOPS** in separate repositories. The NoteCards maintainer records a 2021 basic-function test and a failure reopening browser cards. The LOOPS README documents the differing roles of the Interlisp and XCL executives during load. | Source and maintainer observations are available for these exact revisions. Rideau's old PARC link can be recovered in an April 2002 capture. Kaplan and Maxwell describe a mouse-driven Grammar Writer's Workbench for debugging lexical-functional grammars, name the historical FTP distribution and manual, and identify noncommercial research and education terms. A July 2017 FTP capture preserves the named Lisp system image, identified below. [Archived PARC product page](https://web.archive.org/web/20020402103822id_/http://www.parc.xerox.com:80/istl/groups/nltt/medley/) [NoteCards revision](https://github.com/Interlisp/notecards/tree/3596e769bc9f8682f865d2bdec99fbd1cb5438b3) · [LOOPS revision](https://github.com/Interlisp/loops/tree/8508dd0d9af4b237c4f18c05d6655fefc621dfa3) · [Rideau's directory](https://fare.tunes.org/LispM.html) |
+
+### Medley in the museum
+
+The museum's [Interlisp and Medley collection](medley/index.md) treats the modern
+Interlisp Project as its own exhibit, separate from the MIT CADR and Symbolics
+Genera routes. Its [launcher guide](../containers/medley/README.md) runs the pinned
+Linux x86-64 release `medley-261130-635f9f8f_260319-9259716e` on the Maiko VM,
+defaulting to `full.sysout` (a saved Lisp memory image). The
+[release inventory](medley/release-inventory.md) and
+[runtime evidence](medley/runtime.md) separate what shipped in that archive—including
+its bundled NoteCards tree—from what the museum booted and exercised interactively.
+External repositories such as LOOPS and the historical Grammar Writer’s Workbench
+image (`lfg.sysout`) below are separate artifacts, not part of the launcher’s
+selected image.
 
 ### The Grammar Writer’s Workbench system image
 

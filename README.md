@@ -15,6 +15,8 @@ The [UtiLisp/C container](containers/utilisp/README.md) runs the historical Unix
 
 The [MTS D6.0A launcher](containers/mts-utilisp/README.md) boots Hercules from operator-supplied media and opens local consoles for UtiLisp/360, its compiler and Prolog/KR.
 
+The [Interlisp Medley launcher](containers/medley/README.md) runs the Interlisp Project's Linux x86-64 release `medley-261130-635f9f8f_260319-9259716e` inside rootless Bubblewrap, booting `full.sysout` (a saved Lisp memory image) on the Maiko VM. Use that guide to fetch the verified release and open an isolated Xephyr desktop window or run the headless Xvfb harness; both delegate to [`containers/medley/run.py`](containers/medley/run.py). Background, first-launch notes, and compatibility research live in the [Interlisp and Medley collection](docs/medley/index.md).
+
 If you only want one system to start exploring, use the CADR path first.
 
 Historical, architectural, and artifact research lives in the

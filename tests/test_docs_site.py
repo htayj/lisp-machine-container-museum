@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import importlib.util
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import subprocess
 import sys
 import tempfile
@@ -166,6 +166,51 @@ class DocsSiteTests(unittest.TestCase):
         self.assertIn('href="https://example.test/readme.md"', result)
         self.assertIn('src="assets/screen.png"', result)
 
+    def test_site_navigation_and_command_menu_include_medley(self) -> None:
+        template = (REPOSITORY / "site" / "template.html").read_text(
+            encoding="utf-8"
+        )
+        javascript = (REPOSITORY / "site" / "site.js").read_text(encoding="utf-8")
+        self.assertIn(
+            '<a href="@@ROOT@@medley/index.html">Medley</a>', template
+        )
+        self.assertIn("medley/index.html", javascript)
+        for alias in ("open medley", "medley", "open interlisp", "interlisp"):
+            self.assertIn(f'"{alias}"', javascript)
+
+    def test_navigation_and_breadcrumbs_include_medley_section(self) -> None:
+        root = "../"
+        nav_kb = BUILDER.navigation(root, PurePosixPath("medley/index.md"))
+        self.assertIn('href="../medley/index.html"', nav_kb)
+        self.assertIn('Medley', nav_kb)
+        self.assertIn("is-current", nav_kb)
+        nav_article = BUILDER.navigation(root, PurePosixPath("medley/runtime.md"))
+        self.assertIn('href="../medley/index.html"', nav_article)
+        self.assertIn("is-current", nav_article)
+        nav_other = BUILDER.navigation(root, PurePosixPath("mit-cadr/index.md"))
+        self.assertIn('href="../mit-cadr/index.html"', nav_other)
+        self.assertIn('href="../medley/index.html"', nav_other)
+
+    def test_breadcrumbs_medley_page_links_section_index(self) -> None:
+        crumbs = BUILDER.breadcrumbs(
+            "../",
+            PurePosixPath("medley/runtime.md"),
+            "Medley runtime",
+        )
+        self.assertIn('<a href="../medley/index.html">Medley</a>', crumbs)
+        self.assertIn("<span>Medley runtime</span>", crumbs)
+
+    def test_breadcrumbs_tour_medley_page_links_subsection_index(self) -> None:
+        crumbs = BUILDER.breadcrumbs(
+            "../../",
+            PurePosixPath("tour/medley/guided-session.md"),
+            "A working session in Medley",
+        )
+        self.assertIn('<a href="../../tour/index.html">Tour</a>', crumbs)
+        self.assertIn(
+            '<a href="../../tour/medley/index.html">Medley</a>', crumbs
+        )
+
     def test_relative_root(self) -> None:
         output = Path("/tmp/site")
         self.assertEqual(BUILDER.relative_root(output / "index.html", output), "")
@@ -247,6 +292,7 @@ ENDFONT
             )
             self.assertTrue((output / "genera" / "index.html").is_file())
             self.assertTrue((output / "mit-cadr" / "index.html").is_file())
+            self.assertTrue((output / "medley" / "index.html").is_file())
             self.assertTrue((output / "style.css").is_file())
             self.assertTrue((output / "site.js").is_file())
             self.assertTrue((output / "search-index.json").is_file())
@@ -284,6 +330,11 @@ ENDFONT
                 'href="genera/index.md"',
                 (output / "index.html").read_text(encoding="utf-8"),
             )
+            medley_index = (output / "medley" / "index.html").read_text(
+                encoding="utf-8"
+            )
+            self.assertIn('href="../medley/index.html"', medley_index)
+            self.assertIn("navigator-item is-current", medley_index)
             self.assertNotIn(
                 str(REPOSITORY),
                 (output / "search-index.json").read_text(encoding="utf-8"),

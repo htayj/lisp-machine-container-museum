@@ -1,16 +1,16 @@
 ---
 type: Rights Review
 title: Publishing runtime screenshots for museum documentation
-description: Capture-specific U.S. copyright review and publication policy for CADR and Genera runtime screenshots used as historical evidence.
-tags: [screenshots, copyright, fair-use, preservation, cadr, genera]
-timestamp: 2026-12-09T15:39:30-05:00
+description: Capture-specific U.S. copyright review and publication policy for Lisp-machine and Medley runtime screenshots used as historical evidence.
+tags: [screenshots, copyright, fair-use, preservation, cadr, genera, medley]
+timestamp: 2026-12-13T04:28:00Z
 ---
 
 # Publishing runtime screenshots for museum documentation
 
-The selected CADR System 303 and Genera 8.5 runtime screenshots reviewed here
-may be published in this museum as evidence beside criticism, scholarship, and
-historical analysis. The basis is a documented application of U.S. fair use,
+The individually reviewed runtime screenshots on this page may be published in
+this museum as evidence beside criticism, scholarship, and historical analysis.
+The basis is a documented application of U.S. fair use,
 not a claim that every screenshot is public domain, licensed by the vendor, or
 automatically lawful in every context and jurisdiction.
 
@@ -20,6 +20,76 @@ substantial documentation payloads, or arbitrary third-party material that a
 system happens to display.
 
 ## Capture-specific conclusion
+
+### Medley Exec: define, call, and reuse a value
+
+The single [Exec transcript crop](assets/medley-screenshots/exec-label.png) is
+approved for [A first session in Medley Interlisp](tour/medley/guided-session.md)
+under U.S. fair use (17 U.S.C. § 107):
+
+1. **Purpose and character.** The excerpt appears beside the beginner exercise
+   and companion source analysis to show, directly from the live `Exec (XCL)`
+   transcript, how Medley retains a structured Lisp value across evaluations. It
+   serves as instructional evidence, not a decorative desktop view.
+2. **Nature.** Although the distributed software includes expressive bitmap
+   lettering and interface design, the cropped area is chiefly functional:
+   numbered prompts, three museum-authored forms, and their computed results.
+3. **Amount.** One unscaled 325 × 98 pixel excerpt keeps only the three
+   input/result pairs in order and enough prompt context (`2>`–`5>`) to
+   distinguish entries. It omits the Medley logo, startup paths, build notices,
+   desktop, and other windows, and contains no private data, Help, manual prose,
+   installed source, or third-party artwork.
+4. **Market effect.** A small static transcript excerpt cannot function as an
+   interactive Exec or substitute for the Medley release, manuals, or reusable
+   fonts.
+
+**Licenses, attribution, and limits.** The pinned
+[Medley license](https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/LICENSE)
+identifies Interlisp.org and earlier contributors and grants MIT terms for the
+software and associated documentation; the pinned
+[Maiko license](https://github.com/Interlisp/maiko/blob/9259716e9a797fefcdb59b6418b00f434c48dc40/LICENSE)
+carries a separate permissive notice. Reviewing those notices and the release
+package inventory disclosed no contrary image-specific condition, though this
+review does not claim that a source license covers every rendered pixel or
+bundled asset. Credit Interlisp.org, Xerox, Venue, John Sybalsky, and other
+historical contributors and respective rights holders. No endorsement is
+implied, and the PNG is excluded from the repository's software and content
+licenses. See [capture provenance](assets/medley-screenshots/index.md#exec-label).
+
+### Medley SEdit definition and TEdit scratch text
+
+The [SEdit definition](assets/medley-screenshots/sedit-definition.png) and
+[TEdit text](assets/medley-screenshots/tedit-scratch-text.png) excerpts are
+approved for [the pinned-release editor comparison](medley/software.md#editor-launch-probes)
+under U.S. fair use (17 U.S.C. § 107):
+
+1. **Purpose and character.** The two stills document a source-grounded
+   historical comparison of what each editor displays: SEdit labels a Lisp
+   function definition with its package (`Package: XCL-USER`), while TEdit
+   displays typed prose beneath a modified-document title (`* Museum TEdit`).
+   The stills do not, by themselves, establish how either editor stores objects.
+2. **Nature.** While the distributed interfaces include expressive lettering and
+   layout, both excerpts show principally functional title bars and
+   researcher-authored scratch content. SEdit's source credits Venue and Xerox,
+   and the pinned Medley license separately identifies Interlisp.org and
+   historical contributors. Reviewing the release and source notices disclosed
+   no screenshot-specific restriction.
+3. **Amount.** One unscaled 337 × 55 SEdit excerpt retains only the title bar
+   and two rendered lines of the synthetic definition. One unscaled 154 × 40
+   TEdit excerpt retains only the modified title bar and one line of synthetic
+   text. Both omit the Medley logo, desktop, unrelated windows, file paths, and
+   status line, and neither contains personal or site data, Help, installed
+   source, or third-party artwork.
+4. **Market effect.** These minimal static details cannot substitute for either
+   editor, emulate its behavior, supply a reusable font, or replace a Medley
+   release or manual.
+
+Credit Interlisp.org, Xerox, Venue, John Sybalsky, and other historical
+contributors and respective rights holders. No endorsement is implied, and no
+repository-wide software or content license applies to these PNGs. See
+[capture and crop provenance](assets/medley-screenshots/index.md#editor-details).
+
+### CADR and Genera captures
 
 The following System 303 captures passed review and are published in the
 [curated CADR screenshot catalog](assets/mit-cadr-screenshots/index.md):
@@ -699,8 +769,9 @@ Before tracking a runtime screenshot:
 
 All raw PNGs, sidecars, action logs, framebuffer dumps, disks, worlds,
 credentials, and session state remain under the ignored computer-use build
-trees. Only separately selected, reviewed images may be copied to
-`docs/assets/mit-cadr-screenshots/` or `docs/assets/genera-screenshots/`.
+trees. Copy only separately selected, reviewed images into the appropriate
+curated asset directory, such as `docs/assets/mit-cadr-screenshots/`,
+`docs/assets/genera-screenshots/`, or `docs/assets/medley-screenshots/`.
 
 Curated screenshot files are excluded from any present or future blanket
 software or content license for this repository unless an asset-specific notice

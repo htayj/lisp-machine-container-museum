@@ -3,13 +3,13 @@ type: Coverage Index
 title: Reimplementation specification coverage
 description: The finite D01-D60 worklist for release-bounded, implementation-ready specifications of the CADR, LM-3, and Genera software areas documented by this museum.
 tags: [lisp-machine, mit-cadr, lm-3, genera, reimplementation, specification, coverage]
-timestamp: 2026-12-07T14:04:04-05:00
+timestamp: 2026-12-12T23:15:05-05:00
 ---
 
 # Reimplementation specification coverage
 
-This is the finite specification worklist for the museum's software catalog. The
-canonical boundary is D01 through D60 in the
+This is the finite specification worklist for the museum's CADR, LM-3, and Genera
+software catalog. The canonical boundary is D01 through D60 in the
 [application dossier coverage](software-application-dossiers.md). A dossier explains
 what was found; a specification turns that evidence into release-selectable state,
 invariants, transitions, errors, visible requirements, compatibility limits, and
@@ -22,6 +22,20 @@ those claims explicitly and gives unresolved work a concrete `TODO-RUNTIME` or
 `TODO-SCREENSHOT` obligation.
 
 `Partial` means a reviewed specification covers part of the family, but a named member, input surface, or behavior still lacks enough evidence for reconstruction. The linked specification identifies the missing evidence and the test that would resolve it. `Planned` identifies an item awaiting its family specification.
+
+## Separate Medley coverage
+
+[Interlisp and Medley](medley/index.md) is tracked on its own
+[coverage register](medley/coverage.md) for the pinned modern Linux release
+(`medley-261130-635f9f8f_260319-9259716e`), rather than folded into the
+CADR/Genera D01–D60 worklist below. Its four bounded contracts specify:
+
+- the [sysout image format and Maiko loader subset](medley/sysout-reimplementation-specification.md);
+- [guest-to-host file naming and version mapping](medley/host-files-reimplementation-specification.md);
+- a [70-opcode Maiko virtual machine slice](medley/virtual-machine-reimplementation-specification.md); and
+- [XCL top-level form evaluation and history](medley/xcl-evaluation-reimplementation-specification.md).
+
+They do not add rows to, or change the completion status of, the D01–D60 table below.
 
 ## Evidence and visual policy
 

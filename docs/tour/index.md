@@ -1,6 +1,6 @@
 # Guided tour of the Lisp machines
 
-This is the place to begin if CADR and Genera are unfamiliar. The knowledge base
+This is the place to begin if CADR, Genera, or Medley are unfamiliar. The knowledge base
 elsewhere explains and specifies the systems; the Tour teaches you how to sit down at
 one, understand what the screen is saying, move between programs, and try the major
 facilities without assuming prior Lisp-machine experience.
@@ -14,11 +14,16 @@ facilities without assuming prior Lisp-machine experience.
   first-time user through activities, the Command Processor, Zmacs, presentations,
   Document Examiner, Inspector, Frame-Up, Debugger, Accepting Values, development
   tools, communications, and administration.
+- [**Medley Interlisp tour**](medley/index.md) introduces Xerox's separate
+  Interlisp-D environment with a short hands-on exercise in the Exec—Medley's
+  interactive Lisp prompt—running in the pinned `full.sysout` on the Maiko
+  virtual machine.
 
-The two systems are related but not interchangeable. CADR's System 303 software is a
-maintained descendant of the MIT Lisp Machine environment. Genera 8.5 is a later
-Symbolics system with activities, the Command Processor, and Dynamic Windows layered
-over evolved TV facilities. Each tour names its exact profile when behavior differs.
+CADR's System 303 software is a maintained descendant of the MIT Lisp Machine
+environment. Genera 8.5 is a later Symbolics system with activities, the Command
+Processor, and Dynamic Windows layered over evolved TV facilities. Medley comes
+from Xerox's separate Interlisp-D workstation lineage rather than MIT's. Each
+tour names the exact release profile it uses.
 
 ## Stories first, references second
 
@@ -53,7 +58,8 @@ any repository-wide license. See [the screenshot publication review](../screensh
 
 ## Keep a lifeline
 
-Three ideas will save you while exploring either machine:
+Three ideas will save you while exploring CADR or Genera; do not assume their
+keys or window commands apply to Medley:
 
 1. **Help is contextual.** Ask while you are in the program or mode you want to
    understand.

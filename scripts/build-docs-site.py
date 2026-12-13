@@ -200,6 +200,7 @@ def navigation(root: str, relative_source: PurePosixPath) -> str:
         ("Tour", "tour/index.html", section == "tour"),
         ("Genera", "genera/index.html", section == "genera"),
         ("MIT CADR", "mit-cadr/index.html", section == "mit-cadr"),
+        ("Medley", "medley/index.html", section == "medley"),
         ("Applications", "software-application-dossiers.html", False),
         ("Specifications", "reimplementation-specification-coverage.html", False),
         ("Style Guide", "cadr-and-genera-interface-style-guide.html", False),
@@ -220,9 +221,11 @@ def breadcrumbs(root: str, relative_source: PurePosixPath, title: str) -> str:
             crumbs.append(f'<a href="{root}tour/index.html">Tour</a>')
         if len(relative_source.parts) > 2:
             subsection = relative_source.parts[1]
-            label = {"genera": "Genera", "mit-cadr": "MIT CADR"}.get(
-                subsection, subsection.replace("-", " ").title()
-            )
+            label = {
+                "genera": "Genera",
+                "mit-cadr": "MIT CADR",
+                "medley": "Medley",
+            }.get(subsection, subsection.replace("-", " ").title())
             if relative_source.name != "index.md":
                 crumbs.append(
                     f'<a href="{root}tour/{subsection}/index.html">'
@@ -230,11 +233,16 @@ def breadcrumbs(root: str, relative_source: PurePosixPath, title: str) -> str:
                 )
     elif len(relative_source.parts) > 1:
         section = relative_source.parts[0]
-        label = {"genera": "Genera", "mit-cadr": "MIT CADR"}.get(
-            section, section.replace("-", " ").title()
-        )
+        label = {
+            "genera": "Genera",
+            "mit-cadr": "MIT CADR",
+            "medley": "Medley",
+        }.get(section, section.replace("-", " ").title())
         index_target = f"{section}/index.html"
-        if relative_source.name != "index.md" and section in {"genera", "mit-cadr"}:
+        if (
+            relative_source.name != "index.md"
+            and section in {"genera", "mit-cadr", "medley"}
+        ):
             crumbs.append(f'<a href="{root}{index_target}">{html.escape(label)}</a>')
         elif relative_source.name != "index.md":
             crumbs.append(f"<span>{html.escape(label)}</span>")

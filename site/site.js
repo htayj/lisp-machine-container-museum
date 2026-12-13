@@ -476,6 +476,12 @@
     else if (lower === "home" || lower === "open museum") location.href = `${root}index.html`;
     else if (lower === "open genera" || lower === "genera") location.href = `${root}genera/index.html`;
     else if (lower === "open cadr" || lower === "cadr") location.href = `${root}mit-cadr/index.html`;
+    else if (
+      lower === "open medley" ||
+      lower === "medley" ||
+      lower === "open interlisp" ||
+      lower === "interlisp"
+    ) location.href = `${root}medley/index.html`;
     else if (lower === "top") {
       documentPane.scrollTo({ top: 0 });
       setDocumentation("Moved to the beginning of the document.");

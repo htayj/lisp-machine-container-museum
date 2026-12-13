@@ -17,12 +17,15 @@ machine-readable metadata layer while retaining ordinary Markdown as the source.
 
 ## Collections
 
+- [Interlisp and Medley](medley/index.md) traces Xerox Interlisp-D into the pinned
+  Medley-on-Maiko Linux release, pairing first-launch orientation with software,
+  input, artifact, and release-bounded reimplementation studies.
 - [Texas Instruments Explorer](ti-explorer.md) covers three working Explorer I worlds (4.1, 4.1+ and 6.0), native applications, and separate Explorer II and MicroExplorer materials.
 - [Japanese Lisp machines](japanese-lisp-machines.md) follows ELIS from the Hydrogen prototype to the Celis emulator, ZEN and KANZEN, alongside five other Japanese machines.
 - [Lisp-machine preservation web](lisp-machine-preservation-web.md) traces links from Hamburg to software distributions, original developers, manuals and related workstation collections.
-- [Guided tour](tour/index.md) - Linear beginner stories for learning the UI
-  language while moving through CADR and Genera applications, with reviewed runtime
-  views, many short interaction animations, and separate exhaustive atlases.
+- [Guided tour](tour/index.md) pairs linear CADR and Genera working sessions (with
+  reviewed runtime views, short interaction animations, and exhaustive atlases)
+  with a first interactive exercise in Medley's Exec.
 - [Symbolics Genera and Open Genera](genera/index.md) - The later Symbolics system,
   its Virtual Lisp Machine, and preserved Open Genera artifacts.
 - [MIT CADR and LM-3](mit-cadr/index.md) - The earlier public MIT Lisp Machine
