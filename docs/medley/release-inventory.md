@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: Medley Linux x86-64 release inventory
 description: An offline, metadata-only inventory of the selected Medley release's images, programs, fonts, documentation, and module files.
 tags: [medley, interlisp, maiko, preservation]
-timestamp: 2026-12-13T00:46:00-05:00
+timestamp: 2026-12-13T03:34:00-05:00
 ---
 
 # Medley Linux x86-64 release inventory
@@ -93,9 +93,15 @@ files without a candidate under these rules are:
 - `medley/lispusers/migration/IL-SIM.LCOM`
 
 That result means only **no matching sibling in the same directory under these
-rules**—not that source code has been lost. Conversely, a candidate match does
-not establish that the compiled file was built from that exact source file, that
-it is up to date, or that source and binary are behaviorally equivalent.
+rules**—not that source code has been lost. For the 388 directory-fallback
+modules, the [Medley fallback module index](module-index.md#source-exceptions)
+subsequently locates the shipped, pinned gzipped Lisp source
+`lispusers/migration/IL-SIM.gz` for `IL-SIM.LCOM` (excluded by the sibling rule
+because it ignores `.gz`), while confirming no same-directory extensionless or
+`.LISP` source at the Medley pin for `DIR-TREE.LCOM` (companion
+`DIR-TREE.TEDIT` only). Conversely, a candidate match does not establish that
+the compiled file was built from that exact source file, that it is up to date,
+or that source and binary are behaviorally equivalent.
 
 ### Saved images and selected artifact identities
 
@@ -210,11 +216,15 @@ the pinned release's report digest.
   `.lcom`/`.dfasl` binaries; how many font families or glyphs are available in a
   live session; or whether external packages such as LOOPS or LFG work with this
   release.
-- **Open questions:** Whether source files exist elsewhere for `MSX.LCOM`,
-  `DIR-TREE.LCOM`, and `IL-SIM.LCOM`; how closely shipped `.lcom`/`.dfasl`
-  binaries correspond to their source siblings; which bundled applications work
-  end-to-end when exercised interactively; and what redistribution rights govern
-  bundled NoteCards files, bitmap fonts, and third-party examples or documents.
+- **Open questions:** Whether readable source files exist outside the inspected
+  pins for `MSX.LCOM` and `DIR-TREE.LCOM` (the
+  [fallback module index](module-index.md#source-exceptions) already locates
+  pinned gzipped Lisp source `lispusers/migration/IL-SIM.gz` for `IL-SIM.LCOM`,
+  without establishing compiler-input equivalence); how closely shipped
+  `.lcom`/`.dfasl` binaries correspond to their source siblings; which bundled
+  applications work end-to-end when exercised interactively; and what
+  redistribution rights govern bundled NoteCards files, bitmap fonts, and
+  third-party examples or documents.
 
 ## Availability and rights
 
@@ -238,4 +248,4 @@ observations. The downloaded archive, extracted files, and generated local JSON
 catalog stay in ignored `build/research/`. No upstream sources, images, glyphs,
 help text, documents, or example notefiles are republished here.
 
-Last verified: 2026-12-12.
+Last verified: 2026-12-13.

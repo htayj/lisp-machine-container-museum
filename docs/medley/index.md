@@ -118,7 +118,9 @@ options, and headless Xvfb automation.
   for the release-bounded semantic catalog reconciling all 786 compiled
   modules, three loadup dribbles, selected source declarations, native UI
   substrates, and reviewed visual or open-gap status (backed by the generated
-  [pinned software census data](software-census-data.md)), kept separate from
+  [pinned software census data](software-census-data.md) and the static per-path
+  [Medley fallback module index](module-index.md) for the 388 directory-fallback
+  modules—a lookup index, not a runtime audit), kept separate from
   the CADR/Genera D01–D60 catalog.
 - **Recreate Medley's native monochrome look and feel:** Read the
   [Medley Interlisp native interface style guide](interface-style-guide.md)
@@ -241,6 +243,20 @@ options, and headless Xvfb automation.
   `full.sysout`, configuring a native `FREEMENU` date format with live preview,
   returning a first-class `DATEFORMAT` list to `Exec (XCL)` for `IL:GDATE`, and
   verifying reopen plus `Abort` cancellation.
+- [Month layout, in-place navigation, and a 1900 weekday bug in Medley's Calendar](calendar.md)
+  loads on-disk `CALENDAR.LCOM` (M39 LispUsers) in `full.sysout`, documenting
+  Version 2.1's native `CREATEW`/`MENU` month view (versus the bundled Version
+  2.04 manual), verifying in-place month navigation (`Feb 2000` ↔ `Mar 2000`)
+  inside the same `EQ` window, and proving a Gregorian century-year weekday
+  defect on February 1900 (28 days via `DAYSIN`, but February 1 placed under
+  Wednesday instead of Thursday because `DAYOF` omits the century correction).
+- [Turning caller-owned Lisp data into a graph with Medley's MakeGraph](makegraph.md)
+  loads on-disk `MAKEGRAPH.LCOM` (M39 LispUsers) in `full.sysout`, verifying
+  that depth-one `MAKE.GRAPH.CONSTRUCT` returns a Grapher `GRAPH` record (rather
+  than the manual's node list), that repeated datum/state visits render as a
+  distinct boxed terminal node (`EQUAL` but non-`EQ` IDs), and that mutating
+  caller `CONTEXT` leaves the native Grapher window stale until explicit
+  `MAKE.GRAPH.UPDATE.WINDOW` replaces the graph in place.
 
 ## Study the release artifacts
 
@@ -251,6 +267,14 @@ options, and headless Xvfb automation.
 - [Pinned software census data](software-census-data.md) groups all 786 compiled
   module paths under stable Medley area IDs and reconciles the three loadup
   dribbles and selected source declarations without inferring startup activation.
+- [Medley fallback module index](module-index.md) provides a deterministic
+  static per-path lookup index for all 388 directory-fallback modules (`M34`:
+  142, `M38`: 19, `M39`: 204, `M40`: 23)—mapping 386 pinned Git-readable source
+  candidates (including boundedly decoded `IL-SIM.gz`), 1 release-only
+  candidate (`RDSYS`), 1 path with no readable source (`DIR-TREE`), 132 joined
+  dribble matches (75 exact compiled paths), and 71 selected literal load
+  declarations—without claiming compiler-input identity, image residency, UI
+  substrate, or a runtime audit of all 388 modules.
 - [Display fonts](display-fonts.md) inspects the 310 shipped display-font
   containers (306 version 2 and four version 1) and their direct, indirect, and
   missing-character fallback (*slug*) dispatch without extracting glyphs.

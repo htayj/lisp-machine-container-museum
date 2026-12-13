@@ -3,7 +3,7 @@ type: Coverage Index
 title: Reimplementation specification coverage
 description: The finite D01-D60 worklist for release-bounded, implementation-ready specifications of the CADR, LM-3, and Genera software areas documented by this museum.
 tags: [lisp-machine, mit-cadr, lm-3, genera, reimplementation, specification, coverage]
-timestamp: 2026-12-13T03:15:00-05:00
+timestamp: 2026-12-13T03:30:00-05:00
 ---
 
 # Reimplementation specification coverage
@@ -35,21 +35,27 @@ for the pinned modern Linux x86-64 classic X11 release
 (`medley-261130-635f9f8f_260319-9259716e`, Maiko `RELEASE=351`, `LDEKBDTYPE=X`),
 rather than folded into the CADR/Genera D01–D60 worklist below. Reaching
 practical museum visitor and operator parity (runnable launchers, quickstart,
-offline CI workflow definition, M01–M40 census, native monochrome style guide,
+offline CI workflow definition, M01–M40 census and static 388-path
+[Medley fallback module index](medley/module-index.md)—a static lookup index,
+not a runtime audit of all 388 modules—native monochrome style guide,
 dual tours, 31 cataloged fair-use visuals (30 active—28 stills plus 2 GIFs—and
-1 retained superseded still; 29 stills plus 2 GIFs total), 16 live dossiers,
+1 retained superseded still; 29 stills plus 2 GIFs total), 18 live dossiers,
 and 14 bounded specifications backed by an earlier local 148/148 serial
 all-opt-in acceptance run across the 25 Medley test modules on source bytes
 verified blob-equivalent to `d5a5192`, `2026-12-13T06:27:48Z–06:42:25Z`,
 `unittest` `874.638 s`, 31 owned generations stopped as 24 natural `0/0`
 wrapper exits and 7 deliberate Full host `-15/0` cleanup stops—with static-site
-checks run separately, current actual 35-module offline discovery baseline (158
-tests: 101 offline passing, 57 explicit opt-in skips), the five separate Phase 1
-application-dossier opt-in modules across 7 clean stopped generations, and the
-five separate owner-tested Phase 3 specification-closure opt-in modules across
-6 clean stopped generations per single pass tracked separately outside that
-`d5a5192` baseline, no combined all-opt-in acceptance run since `d5a5192`, and
-no hosted GitHub Actions claim)
+checks run separately, current verified 38-module clean-environment offline
+discovery (`Ran 166 tests, OK (skipped=60)`: 107 offline passing test methods,
+59 explicit opt-in method skips, plus 1 class-level `setUpClass` skip on
+`test_medley_module_index.PinnedIndexTests` covering 5 release-pinned checks),
+the five separate Phase 1 application-dossier opt-in modules across 7 clean
+stopped generations, the five separate owner-tested Phase 3 specification-closure
+opt-in modules across 6 clean stopped generations per single pass, and the
+Phase 4 static fallback-index tests plus two separate M39 LispUsers opt-in
+modules across 2 clean stopped `full` generations per single pass tracked
+separately outside that `d5a5192` baseline, no combined all-opt-in acceptance
+run since `d5a5192`, and no hosted GitHub Actions claim)
 is distinct from behavioral completeness. Its **fourteen bounded
 contracts** are governed by
 their own profile levels and named open obligations on the Medley register
@@ -197,12 +203,12 @@ layers (targeting `full.sysout` + `MEDLEYDIR-INIT.LCOM` unless noted):
   narrowed `O-ACT-ENV`, `O-ROOM-CHORDS`, `O-NC-RO-RESIDUAL`, `O-CARD-POINTER`,
   and `O-FILEBOX-BINDINGS` remain open).
 
-**Post-`d5a5192` opt-in regression waves (kept distinct from the dated earlier
-25-module / 148-test baseline; no combined all-opt-in acceptance run or
-35-module serial sweep has been executed since `d5a5192`):**
+**Post-`d5a5192` regression waves (kept distinct from the dated earlier
+25-module / 148-test baseline; no combined all-opt-in acceptance run has been
+executed since `d5a5192`):**
 - **Phase 1 application-dossier wave (five separate opt-in modules, 5/5 in fresh
-  runs across 7 clean stopped generations; offline 30-module discovery then was
-  153 = 101 passing + 52 skips):** [Rooms multi-room routes and shared window placements](medley/rooms-workflow.md)
+  runs across 7 clean stopped generations; dated witness when offline 30-module
+  discovery stood at 153 = 101 passing + 52 skips):** [Rooms multi-room routes and shared window placements](medley/rooms-workflow.md)
   ([`tests/test_medley_rooms_routes.py`](../tests/test_medley_rooms_routes.py)),
   [Linked NoteCards nested FileBoxes and inline-icon traversal](medley/notecards-linked.md)
   ([`tests/test_medley_notecards_nested.py`](../tests/test_medley_notecards_nested.py)),
@@ -215,9 +221,8 @@ layers (targeting `full.sysout` + `MEDLEYDIR-INIT.LCOM` unless noted):
   ([`tests/test_medley_masterscope_update.py`](../tests/test_medley_masterscope_update.py)).
 - **Phase 3 specification-closure wave (five separate owner-tested opt-in
   modules, 5/5 individually across 6 clean stopped generations per single pass,
-  plus repeat passes on Who-Line and NoteCards read-only menus; current actual
-  offline 35-module discovery baseline: 158 tests = 101 passing + 57 explicit
-  opt-in skips):**
+  plus repeat passes on Who-Line and NoteCards read-only menus; dated witness
+  when offline 35-module discovery stood at 158 = 101 passing + 57 skips):**
   [`tests/test_medley_copy_modes.py`](../tests/test_medley_copy_modes.py),
   [`tests/test_medley_ms_extensions.py`](../tests/test_medley_ms_extensions.py),
   [`tests/test_medley_help_find.py`](../tests/test_medley_help_find.py),
@@ -225,6 +230,22 @@ layers (targeting `full.sysout` + `MEDLEYDIR-INIT.LCOM` unless noted):
   [`tests/test_medley_cards_menu.py`](../tests/test_medley_cards_menu.py),
   incorporating four of the Phase 1 tests into their owning specifications above
   while preserving every named residual `TODO-*`/`O-*` obligation.
+- **Phase 4 fallback-index and M39 LispUsers wave (no new specification or spec
+  closure; current verified clean-environment 38-module offline discovery
+  reports `Ran 166 tests, OK (skipped=60)`: 107 offline passing test methods,
+  59 explicit opt-in method skips, plus 1 class-level `setUpClass` skip on
+  `test_medley_module_index.PinnedIndexTests` covering 5 release-pinned
+  checks):** static 388-path [Medley fallback module index](medley/module-index.md)
+  ([`tests/test_medley_module_index.py`](../tests/test_medley_module_index.py),
+  11/11 passing against the pinned local release alongside 7/7 original census
+  tests, no guest runs; static lookup only, not a runtime audit of all 388
+  modules), plus two separate M39 LispUsers live workflow dossiers on
+  `full.sysout`—[Medley's Calendar](medley/calendar.md)
+  ([`tests/test_medley_calendar.py`](../tests/test_medley_calendar.py), 1/1
+  twice across 2 clean stopped `full` generations) and
+  [MakeGraph](medley/makegraph.md)
+  ([`tests/test_medley_makegraph.py`](../tests/test_medley_makegraph.py), 1/1
+  across 1 clean stopped `full` generation).
 
 None of these fourteen contracts claims full Medley compatibility or exhaustive
 effective binding parity across unexercised command bodies, physical key

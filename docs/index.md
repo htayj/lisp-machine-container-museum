@@ -114,6 +114,18 @@ machine-readable metadata layer while retaining ordinary Markdown as the source.
   editing a date format through native `FREEMENU`, applying the returned
   `DATEFORMAT` list with `IL:GDATE` in `Exec (XCL)`, and verifying reopen plus
   `Abort` cancellation.
+- [Month layout, in-place navigation, and a 1900 weekday bug in Medley's Calendar](medley/calendar.md)
+  exercises on-disk `CALENDAR.LCOM` (M39 LispUsers) in `full.sysout`, verifying
+  Version 2.1's native `CREATEW`/`MENU` interface, same-window month navigation
+  (`Feb 2000` ↔ `Mar 2000`), and a Gregorian century-year weekday defect on
+  February 1900 (`DAYSIN` gives 28 days, while `DAYOF` places February 1 on
+  Wednesday instead of Thursday).
+- [Turning caller-owned Lisp data into a graph with Medley's MakeGraph](medley/makegraph.md)
+  exercises on-disk `MAKEGRAPH.LCOM` (M39 LispUsers) in `full.sysout`, verifying
+  depth-one `MAKE.GRAPH.CONSTRUCT` returning a Grapher `GRAPH` record (versus
+  the manual's node-list description), boxed repeated-datum terminal nodes
+  (`EQUAL` but non-`EQ` IDs), and stale-until-`MAKE.GRAPH.UPDATE.WINDOW` redraws
+  inside the same native Grapher window.
 - [Medley startup XCL Exec input reimplementation specification](medley/exec-input-reimplementation-specification.md)
   enumerates startup `full.sysout` guest keyaction/interrupt data, terminal and
   XCL syntax classes, resident TTYIN edit/plain selector lookups, and the typed
@@ -187,7 +199,10 @@ machine-readable metadata layer while retaining ordinary Markdown as the source.
   reconciles all 786 compiled modules, three sysout loadup dribbles, selected
   source declarations, native UI substrates, and reviewed visual or open-gap
   status across 40 stable Medley areas (`M01`–`M40`), separate from D01–D60 and
-  backed by the generated [pinned Medley software census data](medley/software-census-data.md).
+  backed by the generated [pinned Medley software census data](medley/software-census-data.md)
+  and static per-path [Medley fallback module index](medley/module-index.md)
+  for the 388 directory-fallback modules (a static lookup index, not a runtime
+  audit of all 388 modules).
 - [Application dossier coverage](software-application-dossiers.md) defines the
   finite 60-topic (`D01`–`D60`) documentation boundary for MIT CADR/LM-3 and
   Symbolics Genera, the editor-depth evidence standard, and the exact completed,

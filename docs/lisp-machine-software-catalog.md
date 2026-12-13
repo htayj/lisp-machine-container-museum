@@ -3,7 +3,7 @@ type: Museum Catalog
 title: Software areas and programs of the MIT CADR, Symbolics Genera, and Medley Interlisp
 description: A release-bounded map of the interactive applications, development tools, services, language products, system facilities, and demonstrations preserved for the three Lisp-machine environments.
 tags: [lisp-machine, mit-cadr, lm-3, genera, medley, interlisp, applications, software-catalog]
-timestamp: 2026-12-13T00:50:00-05:00
+timestamp: 2026-12-13T03:32:00-05:00
 ---
 
 # Software areas and programs of the MIT CADR, Symbolics Genera, and Medley Interlisp
@@ -27,7 +27,9 @@ This page is the cross-system map. The release-bounded detailed catalogs are:
   covering the pinned Linux x86-64 release (`medley-261130-635f9f8f_260319-9259716e`:
   Medley `635f9f8f`, Maiko `9259716e`, bundled NoteCards `3596e76`), reconciled into
   40 stable grouped areas (`M01`–`M40`) by
-  [Pinned Medley software census data](medley/software-census-data.md#area-rollup).
+  [Pinned Medley software census data](medley/software-census-data.md#area-rollup),
+  with static per-path source and build-evidence locators for all 388 fallback
+  paths in [Medley fallback module index](medley/module-index.md).
 
 The [Hamburg application exhibition cross-check](genera/application-availability.md#hamburg-application-exhibition) tracks twelve historically exhibited applications and product families, including third-party research software whose implementation media the museum is still seeking.
 
@@ -95,7 +97,7 @@ concept, replaced it, or added a new subsystem.
 | Storage and operations | [Local and remote file systems and file servers](file-systems-and-file-service.md), [DLEDIT, pack management, checkout, and salvage](mit-cadr/disk-labels-packs-and-file-system-repair.md), [site/login data and later Site Editor](mit-cadr/site-data-login-and-site-editor.md), [later LMI Tape/TFrame systems](tape-systems-and-tape-utility-frame.md), [cold load and load-band construction](system-construction-patches-worlds-and-distribution.md) | [File-service architecture and operations](file-systems-and-file-service.md), [namespace/site administration](genera/namespace-administration-and-editor.md), [FSEdit, LMFS maintenance, and salvage](genera/fsedit-and-file-system-maintenance.md), [tape streams, formats, transports, FEP-Tape, and administration](tape-systems-and-tape-utility-frame.md), [world building, patching, and distribution](system-construction-patches-worlds-and-distribution.md), and host/VLM integration | [Sysout images, loadups, and greetings (`M27`)](medley/software-areas-and-applications.md#m27-sysout-loadup-and-greetings), [SaveVM / LOGOUT / GAINSPACE (`M21`)](medley/software-areas-and-applications.md#m21-session-lifecycle-and-memory-management), [host files (`M28`)](medley/software-areas-and-applications.md#m28-host-file-interfaces), and on-disk [internal tooling (`M40`)](medley/software-areas-and-applications.md#m40-internal-and-documentation-tooling) |
 | User interface and media | Window system, menus, fonts, [FED generations](fed-and-font-editor-generations.md), [public images and visual assets](mit-cadr/visual-assets-inventory.md), color support, hardcopy, PRESS, and the [TV antecedents to presentation-based interaction](dynamic-windows-and-presentation-based-interaction.md#cadr-tv-is-an-antecedent-not-the-same-system) | [Dynamic Windows and presentations](dynamic-windows-and-presentation-based-interaction.md), [CLIM 2](clim-2-on-genera.md), fonts, raster and structured-graphics editing tools, [image objects/formats and FrameThrower](images-drawing-and-visual-asset-substrates.md), color systems, hardcopy, Print, and PostScript | Native Interlisp-D [windows/menus (`M02`)](medley/software-areas-and-applications.md#m02-desktop-and-window-menus), [Rooms (`M12`)](medley/software-areas-and-applications.md#m12-rooms), [BUTTONS (`M15`)](medley/software-areas-and-applications.md#m15-buttons), [bitmap tools (`M22`)](medley/software-areas-and-applications.md#m22-bitmap-editor-paint-and-snap), [Sketch (`M23`)](medley/software-areas-and-applications.md#m23-sketch), [Hardcopy (`M26`)](medley/software-areas-and-applications.md#m26-hardcopy-and-printing), [display fonts (`M29`)](medley/software-areas-and-applications.md#m29-display-fonts), and [graphics/character substrate (`M36`)](medley/software-areas-and-applications.md#m36-display-graphics-and-character-support) |
 | Monitoring and repair | Peek, meter, trace, Error Handler, CADR debugger, diagnostics, [background server recovery](background-services-and-operations-dashboards.md), and [disk/file-system repair](mit-cadr/disk-labels-packs-and-file-system-repair.md) | Peek, metering, trace, Debugger, Inspector, [Flavor Examiner](flavors-clos-and-flavor-examiner.md), [service logs and operations programs](background-services-and-operations-dashboards.md), [FSEdit and storage maintenance](genera/fsedit-and-file-system-maintenance.md), and printer maintenance | [PSW (`M16`)](medley/software-areas-and-applications.md#m16-psw-and-processes), [Who-Line (`M02`)](medley/software-areas-and-applications.md#m02-desktop-and-window-menus), [Debugger (`M17`)](medley/software-areas-and-applications.md#m17-debugger-and-backtrace), [Trace/Step/Advise (`M18`)](medley/software-areas-and-applications.md#m18-trace-break-advise-and-stepper), [Spy/Breakdown (`M19`)](medley/software-areas-and-applications.md#m19-spy-and-breakdown), and [Inspector (`M07`)](medley/software-areas-and-applications.md#m07-inspector-and-describe) |
-| Demonstrations and examples | [MUNCH](mit-cadr/munch.md), [LEXIPHAGE](mit-cadr/lexiphage.md), [DOCTOR](mit-cadr/doctor.md), [Spacewar](mit-cadr/spacewar-on-the-lisp-machine.md), and the complete [CADR HACKS/display/sound/novelty suite](mit-cadr/cadr-hacks-display-sound-and-novelty-suite.md) | [HACKS](genera/genera-hacks-demonstration-suite.md), [CLIM demonstrations and tutorial programs](clim-demonstrations-and-tutorial.md), and the bounded [Core, Joshua, Statice, Color, and CL-HTTP example collections](product-and-programming-examples.md) | On-disk [LispUsers contributions (`M39`, 204 modules)](medley/software-areas-and-applications.md#m39-lispusers-contributions) and bundled NoteCards example notefiles (kept unexercised in disposable runs; not audited as standalone demos) |
+| Demonstrations and examples | [MUNCH](mit-cadr/munch.md), [LEXIPHAGE](mit-cadr/lexiphage.md), [DOCTOR](mit-cadr/doctor.md), [Spacewar](mit-cadr/spacewar-on-the-lisp-machine.md), and the complete [CADR HACKS/display/sound/novelty suite](mit-cadr/cadr-hacks-display-sound-and-novelty-suite.md) | [HACKS](genera/genera-hacks-demonstration-suite.md), [CLIM demonstrations and tutorial programs](clim-demonstrations-and-tutorial.md), and the bounded [Core, Joshua, Statice, Color, and CL-HTTP example collections](product-and-programming-examples.md) | On-disk [LispUsers contributions (`M39`, 204 modules)](medley/software-areas-and-applications.md#m39-lispusers-contributions) (per-path static source/build locators in [Medley fallback module index](medley/module-index.md); three utilities—[Date Format Editor](medley/lispusers-workflow.md), [Calendar](medley/calendar.md), and [MakeGraph](medley/makegraph.md)—runtime-witnessed on `full.sysout`, remaining 201 not runtime-audited as standalone demos) and bundled NoteCards example notefiles (kept unexercised in disposable runs) |
 
 ## What "complete" means here
 
@@ -173,7 +175,9 @@ The museum's isolated harnesses provide two narrow runtime anchors:
   reconciliation assigns all **786 compiled `.LCOM`/`.DFASL` modules**, **584
   loadup dribble records** (`lisp` 415, `full` 82, `apps` 87), and **271 selected
   literal source declarations** to **40 stable areas (`M01`–`M40`)** with zero
-  unmatched records ([Pinned Medley software census data](medley/software-census-data.md#area-rollup)).
+  unmatched records ([Pinned Medley software census data](medley/software-census-data.md#area-rollup)),
+  with static per-path source and build-evidence locators for the 388 fallback
+  paths in [Medley fallback module index](medley/module-index.md).
   Isolated Xvfb probes across `lisp.sysout`, `full.sysout`, and `apps.sysout`
   directly separate archive presence, symbol export, preloading, and desktop
   activation: `lisp.sysout` exports `IL:TEDIT` without a function binding and fails
@@ -209,6 +213,7 @@ explicit system loading.
 - Interlisp Project, pinned Linux x86-64 release
   [`medley-261130-635f9f8f_260319-9259716e`](https://github.com/Interlisp/medley/releases/tag/medley-261130-635f9f8f_260319-9259716e),
   [Medley software areas and applications](medley/software-areas-and-applications.md),
-  and [Pinned Medley software census data](medley/software-census-data.md).
+  [Pinned Medley software census data](medley/software-census-data.md),
+  and [Medley fallback module index](medley/module-index.md).
 
 Last verified: 2026-12-13.

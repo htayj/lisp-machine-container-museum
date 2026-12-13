@@ -3,7 +3,7 @@ type: Museum Catalog
 title: Application dossier coverage for the MIT CADR and Symbolics Genera
 description: A finite coverage matrix mapping every meaningful program and software area in the release catalogs to an editor-depth museum dossier or an explicit grouped or blocked topic.
 tags: [lisp-machine, mit-cadr, lm-3, genera, medley, interlisp, applications, documentation, research-plan]
-timestamp: 2026-12-13T00:52:00-05:00
+timestamp: 2026-12-13T03:34:00-05:00
 ---
 
 # Application dossier coverage for the MIT CADR and Symbolics Genera
@@ -372,7 +372,9 @@ release (`medley-261130-635f9f8f_260319-9259716e`: Medley `635f9f8f`, Maiko
 (`M01`–`M40`)**—leaving D01–D60 untouched—and reconciles all **786 compiled
 `.LCOM`/`.DFASL` modules**, **584 loadup dribble records**, and **271 selected
 literal source declarations** with zero unmatched records in
-[Pinned Medley software census data](medley/software-census-data.md#area-rollup).
+[Pinned Medley software census data](medley/software-census-data.md#area-rollup),
+with per-path source and build-evidence locators for all 388 directory-fallback
+modules in [Medley fallback module index](medley/module-index.md).
 
 Every inspected interactive Medley, NoteCards, and external LOOPS path builds on
 Interlisp-D's native `WINDOW`/`SCREEN`/`MENU`/`FREEMENU`/`WINDOWPROP` layer—not
@@ -390,7 +392,7 @@ and the [Medley application atlas](tour/medley/applications.md):
 | Diagnostics, debugging, processes, and profiling | [M16](medley/software-areas-and-applications.md#m16-psw-and-processes)–[M21](medley/software-areas-and-applications.md#m21-session-lifecycle-and-memory-management) (`PSW`/`PROC`, `Debugger`, `Trace`/`Step`/`Advise`, `Spy`/`Breakdown`, `DWIM`/`CLISP`/`HIST`/`UNDO`, `Idler`/`SaveVM`/`LOGOUT`/`GAINSPACE`) | 23 | Dossiers ([system observation](medley/system-observation.md), [debugging & tracing](medley/debugging-and-tracing.md), [runtime](medley/runtime.md)); bounded [PSW & Who-Line](medley/process-tools-reimplementation-specification.md) (PSW only; excludes `SPY`/`BREAKDOWN`) and [dev tools](medley/development-tools-reimplementation-specification.md) specs; reviewed visuals for M16 and M17; `BREAKDOWN` (`M19`) blocked at `BREAK0`, `SaveVM`/`Idle`/`GAINSPACE` (`M21`) and interactive `DWIM`/`CLISP` (`M20`) open. |
 | Graphics, drawing, communications, and hardcopy | [M22](medley/software-areas-and-applications.md#m22-bitmap-editor-paint-and-snap)–[M26](medley/software-areas-and-applications.md#m26-hardcopy-and-printing) (`EDITBM`/`Paint`/`Snap`, on-disk `Sketch`, `Chat`/`UnixComm`, on-disk `Lafite`, `Hardcopy`/`PostScript`/`PDF`) | 48 | Dossiers ([application profiles](medley/application-profiles.md), [optional software](medley/optional-software.md), [hardcopy to PostScript file](medley/hardcopy.md)); reviewed visuals for `Sketch` (`M23`) and `Lafite` (`M25`); `Chat`/`UnixComm` (`M24`) menu-witnessed only with separate local-shell vs. remote-handler offline boundaries, `Lafite` mail handler unconfigured, and `Hardcopy` (`M26`) direct PostScript bitmap export verified with scoped Courier metrics while printers/menu/PDF remain blocked or open. |
 | Infrastructure layers and out-of-profile historical systems | [M27](medley/software-areas-and-applications.md#m27-sysout-loadup-and-greetings)–[M33](medley/software-areas-and-applications.md#m33-physical-d-machines-and-period-releases) (`sysout`, host files, display fonts, Maiko/`URaid`, external `LOOPS`, license-restricted `LFG`, physical D-machines/period releases) | 32 | Dossiers ([display fonts](medley/display-fonts.md), [historical release profiles](medley/historical-release-profiles.md), [optional software](medley/optional-software.md#loops)); bounded [sysout](medley/sysout-reimplementation-specification.md), [host files](medley/host-files-reimplementation-specification.md), and [VM](medley/virtual-machine-reimplementation-specification.md) specs; reviewed visual for external `LOOPS` (`M31`); `LFG` (`M32`) license-restricted and out of scope; physical D-machines (`M33`) outside profile. |
-| Supplemental grouped release-archive areas | [M34](medley/software-areas-and-applications.md#m34-lisp-runtime-and-language-substrate)–[M40](medley/software-areas-and-applications.md#m40-internal-and-documentation-tooling) (Lisp runtime, compiler/FASL, display/graphics/char substrate, legacy Pup/XNS network substrate, bundled libraries, 204 LispUsers contributions, internal/doctools) | 451 | Reconciled in [Pinned Medley software census data](medley/software-census-data.md#area-rollup) so all 786 compiled modules have explicit primary ownership without inflating internal or contributed modules into standalone applications; M36 has a bounded noninteractive [offscreen monochrome bitmap specification](medley/bitmap-reimplementation-specification.md), one representative M39 utility (`DATEFORMAT-EDITOR`) is runtime-witnessed in [LispUsers Date Format Editor workflow](medley/lispusers-workflow.md), legacy network protocols (`M37`) are sandbox-blocked, and remaining `M38`–`M40` modules stay unaudited. |
+| Supplemental grouped release-archive areas | [M34](medley/software-areas-and-applications.md#m34-lisp-runtime-and-language-substrate)–[M40](medley/software-areas-and-applications.md#m40-internal-and-documentation-tooling) (Lisp runtime, compiler/FASL, display/graphics/char substrate, legacy Pup/XNS network substrate, bundled libraries, 204 LispUsers contributions, internal/doctools) | 451 | Reconciled in [Pinned Medley software census data](medley/software-census-data.md#area-rollup) so all 786 compiled modules have explicit primary ownership without inflating internal or contributed modules into standalone applications, with static per-path source and build-evidence locators across all 388 fallback paths (`M34`, `M38`, `M39`, `M40`) in [Medley fallback module index](medley/module-index.md) (static lookup only, not a runtime or UI-substrate audit); M36 has a bounded noninteractive [offscreen monochrome bitmap specification](medley/bitmap-reimplementation-specification.md), M38 `BROWSER.LCOM` is runtime-witnessed with reviewed stills in [program analysis](medley/program-analysis.md), three representative M39 utilities (`DATEFORMAT-EDITOR`, `CALENDAR`, `MAKEGRAPH`) are runtime-witnessed in [LispUsers Date Format Editor workflow](medley/lispusers-workflow.md), [Calendar](medley/calendar.md), and [MakeGraph](medley/makegraph.md), legacy network protocols (`M37`) are sandbox-blocked, and remaining `M38`–`M40` modules lack individual runtime or behavioral audits. |
 
 See [Medley coverage and evidence register](medley/coverage.md) for prioritized open
 runtime, specification, and visual-review obligations.
@@ -404,10 +406,12 @@ runtime, specification, and visual-review obligations.
 - [Genera 8.5 detailed catalog](genera/software-areas-and-applications.md), including
   the live registries, 98 loaded systems, 133 media system identifiers, 49 concrete
   Dynamic Windows programs, and demonstration/example censuses.
-- [Medley Interlisp detailed catalog](medley/software-areas-and-applications.md) and
-  [Pinned Medley software census data](medley/software-census-data.md), reconciling
-  all 786 compiled modules, 584 loadup dribble records, and 271 selected literal
-  source declarations across M01–M40.
+- [Medley Interlisp detailed catalog](medley/software-areas-and-applications.md),
+  [Pinned Medley software census data](medley/software-census-data.md), and
+  [Medley fallback module index](medley/module-index.md), reconciling all 786
+  compiled modules, 584 loadup dribble records, 271 selected literal source
+  declarations across M01–M40, and static per-path locators for the 388
+  fallback modules.
 - [Writing and research guide](writing-guide.md), for the implementation, manual,
   runtime, screenshot, provenance, and rights requirements applied to every dossier.
 - [CLIM use across the software catalogs](clim-use-across-lisp-machine-software.md),
