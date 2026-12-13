@@ -20,11 +20,12 @@ facilities without assuming prior Lisp-machine experience.
   editing, TEdit save and reopen, FileBrowser, Inspector, Grapher, and safe
   logout and resume in the pinned `full.sysout` on the Maiko virtual machine.
 - [**Exploring CLOS, Rooms, and NoteCards in Medley's `apps.sysout`**](medley/apps-session.md)
-  continues into Medley's extended `apps.sysout` image across three separate,
-  independent sessions: live CLOS classes and `CLOS-browser`, Rooms activation
-  and settled **Go to Room** versus **Make Door** switching, NoteCards
-  activation and NoteFile creation, Text and one-node Browser cards, cold
-  read-only reopening, and safe exits and failure recovery.
+  continues into Medley's extended `apps.sysout` image across four separate,
+  independent fresh sessions (**A1**, **A2**, **B**, and **C**): live CLOS
+  classes and `CLOS-browser` (**A1**), Rooms activation and settled **Go to
+  Room** versus **Make Door** switching (**A2**), NoteCards activation and
+  NoteFile creation with Text and one-node Browser cards (**B**), cold
+  read-only reopening (**C**), and safe exits and failure recovery.
 
 CADR's System 303 software is a maintained descendant of the MIT Lisp Machine
 environment. Genera 8.5 is a later Symbolics system with activities, the Command

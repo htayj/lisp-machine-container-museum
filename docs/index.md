@@ -49,9 +49,11 @@ machine-readable metadata layer while retaining ordinary Markdown as the source.
   capabilities across the three packaged sysouts (`EDITBM`, CLOS and
   `CLOS-browser`, Rooms, and NoteCards).
 - [Exploring CLOS, Rooms, and NoteCards in Medley's `apps.sysout`](tour/medley/apps-session.md)
-  walks through three separate independent `apps.sysout` hands-on sessions—CLOS
-  and `CLOS-browser`, Rooms **Go to Room** versus **Make Door**, and NoteCards
-  activation, creation, and cold-process read-only NoteFile reopening.
+  walks through four separate independent `apps.sysout` hands-on sessions
+  (**A1**, **A2**, **B**, and **C**)—CLOS and `CLOS-browser` (**A1**), Rooms
+  activation with settled **Go to Room** versus **Make Door** switching (**A2**),
+  NoteCards activation and creation (**B**), and cold-process read-only NoteFile
+  reopening (**C**).
 - [Committing a Lisp definition and reopening a TEdit document in Medley](medley/editor-workflows.md)
   contrasts live in-memory definition commits via SEdit `Done` (`Ctrl+X`) with
   saving and reopening native `.tedit` files via TEdit `Put`, `Quit`, and `Get`.

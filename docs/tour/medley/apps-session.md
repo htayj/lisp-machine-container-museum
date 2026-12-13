@@ -3,20 +3,22 @@ type: Guided Tour
 title: Exploring CLOS, Rooms, and NoteCards in Medley's apps.sysout
 description: A novice-friendly hands-on guided tour of Medley's apps.sysout across separate independent sessions—covering CLOS and CLOS-browser, Rooms direct switching versus Make Door, NoteCards activation and cold-process NoteFile reopening, plus safe exits and failure recovery.
 tags: [medley, interlisp, common-lisp, apps, clos, rooms, notecards, tour, user-story]
-timestamp: 2026-12-13T05:38:00Z
+timestamp: 2026-12-13T06:20:00Z
 ---
 
 # Exploring CLOS, Rooms, and NoteCards in Medley's `apps.sysout`
 
-**What you will do:** Step beyond Medley's default `full.sysout` workbench into Xerox's
-extended application image, **`apps.sysout`**. Across **three separate, independent
-sessions**, you will inspect a live Common Lisp class in **CLOS** and **CLOS-browser**,
-activate **Rooms** to switch between virtual workspaces in two completely different ways
-(a direct **Go to Room** switch versus installing and walking through a **Make Door**
-portal), activate **NoteCards** inside a guarded scratch folder to create, edit,
-checkpoint, and close a synthetic NoteFile with a **Text** card and a one-node
-**Browser** card, and finally boot a fresh cold reader process to reopen a byte-exact
-copy of that NoteFile read-only.
+**What you will do:** Step beyond Medley's default `full.sysout` workbench into the
+present Medley release's maintainer-built extended application image, **`apps.sysout`**.
+Across **separate, independent fresh `apps.sysout` sessions** (never concatenating
+unverified workflows), you will exercise **CLOS** (`DEFCLASS`/`MAKE-INSTANCE` or
+zero-slot `DEFCLASS` + **`CLOS-browser`**), activate **Rooms** in its own fresh boot
+to compare two completely different ways of switching workspaces (a direct **Go to
+Room** switch versus installing and clicking a live-session **Make Door** portal),
+activate **NoteCards** inside a guarded scratch folder to create, edit, checkpoint, and
+close a synthetic NoteFile with a **Text** card and a one-node **Browser** card, and
+finally boot a fresh cold reader process to reopen a byte-exact copy of that NoteFile
+read-only.
 
 **What you are running:** This tour targets one pinned Linux x86-64 release—[Medley
 `medley-261130-635f9f8f_260319-9259716e`](https://github.com/Interlisp/medley/releases/tag/medley-261130-635f9f8f_260319-9259716e)
@@ -93,29 +95,35 @@ Compared with `full.sysout`, a cold `apps.sysout` boot looks subtly different
    ([desktop specification](../../medley/apps-desktop-reimplementation-specification.md#normative-language-and-evidence-ledger),
    [CLIM boundary](../../medley/history-and-architecture.md#the-clim-boundary)).
 
-### Why this tour uses three separate independent sessions
+### Why this tour uses separate independent fresh sessions
 
-Do **not** concatenate CLOS, Rooms, and NoteCards into one long session. In a museum
-mixed-activation test (`med-desktop-test-t14n-c` / `000001-0455cf3235ad`), activating
-Rooms *after* creating and closing a scratch NoteFile removed both activation buttons
-and painted the `Original` backdrop, but the prior **Exec (XCL)** became unreachable
-and the session had to be terminated with a host `stop`
+Do **not** concatenate CLOS, Rooms, and NoteCards—or unverified combinations within
+them—into one long session. In a museum mixed-activation test (`med-desktop-test-t14n-c`
+/ `000001-0455cf3235ad`), activating Rooms *after* creating and closing a scratch
+NoteFile removed both activation buttons and painted the `Original` backdrop, but the
+prior **Exec (XCL)** became unreachable and the session had to be terminated with a host
+`stop`
 ([desktop specification](../../medley/apps-desktop-reimplementation-specification.md#preserved-system-comparison-and-provenance)).
-Likewise, testing cold NoteFile persistence genuinely requires a **second** fresh
-`apps.sysout` process that never touches the writer's `lisp.virtualmem`.
+Likewise, the clean settled `Go to Room` versus `Make Door` discriminator ran in fresh
+`apps.sysout` boots without `CLOS-browser` open, and testing cold NoteFile persistence
+genuinely requires a **second** fresh `apps.sysout` process that never touches the
+writer's `lisp.virtualmem`.
 
-Accordingly, this walkthrough follows the museum's verified session boundaries—and labels
-**Session A** explicitly as a **guided composite** assembled from separate fresh
-`apps.sysout` witnesses rather than one continuous recording (the slotted `DEFCLASS`/
-`MAKE-INSTANCE` check ran in `med-apps-apps`; zero-slot `DEFCLASS`, `CLOS-browser`,
-Rooms activation, and door return ran in `med-apps-workflows`; and the clean settled
-`Go to Room` versus `Make Door` discriminator ran in separate fresh `apps.sysout` boots
-without `CLOS-browser`, using a room named `"Desktop room"` in the automated test):
+Accordingly, this walkthrough keeps every feature walk in its own fresh `apps.sysout`
+boot matching the museum's verified session boundaries (with Session A split into two
+independent fresh walks—**A1** for CLOS and **A2** for Rooms—rather than concatenating
+slotted-class instantiation, `CLOS-browser`, and the Rooms discriminator in one
+unwitnessed run):
 
 ```text
-Session A (guided composite from separate fresh apps.sysout witnesses):
-  Part 1: CLOS class + CLOS-browser (already active at boot)
-  Part 2: Activate Rooms → make/enter room → settled Go to Room vs. Make Door → (IL:LOGOUT)
+Session A1 (fresh apps.sysout — CLOS, already active at boot):
+  Choose either witnessed branch (do not concatenate without noting it):
+    • Branch 1 (med-apps-apps): slotted DEFCLASS + MAKE-INSTANCE
+    • Branch 2 (med-apps-workflows): zero-slot DEFCLASS + CLOS-browser
+  → (IL:LOGOUT)
+
+Session A2 (separate fresh apps.sysout — Rooms, no CLOS-browser):
+  Activate Rooms → make/enter room → settled Go to Room vs. Make Door → (IL:LOGOUT)
 
 Session B (fresh apps.sysout, empty /state/notefiles/):
   Activate NoteCards → NoteFile Create (closed) vs. Open → Text card + Browser card
@@ -140,19 +148,11 @@ review the [Background menu gesture animation](guided-session.md#2-open-and-canc
 
 ---
 
-## Session A, Part 1: Define a live CLOS class and open CLOS-browser (composite)
+## Session A1: Exercise CLOS and `CLOS-browser` in a fresh boot
 
 Start a fresh `apps.sysout` session (`desktop.py --sysout apps --state-dir ...` or
-`medley-computer-use.py start <session-a> --sysout apps`). Wait for the numbered
-**Exec (XCL)** prompt, and do **not** click either **ACTIVATE FEATURES** button yet.
-
-*Composite note:* For clarity, Session A groups two separately recorded CLOS checks and
-two separately recorded Rooms runs into one learning sequence: `med-apps-apps`
-exclusively witnessed the slotted `DEFCLASS` + `MAKE-INSTANCE` form below, whereas
-`med-apps-workflows` defined the zero-slot class `(defclass museum-sample () ())`,
-placed **`CLOS-browser`**, and then activated Rooms. You can follow Part 1 and Part 2
-back-to-back interactively, or run Part 2 in its own fresh `apps.sysout` boot just as
-the Rooms discriminator runs (`med-rooms-t14n` and `med-desktop-test-t14n-d-rooms`) did.
+`medley-computer-use.py start <session-a1> --sysout apps`). Wait for the numbered
+**Exec (XCL)** prompt, and do **not** click either **ACTIVATE FEATURES** button.
 
 ### 1. Confirm what is already active before feature activation
 
@@ -165,41 +165,39 @@ a cold `apps.sysout` boot, while neither **`Rooms`** nor **`NoteCards`** appears
 yet (`Apps.ActivateCLOS` runs during `APPS-INIT`, whereas Rooms and NoteCards wait for
 their buttons).
 
-### 2. Define a class, instantiate it, and browse it graphically
+### 2. Choose one of the two witnessed CLOS branches
 
 In Common Lisp, **CLOS** (*Common Lisp Object System*) defines data types called
-*classes* with named fields (*slots*), keyword initialization arguments (`:initarg`),
-and accessor functions (`:reader`). Medley's `apps.sysout` ships a PCL-based CLOS plus
-a graphical **CLOS-browser** built on `WEB-EDITOR` and `Grapher`—separate from classic
-Interlisp `RECORD` and external Xerox `LOOPS`.
+*classes* with optional named fields (*slots*), keyword initialization arguments
+(`:initarg`), and accessor functions (`:reader`). Medley's `apps.sysout` ships a
+PCL-based CLOS plus a graphical **CLOS-browser** built on `WEB-EDITOR` and `Grapher`—
+separate from classic Interlisp `RECORD` and external Xerox `LOOPS`.
 
-**What to do:** Left-click inside **Exec (XCL)** near its prompt and type these two
-forms one at a time (each submits on its closing `)` with no `Return`):
+The museum verified two separate CLOS paths in independent sessions rather than running
+`CLOS-browser` on a slotted class in the same recording. Left-click inside
+**Exec (XCL)** near its prompt and run **either** witnessed branch (each balanced form
+submits on its closing `)` with no `Return`):
 
-```lisp
-(defclass museum-sample () ((label :initarg :label :reader museum-label)))
-(museum-label (make-instance 'museum-sample :label "synthetic"))
-```
+- **Alternative 1 — Slotted class + `MAKE-INSTANCE` (`med-apps-apps`):**
+  ```lisp
+  (defclass museum-sample () ((label :initarg :label :reader museum-label)))
+  (museum-label (make-instance 'museum-sample :label "synthetic"))
+  ```
+  The first form prints `MUSEUM-SAMPLE`; the second constructs a live instance with slot
+  `LABEL` set to `"synthetic"`, reads it back through `museum-label`, and prints
+  `"synthetic"`
+  ([application profiles](../../medley/application-profiles.md#clos-available-at-boot)).
 
-**What happens:** The first form prints `MUSEUM-SAMPLE`; the second constructs a live
-instance with slot `LABEL` set to `"synthetic"`, reads it back through `museum-label`,
-and prints `"synthetic"`
-([application profiles](../../medley/application-profiles.md#clos-available-at-boot)).
-
-Now inspect that class in **CLOS-browser**. Type this form in **Exec (XCL)** (no
-`Return`):
-
-```lisp
-(clos-browser:browse-class 'museum-sample)
-```
-
-*(In scripted harness sessions, `'museum-sample` was entered equivalently as
-`(quote museum-sample)`.)*
-
-**Place the browser window:** Medley prompts you to position the window outline. Move
-to an open spot on the desktop (`(736, 246)` in the recorded `1222 × 822` layout) and
-press and release **Left**. A window titled **`CLOS-browser`** opens displaying the
-single **`MUSEUM-SAMPLE`** node.
+- **Alternative 2 — Zero-slot class + graphical `CLOS-browser` (`med-apps-workflows`):**
+  ```lisp
+  (defclass museum-sample () ())
+  (clos-browser:browse-class 'museum-sample)
+  ```
+  *(In the scripted harness session, `'museum-sample` was entered equivalently as
+  `(quote museum-sample)`.)* Medley prompts you to position the window outline; move to
+  an open spot on the desktop (`(736, 246)` in the recorded `1222 × 822` layout) and
+  press and release **Left**. A window titled **`CLOS-browser`** opens displaying the
+  single **`MUSEUM-SAMPLE`** node.
 
 **Visual reference (linked per reuse policy):** See the reviewed native-scale
 `CLOS-browser` still (`clos-browser-synthetic-class.png`) in
@@ -209,10 +207,24 @@ and its
 *(Per the museum's capture-specific fair-use review, that image remains embedded in its
 evidence dossier rather than duplicated here.)*
 
-**Scope note:** This step verifies live `DEFCLASS`, `MAKE-INSTANCE`, and direct
-`CLOS-BROWSER:BROWSE-CLASS` before Rooms or NoteCards activation. The Background Menu's
+**Scope note:** Alternative 1 verifies live slotted `DEFCLASS` and `MAKE-INSTANCE`;
+Alternative 2 verifies zero-slot `DEFCLASS` and direct `CLOS-BROWSER:BROWSE-CLASS`
+before Rooms or NoteCards activation. The Background Menu's
 `CLOS Browse Class → all in a package` submenu and interactive class-graph editing
 remain untested.
+
+### 3. Log out of Session A1 before starting Rooms
+
+Left-click inside **Exec (XCL)** and log out cleanly (closing `)` submits without
+`Return`):
+
+```lisp
+(IL:LOGOUT)
+```
+
+In the headless harness, wait passively with
+`python3 scripts/medley-computer-use.py wait <session-a1> --timeout 15` until the outer
+launcher exits cleanly (`0`, `forced_stop=false`, `state_may_be_incomplete=false`).
 
 **What you learned:** `apps.sysout` boots with CLOS and `CLOS-browser` already active
 before you touch the **ACTIVATE FEATURES** strip, and `CLOS-browser` renders live
@@ -220,14 +232,16 @@ Common Lisp classes on Medley's native graph/window substrate rather than CLIM.
 
 ---
 
-## Session A, Part 2: Activate Rooms and compare two ways of switching workspaces (composite)
+## Session A2: Activate Rooms in a fresh boot and compare two ways of switching workspaces
 
-Still inside **Session A**—or in a separate fresh `apps.sysout` boot without
-`CLOS-browser`, matching how `med-rooms-t14n` and `med-desktop-test-t14n-d-rooms`
-isolated the two switching paths—you will now turn on **Rooms**. *(In
-`med-apps-workflows`, Rooms ran after `CLOS-browser` using room name `"Museum Test"`
-and exercised door return; in the separate fresh-boot Rooms discriminator, `CLOS-browser`
-was not open and the automated run named its synthetic room `"Desktop room"`.)*
+Start a **separate fresh `apps.sysout` boot** (`desktop.py --sysout apps --state-dir
+<dir-a2>` or `medley-computer-use.py start <session-a2> --sysout apps`) with **no**
+`CLOS-browser` open—matching how `med-rooms-t14n` and `med-desktop-test-t14n-d-rooms`
+isolated the two switching paths. *(The interactive discriminator `med-rooms-t14n`
+named its synthetic room `"Museum Test"`, matching the commands below; the automated
+conformance run `med-desktop-test-t14n-d-rooms` used `"Desktop room"`. An earlier
+separate session, `med-apps-workflows`, also activated Rooms after zero-slot
+`CLOS-browser` and exercised door return only.)*
 
 **What Rooms is:** Rooms is Xerox PARC's virtual-desktop workspace manager inside
 Medley's single host X11 window. Each *room* stores a name, a backdrop pattern, a list
@@ -265,9 +279,8 @@ time (closing `)` submits each without `Return`):
 
 **What happens:** Medley switches to a new workspace whose backdrop reads
 **`Museum Test`**. **`PromptWindow`** remains visible (inherited through `Pockets`),
-while your earlier **Exec (XCL)** and **`CLOS-browser`** disappear from view. They have
-**not** been closed or deleted—their placements simply belong to **`Original`**, not to
-**`Museum Test`**.
+while your earlier **Exec (XCL)** disappears from view. It has **not** been closed or
+deleted—its placement simply belongs to **`Original`**, not to **`Museum Test`**.
 
 ### 3. Compare the two interactive switching paths in the `Rooms` menu
 
@@ -277,7 +290,7 @@ Medley's **`Rooms`** submenu gives you two very different ways to get back to
 | Approach | Menu leaf | What it opens | Immediate effect | When to use it |
 | --- | --- | --- | --- | --- |
 | **1. Direct switch** | **`Go to Room`** (settled while Right-held) | **`Go to room`** room picker | Switches straight to **`Original`** and restores `Exec (XCL)` (no button-type prompt) | One-time jump to any registered room |
-| **2. Install a portal** | **`Make Door`** (settled while Right-held) | **`Select Room`**, then **`Select Button Type`**, then placement click | Installs a persistent **`Original`** door inside **`Museum Test`** without switching yet; **Left-clicking the door** switches to **`Original`** | Frequent travel between two workspaces |
+| **2. Install a live-session portal** | **`Make Door`** (settled while Right-held) | **`Select Room`**, then **`Select Button Type`**, then placement click | Installs a reusable **`Original`** door inside the current live **`Museum Test`** room without switching yet (no persistence across logout/reboot is proved); **Left-clicking the door** switches to **`Original`** | Frequent travel between two live workspaces |
 
 Practice **both** paths in order so you can feel the difference immediately
 ([Rooms discriminator `med-rooms-t14n`](../../medley/application-profiles.md#rooms-from-loaded-code-to-a-live-workspace),
@@ -296,10 +309,9 @@ Practice **both** paths in order so you can feel the difference immediately
    (`(944, 193)`).
 
 **What happens:** Medley immediately restores the **`Original`** backdrop along with
-your original **Exec (XCL)** (and **`CLOS-browser`**, if you opened it in Part 1)—with
-no `Select Button Type` prompt and no door created.
+your original **Exec (XCL)**—with no `Select Button Type` prompt and no door created.
 
-#### Approach 2: Install a persistent portal via `Make Door` and click it
+#### Approach 2: Install a live-session portal via `Make Door` and click it
 
 1. Left-click inside **Exec (XCL)** in **`Original`** and return to your synthetic room:
    ```lisp
@@ -324,7 +336,7 @@ no `Select Button Type` prompt and no door created.
 6. Now **Left-click the installed `Original` door** (`(790, 398)`).
 
 **What happens:** Clicking the door switches you back to **`Original`** and restores
-**Exec (XCL)** (and **`CLOS-browser`**).
+**Exec (XCL)**.
 
 **Visual reference (linked per reuse policy):** See the reviewed native-scale Rooms
 submenu still (`rooms-operations-menu.png`, highlighting `Make Door`) in
@@ -343,7 +355,7 @@ are runtime-witnessed. Middle-button door chords (edit/copy/move/delete/help),
 window-close confirmation, and suite save/restore remain source-only and untested
 ([desktop specification](../../medley/apps-desktop-reimplementation-specification.md#conformance-tests-and-known-unknowns)).
 
-### 4. Finish Session A cleanly
+### 4. Finish Session A2 cleanly
 
 Left-click inside **Exec (XCL)** in **`Original`** and log out cleanly (closing `)`
 submits without `Return`):
@@ -353,7 +365,7 @@ submits without `Return`):
 ```
 
 If using the headless harness, wait passively with
-`python3 scripts/medley-computer-use.py wait <session-a> --timeout 15` until the outer
+`python3 scripts/medley-computer-use.py wait <session-a2> --timeout 15` until the outer
 launcher exits cleanly (`0`, `forced_stop=false`, `state_may_be_incomplete=false`). Do
 **not** activate NoteCards inside this Rooms session—start a clean `apps.sysout` boot
 for Session B below.
@@ -544,11 +556,14 @@ writer's `lisp.virtualmem` or carrying over any Lisp variables.
    apps`. Do **not** copy or resume Session B's `lisp.virtualmem`.
 2. **Before** activating NoteCards, create an empty `notefiles/` directory inside the
    reader's private state directory and copy **only** `reopen.notefile` into it from
-   Session B's state directory:
+   Session B's state directory (set `author_state` and `reader_state` to your actual
+   Session B and Session C state-directory paths):
    ```sh
-   cp --reflink=never <session-b-state>/notefiles/reopen.notefile <session-c-state>/notefiles/reopen.notefile
-   cmp <session-b-state>/notefiles/reopen.notefile <session-c-state>/notefiles/reopen.notefile
-   sha256sum <session-c-state>/notefiles/reopen.notefile
+   author_state="PATH_TO_SESSION_B_STATE"
+   reader_state="PATH_TO_SESSION_C_STATE"
+   cp --reflink=never "$author_state/notefiles/reopen.notefile" "$reader_state/notefiles/reopen.notefile"
+   cmp "$author_state/notefiles/reopen.notefile" "$reader_state/notefiles/reopen.notefile"
+   sha256sum "$reader_state/notefiles/reopen.notefile"
    ```
    Save that pre-open SHA-256 so you can prove the read-only session left the file
    untouched.
@@ -617,14 +632,24 @@ editor can reconstruct its graph. Reopening the Browser card itself is a separat
 **`Synthetic browser`** displays the boxed **`Synthetic root`** node under its own
 **`RO:`** band—with no **Recompute Browser** command issued.
 
+**Visual reference (linked per reuse policy):** See the reviewed native-scale cold-reopen
+Browser card still (`notecards-cold-browser.png`) in
+[Reopening a saved Medley NoteFile in a fresh process](../../medley/notecards-reopen.md#part-2-reopen-a-byte-identical-copy-in-a-fresh-reader-session)
+and its
+[capture provenance](../../assets/medley-screenshots/index.md#notecards-cold-browser).
+*(Per the museum's capture-specific fair-use review, that image remains embedded in its
+evidence dossier rather than duplicated here.)*
+
 **Honest boundary on the 2021 NoteCards README warning:** The
 [pinned NoteCards README](https://github.com/Interlisp/notecards/blob/3596e769bc9f8682f865d2bdec99fbd1cb5438b3/README.md#L6-L9)
 warns that Browser cards saved on a 2021 `full.sysout` broke on reopening. This
 one-node read-only walkthrough did **not** reproduce that failure on this pinned
 `apps.sysout`, but it does **not** establish when or whether the 2021 issue was fixed.
-Multi-node linked graphs, FileBoxes, writable NoteFile reopen, editing a Browser graph
-after reopen, menu-only Browser setup, and shipped example NoteFiles are outside the
-scope of this one-node read-only walkthrough.
+Multi-node linked graphs, FileBoxes, and writable NoteFile reopening are outside the
+scope of this one-node read-only walkthrough and are documented separately in
+[Linked NoteCards and writable cold reopen in Medley](../../medley/notecards-linked.md);
+editing a Browser graph after reopen, menu-only Browser setup, and shipped example
+NoteFiles remain untested.
 
 ### 5. Close read-only, log out cleanly, and verify byte-exact immutability
 
@@ -705,7 +730,7 @@ and renders its saved graph without recomputation.
 | Programmatic Browser creation raises `TYPE-MISMATCH` in `CDR` via `FMEMB` | Passing a bare atom (such as `IL:*GRAPH*`) as `FORMAT` instead of a list (`nc-reopen-t146-write`) | Omit `FORMAT` to use the verified default (`(list (quote il:rootcards) (list rc) (quote il:depth) 1)`) |
 | `(mapcar (lambda ...) all)` fails with `Undefined car of form LAMBDA` | Bare `(lambda ...)` form error witnessed in `nc-reopen-t146-reader` | Use the verified `LOOP` forms shown in Session C |
 | **`Card has been edited`** popup appears on read-only Text reopen | Observed UI state in `nc-reopen-t146-reader` (cause uninvestigated) | Click **`Revert`**; the saved body stays visible and the file on disk remains unmodified |
-| Typing `(IL:LOGOUT)` does not exit Medley (`med-apps-apps`) | **Exec (XCL)** was hidden or did not own the guest TTY | Left-click inside a visible **Exec (XCL)** first (after returning to `Original` if in Rooms), or end a disposable session cleanly with host `stop` |
+| Typing `(IL:LOGOUT)` does not exit Medley (`med-apps-apps`) | **Exec (XCL)** was hidden or did not own the guest TTY | Left-click inside a visible **Exec (XCL)** first (after returning to `Original` if in Rooms), or terminate a disposable session via host `stop` (which does not request a Lisp save and records `forced_stop=true` / `state_may_be_incomplete=true` in the headless harness) |
 
 ---
 
@@ -731,7 +756,11 @@ and renders its saved graph without recomputation.
   [`tests/test_medley_apps_desktop.py`](../../../tests/test_medley_apps_desktop.py)).
 - [**Reopening a saved Medley NoteFile in a fresh process**](../../medley/notecards-reopen.md)
   — full two-process NoteFile round-trip dossier, source analysis of `NCBROWSERCARD`,
-  and local capture digests.
+  the reviewed cold-reopen Browser card excerpt (`notecards-cold-browser.png`), and
+  local capture digests.
+- [**Linked NoteCards and writable cold reopen in Medley**](../../medley/notecards-linked.md)
+  — separate three-process NoteFile study exercising a FileBox, labeled links, writable
+  cold reopen + text edits, and a four-node Browser card.
 - [**Booting and probing Medley in private Xvfb**](../../medley/runtime.md) — harness
   command reference (`doctor`, `start --sysout`, `wait`, `stop`), isolation boundaries,
   and multi-profile boot provenance.
@@ -757,17 +786,19 @@ read-only release tree, generation-private `/state`).
 | Tour step or boundary | Recorded session / generation | Exit and persistence record | Primary evidence |
 | --- | --- | --- | --- |
 | Cold `apps.sysout` boot & logout | `med-profiles-t130-apps` / `000001-83d5c9684f56` (`verified-launch-plan`) | Guest `(IL:LOGOUT)` + passive `wait`, launcher `0`, `forced_stop=false`, `state_may_be_incomplete=false`; private `lisp.virtualmem` (`13,797,376` B, not resumed) | [Runtime evidence](../../medley/runtime.md#concurrent-three-profile-boot-and-logout-witness-lisp-full-apps) |
-| Session A (composite): Slotted CLOS `DEFCLASS`/`MAKE-INSTANCE` | `med-apps-apps` / `000001-0274f51aa87a` (`legacy-launch-plan`; exclusive witness of the slotted class + `MAKE-INSTANCE` check before NoteCards work) | Host `stop` after later NoteFile checkpoint/close (`-15`, `forced_stop=true`, `state_may_be_incomplete=true`, no private `lisp.virtualmem`) | [Application profiles](../../medley/application-profiles.md#clos-available-at-boot) |
-| Session A (composite): Zero-slot `DEFCLASS`, `CLOS-browser`, Rooms activation & `"Museum Test"` door return | `med-apps-workflows` / `000001-0f2ba6f57630` (`verified-launch-plan`; zero-slot `museum-sample`, no `MAKE-INSTANCE`, jump-on-release door path only) | Guest `(IL:LOGOUT)`, launcher `0`, `forced_stop=false`, `state_may_be_incomplete=false`; private `lisp.virtualmem` (`13,885,952` B, not resumed) | [Application profiles](../../medley/application-profiles.md#clos-available-at-boot), [Asset catalog `#clos-browser-synthetic-class`](../../assets/medley-screenshots/index.md#clos-browser-synthetic-class), [`#rooms-operations-menu`](../../assets/medley-screenshots/index.md#rooms-operations-menu) |
-| Session A (composite): Settled `Go to Room` vs. `Make Door` discriminator (separate fresh boots, no `CLOS-browser`) | `med-rooms-t14n` / `000001-63275582f56a` & automated `med-desktop-test-t14n-d-rooms` / `000001-364128416b39` (`verified-launch-plan`; automated run uses room `"Desktop room"`) | Guest `(IL:LOGOUT)` + passive `wait`, launcher `0`, `forced_stop=false`, `state_may_be_incomplete=false`; private `lisp.virtualmem` not resumed | [Desktop spec `#rooms`](../../medley/apps-desktop-reimplementation-specification.md#rooms), [`#preserved-system-comparison-and-provenance`](../../medley/apps-desktop-reimplementation-specification.md#preserved-system-comparison-and-provenance) |
+| Session A1 (Alternative 1): Slotted CLOS `DEFCLASS`/`MAKE-INSTANCE` | `med-apps-apps` / `000001-0274f51aa87a` (`legacy-launch-plan`; exclusive witness of the slotted class + `MAKE-INSTANCE` check before NoteCards work) | Host `stop` after later NoteFile checkpoint/close (`-15`, `forced_stop=true`, `state_may_be_incomplete=true`, no private `lisp.virtualmem`) | [Application profiles](../../medley/application-profiles.md#clos-available-at-boot) |
+| Session A1 (Alternative 2): Zero-slot `DEFCLASS`, `CLOS-browser` (and separate later Rooms activation + door return) | `med-apps-workflows` / `000001-0f2ba6f57630` (`verified-launch-plan`; zero-slot `museum-sample`, no `MAKE-INSTANCE`, jump-on-release door path only) | Guest `(IL:LOGOUT)`, launcher `0`, `forced_stop=false`, `state_may_be_incomplete=false`; private `lisp.virtualmem` (`13,885,952` B, not resumed) | [Application profiles](../../medley/application-profiles.md#clos-available-at-boot), [Asset catalog `#clos-browser-synthetic-class`](../../assets/medley-screenshots/index.md#clos-browser-synthetic-class), [`#rooms-operations-menu`](../../assets/medley-screenshots/index.md#rooms-operations-menu) |
+| Session A2: Settled `Go to Room` vs. `Make Door` discriminator (separate fresh boots, no `CLOS-browser`) | `med-rooms-t14n` / `000001-63275582f56a` & automated `med-desktop-test-t14n-d-rooms` / `000001-364128416b39` (`verified-launch-plan`; interactive run uses `"Museum Test"`, automated run uses `"Desktop room"`) | Guest `(IL:LOGOUT)` + passive `wait`, launcher `0`, `forced_stop=false`, `state_may_be_incomplete=false`; private `lisp.virtualmem` not resumed | [Desktop spec `#rooms`](../../medley/apps-desktop-reimplementation-specification.md#rooms), [`#preserved-system-comparison-and-provenance`](../../medley/apps-desktop-reimplementation-specification.md#preserved-system-comparison-and-provenance) |
 | Session B: Interactive `Create` (closed), `ARG NOT NoteFile`, NC FileBrowser `Recompute`/select/`Open`, Text + Browser dispatch | `med-apps-apps` / `000001-0274f51aa87a` (`legacy-launch-plan`); automated `med-desktop-test-t14n-d` / `000001-1a8b2478925f` (`verified-launch-plan`); empty-selection `Open` in `med-desktop-t14n` / `000001-828138e8089b` | `med-apps-apps`: host `stop` (`-15`, `forced_stop=true`, no sysout; closed `museum.notefile` `41,631` B); `med-desktop-test-t14n-d`: guest `(IL:LOGOUT)`, launcher `0`, `forced_stop=false` (closed `desktop.notefile` `43,421` B) | [Application profiles](../../medley/application-profiles.md#notecards-activation-does-not-create-a-note), [Desktop spec](../../medley/apps-desktop-reimplementation-specification.md#preserved-system-comparison-and-provenance), [Asset catalog `#notecards-synthetic-card`](../../assets/medley-screenshots/index.md#notecards-synthetic-card) |
-| Session B & C: Two-process NoteFile creation, checkpoint/close, and cold read-only Text + one-node Browser reopen | `nc-reopen-t146-author` / `000001-8c89f93cf403` and `nc-reopen-t146-reader` / `000001-f74454f9b935` (`verified-launch-plan`); creation-time `FORMAT` error control `nc-reopen-t146-write` / `000001-a598f6a7ff79` | Author & reader: guest `(IL:LOGOUT)` + passive `wait`, launcher `0`, `forced_stop=false`; `reopen.notefile` (`43,434` B, SHA-256 `3307b46a...`) unchanged across read-only reopen; control: host `stop` (`-15`) | [NoteFile reopen](../../medley/notecards-reopen.md#runtime-and-capture-provenance) |
+| Session B & C: Two-process NoteFile creation, checkpoint/close, and cold read-only Text + one-node Browser reopen | `nc-reopen-t146-author` / `000001-8c89f93cf403` and `nc-reopen-t146-reader` / `000001-f74454f9b935` (`verified-launch-plan`); creation-time `FORMAT` error control `nc-reopen-t146-write` / `000001-a598f6a7ff79` | Author & reader: guest `(IL:LOGOUT)` + passive `wait`, launcher `0`, `forced_stop=false`; `reopen.notefile` (`43,434` B, SHA-256 `3307b46a...`) unchanged across read-only reopen; control: host `stop` (`-15`) | [NoteFile reopen](../../medley/notecards-reopen.md#runtime-and-capture-provenance), [Asset catalog `#notecards-cold-browser`](../../assets/medley-screenshots/index.md#notecards-cold-browser) |
 | Mixed Rooms-after-NoteCards warning | `med-desktop-test-t14n-c` / `000001-0455cf3235ad` | Host `stop` after prior Exec became unreachable following mixed activation | [Desktop spec `#preserved-system-comparison-and-provenance`](../../medley/apps-desktop-reimplementation-specification.md#preserved-system-comparison-and-provenance) |
 
 **Media reuse note:** No new screenshots are published or embedded on this page. The
-three reviewed `apps.sysout` excerpts (`clos-browser-synthetic-class.png`,
-`rooms-operations-menu.png`, and `notecards-synthetic-card.png`) are approved solely
-for their sections in [application profiles](../../medley/application-profiles.md) under
+four reviewed `apps.sysout` excerpts (`clos-browser-synthetic-class.png`,
+`rooms-operations-menu.png`, and `notecards-synthetic-card.png` in
+[application profiles](../../medley/application-profiles.md), plus
+`notecards-cold-browser.png` in [NoteFile reopen](../../medley/notecards-reopen.md))
+are approved solely for their respective evidence dossiers under
 [the museum's capture-specific rights review](../../screenshot-publication-rights-review.md)
 and are linked there with their full provenance and fair-use notices rather than
 re-embedded here.
@@ -775,11 +806,14 @@ re-embedded here.
 **Open boundaries (scoped to this walkthrough; TODO):** Outside the verified steps of
 this `apps.sysout` tour are resuming an `apps.sysout`-saved `lisp.virtualmem` across a
 restart, `CLOS Browse Class → all in a package` and class-graph editing, Rooms
-middle-button/Copy/baggage chords and suite persistence, `NoteFile Ops → Create and
-Open`, the root cause of the read-only Text `Card has been edited` prompt, and safe
-mixed activation of Rooms and NoteCards in a single session. Likewise, this one-node
-read-only NoteCards walkthrough does not exercise multi-node linked Browser graphs,
-FileBoxes, or writable NoteFile reopening (if a separate multi-node linked/writable
-NoteCards dossier lands, cross-link it here).
+middle-button/Copy/baggage chords and suite persistence (including whether installed
+doors persist across logout/reboot), `NoteFile Ops → Create and Open`, the root cause
+of the read-only Text `Card has been edited` prompt, and safe mixed activation of Rooms
+and NoteCards in a single session. Likewise, this one-node read-only NoteCards
+walkthrough does not exercise multi-node linked Browser graphs, FileBoxes, or writable
+NoteFile reopening—see the separate three-process study in
+[Linked NoteCards and writable cold reopen in Medley](../../medley/notecards-linked.md)
+for those workflows (editing a Browser graph after reopen, cross-file links, and
+shipped example NoteFiles remain untested there as well).
 
 Last verified: 2026-12-13.

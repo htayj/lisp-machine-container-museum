@@ -30,10 +30,16 @@ via `desktop.py --resume` or `containers/medley/run.py --resume`.
    habits, safe saving, and the continuous `scripts/medley-tour.py` replay record.
 2. Continue into **`apps.sysout`** with
    [**Exploring CLOS, Rooms, and NoteCards in Medley's `apps.sysout`**](apps-session.md):
-   a hands-on guided tour across **three separate, independent sessions** covering CLOS
-   and `CLOS-browser`, Rooms activation and settled **Go to Room** versus **Make Door**
-   switching, NoteCards activation and NoteFile creation, Text and one-node Browser
-   cards, cold-process read-only reopening, safe exits, and verified failure traps.
+   a hands-on guided tour across **four separate, independent fresh sessions**
+   (**A1**, **A2**, **B**, and **C**) covering CLOS and `CLOS-browser`
+   ([Session A1](apps-session.md#session-a1-exercise-clos-and-clos-browser-in-a-fresh-boot)),
+   Rooms activation and settled **Go to Room** versus **Make Door** switching
+   ([Session A2](apps-session.md#session-a2-activate-rooms-in-a-fresh-boot-and-compare-two-ways-of-switching-workspaces)),
+   NoteCards activation and NoteFile creation with Text and one-node Browser
+   cards ([Session B](apps-session.md#session-b-writer-activate-notecards-create-a-notefile-and-author-text-and-browser-cards)),
+   cold-process read-only reopening
+   ([Session C](apps-session.md#session-c-cold-reader-reopen-a-byte-identical-copy-read-only-in-a-fresh-process)),
+   safe exits, and verified failure traps.
 3. Keep [**Finding your way around Medley Interlisp**](orientation.md) open as a compact
    reference for the booted desktop, three mouse buttons, guest TTY ownership, X11 key
    mapping, `{DSK}` versus `{UNIX}` files, and lifelines.
@@ -72,12 +78,14 @@ Exec (XCL) live evaluation and result reuse
 ```
 
 **Dedicated `apps.sysout` sessions** ([apps-session.md](apps-session.md), kept in
-separate fresh boots rather than chaining mixed activations):
+separate fresh boots rather than chaining mixed activations—with CLOS and Rooms split
+into independent **A1** and **A2** sessions):
 
 ```text
-Session A (composite of separate fresh witnesses): CLOS + CLOS-browser (active at boot) → Activate Rooms → Go to Room vs. Make Door → (IL:LOGOUT)
+Session A1 (fresh apps.sysout — CLOS, active at boot): Choose slotted DEFCLASS + MAKE-INSTANCE or zero-slot DEFCLASS + CLOS-browser → (IL:LOGOUT)
+Session A2 (separate fresh apps.sysout — Rooms, no CLOS-browser): Activate Rooms → make/enter room → settled Go to Room vs. Make Door → (IL:LOGOUT)
 Session B: Empty /state/notefiles/ → Activate NoteCards → Create/Open NoteFile → Text + Browser cards → Checkpoint, Close & (IL:LOGOUT)
-Session C: Cold apps.sysout + copied NoteFile only → Open read-only → Reopen Text (Revert) → Reopen Browser → Close & (IL:LOGOUT)
+Session C: Cold apps.sysout + copied NoteFile only → Open read-only → Reopen Text (Revert) → Separately reopen Browser → Close & (IL:LOGOUT)
 ```
 
 The `full.sysout` guided tour embeds only its reviewed native-scale Exec transcript still

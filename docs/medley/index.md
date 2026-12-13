@@ -77,9 +77,9 @@ options, and headless Xvfb automation.
   `(IL:LOGOUT)`/`--resume`, grounded in separate fresh-boot witnesses), then
   step into `apps.sysout` with
   [Exploring CLOS, Rooms, and NoteCards in Medley's `apps.sysout`](../tour/medley/apps-session.md)
-  across three separate independent sessions (CLOS and `CLOS-browser`, Rooms
-  **Go to Room** versus **Make Door**, and NoteCards creation plus cold-process
-  read-only reopening). Keep
+  across four separate independent sessions (**A1**: CLOS and `CLOS-browser`;
+  **A2**: Rooms activation and settled **Go to Room** versus **Make Door**;
+  **B**: NoteCards creation; **C**: cold-process read-only reopening). Keep
   [Finding your way around Medley Interlisp](../tour/medley/orientation.md)
   handy as a compact desktop and input reference, and use the
   [Medley Interlisp application atlas](../tour/medley/applications.md) for
