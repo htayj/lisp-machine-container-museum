@@ -18,10 +18,10 @@ headlessly per stop in private `Xvfb` via
 continuously across Stops 1–7 and `(IL:LOGOUT)` in one fresh generation via
 [`scripts/medley-tour.py`](../../../scripts/medley-tour.py). *Maiko* is the virtual
 machine that runs Medley on modern hosts; a *sysout* is a saved Lisp memory image.
-The reviewed stills and per-stop dossiers come from separate cold-launched sessions,
-distinct from the continuous single-generation replay (`med-tour-t149-verify`); resuming
-a saved `lisp.virtualmem` requires a separate boot via `desktop.py --resume` or
-`containers/medley/run.py --resume`.
+The reviewed stills, action-boundary clips, and per-stop dossiers come from separate
+cold-launched sessions, distinct from the continuous single-generation replay
+(`med-tour-t149-verify`); resuming a saved `lisp.virtualmem` requires a separate boot
+via `desktop.py --resume` or `containers/medley/run.py --resume`.
 
 ## Choose how to read
 
@@ -81,9 +81,15 @@ Session C: Cold apps.sysout + copied NoteFile only → Open read-only → Reopen
 ```
 
 The `full.sysout` guided tour embeds only its reviewed native-scale Exec transcript still
-and a short five-frame action-boundary gesture loop for the Background menu; reviewed
+and two short action-boundary gesture clips: a five-frame loop for the Background menu
+([Stop 2](guided-session.md#2-open-and-cancel-the-background-menu)) and a three-frame
+loop for Grapher's two-stage **Border** edit
+([Stop 7](guided-session.md#7-draw-and-box-a-node-in-grapher)). Other reviewed
 application stills (including the three `apps.sysout` stills linked from
-[apps-session.md](apps-session.md)) remain embedded beside their full provenance in the
-linked evidence dossiers per the museum's capture-specific publication reviews.
+[apps-session.md](apps-session.md) and the cold-reopen Browser card still in
+[fresh-process NoteFile reopening](../../medley/notecards-reopen.md#part-2-reopen-a-byte-identical-copy-in-a-fresh-reader-session))
+remain embedded beside their full provenance in the linked evidence dossiers per the
+museum's capture-specific publication reviews (see the
+[curated Medley screenshot catalog](../../assets/medley-screenshots/index.md)).
 
 [Begin: A first session in Medley Interlisp (`full.sysout`) →](guided-session.md) · [Next: Exploring CLOS, Rooms, and NoteCards (`apps.sysout`) →](apps-session.md)

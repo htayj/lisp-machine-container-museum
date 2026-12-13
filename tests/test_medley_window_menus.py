@@ -1,9 +1,11 @@
-"""Offline tests for the native-menu witness transport and snapshot gate."""
+"""Offline transport/snapshot checks and opt-in guest menu conformance."""
 
+import os
 from pathlib import Path
 import runpy
 import unittest
 from unittest.mock import patch
+from uuid import uuid4
 
 PROBE = runpy.run_path(str(Path(__file__).resolve().parents[1] / "scripts/medley-window-menus.py"))
 parse = PROBE["parse_dump"]
@@ -72,6 +74,41 @@ class MenuWitnessTests(unittest.TestCase):
                 check(sample, "supplement-base")
             with self.assertRaisesRegex(ValueError, "differs from pinned witness"):
                 check(sample.replace("(T 2)", "(T 0)"), "supplement-chords")
+
+
+    def test_live_phase_cannot_be_replayed_as_constructor_supplement(self):
+        data = FIXTURE.replace(":AFTER", ":LIVE").replace(
+            "end\tmedley-menu", "route\twitness\t1\t:ORIENTATION-PREF\t(T)\n"
+            "route\twitness\t2\t:ORIENTATION-PREF\t(NIL)\nend\tmedley-menu")
+        live = parse(data, "live")
+        self.assertEqual(live["routes"], [[":ORIENTATION-PREF", "(T)"],
+                                         [":ORIENTATION-PREF", "(NIL)"]])
+        with patch.dict(check.__globals__["EXPECTED_TREE"], {"live": live["sha256"]}):
+            self.assertEqual(check(data, "live"), live)
+            with self.assertRaisesRegex(ValueError, "wrong menu dump schema"):
+                check(data, "supplement-base")
+            with self.assertRaisesRegex(ValueError, "differs from pinned witness"):
+                check(data.replace("(NIL)", "(T)"), "live")
+
+    @unittest.skipUnless(os.environ.get("MEDLEY_WINDOW_MENUS_LIVE") == "1",
+                         "requires the pinned private Medley Xvfb harness")
+    def test_live_modifier_secondary_error(self):
+        session = f"med-window-menus-qa-{uuid4().hex[:12]}"
+        result = PROBE["probe"](session, "live")
+        routes = result["routes"]
+        for label, values in {
+            ":COPY-HOOK": ["(T NIL T T)", "(T NIL T NIL)", "(T T NIL NIL)"],
+            ":ORIENTATION-PREF": ["(T)", "(NIL)"],
+            ":SORT-FIRST": ["(:ALPHA)", "(:ALPHA)", "(:BETA)"],
+            ":TARGET": ["(:CENTRAL)", "(:CHILD)"],
+        }.items():
+            with self.subTest(route=label):
+                self.assertEqual([value for kind, value in routes if kind == label], values)
+        self.assertEqual(result["before"]["sha256"], PROBE["EXPECTED_TREE"]["before"])
+        self.assertEqual(result["sha256"], PROBE["EXPECTED_TREE"]["live"])
+        self.assertIn("menu-error-debugger", result["captures"])
+        self.assertFalse(result["stop"]["forced_stop"])
+        self.assertEqual(result["stop"]["private_sysout"]["status"], "present")
 
 
 if __name__ == "__main__":

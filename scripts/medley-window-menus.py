@@ -2,6 +2,7 @@
 """Witness native menu dispatch in a fresh Medley full.sysout computer-use session."""
 
 import argparse
+from contextlib import suppress
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -19,10 +20,15 @@ EXPECTED_TREE = {
     "after": "342f54a73fb61e1bd82cc58ecf967181ac57b8c023d3fd573b021827c7cfed61",
     "supplement-base": "a2cbe49f09bef990cdac440cc788505642b7645d5498c86fe02fd3c30b07029f",
     "supplement-chords": "e36014afe003e5af2e510ea05112b41435edde5844f4976e113dedeec0968e23",
+    "live": "05ae16461aa71032ff55aee8650b964fdbaac3ea0988ebeb2a87d4fead3e25aa",
 }
 FIXTURES = {"alpha.txt": b"ALPHA\n", "beta.txt": b"BETA\n"}
+LIVE_FIXTURES = {**FIXTURES, "beta.txt": b"BETA\n" * 600}
 PROBE = "museum-window-menus.lisp"
 SUPPLEMENT = "museum-window-menu-supplement.lisp"
+LIVE = "museum-window-menu-live.lisp"
+LIVE_DUMP = "museum-window-menu-live.tsv"
+LIVE_READY = "museum-window-menu-live.ready"
 SUPPLEMENT_DUMP = "museum-window-menu-supplement.tsv"
 DUMPS = {phase: f"museum-window-menus-{phase.upper()}.tsv" for phase in ("before", "after")}
 EVAL = f'(with-open-file (s "{{UNIX}}/state/{PROBE}") (eval (read s)))'
@@ -221,6 +227,143 @@ GUEST_SUPPLEMENT = r'''(progn
 '''
 
 
+# Delegate to the resident popup, selectors and command bodies. Synthetic callbacks
+# isolate the key-state and fault discriminators without touching system commands.
+GUEST_LIVE = r'''(progn
+(museum-unhook)
+(defparameter *museum-live-log* nil)
+(defparameter *museum-live-fault* nil)
+(defparameter *museum-live-position* nil)
+(defparameter *museum-live-armed* nil)
+(defparameter *museum-live-last-image* nil)
+(defparameter *museum-live-child* nil)
+(defparameter *museum-live-target-menu* nil)
+(defparameter *museum-live-old-window-menu* il::|WindowMenu|)
+(defparameter *museum-live-old-synonyms* il::*attached-window-command-synonyms*)
+(defun museum-live-log (name &rest values) (push (cons name values) *museum-live-log*) nil)
+(defun museum-live-open (menu)
+  (let ((w (il:fetch (il::menu il::image) il:of menu)))
+    (and (il::windowp w) (not (null (il::openwp w))))))
+(defun museum-live-mods ()
+  (list (not (null (il::keydownp 'il::copy))) (not (null (il::keydownp 'il::lshift)))
+        (not (null (il::keydownp 'il::rshift)))))
+(defun museum-live-copy (window)
+  (when (= il::lastmousebuttons 4)
+    (apply #'museum-live-log :copy-hook (eq window *museum-plain*) (museum-live-mods))))
+(defun museum-live-return-menu (&rest args)
+  (declare (special il::|\\POSTSCRIPT.ORIENTATION.OPTIONS.MENU| il::|BackgroundMenu|
+                    il::|BackgroundCopyMenu|))
+  (let* ((m (car args))
+         (title (il:fetch (il::menu il::title) il:of m))
+         (name (cond ((eq m il::|BackgroundCopyMenu|) :background-copy)
+                     ((eq m il::|BackgroundMenu|) :background)
+                     ((eq m *museum-live-fault*) :fault-menu)
+                     ((eq m *museum-live-target-menu*) :target-menu)
+                     ((eq m il::|\\POSTSCRIPT.ORIENTATION.OPTIONS.MENU|) :orientation)
+                     (t (or title :popup))))
+         (outcome :unwound))
+    (apply #'museum-live-log :enter name (museum-live-mods))
+    (unwind-protect
+        (multiple-value-prog1 (apply *museum-original-menu* args) (setf outcome :returned))
+      (museum-live-log outcome name (museum-live-open m)))))
+(defun museum-live-selected (menu item button)
+  (declare (special il::|BackgroundMenu| il::|\\POSTSCRIPT.ORIENTATION.OPTIONS.MENU|))
+  (let ((label (il::|\\MENUITEMLABEL| item))
+        (action (and (consp item) (cadr item)))
+        (dispatch (il:fetch (il::menu il::whenselectedfn) il:of menu)))
+    ;; Abort on an unexpected executable form or callback before delegation.
+    (unless (cond
+              ((eq dispatch 'il::fb.menu.whenselectedfn)
+               (and (eq label 'il::|Sort|) (eq action 'il::fb.sortcommand)))
+              (dispatch nil)
+              ((eq menu il::|BackgroundMenu|)
+               (and (equal label "PS Orientation")
+                    (equal action '(quote (il::setq il::postscript.prefer.landscape
+                                              (il::menu il::|\\POSTSCRIPT.ORIENTATION.OPTIONS.MENU|))))))
+              ((eq menu il::|\\POSTSCRIPT.ORIENTATION.OPTIONS.MENU|)
+               (and (equal label "Landscape") (eq action t)))
+              ((eq menu *museum-live-fault*)
+               (and (equal label "Synthetic action") (eq action :safe)))
+              ((eq menu *museum-live-target-menu*)
+               (and (equal label "Synthetic target") (equal action '(quote museum-live-alias))))
+              ;; The Sort chooser and its submenu use the default selector and literal data.
+              ((eq label 'il::size) (equal action '(quote il::size)))
+              ((equal label "Increasing version") (equal action '(quote (il::name t)))))
+      (museum-live-log :unexpected-selection label (museum-action action) dispatch)
+      (il::error!))
+    (let ((result (funcall *museum-original-selected* menu item button)))
+      (museum-live-log :selected label button (museum-action result))
+      result)))
+(defun museum-live-held (item menu button)
+  (declare (ignore item))
+  (setf *museum-live-last-image* (il:fetch (il::menu il::image) il:of menu))
+  (museum-live-log :held *museum-live-position* (museum-live-open menu) button)
+  (ecase *museum-live-position*
+    (:error (cl:error "Synthetic menu error"))
+    (:unwind (il::error!))
+    (:reset (il::reset))
+    (:recover nil)))
+(defun museum-live-button (window)
+  (when (and *museum-live-armed* (= il::lastmousebuttons 4))
+    ;; A restarted mouse process can sample the same still-held press again.
+    ;; Arm each injected fault once; do not specify native repeat behavior here.
+    (setf *museum-live-armed* nil)
+    (museum-live-log :before-callback (eq window *museum-plain*) *museum-live-position*)
+    (setf *museum-live-last-image* nil)
+    (unwind-protect (il::menu *museum-live-fault*)
+      (museum-live-log :callback-cleanup (museum-live-open *museum-live-fault*)
+                       (not (null (il:fetch (il::menu il::image) il:of *museum-live-fault*)))
+                       (and *museum-live-last-image*
+                            (not (null (il::openwp *museum-live-last-image*))))))
+    (museum-live-log :after-callback)))
+(defun museum-live-sort-state ()
+  (let* ((b (il:fb.tablebrowser (il:windowprop *museum-files* 'il::filebrowser)))
+         (name (il::fb.fetchfilename (il::tb.nth.item b 1))))
+    (museum-live-log :sort-first (cond ((search "alpha.txt" name :test #'char-equal) :alpha)
+                                      ((search "beta.txt" name :test #'char-equal) :beta)
+                                      (t :unexpected)))))
+(defun museum-live-alias (window)
+  (museum-live-log :target (cond ((eq window *museum-plain*) :central)
+                                 ((eq window *museum-live-child*) :child)
+                                 (t :other))))
+(defun museum-live-attachment ()
+  (setf *museum-live-child* (il:createw (il:createregion 899 640 70 40) "Target scratch")
+        *museum-live-target-menu* (il:create il::menu
+          il::items il:_ '(("Synthetic target" 'museum-live-alias)) il::title il:_ "Museum target")
+        il::|WindowMenu| *museum-live-target-menu*
+        il::*attached-window-command-synonyms*
+        (acons 'museum-live-alias 'museum-live-canonical *museum-live-old-synonyms*))
+  (il::attachwindow *museum-live-child* *museum-plain* 'il::right 'il::top)
+  (il:windowprop *museum-live-child* 'il::passtomaincoms '(museum-live-canonical)))
+(defun museum-live-finish ()
+  (museum-unhook)
+  (setf il::|WindowMenu| *museum-live-old-window-menu*
+        il::*attached-window-command-synonyms* *museum-live-old-synonyms*)
+  (il:windowprop *museum-plain* 'il::buttoneventfn 'il::totopw)
+  (il:windowprop *museum-plain* 'il::copybuttoneventfn nil)
+  (with-open-file (out "{UNIX}/state/museum-window-menu-live.tsv"
+                       :direction :output :if-exists :error)
+    (museum-row out "schema" "medley-menu" "1" :start :live)
+    (museum-menu out "ps-orientation" il::|\\POSTSCRIPT.ORIENTATION.OPTIONS.MENU|)
+    (loop for entry in (reverse *museum-live-log*) for n from 1
+          do (museum-row out "route" "witness" n (car entry) (cdr entry)))
+    (museum-row out "end" "medley-menu" "1" :complete 0)))
+(dolist (name '(museum-live-log museum-live-open museum-live-mods museum-live-copy
+                museum-live-return-menu museum-live-selected museum-live-held museum-live-button))
+  (compile name))
+(setf *museum-live-fault* (il:create il::menu il::items il:_ '(("Synthetic action" :safe))
+                            il::title il:_ "Museum fault" il::whenheldfn il:_ 'museum-live-held))
+(setf (symbol-function 'il::menu) (symbol-function 'museum-live-return-menu)
+      (symbol-function 'il::doselecteditem) (symbol-function 'museum-live-selected))
+(il:windowprop *museum-plain* 'il::copybuttoneventfn 'museum-live-copy)
+(museum-live-sort-state)
+(with-open-file (out "{UNIX}/state/museum-window-menu-live.ready"
+                     :direction :output :if-exists :error)
+  (write-line "ready" out))
+:ready)
+'''
+
+
 def invoke(*args):
     out = subprocess.run([sys.executable, str(HARNESS), *map(str, args)], cwd=ROOT,
                          check=True, capture_output=True, text=True, timeout=100)
@@ -245,7 +388,7 @@ def parse_dump(data, phase="after"):
             raise ValueError(f"unknown or duplicate row: {row[:3]}")
         keys.add(row[:3])
         if kind == "route":
-            if phase != "supplement" or ctx != "witness" or path != str(len(routes) + 1):
+            if phase not in {"supplement", "live"} or ctx != "witness" or path != str(len(routes) + 1):
                 raise ValueError(f"invalid supplement route: {ctx}/{path}")
             routes.append([label, value])
         if kind == "menu":
@@ -279,7 +422,7 @@ def parse_dump(data, phase="after"):
     normal = "\n".join("\t".join(row) for row in rows) + "\n"
     result = {"sha256": sha256(normal.encode()).hexdigest(), "menus": roots,
               "items": sum(map(len, items.values())), "popups": popup_count}
-    if phase == "supplement":
+    if phase in {"supplement", "live"}:
         result["routes"] = routes
     return result
 
@@ -309,9 +452,9 @@ def read_dump(guest, phase):
     raise TimeoutError("guest did not complete menu dump; inspect private captures")
 
 
-def setup(session, guest):
+def setup(session, guest, fixtures=FIXTURES):
     (guest / "menu-fixture").mkdir()
-    for name, data in FIXTURES.items():
+    for name, data in fixtures.items():
         (guest / "menu-fixture" / name).write_bytes(data)
     with (guest / PROBE).open("x", encoding="ascii") as file:
         file.write(GUEST)
@@ -434,6 +577,104 @@ def auxiliary_fixture(session, guest, mode):
     raise TimeoutError("guest did not finish supplemental menu probe")
 
 
+def live_fixture(session, guest):
+    captures = {}
+
+    def capture(label):
+        captures[label] = capture_record(session, label)
+
+    def move(x, y):
+        invoke("mouse", session, x, y)
+        time.sleep(0.3)
+
+    def stroke(x, y, button=1):
+        mouse(session, x, y, button, "down")
+        mouse(session, x, y, button, "up")
+
+    def eval_in_exec(form):
+        stroke(190, 168)
+        invoke("type", session, form)
+        time.sleep(0.35)
+
+    def orientation():
+        mouse(session, 730, 205, 3, "down")
+        move(774, 107)
+        mouse(session, 774, 107, 3, "up")
+
+    with (guest / LIVE).open("x", encoding="ascii") as file:
+        file.write(GUEST_LIVE)
+    invoke("type", session, EVAL.replace(PROBE, LIVE))
+    ready = guest / LIVE_READY
+    deadline = time.monotonic() + 10
+    while not (ready.is_file() and ready.read_text(encoding="ascii").strip() == "ready"):
+        if time.monotonic() >= deadline:
+            raise TimeoutError("guest did not arm the live menu probe")
+        time.sleep(0.15)
+    for key in ("Shift_R", "Shift_L", "Insert"):
+        invoke("gesture", session, 650, 115, "--key", key, "--button", 1, "--hold", "0.25")
+        invoke("gesture", session, 730, 205, "--key", key, "--button", 3,
+               "--hold", "0.25", "--point", 680, 205)
+    orientation()
+    capture("orientation-open")
+    move(830, 87)
+    stroke(830, 87)
+    eval_in_exec("(progn (museum-live-log :orientation-pref il::postscript.prefer.landscape) "
+                 "(setf il::|BackgroundMenu| nil))")
+    orientation()
+    move(939, 206)
+    stroke(939, 206)
+    capture("orientation-cancelled")
+    eval_in_exec("(museum-live-log :orientation-pref il::postscript.prefer.landscape)")
+    stroke(1055, 470)
+    mouse(session, 1077, 424, 1, "down")
+    move(1173, 424)
+    capture("sort-version-leaves")
+    move(1156, 428)
+    mouse(session, 1156, 428, 1, "up")
+    eval_in_exec("(museum-live-sort-state)")
+    stroke(1055, 470)
+    move(1077, 437)
+    stroke(1077, 437)
+    eval_in_exec("(museum-live-sort-state)")
+    for fault in ("error", "unwind", "reset"):
+        eval_in_exec(f"(progn (setf *museum-live-position* :{fault} *museum-live-armed* t) "
+                     "(il:windowprop *museum-plain* 'il::buttoneventfn 'museum-live-button))")
+        mouse(session, 650, 115, 1, "down")
+        move(680, 109)
+        capture(f"menu-{fault}-held")
+        time.sleep(1.5)
+        mouse(session, 680, 109, 1, "up")
+        if fault == "error":
+            capture("menu-error-debugger")
+            stroke(305, 558)
+            invoke("type", session, "^")
+            invoke("key", session, "Return")
+            time.sleep(0.5)
+        capture(f"menu-{fault}-after")
+    eval_in_exec("(setf *museum-live-position* :recover *museum-live-armed* t)")
+    mouse(session, 650, 115, 1, "down")
+    move(680, 109)
+    mouse(session, 680, 109, 1, "up")
+    eval_in_exec("(museum-live-attachment)")
+    for label in ("canonical-match", "raw-symbol-miss"):
+        mouse(session, 930, 85, 3, "down")
+        move(954, 79)
+        capture(label)
+        mouse(session, 954, 79, 3, "up")
+        if label == "canonical-match":
+            eval_in_exec("(il:windowprop *museum-live-child* 'il::passtomaincoms '(museum-live-alias))")
+    eval_in_exec("(museum-live-finish)")
+    path = guest / LIVE_DUMP
+    deadline = time.monotonic() + 10
+    while time.monotonic() < deadline:
+        if path.is_file():
+            data = path.read_text(encoding="utf-8")
+            if data.strip().split("\n")[-1].startswith("end\t"):
+                return check_profile(data, "live"), captures
+        time.sleep(0.15)
+    raise TimeoutError("guest did not finish live menu probe")
+
+
 def probe(session, supplement=None):
     started = invoke("start", session, "--sysout", "full")
     try:
@@ -444,9 +685,13 @@ def probe(session, supplement=None):
                for key, size in (("width", 1222), ("height", 822))):
             raise ValueError("gesture coordinates require a 1222 x 822 Medley window")
         guest = SESSIONS / session / started["generation"] / "guest"
-        setup(session, guest)
+        fixtures = LIVE_FIXTURES if supplement == "live" else FIXTURES
+        setup(session, guest, fixtures)
         before = read_dump(guest, "before")
-        if supplement:
+        if supplement == "live":
+            result, captures = live_fixture(session, guest)
+            result["live_form_sha256"] = sha256(GUEST_LIVE.encode("ascii")).hexdigest()
+        elif supplement:
             result = auxiliary_fixture(session, guest, supplement)
             result["supplement_form_sha256"] = sha256(GUEST_SUPPLEMENT.encode("ascii")).hexdigest()
             captures = {"supplement": capture_record(session, "supplement-complete")}
@@ -456,14 +701,27 @@ def probe(session, supplement=None):
             result = read_dump(guest, "after")
         result.update(session=session, generation=started["generation"], before=before,
                       captures=captures, guest_form_sha256=sha256(GUEST.encode("ascii")).hexdigest(),
-                      fixtures={name: sha256(data).hexdigest() for name, data in FIXTURES.items()})
+                      fixtures={name: sha256(data).hexdigest() for name, data in fixtures.items()})
+        if supplement == "live":
+            invoke("type", session, "(il:logout)")
+            invoke("wait", session, "--timeout", 15)
     except Exception:
-        invoke("screenshot", session, "menu-probe-incomplete")
+        with suppress(Exception):
+            invoke("screenshot", session, "menu-probe-incomplete")
         raise
     finally:
         stopped = invoke("stop", session)
     result["stop"] = {key: stopped[key] for key in
                       ("status", "termination_reason", "forced_stop", "state_may_be_incomplete")}
+    if supplement == "live":
+        result["stop"].update(base_sysout_after=stopped["base_sysout_after"],
+                              private_sysout=stopped["private_sysout"],
+                              live_processes=stopped["live_processes"])
+        if (stopped["status"] != "stopped" or stopped["forced_stop"]
+                or stopped["state_may_be_incomplete"] or any(stopped["live_processes"].values())
+                or stopped["base_sysout_after"]["sha256"] != EXPECTED_SYSOUT
+                or stopped["private_sysout"]["status"] != "present"):
+            raise ValueError("live menu probe did not finish with a clean disposable guest exit")
     return result
 
 
@@ -473,8 +731,8 @@ def main():
     mode.add_argument("--session", help="unique disposable session name (live)")
     mode.add_argument("--verify-tsv", type=Path, help="validate a saved witness offline")
     args.add_argument("--phase", choices=sorted(EXPECTED_TREE), default="after")
-    args.add_argument("--supplement", choices=("base", "chords"),
-                      help="run supplemental synthetic cases instead of baseline gestures")
+    args.add_argument("--supplement", choices=("base", "chords", "live"),
+                      help="run a supplemental witness instead of baseline gestures")
     parsed = args.parse_args()
     if parsed.supplement and not parsed.session:
         args.error("--supplement requires --session")
