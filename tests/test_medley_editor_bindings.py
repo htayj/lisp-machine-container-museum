@@ -1,4 +1,4 @@
-"""Unit validation and opt-in Xvfb test of the startup editor lookup inventory."""
+"""Unit validation and opt-in Xvfb tests of native editor input and commit."""
 
 import os
 from pathlib import Path
@@ -150,6 +150,59 @@ class EditorBindingTests(unittest.TestCase):
         self.assertEqual(result["counts"], MENU_COUNTS)
         self.assertEqual(result["sha256"], MENU_WITNESS)
         self.assertEqual(result["button_codes"], [578, 610])
+
+    @LIVE
+    def test_live_stock_sedit_compile_error_and_recovery(self):
+        result = self.live_fixture("probe_stock_sedit")
+        self.assertEqual(result["records"], {
+            "sedit-ready": "(NIL NIL T T NIL 25)",
+            "completion-1": "(T (+ XCL-USER::X 17 41) (NIL NIL T T NIL 66))",
+            "compile-before-1": "(FNS (+ XCL-USER::X 17 41) (NIL NIL T T NIL 66))",
+            "compile-exit-1": "NIL",
+            "sedit-after-1": "(NIL NIL T T NIL 66)",
+            "completion-2": "(NIL (+ XCL-USER::X 17 41) (NIL NIL T T NIL 66))",
+            "compile-before-2": "(FNS (+ XCL-USER::X 17 41) (NIL NIL T T NIL 66))",
+            "compile-exit-2": "T",
+            "sedit-after-2": "(NIL NIL T NIL T 66)",
+        })
+
+    @LIVE
+    def test_live_stock_tedit_filters_formats_prompts_and_put_failures(self):
+        result = self.live_fixture("probe_stock_tedit")
+        records = dict(result["records"])
+        self.assertIn(records.pop("unbold-input"), {"shift-button", "meta-shift-b"})
+        regular = "(MEDIUM MEDIUM MEDIUM MEDIUM MEDIUM MEDIUM MEDIUM)"
+        bold = "(BOLD BOLD BOLD MEDIUM MEDIUM MEDIUM MEDIUM)"
+        before_open = '("Sparrow!" T NIL NIL NIL T "museum-stock-rich")'
+        self.assertEqual(records, {
+            "tedit-ready": '("" NIL NIL NIL NIL T NIL)',
+            "filtered": '("A#" T NIL NIL NIL T NIL)',
+            "substituted-command": '("A" T NIL NIL NIL T NIL)',
+            "regular": regular, "selected": ":READY", "bold": bold,
+            "unbold": regular, "bold-again": bold,
+            "ui-before": '(NIL ("Sparrow" T NIL NIL NIL T NIL))',
+            "cancel-prompt": '("Sparrow" T NIL T QUIET NIL NIL)',
+            "cancelled": '("Sparrow" T NIL NIL NIL T NIL)',
+            "save-before": '(NIL ("Sparrow" T NIL NIL NIL T NIL))',
+            "save-prompt": '("Sparrow" T NIL T QUIET NIL NIL)',
+            "save-after": '(T ("Sparrow" NIL "Put" NIL NIL T "museum-stock-rich"))',
+            "saved": '("Sparrow" NIL NIL NIL NIL T "museum-stock-rich")',
+            "reopened": f'("Sparrow" {bold})',
+            "veto-before": f"(NIL {before_open})", "veto-result": f"(:NIL {before_open})",
+            "open-before": f"(NIL {before_open})", "open-result": f"(:ERROR {before_open})",
+            "late-before": f"(NIL {before_open})",
+            "late-after": '(T ("Sparrow!" NIL "Put" NIL NIL T "museum-late"))',
+            "late-file-before-error": "T",
+            "late-result": '(:ERROR ("Sparrow!" NIL NIL NIL NIL T "museum-late"))',
+            "retry-before": '(NIL ("Sparrow!" NIL NIL NIL NIL T "museum-late"))',
+            "retry-after": '(T ("Sparrow!" NIL "Put" NIL NIL T "museum-retry"))',
+            "retry-result": '(:STREAM ("Sparrow!" NIL NIL NIL NIL T "museum-retry"))',
+        })
+        self.assertEqual(set(result["files"]), {"museum-stock-rich.tedit", "museum-retry.tedit"})
+        for name, file in result["files"].items():
+            with self.subTest(file=name):
+                self.assertGreater(file["bytes"], 7)
+                self.assertEqual(file["trailer"], "7aba")
 
 
 if __name__ == "__main__":

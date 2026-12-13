@@ -1,7 +1,7 @@
 """Opt-in pinned Medley development-tool oracle; all guest input uses the Xvfb harness.
 
 Run with MEDLEY_DEVTOOLS_LIVE=1 and the harness tools on PATH. The oracle creates
-one fresh session and retains its ignored evidence, even when a probe fails.
+a fresh session per case and retains ignored evidence, even on failure.
 """
 
 import json
@@ -178,10 +178,177 @@ class DevelopmentToolsOracle(unittest.TestCase):
         advice = self.export('advice.out', '(format s "~s~%" (list (dvt-double 7) (xcl:unadvise-function \'dvt-double)',
                              '(dvt-double 8) *dvt-advice*))')
         self.assertEqual(advice.strip(), '(14 (DVT-DOUBLE) 16 ((7)))')
+        self.logout()
+
+    def logout(self):
         self.type('(il:logout)')
         end = self.invoke('wait')
-        self.assertFalse(end['forced_stop'])
-        self.assertFalse(end['state_may_be_incomplete'])
+        self.assertEqual(end['termination_reason'], 'launcher_exited')
+        self.assertIs(end['forced_stop'], False)
+        self.assertIs(end['state_may_be_incomplete'], False)
+        self.assertEqual(end['termination']['launcher']['returncode'], 0)
+        self.assertEqual(end['base_sysout_after']['sha256'], PROFILE_HASHES['source_sysout_sha256'])
+
+    def test_masterscope_grammar_and_index(self):
+        self.type('(defparameter *dvt-runs* 0)',
+                  '(defun dvt-a (n) (incf *dvt-runs*) (dvt-b n))',
+                  '(defun dvt-b (n) (list n))',
+                  '(defun dvt-c (n) (dvt-b n))',
+                  '(defun dvt-d (n) (cons n nil))',
+                  '(defun dvt-edges () (list (member \'dvt-b (il::getrelation \'dvt-a \'(il::call il::directly) nil))',
+                  ' (sort (copy-list (il::getrelation \'dvt-b \'(il::call il::directly) t)) #\'string<)',
+                  ' (il::getrelation \'dvt-c \'(il::call il::directly) nil)',
+                  ' (il::getrelation \'dvt-d \'(il::call il::directly) t)))')
+        self.line('. ANALYZE (DVT-A DVT-B DVT-C)')
+        grammar = self.export('grammar.out', '(format s "~s~%" (list',
+            '(il::masterscope \'(who do dvt-a call) t)',
+            '(il::masterscope \'(who is called by dvt-c) t)',
+            '(il::masterscope \'(who calls (dvt-b)) t)',
+            '(il:errorset \'(il::msparse \'(who calls dvt-b dvt-nonsense)) nil nil)',
+            '(not (null (il::gethash \'il::call il::mswords)))))')
+        self.assertEqual(grammar.strip(), '((DVT-B) (DVT-B) (DVT-A DVT-C) NIL T)')
+        self.line('.')
+        self.snapshot('empty-query')
+        self.line('. WHO CALLS DVT-B OUTPUT "{UNIX}/state/query.out"')
+        output = self.read_export('query.out')
+        self.assertRegex(output, r'(?im)^\. WHO CALLS DVT-B OUTPUT .*\n\(DVT-A DVT-C\)$')
+        self.type('(defun dvt-c (n) (dvt-d n))')
+        pending = self.export('pending.out', '(format s "~s~%" (list (dvt-edges)',
+            '(not (null (il::gethash \'dvt-c il::mschangedarray))) *dvt-runs*))')
+        self.assertEqual(pending.strip(), '(((DVT-B) (DVT-A DVT-C) (DVT-B) NIL) T 0)')
+        self.line('. REANALYZE DVT-C')
+        fresh = self.export('reanalyzed.out', '(format s "~s~%" (list (dvt-edges)',
+            '(il::gethash \'dvt-c il::mschangedarray) *dvt-runs*))')
+        self.assertEqual(fresh.strip(), '(((DVT-B) (DVT-A) (DVT-D) (DVT-C)) NIL 0)')
+        self.line('. FORGET DVT-C')
+        forgotten = self.export('forgotten.out', '(format s "~s~%" (list (dvt-edges) (fboundp \'dvt-c) *dvt-runs*))')
+        self.assertEqual(forgotten.strip(), '(((DVT-B) (DVT-A) NIL NIL) T 0)')
+        self.logout()
+
+    def test_debugger_command_effects(self):
+        self.type('(defparameter *dvt-hits* 0)',
+                  '(defun dvt-break (n) (incf *dvt-hits*) (values (* n 3) n))',
+                  "(xcl:break-function 'dvt-break)",
+                  '(defparameter *dvt-values* (multiple-value-list (dvt-break 7)))')
+        self.line('VALUE')
+        self.snapshot('debug-uncomputed')
+        self.line('@')
+        self.line('?=')
+        self.snapshot('debug-frame-args')
+        self.line('EVAL (+ *DVT-HITS* 100)')
+        self.snapshot('debug-explicit-eval')
+        self.assertEqual(self.export('debug-uncached.out', '(format s "~s~%" (list il::brkvalues *dvt-hits*))').strip(), '(NIL 0)')
+        self.line('EVAL')
+        self.assertEqual(self.export('debug-cached.out', '(format s "~s~%" (list il::brkvalues *dvt-hits*))').strip(), '((T 21 7) 1)')
+        self.line('VALUE')
+        self.snapshot('debug-cached-value')
+        self.type('(defun dvt-pane () (let* ((tty (il:wfromds (il:ttydisplaystream)))',
+                  ' (pane (find-if #\'(lambda (w) (il:windowprop w \'il:menu)) (il:attachedwindows tty)))',
+                  ' (menu (first (il:windowprop pane \'il:menu))))',
+                  ' (mapcar #\'first (il:fetch (il::menu il::items) il:of menu))))')
+        self.line('DBT')
+        self.snapshot('debug-filtered-pane')
+        filtered = self.export('debug-filtered.out', '(let ((*print-pretty* nil)) (format s "~s~%" (dvt-pane)))')
+        self.line('DBT!')
+        self.snapshot('debug-all-pane')
+        raw = self.export('debug-all.out', '(let ((*print-pretty* nil)) (format s "~s~%" (dvt-pane)))')
+        self.assertNotIn('(:BROKEN DVT-BREAK)', filtered)
+        self.assertIn('(:BROKEN DVT-BREAK)', raw)
+        self.assertIn('DVT-BREAK 7.', filtered)
+        self.assertGreater(raw.count('"'), filtered.count('"'))
+        self.line('UB DVT-BREAK')
+        self.line('OK')
+        self.assertEqual(self.export('debug-resume.out', '(format s "~s~%" (list *dvt-values* *dvt-hits*',
+                         '(multiple-value-list (dvt-break 8)) *dvt-hits*))').strip(), '((21 7) 1 (24 8) 2)')
+        self.type("(xcl:break-function 'dvt-break)", '(defparameter *dvt-stopped* (dvt-break 9))')
+        self.line('STOP')
+        self.assertEqual(self.export('debug-stop.out', '(format s "~s~%" (list (boundp \'*dvt-stopped*) *dvt-hits*))').strip(), '(NIL 2)')
+        self.logout()
+
+    def test_restart_selection(self):
+        self.type('(defun dvt-restart () (restart-case',
+                  ' (restart-case (break "DVT restart probe") (dvt-pick () (identity :inner))',
+                  ' (dvt-other () (identity :other))) (dvt-pick () (identity :outer))))',
+                  '(defparameter *dvt-pr* (dvt-restart))')
+        self.line('PR DVT-MISSING')
+        self.line('PR 99')
+        self.snapshot('restart-invalid')
+        self.line('PR')
+        self.snapshot('restart-shadowed')
+        self.key('n')
+        self.key('Return')
+        self.line('PR DVT-PICK')
+        self.type('(defparameter *dvt-pr-all* (dvt-restart))')
+        self.line('PR!')
+        self.snapshot('restart-all')
+        self.key('4')
+        self.key('Return')
+        self.type('(defparameter *dvt-proceed* (dvt-restart))')
+        self.line('PROCEED 3')
+        self.type('(defparameter *dvt-continue* (progn (break "DVT continue") :continued))')
+        self.line('OK')
+        self.assertEqual(self.export('restart-results.out', '(format s "~s~%" (list *dvt-pr* *dvt-pr-all*',
+                         ' *dvt-proceed* *dvt-continue*))').strip(), '(:INNER :OUTER :OTHER :CONTINUED)')
+        self.type('(defun dvt-wide () (restart-case (break "DVT numeric prefix")',
+                  *(f' (dvt-option-{n} () (identity {n}))' for n in range(2, 11)),
+                  '))', '(defparameter *dvt-ten* (dvt-wide))')
+        self.line('PROCEED 10')
+        self.assertEqual(self.export('restart-wide.out', '(format s "~s~%" *dvt-ten*)').strip(), '10')
+        self.logout()
+
+    def test_step_device(self):
+        literal = self.export('choices.out',
+            '(disassemble (symbol-function (find-symbol "STEP-COMMAND" "LISP")) :radix 10 :output s)')
+        choices = re.findall(r'GCONST[ \t]+\((IL:\\\s+IL:[^()]*)\)\s*$', literal, re.M)
+        self.assertEqual([row.split() for row in choices], [['IL:\\', 'IL:N', 'IL:F', 'IL:D', 'IL:^']])
+        self.type('(defparameter *dvt-step-log* nil)',
+                  '(defun dvt-step-leaf (n) (push n *dvt-step-log*) n)',
+                  '(defparameter *dvt-paced* (step (list (dvt-step-leaf 4) (dvt-step-leaf 5) (dvt-step-leaf 6))))')
+        self.key('Return')
+        self.key('Escape')
+        self.key('z')
+        self.key('question')
+        self.snapshot('step-unmatched-help')
+        self.key('space')
+        self.key('N')
+        self.key('F')
+        self.assertEqual(self.export('step-device.out', '(format s "~s~%" (list *dvt-paced* *dvt-step-log*))').strip(),
+                         '((4 5 6) (6 5 4))')
+        self.type('(defparameter *dvt-d-return* (step (dvt-step-leaf 7)))')
+        self.key('d')
+        self.line('RETURN 99')
+        self.assertEqual(self.export('step-return.out', '(format s "~s~%" (list *dvt-d-return* *dvt-step-log*))').strip(),
+                         '(99 (6 5 4))')
+        self.logout()
+
+    def test_wrapper_order_and_unwind(self):
+        self.type('(defparameter *dvt-log* nil)',
+                  '(defun dvt-wrap (n) (push (list :body n) *dvt-log*)',
+                  ' (when (minusp n) (throw \'dvt-cancel :cancelled)) (values n (+ n 1)))',
+                  '(defun dvt-wrap-caller (n) (dvt-wrap n))')
+        wrappers = self.export('wrappers.out', '(let ((*print-pretty* nil) (sink (make-string-output-stream)))',
+            '(let ((*trace-output* sink)) (xcl:trace-function \'dvt-wrap :in \'dvt-wrap-caller)',
+            '(format s "~s~%" (list (multiple-value-list (dvt-wrap 1)) (multiple-value-list (dvt-wrap-caller 2))',
+            '(catch \'dvt-cancel (dvt-wrap-caller -3))))',
+            '(xcl:unbreak-function \'dvt-wrap :in \'dvt-wrap-caller) (dvt-wrap-caller 4))',
+            '(let ((log (get-output-stream-string sink))) (format s "~a~%" log)))')
+        self.assertTrue(wrappers.startswith('((1 2) (2 3) :CANCELLED)\n'), wrappers)
+        records = wrappers.splitlines()[1:]
+        self.assertEqual([line.strip() for line in records if line.strip()], [
+            '1 - Enter DVT-WRAP in DVT-WRAP-CALLER:', 'N = 2',
+            '1 - Exit DVT-WRAP in DVT-WRAP-CALLER =>', '2', '3',
+            '1 - Enter DVT-WRAP in DVT-WRAP-CALLER:', 'N = -3',
+        ])
+        self.type('(setq *dvt-log* nil)',
+                  "(xcl:advise-function 'dvt-wrap '(push (list :before xcl:arglist) *dvt-log*) :when :before)",
+                  "(xcl:advise-function 'dvt-wrap '(progn (push :around-in *dvt-log*)",
+                  " (multiple-value-prog1 (xcl:inner) (push :around-out *dvt-log*))) :when :around)",
+                  "(xcl:advise-function 'dvt-wrap '(push :after *dvt-log*) :when :after)")
+        advice = self.export('advice-order.out', '(let ((*print-pretty* nil)) (format s "~s~%" (list',
+            '(multiple-value-list (dvt-wrap 5)) (catch \'dvt-cancel (dvt-wrap -6))',
+            '(xcl:unadvise-function \'dvt-wrap) (multiple-value-list (dvt-wrap 7)) (reverse *dvt-log*))))')
+        self.assertEqual(advice.strip(), '((5 6) :CANCELLED (DVT-WRAP) (7 8) ((:BEFORE (5)) :AROUND-IN (:BODY 5) :AROUND-OUT :AFTER (:BEFORE (-6)) :AROUND-IN (:BODY -6) (:BODY 7)))')
+        self.logout()
 
 
 if __name__ == '__main__':

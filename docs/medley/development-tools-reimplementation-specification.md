@@ -3,7 +3,7 @@ type: Reimplementation Specification
 title: Medley development tools reimplementation specification
 description: Behavioral contract for the witnessed MasterScope, breakpoint debugger, Trace, Step, and Advice workflows in the pinned full.sysout.
 tags: [medley, reimplementation, masterscope, debugger, trace, step, advise]
-timestamp: 2026-12-13T05:26:00Z
+timestamp: 2026-12-13T05:49:35Z
 ---
 
 # Medley development tools reimplementation specification
@@ -22,7 +22,7 @@ sysouts, non-XCL profiles, different break conditions, or historical images.
 ## Compatibility profile and conformance levels
 
 - **L0 (semantic):** static direct-call index plus deferred refresh, suspended
-  call and continuation channels, non-pausing Trace, before-advice, and a
+  call and continuation channels, non-pausing Trace, before/around/after advice, and a
   hook-driven interpreted Step. Exact implementation storage is not required.
 - **L1 (bounded interaction):** L0 plus the routes, scope and order below, and
   the witness tests. Debugger command and menu registration and Step's five
@@ -32,8 +32,8 @@ sysouts, non-XCL profiles, different break conditions, or historical images.
 ## Normative language and evidence
 
 `MUST` denotes behavior required within this boundary. `RUN-M` and `RUN-D` are
-original runtime observations in the linked dossiers; `RUN-T` denotes new
-harness observations in this page. `IMG` means guest table or resident bytecode
+original runtime observations in the linked dossiers; `RUN-T` denotes the baseline
+fixture and `RUN-C` the bounded follow-up harness cases on this page. `IMG` means guest table or resident bytecode
 inspection (not proof that its source was used to build the image). `SRC` means
 pinned readable source; rules derived solely from that source are marked as
 such. `MAN` is historical documentation; it does not override the exercised
@@ -70,12 +70,19 @@ placement and selection belong to the native window system, `Ctrl+X` to SEdit.
 
 ```text
 Exec line
-  . ANALYZE <function-set>          -> analyze; fixture set = (name name ...)
-  . WHO CALLS <callee-name>         -> inverse direct-call query
-  . WHO DOES <caller-name> CALL     -> forward direct-call query
+  .                                 -> print usage, remain at Exec
+  . ANALYZE (<name> ...)             -> index the given definitions
+  . REANALYZE <name>                 -> explicitly replace its indexed relations
+  . FORGET <name>                    -> remove its index entry, not its definition
+  . WHO CALLS <name>                -> inverse direct-call query
+      OUTPUT <filename>             -> redirect accepted query output
+  . WHO CALLS (<name> ...)          -> inverse list query (RUN-C direct call)
+  . WHO DOES <name> CALL            -> forward direct-call query
+  . WHO DO <name> CALL              -> same forward query (RUN-C direct call)
+  . WHO IS CALLED BY <name>         -> same forward query (RUN-C direct call)
   . EDIT <name>                     -> inherited editor handoff
-  . WHO <callee-name>               -> witnessed parse rejection (no relation)
-  ? .                               -> inherited Exec help for the line command
+  . WHO <name>                       -> witnessed parse rejection (no relation)
+  ? .                                -> inherited Exec help for the line command
 ```
 
 This is a subset grammar, not a description of what all other sentences do.
@@ -114,6 +121,13 @@ separate. Indexed coverage is not whole-world coverage. In this fixture:
    another `ANALYZE` or calling either function. Do not equate this `NIL` with
    a proof about unindexed callers. `CHECKFORCHANGED` selects and updates the
    relevant changes; for an all-known dependency it can walk the changed set.
+   In `RUN-C`, the separate raw relation lookup still returned the **old** edges
+   after `DEFUN`, with a non-null pending flag. Typed `REANALYZE` changed both
+   directions and cleared the flag; typed `FORGET` removed the new edges in both
+   directions without undefining the caller. None of these steps ran the body.
+   The redirected inverse line query wrote both its query echo and the result
+   list to the scratch file. A leftover nonsense word was rejected in a trapped
+   direct parser call; that check did not drive the Exec line reader.
 4. `EDIT <name>` refreshes and resolves the name, prints its label and invokes
    `MSEDITF`; `SRC` traps a failing handoff per item and can print `failed`.
    In `RUN-M` the region selector then opens the active SEdit definition, and
@@ -140,7 +154,7 @@ performing the final disposition. [`DEBUGGER`][dbg-entry], [`BREAK-AND-TRACE`][b
 | --- | --- |
 | `OK`, typed or via middle menu | Evaluate pending body if uncached, then resume with its values; if a prior bare `EVAL` cached them, reuse rather than execute again. Do not remove breakpoint. |
 | `RETURN <expression>` | Evaluate replacement in debugger context and return its values from break-entry frame, not selected inspection frame. No implicit call of suspended body; omitted expression defaults to `NIL` (`SRC`). |
-| `^` / `STOP`, or closing the active owning debugger window (`SRC` for `STOP`/close) | Unwind the suspended evaluation via `ERROR!`, no fabricated return value or rollback of prior effects; debugger close only exits when its process/terminal ownership test passes. |
+| `^` / `STOP`, or closing the active owning debugger window (`SRC` for close) | Unwind the suspended evaluation via `ERROR!`, no fabricated return value or rollback of prior effects; debugger close only exits when its process/terminal ownership test passes. |
 | Remove via `(xcl:unbreak-function 'name)` in Exec | Change installed instrumentation, not an alternative way to resume a particular waiting call. In `RUN-D` returns the name list; next call runs directly. |
 
 ### Failure and recovery
@@ -149,7 +163,8 @@ A failure while evaluating in the debugger is not a successful continuation:
 `DEBUGGER-EVAL` has an abort-to-previous-debugger path and `EVAL`/`RETURN`/`OK`
 can report `:ABORTED` plus condition. Non-breakpoint `OK` tries the `CONTINUE`
 restart then offers proceed selection; it is not unrestricted error recovery.
-The exact nested and non-breakpoint cases are outside L1.
+`RUN-C` exercises non-breakpoint `OK` at `CL:BREAK`: its `CONTINUE`
+returns to the caller. Other error/recovery combinations are outside L1.
 
 ### Effective debugger command and pointer bindings
 
@@ -164,7 +179,7 @@ keyboard/interrupt deltas cannot be inferred merely from sharing
 `EXEC-READ-LINE`. `?` or `? <command>` is Exec help in this context.
 
 The following are **all 20 names in the resident debugger table** (`IMG`), with
-source-derived action for untested leaves. Brackets denote optional operands;
+source-derived action where not behaviorally confirmed. Brackets denote optional operands;
 commands with no operand shown take none. `@` and `REVERT` accept a trailing
 place sequence, not a keyboard prefix tree. Command argument, lexical selection
 and error details outside the exercised subset are not promoted to L1.
@@ -186,7 +201,15 @@ and error details outside the exercised subset are not promoted to L1.
 `SRC`: [command bodies][dbg-cmd], [backtrace commands][dbg-bt], [continuations
 and restart selectors][dbg-exits]. Restart choices come from the suspended
 context, in computed order, then `N` in the textual selector; digits may share a
-prefix and require confirmation. With active choices, an unknown symbol or
+prefix and require confirmation. `RUN-C`: with the ordered restarts `CONTINUE`,
+inner `DVT-PICK`, `DVT-OTHER`, outer `DVT-PICK`, and Exec `ABORT`, `PR` hides
+the outer duplicate while `PR!` retains it. `N` followed by Return declined
+without leaving the debugger. Invalid positive ordinal and absent name also
+left the called form suspended. Named `PR DVT-PICK` chose the inner one,
+interactive `PR!` choice 4 chose the outer one, and `PROCEED 3` chose `DVT-OTHER`.
+With more active restarts, the explicit `PROCEED 10` selects the tenth
+one without opening the selector. This verifies the multi-digit line operand,
+not the two-character route through `ASKUSER`. With active choices, an unknown symbol or
 out-of-range positive integer diagnoses; zero, negative integers, and other
 operand types fail the selector's type dispatch. This is a parameterized leaf
 family, not fixed numbered keybindings. The graphical
@@ -213,7 +236,9 @@ builds and caches the menu object on demand from `XCL:*DEBUGGER-MENU-ITEMS*`;
 the export enumerates the registration variable, not a preexisting menu
 object. Text `BT` and menu `BT` are not interchangeable. Menu hold help uses command documentation; there are no
 application-assigned mnemonic keys or keyboard accelerators in its item list.
-The direct pane handler ignores up-only events, raises the pane, prioritizes
+`RUN-C` distinguishes the real text `DBT` and `DBT!` pane updates: the
+unfiltered pane includes the synthetic `(:BROKEN DVT-BREAK)` frame omitted by
+the filtered pane. The direct pane handler ignores up-only events, raises the pane, prioritizes
 middle state, and otherwise delegates to `MENU.HANDLER`; do not assume a right
 button or chord is identical to left selection simply from the non-middle
 branch. Frame activation updates the live frame pointer, menu selection and
@@ -221,7 +246,15 @@ break environment before creating/attaching its inspector. Source for menu,
 close and fallthrough: [window handlers][dbg-ui], [backtrace handler][dbg-pane],
 [native menu input][menu]. Generic title controls, inspector and editor menus
 have their own bindings. The runtime table is structural evidence; only the
-recorded menu and terminal sequences are behaviorally confirmed.
+recorded menu and terminal sequences are behaviorally confirmed. In `RUN-C`,
+`@` selected the broken frame and `?=` printed its `N = 7` argument; this did
+not establish `N` as a lexical variable usable by an arbitrary input form.
+`VALUE` reported that the body had not run; explicit `EVAL` of a scratch
+expression left the cache empty and counter zero; bare `EVAL` populated the
+cache with both values and advanced the counter once **before** `OK`. `VALUE`
+then printed both values. `UB DVT-BREAK` removed the wrapper without leaving
+the stop: the following `OK` consumed the cache, and the next call entered the
+body directly. Reinstalling and typing `STOP` aborted without another body call.
 
 ## Trace, Advice and Step
 
@@ -230,7 +263,11 @@ name in XCL, not a line-command keymap. Source defines these as `NLAMBDA`
 operators, not ordinary evaluated calls. In the one-name case successful
 install and removal each return a singleton name list. The source also supports
 explicit call-site operands, querying installed traces with bare `(trace)`,
-and removing traces with bare `(untrace)`; those branches are not L1.
+and removing traces with bare `(untrace)`. `RUN-C` covers one explicit
+`:IN` call site, not bare listing/removal: the direct call is silent and the
+call via the selected caller logs entry and both returned values. A `THROW`
+through that call logs entry without exit. Unbreaking that trace site via
+`XCL:UNBREAK-FUNCTION` stops the records without suppressing later calls.
 At a traced call the wrapper resolves
 `*TRACE-OUTPUT*`, prints entry and arguments, calls the target once with a
 higher dynamic trace depth, then prints exit and returns the original values.
@@ -259,7 +296,12 @@ unbreak machinery. Do not assume instrumentation combinations commute. Advice co
 runs before forms, then the around-composed body, then after forms over its
 captured `IL:!VALUE`/`IL:!OTHER-VALUES`; after forms are not unconditional
 cleanup. Priorities, `XCL:INNER`, retained registries and installation failures
-are source leads, not claims of witnessed behavior. [`ADVISE`][advise],
+are source leads, not claims of witnessed behavior. `RUN-C` establishes the
+ordinary order for one installed before/around/after chain: before → around
+entry → body → around return → after, with both body values preserved. A
+nonlocal exit from the body leaves the first three effects intact but runs
+neither the around suffix nor after advice; after removal, a direct call
+records only its body. [`ADVISE`][advise],
 [wrapper construction][advise-body], [`BREAK-AND-TRACE`][break].
 
 **Step.** `(step form)` installs a dynamic evaluator hook and writes inline on
@@ -291,10 +333,13 @@ Space/Next/Finish sequence; no raw device modifier or repeat semantics are
 claimed beyond these guest characters. No nested key prefixes, numeric/repeat
 arguments, pointer choices or menu accelerators are installed by `CMLSTEP`.
 Preserve command gating: finishing does not mean skip evaluating the selected
-form; Next does not disable stepping for the parent; debugger return values
-are not substituted for the Step result. `D` with debugger `OK` can evaluate
-the same form once in the debugger and again when Next is selected at the
-reprompt. `F` need not print its own `= ...` line: an enclosing previously
+form, and Next does not disable stepping for the parent. `D` with debugger
+`OK` can evaluate the same form once in the debugger and again when Next is
+selected at the reprompt; the debugger's ordinary result is not used for the
+Step result. In contrast, `RUN-C` used `d` → `RETURN 99`: `RETURN` bypassed
+the reprompt, returned `99` to the surrounding call, and did not run the
+selected form. This is a nonlocal debugger exit, not another normal return
+from the debugger to `CMLSTEP`. `F` need not print its own `= ...` line: an enclosing previously
 stepped frame can still report the returned values. [`CMLSTEP`][step],
 [`ASKUSER`][ask], `RUN-D`, `RUN-T`.
 
@@ -302,9 +347,9 @@ stepped frame can still report the returned values. [`CMLSTEP`][step],
 
 Run `MEDLEY_DEVTOOLS_LIVE=1 python3 tests/test_medley_development_tools.py` with
 private-harness prerequisites from [the runtime guide](runtime.md). This
-[executable test](../../tests/test_medley_development_tools.py) launches a new
-verified `full` session through the harness; it tests preserved behavior, not a
-candidate implementation or a Python mock of the contract. Replay the same
+[executable test](../../tests/test_medley_development_tools.py) launches a fresh
+verified `full` session per case through the harness; it tests preserved behavior,
+not a candidate implementation or a Python mock of the contract. Replay the same
 UI inputs and compare structured semantic results against a candidate; do not
 compare prompt serial numbers or window pixels. The guest exports only small
 scratch data inside the private writable state; a failed assertion stops the
@@ -312,25 +357,42 @@ session and leaves its evidence there. The test is skipped by default.
 
 | Test surface | Discriminating oracle |
 | --- | --- |
-| Registration | Compare all 20 live debugger names and all nine ordered menu labels; verify Exec contains `.`, the live auto-backtrace flag is `IL:ALWAYS`, and the breakpoint activates `[Debugger, Exec]` by table identity. Missing, extra and reordered debugger menu leaves are detectable. The executable Step check spot-checks the five known keys and their order in the disassembly, but does not reject an unfamiliar key. The full displayed and disassembled choice lists were also inspected directly. |
+| Registration | Compare all 20 live debugger names and all nine ordered menu labels; verify Exec contains `.`, the live auto-backtrace flag is `IL:ALWAYS`, and the breakpoint activates `[Debugger, Exec]` by table identity. Missing, extra and reordered debugger menu leaves are detectable. The baseline Step check spot-checks the five expected choices; the `RUN-C` Step test additionally matches the complete ordered compiled result-key constant, rejecting extra keys in that constant. This is not an exhaustive device replay. |
 | Static refresh | Drive line analysis, malformed line, inbound lookup and redefinition, then inbound and outbound lookups. Guest exports from the direct command evaluator must be `(DVT-ROOT)` then `NIL (CONS)`, not a stale caller or an empty index. The screen witnesses the line route; the export does not alone prove what that line printed. |
 | Suspension | With a target body counter, typed `OK` returns `14`; the full `EVAL` → `VALUE` → `OK` sequence returns `12`. `RETURN 99` returns `99`; `^` leaves no result binding. The cumulative counter is 2, unbreak names the function, and the next call returns `18`. This rejects duplicate execution across the three-command sequence but does not independently check when the body ran or what `VALUE` printed. The original dossier witnesses the middle-menu `OK` route separately. |
 | Trace and Advice | Trace to a string stream checks a single argument-entry/result-exit pair across two calls, of which the latter has been untraced; visible default stream is a separate probe. Before-advice records exactly `((7))` across the advised `(7)` and post-removal `(8)` calls, which return `14` and `16`. |
 | Step | Help, unmatched key, then Space → Next → Finish return `6`; `D` → debugger `OK` → `N` yields `8` with two body evaluations, and `^` leaves no result binding or additional evaluation. |
 
+### Follow-up cases (`RUN-C`)
+
+These executable cases address the six former `TODO-RUNTIME-…` obligations
+for bounded scratch fixtures, not for the entire reachable application.
+Assertions compare guest exports; named captures are separate visual witnesses,
+not screen assertions.
+
+| Original obligation | Follow-up test and discriminating outcome |
+| --- | --- |
+| `MS-GRAMMAR` | `test_masterscope_grammar_and_index`: `DO` and passive queries agree; singleton list syntax finds two callers; extra tail is rejected; `CALL` is installed in the resident dictionary. Bare `.` remains at Exec; typed `OUTPUT` writes the query and answer to the selected file. |
+| `MS-INDEX` | Same test: raw forward/inverse edges are stale with pending set, both directions change on explicit reanalysis, and both are cleared by `FORGET` without undefinition or invocation. |
+| `DEBUG-LEAVES` | `test_debugger_command_effects`: `@`/`?=` frame and argument display; empty cache → explicit `EVAL` (unchanged) → bare `EVAL` (two cached values, one body run) → `VALUE`/`OK`. Filtered and unfiltered display backtraces differ; `UB` preserves active suspension, and `STOP` aborts without binding a result. |
+| `RESTART` | `test_restart_selection`: unknown name and out-of-range number stay suspended; decline, named and numeric selectors, distinct inner/outer duplicate targets, explicit ordinal 10, and `OK` via `CONTINUE` yield the indicated scratch outcomes. |
+| `STEP-DEVICE` | `test_step_device` plus baseline: complete compiled result-key list; Return, Escape, unmatched key and Help before a valid Space → Next → Finish sequence; opposite-case examples for Next, Finish and Debugger; uppercase `D`/`OK` reprompts, lowercase `d`/`RETURN` escapes and does not evaluate the form. |
+| `WRAPPERS` | `test_wrapper_order_and_unwind`: trace only the selected call site, reporting both values on return and no exit record after `THROW`; advice before/around/after ordering and suppression of post-body work on unwind; calls after removal are uninstrumented. |
+
 ## Known unknowns and closure probes
 
-The inventory is not certified as an exhaustive effective binding test. These
-precise blockers delimit the profile and stronger compatibility claims:
+The inventory is not certified as an exhaustive effective binding test. The
+following cases reserve stronger compatibility; the bounded results above do
+not predict equivalent behavior in these regimes:
 
-| TODO | Setup, action and evidence needed |
+| Reserved probe | Setup, action and evidence needed |
 | --- | --- |
-| `TODO-RUNTIME-MS-GRAMMAR` | Dump resident `MSWORDS` and analyze installed semantic extensions; differentially parse type aliases, list and set operators, `DO`/passive queries, synonyms/corrections, tail garbage, output redirection and empty input. Bootstrap a small callable graph and test `SHOW PATHS` plus Grapher and the legacy subloop separately, including their effective menus and exit paths. Only the shown `. EDIT` delegation is witnessed, not cancellation or editor selection variants. |
-| `TODO-RUNTIME-MS-INDEX` | Use scratch undefined/compiled-only/higher-order targets, deletions, explicit `REANALYZE`, multi-target failure and undo; inspect both relation directions before/after each operation and verify pending state rather than inferring all invalidations from one `DEFUN`. File sets and database persistence are separate profiles. |
-| `TODO-RUNTIME-DEBUG-LEAVES` | In a fresh breakpoint, dump active Help and terminal/edit/interrupt settings against startup. Exercise each remaining text leaf (including no operand, wrong arity/type, invalid frame, unmatched command and restarts). Inject each of nine held-menu leaves, cancellation, frame/inspector selections, right-button and chord cases, and generic close during a break. Read the body counter after bare `EVAL` but before `OK`, and capture `VALUE` output to distinguish a real cache from a no-op followed by ordinary `OK`. Assert command identity, selected frame, lexical values and cleanup; table enumeration by itself is not behavioral closure. |
-| `TODO-RUNTIME-RESTART` | Create nested named/anonymous restarts including two equal names and at least ten choices. Exercise `PR`, `PR!`, `PROCEED`, literal numbers, invalid number/name, shared numeric prefixes, `N`, menu cancellation, `CONTINUE` and an abort from failed debugger evaluation. Verify computed choice order, shadowing and resumed values; do not test critical storage on the pinned artifact. |
-| `TODO-RUNTIME-STEP-DEVICE` | Check the complete resident choice literal for unexpected keys as well as known keys, exhaustively enumerate actual normalized character classes under the active `ASKUSER` table, and compare with Help and dispatch (Return/Escape/no-match, modifiers, all case aliases, repeat and buffered input, window focus, generic interrupts). Compiled callees and nondefault `STEP-SLEEP` require their own oracle. |
-| `TODO-RUNTIME-WRAPPERS` | Probe duplicate/undefined installs, `:IN`, conditional break, mixed wrappers and redefinitions; test trace nested values and nonlocal exit, distinct argument kinds, parallel processes, advice priorities/around/after/early return and failures after unbreak. Check target definitions, wrapper registries and streams before and after; observe partial effects instead of assuming atomicity. |
+| `TODO-RUNTIME-MS-EXTENSIONS` | Install a disposable type alias/synonym and compare parse trees, correction and compound sets. Run `SHOW PATHS`, Grapher and the legacy subloop on a small callable graph and enumerate their effective menus, cancellation and exit behavior. |
+| `TODO-RUNTIME-MS-INVALIDATION` | Use undefined, compiled-only and higher-order targets, then deletion, failed multi-target operations and undo; read both directions and the pending table after each. File sets and database persistence require separate fixtures. |
+| `TODO-RUNTIME-DEBUG-OTHER-INPUT` | Test `REVERT`, `EDIT`, invalid frame and operand shapes, verify output differences of all textual backtraces, and enumerate real debugger Help/edit/interrupt settings. Replay remaining menu leaves, cancel, frame/inspector selection, right-button and chords, and generic close; compare selected-frame identity, callback effects and cleanup. |
+| `TODO-RUNTIME-RESTART-OTHER-INPUT` | Repeat the wide and nested fixtures with physical shared-prefix digits (an exploratory `1` → `0` → Return remained at the prompt), anonymous restarts, targeted evaluation-abort recovery and graphical cancel/selection; compare displayed order and returned values. |
+| `TODO-RUNTIME-STEP-MATRIX` | Enumerate normalized character classes under the active `ASKUSER` table, including modifier, repeat, buffered input, focus and interrupt effects; replay compiled callees and nondefault `STEP-SLEEP` separately. |
+| `TODO-RUNTIME-WRAPPER-COMPOSITION` | Probe duplicate/undefined installs, conditional breaks, mixed wrapper order, redefinition, registry changes after failure, optional/keyword/rest arguments, concurrent processes and advice priorities. Assert the target and registry state before and after each branch. |
 
 ## Artifact and runtime identities
 
@@ -402,6 +464,80 @@ reviewed visual evidence for caller refresh and the held breakpoint menu.
 | `0005-step-help.png` | 142 | 6421 | `943e4b2e33d92b8fbe2db35ee8cc118e11767521c0c5d611fc569343c67475e2` | `8c1a4df9dc5d67131372c58c6010d38cf0fcec497d7609c0dfa10c4fd916aa5b` |
 | `0007-step-debug.png` | 162 | 6530 | `81c9631e33b4de42e21958c04370fcc953bd8fb065f891ca429eabfaf2862a82` | `f130be9c3db9f77cad9b7525386bff9a9534d0f8fe2b1d932fcba4c383b6af26` |
 | `0008-step-reprompt.png` | 166 | 5742 | `8f811fd9c8c6497db25e2be58ce8a1be005adb3206232f77727a577cfc5c2927` | `e73f47847d8d1b10ffafae633a562e23669504b96928c5db51f53e1092a4346e` |
+
+### Follow-up runtime provenance (`RUN-C`)
+
+The 2026-12-13 UTC sessions used the same four release component identities,
+Medley and Maiko source revisions, launcher/fetch bytes, and isolation and
+window geometry as above. Harness revision `e3129fabc6495cbd1c9205125709778ef5dd68df`
+(last commit touching the script), with the same `6cd73ad9…` bytes; no harness,
+release or source revision change. Fresh `full.sysout` boots; private scratch
+exports only, no resume or verified guest save. Coordinates are client-relative.
+`actions.jsonl` joins each input intent to its dispatch outcome; the test method
+supplies the exact ordered texts and keys. Counts are final record sequence numbers,
+not counts of distinct physical input events. The first action focuses the Exec;
+the last pair requests `(il:logout)`. All listed runs ended with natural wrapper
+exit 0 and Xvfb teardown TERM, no launcher TERM or KILL, unchanged base hash,
+`forced_stop=false`, `wrapper_kill_escalated=false`, and
+`state_may_be_incomplete=false`. None established a direct VM exit status or a
+verified guest save. Files named below are relative to their ignored session or
+generation directories, not downloadable archive links.
+
+| Witness | Session / generation | UTC interval | Actions | `actions.jsonl` SHA-256 | Final `run.json` SHA-256 |
+| --- | --- | --- | ---: | --- | --- |
+| MasterScope | `devtools-test-a58d45880b` / `000001-c083953ce588` | 05:43:54–05:44:27 | 82 | `ecfb65210bc7767aeaf3162ab7b6becf823bdc33bab2ab07024ebc4fa7a0f4d1` | `a812126a22e95ed7a9b2fd7bc0e531022af486514db0e8b842b3da3518e0a252` |
+| Debugger | `devtools-test-0a65aa5c62` / `000001-3c52ac653dc7` | 05:46:39–05:47:45 | 106 | `ffd45cabbf000889881d91aeea0191eb0401df734e4319a6de40e2320cbc756f` | `c396064ca94baef7caaca3582dffe0131087f19cca8191edd5ca2478c32276e9` |
+| Restarts | `devtools-test-11d2ed98ba` / `000001-68b0a66f7b28` | 05:48:24–05:49:15 | 96 | `4b7e5e3194a562acda4bb487b62e8100e69b47e97888726b2456ad6a36c49f4e` | `9fd57b1b167c8c99e52c6c293f743a0324dcc69baca25ea8a4322f031aeec55e` |
+| Step | `devtools-test-0253ba14e5` / `000001-977d1a337078` | 05:43:54–05:44:15 | 50 | `e179151ee83de1ad922a8f948d3c13e187126952d6da8d0facae63a4f874229b` | `f165f3a62130af98fa1a2f465d589ad0d91e01d9618e702bf4d6d9a867c2af0e` |
+| Wrappers | `devtools-test-c2ac61a24b` / `000001-2fb9683da547` | 05:43:54–05:44:20 | 48 | `48f1cad728415186253cff8b0721ed8f5ecd1622906f46aa3366a8803e2e2fba` | `6580888c270a3f86384c4367e95457453b1783069690609e1c462ae81014509f` |
+
+The final private `lisp.virtualmem` identity is also in each `run.json`:
+MasterScope 11549696 bytes (`48a06649f9980e7f148289a28e86c358367ceccf730a9c61fb5bd60d775dd5ab`),
+Debugger 11720192 (`fe55a2bdc59a73121996c8c23fe031f5427973f1ebe1bc0401d82feeb25a14e9`),
+Restarts 11798016 (`fa585f435c7b254ccdf6487b9f0f9852ee3e3d4576c06e6178770bb7146d179d`),
+Step 11638272 (`389e6459e1c559a15dfeaa1aa38495f66e575209613e4b3f334842fb2d8886d1`),
+and Wrappers 11602432 (`7d4cada7d5edc740f3620f8bc18003e2a51b8f83a306f737bba9fc35e1e55a85`).
+
+Selected scratch semantic exports:
+
+| Artifact | Bytes | SHA-256 |
+| --- | ---: | --- |
+| MasterScope `grammar.out` | 38 | `8a1f95bb8aa59328ed7f78cb42888d4f186961a0c34e49421e350d93c4721e98` |
+| MasterScope `query.out` | 62 | `2159743684f53454f6772ead57e879d68d4581f60bcf47ec68f89f2b0762beb6` |
+| MasterScope `pending.out` | 42 | `a1a89c2351e048125bab03b064cbf6e332597a9be25f180708a57cab6a7914ac` |
+| MasterScope `reanalyzed.out` | 42 | `1d88d2a6a69319fd0761bb96008cb3f46ef3145c20dba409239efae556a45fd8` |
+| MasterScope `forgotten.out` | 32 | `59d194e943bfe18d871b2b3e89f0c00032723318ada4c8fb977a7924ebeacebe` |
+| Debugger `debug-uncached.out` | 8 | `1efeaf7b1eb54ef79679e121a78a5f27b8cc9278e78cfbfd1695ea8f3623ced5` |
+| Debugger `debug-cached.out` | 13 | `19bf14c3f41ae033efe080a0c14081e551d967ece75dd3be7b61647c7185275f` |
+| Debugger `debug-filtered.out` | 1700 | `a1bc4d5b5f7a6038e798676783b361cc97124f2ae25390aaa16c0f7b8a3be155` |
+| Debugger `debug-all.out` | 1944 | `344e343afa618bdeeaee81d7ecd4df79c02ec68cae9744eb1d2f4fe7015fe338` |
+| Debugger `debug-resume.out` | 20 | `9bcc906fc4154003b60c1d1178643dc528b4dd28a5989a3c760403fe5e993ea5` |
+| Debugger `debug-stop.out` | 8 | `87ef7a533db56c362652cc9d2dcb04bfe3e38b34aa29ad317f93568b5087bb71` |
+| Restart `restart-results.out` | 34 | `0796f1d238fdac93bc2da24d7e998395ece49049fb7f387b4adbbd71193a3852` |
+| Restart `restart-wide.out` | 3 | `917df3320d778ddbaa5c5c7742bc4046bf803c36ed2b050f30844ed206783469` |
+| Step `choices.out` | 6924 | `3024d5cdc692f619db801ef03204c2b46465bd99d46c9fc25312fbabeb17c6ed` |
+| Step `step-device.out` | 18 | `92e310c9a6851f2db7014d6feaad81fed49a931a0e8531f6719d39312a8ca5d6` |
+| Step `step-return.out` | 13 | `3c30a9c3b3262094d435e85071bc91ce355be91b79edc5a733a268941ff2e814` |
+| Trace `wrappers.out` | 201 | `f06b74197c34fc8a5c033cf662dd86e2916cc4791900c92771ebdabfc59c409d` |
+| Advice `advice-order.out` | 139 | `15dc13c86abc04ca8618e0e21b0a78cd2b208347884775a78fcbf706fde4dc3f` |
+
+Representative local screenshots are 1222 × 822 RGB8. Screenshot TODO: these
+captures include unrelated desktop and console regions and have not had
+capture-specific crop and publication review; the raw media remains local.
+
+| Local capture | Outcome | Bytes | PNG SHA-256 | Pixel SHA-256 |
+| --- | ---: | ---: | --- | --- |
+| MasterScope `0001-empty-query.png` | 44 | 7401 | `9e067b7e6694b70c0311eda450d0e74edc742387584cdffb79a7609231581305` | `2ce97f5f9da6f8ab42516d4c7992545cae6a330f785048d44c4e07e42ef81388` |
+| Debugger `0001-debug-uncomputed.png` | 14 | 7274 | `9c55ea9718d419cd7f66222efbd8b74623ec1d6077a4fe820df18097b38b22a2` | `a744e833014bf23977ba47a093b7fbcb9363cd52a2d02afbcc4d573d01dc606d` |
+| Debugger `0002-debug-frame-args.png` | 22 | 7444 | `06dd609eee2f3bddb1865cc5eb4412a5c183f0f5e7648c5b8ff169213832b435` | `3f3b3c2d117963d3c80685a34a2207de77ec931bceb1504ebd808d7afe41bbb8` |
+| Debugger `0003-debug-explicit-eval.png` | 26 | 7504 | `d864fab39a2f964158d4185b553f19e11333eefcc9ed2d01b3d39e5fdf21e2dd` | `2fcd268ade26cb8a06fa14ba429046ada817d3fee2993d9b8cb6441db2f4d20b` |
+| Debugger `0004-debug-cached-value.png` | 46 | 7723 | `a6a2146d6000dd62627a9b9f09b294805d175dd882a4e4b8eeacf6b383467b64` | `f33205ff45f3e413a13b24b99a506bd5b409db141b1c089b20c12be21494a229` |
+| Debugger `0005-debug-filtered-pane.png` | 58 | 8371 | `1fa9824fed45b77cb2f0291d2cd803b02af8f84aa88861140a395fc9edc28a53` | `6c13089c120ef9c2b21495e6c3bb38cafb9933ee3e13dfbc0d3f007104022caf` |
+| Debugger `0006-debug-all-pane.png` | 68 | 8003 | `f2b0759186a90446cf8a5336ffe980118cc78f3c5cd285223e3f42a4757e3caa` | `51521262f85b81e0c2ee24ff7b64103cc906dcbcc04c80487204f6521f84f9a0` |
+| Restart `0001-restart-invalid.png` | 18 | 7747 | `fa1a3b54cbd5c7d7c0c42ca01d163ee396fe2e82d78aa7f6ed89b13b2b5645a9` | `e4b6a28b854c605e74b06c9c80d95e1602ff994d65b39cc2d1a032810518b680` |
+| Restart `0002-restart-shadowed.png` | 22 | 8235 | `7fefdba4b7be0dccceed9ac308d50f66d5709644c32a90f27c1747754bef5f2d` | `c2a34ca9cb814d71c6666418e910e6a92a4d5d2eda55016fdd8a9549253fdfa3` |
+| Restart `0003-restart-all.png` | 36 | 8450 | `0c80cb8e87f1933a3d9463fd180d1be941e9adc45d870ce4f5e80bc5dd45972f` | `d058b63156057776513d026cbeb9fe192ed38467262a964a71de3e5c5de5b692` |
+| Step `0001-step-unmatched-help.png` | 22 | 5865 | `c6f9c96d8af6e494e1e25932fbd953cd864ce266600fce3bd1328384fa5e7c60` | `ee07b3ed64db9a8e75b3cf09d660d4626355b83360cf2ba836d9f4486354b196` |
 
 ## Primary sources
 

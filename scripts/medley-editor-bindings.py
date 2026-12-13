@@ -433,6 +433,191 @@ MENU_GUEST = r'''(progn
 '''
 
 
+# Stock-handler witnesses. Instrument only scratch extension points and read
+# native state; do not substitute body commands, menus, prompts or compiler.
+STOCK_COMMON = r'''
+(defun museum-stock-record (name value)
+  (let ((*package* (find-package "INTERLISP")) (*print-base* 10)
+        (*print-pretty* nil) (*print-level* nil) (*print-length* nil))
+    (with-open-file (out (format nil "{UNIX}/state/stock-~A.sexp" name)
+                         :direction :output :if-exists :error)
+      (format out "~S~%" value))))
+'''
+
+STOCK_SEDIT_GUEST = '(progn\n' + STOCK_COMMON + r'''
+(load "{MEDLEY}<sources>SEDIT-DECLS.LCOM")
+(defvar *museum-stock-context* nil)
+(defvar *museum-stock-compiler* sedit::*compile-fn*)
+(defvar *museum-stock-attempt* 0)
+(defvar *museum-stock-completions* 0)
+
+(defun museum-stock-function (x) (+ x 17))
+
+(defun museum-stock-sedit-state (context)
+  (let ((w (il:fetch (sedit::edit-context sedit::display-window) il:of context)))
+    (list (il:fetch (sedit::edit-context sedit::changed-structure?) il:of context)
+          (not (null (il:fetch (sedit::edit-context sedit::undo-list) il:of context)))
+          (not (null (il:openwp w)))
+          (eq (il:tty.process) (il:windowprop w 'il:process))
+          (compiled-function-p (symbol-function 'museum-stock-function))
+          (museum-stock-function 8))))
+
+(defun museum-stock-completion (ctx body changed)
+  (sedit::completion ctx body changed 'museum-stock-function 'il:fns nil)
+  (museum-stock-record (format nil "completion-~D" (incf *museum-stock-completions*))
+    (list changed (car (last body)) (museum-stock-sedit-state ctx))))
+
+(defun museum-stock-compile (name type body)
+  (if (not (eq name 'museum-stock-function))
+      (funcall *museum-stock-compiler* name type body)
+      (let ((n (incf *museum-stock-attempt*)) (returned nil))
+        (museum-stock-record (format nil "compile-before-~D" n)
+          (list type (car (last body)) (museum-stock-sedit-state *museum-stock-context*)))
+        (unwind-protect
+            (multiple-value-prog1
+                ;; Give the stock compiler a malformed lambda list on the
+                ;; first attempt, independent of the installed edit.
+                (funcall *museum-stock-compiler* name type
+                  (if (= n 1) '(lambda (17) nil) body))
+              (setq returned t))
+          (museum-stock-record (format nil "compile-exit-~D" n) returned)))))
+
+(defun museum-stock-sedit-monitor ()
+  (loop for n from 1 to 2
+        do (loop until (il:infilep (format nil "{UNIX}/state/stock-compile-exit-~D.sexp" n))
+                 do (il:dismiss 20))
+           (il:dismiss 350)
+           (museum-stock-record (format nil "sedit-after-~D" n)
+             (museum-stock-sedit-state *museum-stock-context*)))
+  (setq sedit::*compile-fn* *museum-stock-compiler*))
+
+(setq *museum-stock-context*
+  (sedit::sedit (copy-tree '(lambda (x) (+ x 17)))
+    (list :name 'museum-stock-function :type 'il:fns
+          :region (il:createregion 585 470 510 230) :select-structure 17
+          :completion-fn 'museum-stock-completion)
+    '(:dontwait)))
+(setq sedit::*compile-fn* 'museum-stock-compile)
+(museum-stock-record "sedit-ready" (museum-stock-sedit-state *museum-stock-context*))
+(il:add.process '(museum-stock-sedit-monitor)))
+'''
+
+STOCK_TEDIT_GUEST = '(progn\n' + STOCK_COMMON + r'''
+(defvar *museum-stock-win* nil)
+(defvar *museum-stock-text* nil)
+(defvar *museum-stock-mode* :ui)
+(defvar *museum-stock-rich* "{UNIX}/state/museum-stock-rich.tedit")
+
+(defun museum-stock-body (text)
+  (il:coercetextstream (il:copytextstream text) 'il:string))
+
+(defun museum-stock-weights (text)
+  (loop for n in '(1 2 3 4 5 6 7)
+        collect (getf (il:tedit.get.looks text n) 'il::weight)))
+
+(defun museum-stock-tedit-state ()
+  (let ((text *museum-stock-text*))
+    (list (museum-stock-body text)
+          (il:tedit.streamchangedp text)
+          (il:textprop text 'il::active)
+          (il:textprop text 'il:copyonly)
+          (il:textprop text 'il:readonly)
+          (eq (il:tty.process) (il:windowprop *museum-stock-win* 'il:process))
+          (let ((file (il:textprop text 'il::filename)))
+            (and file (string-downcase (string (il:filenamefield file 'il::name))))))))
+
+(defun museum-stock-filter (text code)
+  (declare (ignore text))
+  (case code (33 nil) (63 35) (126 8) (t t)))
+
+(defun museum-stock-put-hook (text file phase)
+  (declare (ignore text))
+  (museum-stock-record (string-downcase (format nil "~A-~A" *museum-stock-mode* phase))
+    (list (not (null file)) (museum-stock-tedit-state)))
+  (cond ((and (eq *museum-stock-mode* :veto) (eq phase 'il::before)) 'il::|DON'T|)
+        ((and (eq *museum-stock-mode* :late) (eq phase 'il::after))
+         (museum-stock-record "late-file-before-error" (not (null (il:infilep file))))
+         (error "Synthetic scratch After callback failure"))))
+
+(defun museum-stock-await-body (body)
+  (loop until (equal body (museum-stock-body *museum-stock-text*)) do (il:dismiss 20)))
+
+(defun museum-stock-await-prompt (on)
+  (loop until (if on
+                  (and (il:textprop *museum-stock-text* 'il:copyonly)
+                       (eq (il:tty.process)
+                           (il:windowprop (il:getpromptwindow *museum-stock-win*) 'il:process)))
+                  (not (il:textprop *museum-stock-text* 'il:copyonly)))
+        do (il:dismiss 20)))
+
+(defun museum-stock-await-look (bold)
+  (loop until (eq bold (eq 'il::bold
+                          (getf (il:tedit.get.looks *museum-stock-text* 1) 'il::weight)))
+        do (il:dismiss 20)))
+
+(defun museum-stock-puts ()
+  (let ((text *museum-stock-text*))
+    (il:tedit.insert text "!" 8)
+    ;; A missing directory auto-creates under UNIX; use an ordinary file as
+    ;; the parent obstruction so OPENSTREAM cannot create this output.
+    (with-open-file (s "{UNIX}/state/museum-blocked" :direction :output :if-exists :error)
+      (write-line "scratch obstruction" s))
+    (loop for (mode file) in '((:veto "{UNIX}/state/museum-veto.tedit")
+                              (:open "{UNIX}/state/museum-blocked/sub.tedit")
+                              (:late "{UNIX}/state/museum-late.tedit")
+                              (:retry "{UNIX}/state/museum-retry.tedit"))
+          do (setq *museum-stock-mode* mode)
+             (let ((result (handler-case
+                               (if (il:tedit.put text file nil nil nil t) :stream :nil)
+                             (error () :error))))
+               (museum-stock-record (string-downcase (format nil "~A-result" mode))
+                 (list result (museum-stock-tedit-state)))))))
+
+(defun museum-stock-tedit-monitor ()
+  (museum-stock-await-body "A#")
+  (museum-stock-record "filtered" (museum-stock-tedit-state))
+  (museum-stock-await-body "A")
+  (museum-stock-record "substituted-command" (museum-stock-tedit-state))
+  (museum-stock-await-body "Sparrow")
+  (museum-stock-record "regular" (museum-stock-weights *museum-stock-text*))
+  (il:tedit.setsel *museum-stock-text* 1 3)
+  (museum-stock-record "selected" :ready)
+  (museum-stock-await-look t)
+  (museum-stock-record "bold" (museum-stock-weights *museum-stock-text*))
+  (museum-stock-await-look nil)
+  (museum-stock-record "unbold" (museum-stock-weights *museum-stock-text*))
+  (museum-stock-await-look t)
+  (museum-stock-record "bold-again" (museum-stock-weights *museum-stock-text*))
+  (museum-stock-await-prompt t)
+  (museum-stock-record "cancel-prompt" (museum-stock-tedit-state))
+  (museum-stock-await-prompt nil)
+  (il:dismiss 250)
+  (museum-stock-record "cancelled" (museum-stock-tedit-state))
+  (setq *museum-stock-mode* :save)
+  (museum-stock-await-prompt t)
+  (museum-stock-record "save-prompt" (museum-stock-tedit-state))
+  (museum-stock-await-prompt nil)
+  (loop until (and (il:infilep *museum-stock-rich*)
+                   (not (il:textprop *museum-stock-text* 'il::active))
+                   (not (il:tedit.streamchangedp *museum-stock-text*)))
+        do (il:dismiss 20))
+  (let ((reopened (il:opentextstream *museum-stock-rich*)))
+    (museum-stock-record "reopened" (list (museum-stock-body reopened)
+                                          (museum-stock-weights reopened)))
+    (il:closef reopened))
+  (museum-stock-record "saved" (museum-stock-tedit-state))
+  (museum-stock-puts))
+
+(setq *museum-stock-win* (il:createw (il:createregion 580 120 520 350) "Museum Stock TEdit"))
+(setq *museum-stock-text* (il:textstream (il:tedit nil *museum-stock-win*)))
+(il:textprop *museum-stock-text* 'il::charfn 'museum-stock-filter)
+(il:textprop *museum-stock-text* 'il::putfn 'museum-stock-put-hook)
+(il::tedit.buttons.build)
+(museum-stock-record "tedit-ready" (museum-stock-tedit-state))
+(il:add.process '(museum-stock-tedit-monitor)))
+'''
+
+
 def invoke(*args):
     out = subprocess.run([sys.executable, str(HARNESS), *args], cwd=ROOT,
                          check=True, capture_output=True, text=True, timeout=90)
@@ -761,6 +946,139 @@ def probe_menus(session):
     return result
 
 
+def probe_stock(session, *, editor):
+    guest_form = {"sedit": STOCK_SEDIT_GUEST, "tedit": STOCK_TEDIT_GUEST}[editor]
+    started = invoke("start", session)
+    records = {}
+    captures = []
+    try:
+        guest = install_probe(session, started, guest_form)
+
+        def witness(name):
+            filename = f"stock-{name}.sexp"
+            records[name] = read_witness(guest, filename, timeout=15)
+
+        def capture(label):
+            captures.append(invoke("screenshot", session, label))
+
+        def key(*keys):
+            invoke("key", session, *keys)
+
+        def type_in(text):
+            invoke("type", session, text)
+
+        def mouse(x, y, button, phase):
+            invoke("mouse", session, str(x), str(y), "--button", str(button), "--phase", phase)
+
+        def held(x, y, button, *points):
+            mouse(x, y, button, "down")
+            try:
+                time.sleep(0.20)
+                for px, py in points:
+                    invoke("mouse", session, str(px), str(py))
+                    time.sleep(0.22)
+            finally:
+                mouse(*(points[-1] if points else (x, y)), button, "up")
+
+        witness(f"{editor}-ready")
+        if editor == "sedit":
+            type_in("41")
+            for n in (1, 2):
+                key("ctrl+c")
+                witness(f"completion-{n}")
+                witness(f"compile-before-{n}")
+                if n == 1:
+                    time.sleep(0.35)
+                    capture("compile-debugger")
+                    held(200, 154, 1)
+                    type_in("^")
+                    key("Return")
+                witness(f"compile-exit-{n}")
+                witness(f"sedit-after-{n}")
+                capture(f"compile-attempt-{n}")
+        else:
+            type_in("A!?")
+            witness("filtered")
+            type_in("~")
+            witness("substituted-command")
+            key("BackSpace")
+            type_in("Sparrow")
+            witness("regular")
+            witness("selected")
+            held(230, 772, 1)
+            witness("bold")
+            capture("bold-selected-run")
+            for _ in range(2):
+                invoke("gesture", session, "230", "772", "--button", "1", "--key", "Shift_L",
+                       "--hold", "0.2")
+                try:
+                    records["unbold"] = read_witness(guest, "stock-unbold.sexp", timeout=0.8)
+                    records["unbold-input"] = "shift-button"
+                    break
+                except TimeoutError:
+                    # Shift is sampled by the guest callback, possibly after
+                    # the harness has released it. The journal retains retries.
+                    pass
+            else:
+                # Physical Meta-B is the distinct stock keyboard Bold Off
+                # leaf. Never report a modifier-menu success on this branch.
+                key("Scroll_Lock+Shift_L+b")
+                witness("unbold")
+                records["unbold-input"] = "meta-shift-b"
+            held(230, 772, 1)
+            witness("bold-again")
+            held(890, 336, 2, (940, 211))
+            witness("cancel-prompt")
+            capture("native-put-prompt")
+            key("Return")
+            witness("cancelled")
+            held(890, 336, 2, (940, 211))
+            witness("save-prompt")
+            type_in("{UNIX}/state/museum-stock-rich.tedit")
+            key("ctrl+x")
+            for name in ("ui-before", "save-before", "save-after", "reopened", "saved",
+                         "veto-before", "veto-result", "open-before", "open-result", "late-before",
+                         "late-after", "late-file-before-error", "late-result", "retry-before",
+                         "retry-after", "retry-result"):
+                witness(name)
+            for name in ("ui-after", "veto-after", "open-after"):
+                if (guest / f"stock-{name}.sexp").exists():
+                    witness(name)
+            capture("tedit-after-retry")
+    except (AssertionError, TimeoutError):
+        invoke("screenshot", session, f"unfinished-stock-{editor}")
+        raise
+    finally:
+        stopped = stop_probe(session)
+    if (stopped["status"] != "stopped" or any(stopped["live_processes"].values())
+            or stopped["private_sysout"]["status"] != "absent"
+            or stopped["base_sysout_after"]["sha256"] != EXPECTED_LAUNCH["source_sysout_sha256"]):
+        raise ValueError("stock probe failed pinned cleanup checks")
+    files = {}
+    if editor == "tedit":
+        for name in ("museum-stock-rich.tedit", "museum-veto.tedit", "museum-blocked/sub.tedit",
+                     "museum-late.tedit", "museum-retry.tedit"):
+            path = guest / name
+            if path.is_file():
+                data = path.read_bytes()
+                files[name] = {"bytes": len(data), "sha256": sha256(data).hexdigest(),
+                               "trailer": data[-2:].hex()}
+    return {"session": session, "generation": started["generation"], "records": records,
+            "guest_probe_sha256": sha256(guest_form.encode("ascii")).hexdigest(),
+            "record_sha256": sha256(json.dumps(records, sort_keys=True).encode("ascii")).hexdigest(),
+            "run_sha256": sha256((guest.parent / "run.json").read_bytes()).hexdigest(),
+            "actions_sha256": sha256((guest.parent / "actions.jsonl").read_bytes()).hexdigest(),
+            "captures": captures, "files": files, "stop": stopped}
+
+
+def probe_stock_sedit(session):
+    return probe_stock(session, editor="sedit")
+
+
+def probe_stock_tedit(session):
+    return probe_stock(session, editor="tedit")
+
+
 def describe_dump(raw):
     return {**parse_dump(raw.decode("utf-8")), "raw_tsv_sha256": sha256(raw).hexdigest()}
 
@@ -776,6 +1094,8 @@ def main():
     action.add_argument("--replay-dump", type=Path, help="analyze an existing replay TSV")
     action.add_argument("--menus", action="store_true", help="enumerate live editor menu and control records")
     action.add_argument("--menu-dump", type=Path, help="analyze an existing editor menu TSV")
+    action.add_argument("--stock-sedit", action="store_true", help="exercise native Done & Compile")
+    action.add_argument("--stock-tedit", action="store_true", help="exercise native TEdit looks and Put")
     args = cli.parse_args()
     if bool(args.session) == bool(args.dump or args.replay_dump or args.menu_dump):
         cli.error("specify either a session name or an offline TSV option")
@@ -787,7 +1107,8 @@ def main():
         result = describe_menus(args.menu_dump.read_bytes())
     else:
         runner = (probe_prompts if args.prompts else probe_abort if args.abort else
-                  probe_replay if args.replay else probe_menus if args.menus else probe)
+                  probe_replay if args.replay else probe_menus if args.menus else
+                  probe_stock_sedit if args.stock_sedit else probe_stock_tedit if args.stock_tedit else probe)
         result = runner(args.session)
     print(json.dumps(result, indent=2, sort_keys=True))
 
