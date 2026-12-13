@@ -113,6 +113,17 @@ machine-readable metadata layer while retaining ordinary Markdown as the source.
   text search, nuanced Exec `man` and `?` help routing, and the separate Apps
   Documentation strip—bounded to enumerated controls and offline-guarded
   fixtures.
+- [Medley File Package scratch source and selective load reimplementation specification](medley/file-package-reimplementation-specification.md)
+  defines `full.sysout` `FP-S`/`FP-C` contracts for scratch `{DSK}`
+  `ADDTOFILE`/`WHEREIS`, initial `MAKEFILE` and versioned `REMAKE`, mixed-hit
+  selective `LOADFNS`, full symbolic `IL:LOAD`, and the separate
+  `CL:COMPILE-FILE` DFASL boundary without claiming general DFASL ABI or full
+  File Package parity.
+- [Medley Process Status Window and Who-Line reimplementation specification](medley/process-tools-reimplementation-specification.md)
+  defines `full.sysout` `PT0`/`PT1` lifecycle, ordered menu/field descriptors,
+  and safe conformance oracles for PSW (`WHO?`, `BT`, dynamic stale/rebuild
+  refresh) and Who-Line (stock descriptors, `Select readtable` preview/cancel,
+  Close/reinstall) without executing administrative or mutating leaves.
 - [CADR and Genera interface style guide](cadr-and-genera-interface-style-guide.md)
   turns source, preserved-font, and reviewed runtime evidence into separate,
   release-profiled visual, typographic, layout, and interaction guidance for
@@ -135,11 +146,16 @@ machine-readable metadata layer while retaining ordinary Markdown as the source.
   status across 40 stable Medley areas (`M01`–`M40`), separate from D01–D60 and
   backed by the generated [pinned Medley software census data](medley/software-census-data.md).
 - [Application dossier coverage](software-application-dossiers.md) defines the
-  finite 60-topic documentation boundary, the editor-depth evidence standard, and
-  the exact completed, grouped, and runtime-blocked status for every catalog entry.
+  finite 60-topic (`D01`–`D60`) documentation boundary for MIT CADR/LM-3 and
+  Symbolics Genera, the editor-depth evidence standard, and the exact completed,
+  grouped, and runtime-blocked status for every CADR/Genera catalog entry;
+  Medley tracks its separate 40-area (`M01`–`M40`) catalog and
+  [Medley coverage register](medley/coverage.md) independently.
 - [Reimplementation specification coverage](reimplementation-specification-coverage.md)
-  tracks the D01-D60 reconstruction contracts, their release profiles, visual
-  evidence obligations, and completion gates.
+  tracks the MIT CADR/LM-3 and Symbolics Genera `D01`–`D60` reconstruction
+  contracts, their release profiles, visual evidence obligations, and
+  completion gates alongside Medley's separate release-bounded specification
+  inventory.
 - [What executes on CADR and Genera Lisp machines](lisp-machine-instruction-execution-stack.md)
   follows Lisp source through compiled functions to CADR macroinstructions and
   microinstructions or Ivory instructions and VLM interpretation, and distinguishes

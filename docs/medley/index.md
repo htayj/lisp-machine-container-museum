@@ -190,13 +190,15 @@ options, and headless Xvfb automation.
   verification leaving NoteFile bytes unchanged—without claiming whole-UI
   parity, crash recovery, or proving the 2021 Browser-card report fixed.
 - [Saving Lisp definitions with Medley's File Package](file-package.md)
-  runs a two-process `full.sysout` Exec test of `ADDTOFILE` (in-memory
-  membership before any file exists), `MAKEFILE` (native symbolic source), and
-  `IL:LOAD` restoring both the function and `WHEREIS` membership—without
-  testing remakes, compilation, SEdit-to-`MAKEFILE`, or sysout resume.
+  runs multi-process `full.sysout` Exec tests of `ADDTOFILE` (in-memory
+  membership before any file exists), initial `MAKEFILE` and versioned `REMAKE`,
+  mixed-hit selective `LOADFNS` (installing without `WHEREIS` registration),
+  full symbolic `IL:LOAD`, and standalone `CL:COMPILE-FILE` `.DFASL` loading—without
+  testing `MAKEFILE C`/`RC`, `LOADVARS`, SEdit-to-`MAKEFILE`, or sysout resume.
 - [Observing processes and performance in Medley](system-observation.md)
-  records safe `full.sysout` observations of `PSW` (`WHO?`, `BT`), the top-edge
-  `Who-Line` (readtable menu dismissal, close, and restore), `SPY` stack
+  records safe `full.sysout` observations of `PSW` (`WHO?`, `BT`, and dynamic
+  synthetic-process stale/rebuild refresh), the top-edge `Who-Line` (stock
+  descriptors, readtable preview/dismissal, close, and restore), `SPY` stack
   sampling (`SPY.TREE`), and `BREAKDOWN`'s reproduced `BREAK0`/`BRKDWN2`
   failure—without mutating guest processes or claiming full binding coverage.
 
@@ -271,6 +273,17 @@ its own compatibility profile, exclusions, and remaining test obligations:
   separate Apps Documentation strip—bounded to enumerated controls and
   offline-guarded fixtures without claiming full Exec/TEdit/Grapher or
   external-service parity.
+- [File Package scratch source and selective load reimplementation specification](file-package-reimplementation-specification.md)
+  defines `full.sysout` `FP-S`/`FP-C` contracts for scratch `{DSK}`
+  `ADDTOFILE`/`WHEREIS`, initial `MAKEFILE` and versioned `REMAKE`, mixed-hit
+  selective `LOADFNS`, full symbolic `IL:LOAD`, and the separate
+  `CL:COMPILE-FILE` DFASL boundary without claiming general DFASL ABI or full
+  File Package parity.
+- [Process Status Window and Who-Line reimplementation specification](process-tools-reimplementation-specification.md)
+  defines `full.sysout` `PT0`/`PT1` lifecycle, ordered menu/field descriptors,
+  and safe conformance oracles for PSW (`WHO?`, `BT`, dynamic stale/rebuild
+  refresh) and Who-Line (stock descriptors, `Select readtable` preview/cancel,
+  Close/reinstall) without executing administrative or mutating leaves.
 
 ## Outside this release
 

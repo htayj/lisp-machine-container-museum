@@ -1,27 +1,32 @@
 ---
 type: Runtime Evidence
 title: Saving Lisp definitions with Medley's File Package
-description: A private two-process test of filing, writing, and restoring a live Common Lisp definition with the native Interlisp File Package.
+description: Multi-process full.sysout tests of native Interlisp File Package filing, versioned MAKEFILE/REMAKE, mixed-hit selective LOADFNS, full symbolic IL:LOAD, and standalone CL:COMPILE-FILE DFASL loading.
 tags: [medley, interlisp, file-package, runtime-evidence]
-timestamp: 2026-12-13T05:45:00Z
+timestamp: 2026-12-13T06:12:00Z
 ---
 
 # Saving Lisp definitions with Medley's File Package
 
 In Medley, a Lisp function can live and run in memory without belonging to any source file on disk. Interlisp's **File Package** is the native mechanism that tracks which in-memory definitions belong to which source files, writes symbolic source files from live definitions, and re-registers those files when another Lisp image loads them.
 
-In a two-process runtime test on the pinned Linux x86-64 [Medley `full.sysout` release][release], `ADDTOFILE` attached a synthetic Common Lisp function to a new scratch file root so `WHEREIS` found it **before any file existed on disk**. `MAKEFILE` then wrote a 581-byte native symbolic source file (`MUSEUMFP29`), and `IL:LOAD` in a separate, independently booted `full.sysout` process restored both the callable function and its File Package membership. Only that 581-byte source file crossed between the two processes; no saved memory image (*sysout*) was transferred or resumed.
+Two sets of isolated multi-process tests on the pinned Linux x86-64 [Medley `full.sysout` release][release] establish how those states separate:
+
+- **Two-process baseline (`MUSEUMFP29`, `R0`):** `ADDTOFILE` attached a synthetic Common Lisp function to a new scratch file root so `WHEREIS` found it **before any file existed on disk**. `MAKEFILE` then wrote a 581-byte native symbolic source file (`MUSEUMFP29`), and `IL:LOAD` in a separate, independently booted `full.sysout` process restored both the callable function and its File Package membership.
+- **Three-process remake, selective load, and compiled load (`MUSEUMFPSEL`, `R1`–`R3`):** Filing two scratch functions and running `MAKEFILE` followed by `MAKEFILE` with `IL::REMAKE` wrote distinct versions `.;1` (639 bytes) and `.;2` (711 bytes) while preserving version 1 on disk. In a separate source-only process, `IL:LOADFNS` installed one requested function alongside a not-found marker for a nonexistent name **without** making `WHEREIS` report the root, after which full `IL:LOAD` restored both functions and `WHEREIS` membership. In a third binary-only process, loading only the sibling 729-byte `MUSEUMFPSEL.DFASL` produced by standalone `CL:COMPILE-FILE` restored both callable functions and confirmed `WHEREIS` membership and compiled-function status (`CL:COMPILED-FUNCTION-P`) on `FP-SELECT-A` with no symbolic source present.
+
+In every transfer, only the named source or `.DFASL` leaf crossed between processes; no saved memory image (*sysout*) was transferred or resumed.
 
 That separates the File Package from the other persistence paths documented in this collection:
 
 | Mechanism | What it saves or updates | Target | Documented in |
 | --- | --- | --- | --- |
 | **SEdit Done (`Ctrl+X`)** | Installs an edited Lisp definition in the running image | Live guest Lisp memory | [SEdit and TEdit workflows](editor-workflows.md) |
-| **File Package `MAKEFILE` + `IL:LOAD`** | Serializes selected typed Lisp definitions to symbolic source and reloads them with file membership | Native symbolic source file (e.g., `MUSEUMFP29`) | This page |
+| **File Package `MAKEFILE`/`REMAKE` + `LOADFNS`/`IL:LOAD`** | Serializes selected typed Lisp definitions to versioned symbolic source (or standalone `CL:COMPILE-FILE` `.DFASL`) and reloads selectively or completely | Native symbolic source (`MUSEUMFP29`, `MUSEUMFPSEL`) or sibling `.DFASL` | This page |
 | **TEdit Put + Get** | Serializes and reopens a formatted document (does not install Lisp definitions) | Native `.tedit` document file | [SEdit and TEdit workflows](editor-workflows.md) |
 | **`(IL:LOGOUT)` + `--resume`** | Saves and resumes the entire Lisp virtual-memory state | Private `lisp.virtualmem` image | [Runtime evidence](runtime.md) |
 
-This page records a bounded workflow observation in the pinned `full.sysout` profile, not a complete specification or input-binding inventory for every File Package entry point.
+This page records bounded workflow observations in the pinned `full.sysout` profile; for the release-bounded `FP-S`/`FP-C` behavioral contract, conformance suite, and source-level failure boundaries, see the [Medley File Package scratch source and selective load reimplementation specification](file-package-reimplementation-specification.md).
 
 ## File the definition, then write it
 
@@ -74,6 +79,23 @@ Enter each parenthesized form separately in **Exec (XCL)** without pressing `Ret
 
 Use `IL:LOAD` only on your own known scratch artifact: it evaluates Lisp forms from the file rather than passively inspecting text.
 
+## Remake, selective loading (`LOADFNS`), and standalone compilation
+
+**Runtime observation (three independent `full.sysout` processes, 2026-12-13 UTC).** The opt-in native oracle ([`tests/test_medley_file_package.py`](../../tests/test_medley_file_package.py)) exercised versioned `REMAKE`, mixed-hit `IL:LOADFNS`, full symbolic `IL:LOAD`, and standalone `CL:COMPILE-FILE` across three fresh generations (`R1`–`R3`; see [remake](file-package-reimplementation-specification.md#initial-ilmakefile-and-remake), [selective and full loading](file-package-reimplementation-specification.md#illoadfns-and-ilload), and [compiler boundary](file-package-reimplementation-specification.md#separate-clcompile-file-boundary-fp-c)):
+
+1. **Versioned write, remake, and standalone compile (Writer, `med-fp-917d5cfbae-writer`).**
+   - Defined two scratch functions (`FP-SELECT-A` returning `1127` and `FP-SELECT-B` returning `2219`) and confirmed unfiled state `(1127 2219 NIL)`.
+   - Filed both under `MUSEUMFPSEL`; `WHEREIS` with explicit `IL:FUNCTIONS` and implicit `NIL` type both returned `(IL:MUSEUMFPSEL)` while no `MUSEUMFPSEL` source leaf existed on disk.
+   - Initial `MAKEFILE` returned `IL:|{DSK}<state>MUSEUMFPSEL.;1|` (639 bytes). Redefining only `FP-SELECT-A` to return `3347` and running `MAKEFILE` with `IL::REMAKE` returned `IL:|{DSK}<state>MUSEUMFPSEL.;2|` (711 bytes), preserving version 1 on disk (`MUSEUMFPSEL.~1~`, 639 bytes, still holding `1127`) while version 2 recorded `3347`, `2219`, and prior-date lineage.
+   - Standalone `CL:COMPILE-FILE` on `.;2` emitted a distinct sibling artifact `#P"{DSK}<state>MUSEUMFPSEL.DFASL;"` (729 bytes) rather than a new symbolic source version.
+2. **Mixed-hit `LOADFNS` followed by full symbolic `IL:LOAD` (Source-only receiver, `med-fp-917d5cfbae-source`).**
+   - Started cold (`(NIL NIL NIL)`), received **only** a byte-identical copy of the 711-byte remake `MUSEUMFPSEL`, disabled DWIM, and requested `(FP-SELECT-A FP-ABSENT-Z)` via `IL:LOADFNS`.
+   - `IL:LOADFNS` returned `(FP-SELECT-A (IL:NOT-FOUND\: FP-ABSENT-Z))`, and the follow-up state check `(list (and (fboundp 'fp-select-a) (fp-select-a)) (fboundp 'fp-select-b) (fboundp 'fp-absent-z) (il:whereis 'fp-select-a))` (omitting `TYPE`, using the implicit default) returned `(3347 NIL NIL NIL)`: a missing requested function returned a not-found marker without undoing the successful installation of `FP-SELECT-A`, left `FP-SELECT-B` unbound, and did **not** make ordinary `WHEREIS` report `MUSEUMFPSEL`.
+   - Running full `IL:LOAD` on that same copied source then restored both functions and `WHEREIS` membership: `(3347 2219 (IL:MUSEUMFPSEL) (IL:MUSEUMFPSEL))`, and the copied source file remained byte-identical after shutdown.
+3. **Cold binary-only load (Binary-only receiver, `med-fp-917d5cfbae-binary`).**
+   - Started cold (`(NIL NIL NIL)`) and received **only** a byte-identical copy of the 729-byte `MUSEUMFPSEL.DFASL` with no symbolic source file present.
+   - Loading `MUSEUMFPSEL.DFASL` via `IL:LOAD` made both functions callable (`3347` and `2219`) and confirmed `WHEREIS` membership (`(IL:MUSEUMFPSEL)`) and `CL:COMPILED-FUNCTION-P` (`T`) on `FP-SELECT-A` (`(3347 2219 (IL:MUSEUMFPSEL) T)`), leaving the copied `.DFASL` unchanged after exit.
+
 ## How the manual, source, and UI substrate align
 
 Keeping historical manuals, pinned Medley `635f9f8f` source, and runtime behavior distinct explains each step observed above and highlights one nuance where the modern implementation extends the historical manual:
@@ -112,7 +134,15 @@ Last verified: 2026-12-13 UTC. Both runs used the [Medley computer-use harness](
 | Reader / 1 | `0001-no-definition.png` | 5565 | `8e9180e2291eda3651b1d79c7cba7d875cb8dd6bb6204843c585eabb141fd17a` | `bbd2248c29fd0808702f058ffffbcafe7141fff5910a2ecc0a9cd8bad0f01082` |
 | Reader / 5 | `0003-restored.png` | 6192 | `1f4e961a142bb2cc6eacde4cc84d63a673edd641e494f0cabeca19d1803db176` | `a4d939d201613e7191fb736450edf17778efbbea1e13aedd75c8137cea965ef1` |
 
-**Scope and open questions.** This test establishes a first write of one synthetic Common Lisp function and an explicit full load into a separately booted `full.sysout` process. Untested here: remaking an already-written file after edits, conflict handling, partial or selective loads (`LOADFNS` / `LOADVARS`), other File Package definition types (`FNS`, `VARS`, `RECORDS`, `MACROS`, `STRUCTURES`), `MAKEFILE` compilation or listing options, a combined SEdit-edit-to-`MAKEFILE` sequence, `lisp.sysout` or `apps.sysout` behavior, and historical Xerox Interlisp-D releases.
+**Three-process remake, selective-load, and DFASL provenance (`R1`–`R3`).** Replayable via `MEDLEY_FILE_PACKAGE_LIVE=1 python3 -m unittest discover -v -s tests -p test_medley_file_package.py` under schema 2 (`sysout=full`, `sysout_evidence=verified-launch-plan`, unmodified `medley-computer-use.py` SHA-256 `6cd73ad989abbc8af36f86b351a959c4cfd30d5aac63a2ae61976cb6979d439a`, same pinned release/Maiko/greet hashes and Bubblewrap/Xvfb isolation). All three generations ended with guest `(IL:LOGOUT)` and passive `wait` recording natural wrapper exits (`termination_reason=launcher_exited`, launcher/Xvfb `0/0`, `forced_stop=false`, `wrapper_kill_escalated=false`, `state_may_be_incomplete=false`, `direct_status_observed=false`), unchanged base `full.sysout`, and unresumed private `lisp.virtualmem` files (`guest_save_verified=null`, `guest_persistence_verified=false`):
+
+- **Writer (`med-fp-917d5cfbae-writer` / `000001-c51d6dddb0f2`):** initial `MUSEUMFPSEL.~1~` (`639` bytes, SHA-256 `1754bf32b7201ebd943f9045d86f74452aa92f4ca0bae69ad8ba1e10edc7ed0d`), remake `MUSEUMFPSEL` (`711` bytes, SHA-256 `5fbca149e8391a149967496347265ebcfe19ea86989973d923f7326ff8b5edfa`), standalone `MUSEUMFPSEL.DFASL` (`729` bytes, SHA-256 `299b2b07414bbf6129e2575d2b4836d71e4ddb76e1b17d56f67eb04ce5ac9181`); unused private `lisp.virtualmem` `11,588,608` bytes, SHA-256 `406c888e9e0d28ead1cf4a65aa34816502333454576e8bbbe01bd197110e99e9`.
+- **Source-only receiver (`med-fp-917d5cfbae-source` / `000001-6a14bcaba3c6`):** received only the `711`-byte `MUSEUMFPSEL` (SHA-256 `5fbca149e8391a149967496347265ebcfe19ea86989973d923f7326ff8b5edfa`, unchanged after exit); unused private `lisp.virtualmem` `11,551,744` bytes, SHA-256 `b50ae1dfa38fc7eff0a52e568648603adca4b9334729831822c5ccb62129e32a`.
+- **Binary-only receiver (`med-fp-917d5cfbae-binary` / `000001-b493e851340a`):** received only the `729`-byte `MUSEUMFPSEL.DFASL` (SHA-256 `299b2b07414bbf6129e2575d2b4836d71e4ddb76e1b17d56f67eb04ce5ac9181`, unchanged after exit); unused private `lisp.virtualmem` `11,556,864` bytes, SHA-256 `36cdce76c54ae00a481be81a64beaa6e28548acacb8fb6f470e67930b53c218b`.
+
+Portable session/capture provenance for `R1`–`R3` is recorded in [artifact and runtime provenance](file-package-reimplementation-specification.md#artifact-and-runtime-provenance); new captures from `R1`–`R3` remain unpublished locally pending capture-specific rights review (**Screenshot TODO**).
+
+**Scope and open questions.** Together, `R0` and `R1`–`R3` establish first symbolic write, versioned `REMAKE`, mixed-hit selective `LOADFNS`, full symbolic `IL:LOAD`, and standalone `CL:COMPILE-FILE` `.DFASL` loading for synthetic Common Lisp functions on pinned `full.sysout`. Untested here: integrated `MAKEFILE C`/`RC` compile or listing options, `LOADVARS` and `LOADFNS` inferred-file/spelling modes, conflict or crash/abort recovery, packaged Cash File index-only `WHEREIS` hits (`FILES=T` without live membership), other File Package definition types (`FNS`, `VARS`, `RECORDS`, `MACROS`, `STRUCTURES`), a combined SEdit-edit-to-`MAKEFILE` sequence, `lisp.sysout` or `apps.sysout` behavior, and historical Xerox Interlisp-D releases.
 
 [release]: https://github.com/Interlisp/medley/releases/tag/medley-261130-635f9f8f_260319-9259716e
 [maiko]: https://github.com/Interlisp/maiko/tree/9259716e9a797fefcdb59b6418b00f434c48dc40
