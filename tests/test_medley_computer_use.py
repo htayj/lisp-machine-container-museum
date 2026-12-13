@@ -1,6 +1,7 @@
 """Host-side Medley harness tests (no release archive or X server required)."""
 
 import importlib.util
+import io
 import json
 import os
 from pathlib import Path
@@ -54,7 +55,17 @@ class HarnessTests(unittest.TestCase):
 
     def test_profile_pins_and_cli_default(self):
         parser = medley.parser()
-        self.assertEqual(parser.parse_args(["start", "witness"]).sysout, "full")
+        default = parser.parse_args(["start", "witness"])
+        self.assertEqual(default.sysout, "full")
+        self.assertIsNone(default.memory_mib)
+        self.assertEqual(parser.parse_args(["start", "witness", "--memory-mib", "256"]).memory_mib, "256")
+        for extra in (["--resume"], *(["--memory-mib", v] for v in ("64", "0256", "+256", "256.0"))):
+            with self.subTest(extra=extra), patch.object(sys, "stderr", io.StringIO()), self.assertRaises(SystemExit):
+                parser.parse_args(["start", "witness", *extra])
+        for name in ("apps", "lisp"):
+            with self.subTest(sysout=name), patch.object(sys, "stderr", io.StringIO()), patch.object(
+                    medley, "session_lock", side_effect=AssertionError("opened a session")):
+                self.assertEqual(medley.main(["start", "witness", "--sysout", name, "--memory-mib", "256"]), 1)
         for name, greet in (("full", "MEDLEYDIR-INIT.LCOM"), ("lisp", "MEDLEYDIR-INIT.LCOM"),
                             ("apps", "APPS-INIT.LCOM")):
             with self.subTest(name=name):
@@ -63,6 +74,52 @@ class HarnessTests(unittest.TestCase):
                 self.assertEqual(pins["base_sysout"][0].name, f"{name}.sysout")
                 self.assertEqual(pins["greet_file"][0].name, greet)
         self.assertEqual(len({medley.artifact_pins(name)["base_sysout"][1] for name in medley.release.SYSOUTS}), 3)
+
+    def test_memory_profiles_cannot_share_a_session_name(self):
+        for prior, request in ((None, 256), (256, None)):
+            with self.subTest(prior=prior), patch.object(medley.subprocess, "Popen") as spawn:
+                session = self.run_dir / f"fixture-{prior}"
+                previous = session / "000001-0123456789ab"
+                previous.mkdir(parents=True, mode=0o700)
+                (session / "current").write_text(previous.name + "\n")
+                original = {"status": "stopped", **({"memory_mib": prior} if prior is not None else {})}
+                medley.write_json(previous / "run.json", original)
+                before = list(session.iterdir())
+                with self.assertRaisesRegex(medley.HarnessError, "different memory profile"):
+                    medley.start(session, 1, "full", memory_mib=request)
+                spawn.assert_not_called()
+                self.assertEqual(list(session.iterdir()), before)
+                self.assertEqual((session / "current").read_text(), previous.name + "\n")
+                self.assertEqual(medley.read_json(previous / "run.json"), original)
+
+    def test_start_records_request_and_same_profile_still_gets_a_new_generation(self):
+        def simulate_supervisor(*args, cwd, **kwargs):
+            state_file = cwd / "run.json"
+            initial = medley.read_json(state_file)
+            self.assertEqual(initial["status"], "starting")
+            self.assertEqual(initial["sysout_evidence"], "requested")
+            if capacity is None:
+                self.assertNotIn("memory_mib", initial)
+                self.assertNotIn("memory_evidence", initial)
+            else:
+                self.assertEqual(initial["memory_mib"], 256)
+                self.assertEqual(initial["memory_evidence"], "requested")
+            medley.write_json(state_file, {**initial, "status": "running"})
+
+        def read_fake_status(run):
+            return {**medley.read_json(run / "run.json"), "live_processes": {}}
+
+        for capacity in (None, 256):
+            session = medley.private_dir(self.run_dir / f"fixture-{capacity}", create=True)
+            with self.subTest(capacity=capacity), patch.object(medley.subprocess, "Popen",
+                                                             side_effect=simulate_supervisor), patch.object(
+                                                                 medley, "status", side_effect=read_fake_status):
+                first = medley.start(session, 1, "full", memory_mib=capacity)
+                previous = session / first["generation"]
+                medley.write_json(previous / "run.json", {**first, "status": "stopped"})
+                second = medley.start(session, 1, "full", memory_mib=capacity)
+                self.assertTrue(second["generation"].startswith("000002-"))
+                self.assertFalse((session / second["generation"] / "guest").exists())
 
     def test_doctor_checks_all_profiles_without_starting_processes(self):
         with patch.object(medley, "measure_artifacts", side_effect=lambda name, _: name), patch.object(
@@ -341,8 +398,20 @@ class HarnessTests(unittest.TestCase):
         self.assertEqual(json.loads(path.with_suffix(".json").read_bytes())["actions"][1]["result"], "dispatched")
         self.assertEqual(evidence["window"]["id"], self.window["id"])
         self.assertNotIn("launcher_preflight", evidence)
+        self.assertNotIn("memory_mib", evidence)
+        self.assertNotIn("memory_evidence", evidence)
         self.assertEqual(capture_commands.call_args_list[0].args[0][-1], "png:-")
         self.assertEqual(capture_commands.call_args_list[1].kwargs["data"], path.read_bytes())
+
+    def test_expanded_capture_joins_memory_profile(self):
+        plan = {"memory_mib": 256, "command": ["ldex", "-m", "256"]}
+        state = {**self.state, "memory_mib": 256, "memory_evidence": "verified-launch-plan", "launch_plan": plan}
+        with self.fake_capture(2, 1, b"\1\2\3\4\5\6"):
+            evidence = medley.capture(self.run_dir, state, self.window, "expanded")
+        metadata = medley.read_json(Path(evidence["local_path"]).with_suffix(".json"))
+        self.assertEqual(metadata["memory_mib"], 256)
+        self.assertEqual(metadata["memory_evidence"], "verified-launch-plan")
+        self.assertEqual(metadata["launch_plan"], plan)
 
     def test_capture_failure_leaves_no_destination(self):
         for width, pixels, message in ((3, b"\0" * 9, "dimensions"), (2, b"\0" * 5, "pixel count")):
@@ -423,6 +492,32 @@ class HarnessTests(unittest.TestCase):
                     "bwrap": {"path": wrapper, "sha256": checksum}, "libraries": libs}
             medley.verify_launch_plan(plan, provenance, self.run_dir, ":197")
             boundary = argv.index("--")
+            with self.assertRaisesRegex(medley.HarnessError, "Maiko invocation"):
+                medley.verify_launch_plan({**plan, "command": [*argv, "-m", "256"]},
+                                          provenance, self.run_dir, ":197")
+            with self.assertRaisesRegex(medley.HarnessError, "memory_mib"):
+                medley.verify_launch_plan({**plan, "memory_mib": None}, provenance, self.run_dir, ":197")
+            if name == "full":
+                expanded = {**plan, "memory_mib": 256, "command": [*argv, "-m", "256"]}
+                medley.verify_launch_plan(expanded, provenance, self.run_dir, ":197", memory_mib=256)
+                cases = ((plan, "memory_mib"), ({**expanded, "memory_mib": "256"}, "memory_mib"),
+                         ({**expanded, "memory_mib": 128}, "memory_mib"),
+                         ({**expanded, "memory_mib": 256.0}, "memory_mib"),
+                         ({**expanded, "command": argv}, "Maiko invocation"),
+                         ({**expanded, "command": [*argv, "-m", "0256"]}, "Maiko invocation"),
+                         ({**expanded, "command": [*argv, "-m", "128"]}, "Maiko invocation"),
+                         ({**expanded, "command": [*expanded["command"], "-m", "256"]}, "Maiko invocation"),
+                         ({**expanded, "command": [*argv[:-2], "-m", "256", *argv[-2:]]}, "Maiko invocation"),
+                         ({**expanded, "command": [*argv[:boundary], "-m", "256", *argv[boundary:]]},
+                          "sandbox mounts and environment"))
+                for candidate, error in cases:
+                    with self.subTest(error=error), self.assertRaisesRegex(medley.HarnessError, error):
+                        medley.verify_launch_plan(candidate, provenance, self.run_dir, ":197", memory_mib=256)
+                with self.assertRaisesRegex(medley.HarnessError, "memory_mib"):
+                    medley.verify_launch_plan(expanded, provenance, self.run_dir, ":197")
+            else:
+                with self.assertRaisesRegex(medley.HarnessError, "fresh full"):
+                    medley.verify_launch_plan(plan, provenance, self.run_dir, ":197", memory_mib=256)
             source_index = boundary + 6
             for override, error in (({"maiko_sha256": "wrong"}, "maiko_sha256"),
                                     ({"greet_sha256": "wrong"}, "greet_sha256"),

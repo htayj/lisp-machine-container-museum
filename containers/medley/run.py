@@ -171,6 +171,8 @@ def has_terminal():
 def plan(args):
     if sys.platform != "linux" or platform.machine() != "x86_64":
         raise ValueError("This profile requires an x86_64 Linux host")
+    if args.memory_mib is not None and (args.memory_mib != "256" or args.resume or args.sysout != "full"):
+        raise ValueError("--memory-mib 256 requires a fresh full sysout (no --resume)")
     if args.resume and args.sysout != "full":
         raise ValueError("--resume cannot be combined with a non-default --sysout")
     base = DIST / RELEASE
@@ -224,6 +226,8 @@ def plan(args):
     command.extend(("--", f"/runtime/{LOADER}", "--inhibit-cache", "--library-path", "/runtime",
                     str(GUEST_RELEASE / MAIKO), str(guest_source), "-NF", "-id", "museum",
                     "-title", "Medley", "-g", args.geometry, "-sc", args.geometry))
+    if args.memory_mib is not None:
+        command.extend(("-m", args.memory_mib))
     return command, source, libs, cookie
 
 
@@ -237,7 +241,7 @@ def launch_record(args, command, source, libs):
     base = DIST / RELEASE
     greet = greet_path(args.sysout)
     launcher = Path(__file__).resolve()
-    return {
+    record = {
         "release": RELEASE, "archive": ARCHIVE, "archive_sha256": SHA256,
         "launcher_sha256": sha256(launcher),
         "fetch_sha256": sha256(launcher.with_name("fetch.py")),
@@ -249,6 +253,9 @@ def launch_record(args, command, source, libs):
         "libraries": {name: {"path": str(path), "sha256": sha256(path)} for name, path in libs.items()},
         "command": command,
     }
+    if args.memory_mib is not None:
+        record["memory_mib"] = int(args.memory_mib)
+    return record
 
 
 def emit_exec_plan(fd, record):
@@ -264,6 +271,7 @@ def main():
     parser.add_argument("--state-dir", required=True, type=Path, help="private writable directory (created mode 0700)")
     parser.add_argument("--geometry", default="1200x800", type=geometry)
     parser.add_argument("--sysout", choices=SYSOUTS, default="full", help="select a pinned packaged sysout")
+    parser.add_argument("--memory-mib", choices=("256",), help="request 256 MiB for a fresh full sysout only")
     parser.add_argument("--resume", action="store_true", help="boot the private lisp.virtualmem instead of the base")
     plans = parser.add_mutually_exclusive_group()
     plans.add_argument("--print-plan", action="store_true", help="verify inputs and print local provenance without launching")

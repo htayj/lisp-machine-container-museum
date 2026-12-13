@@ -1,9 +1,9 @@
 ---
 type: Preservation Note
 title: Booting and probing Medley in private Xvfb
-description: Pinned Linux Medley boots across packaged sysouts in private Xvfb, XCL arithmetic, guest logout, host-stop behavior, doctor/wait/gesture commands, and legacy evidence boundaries.
+description: Pinned Linux Medley boots across packaged sysouts in private Xvfb, XCL arithmetic, guest logout, host-stop behavior, doctor/wait/gesture commands, optional 256 MiB fresh full opt-in, and legacy evidence boundaries.
 tags: [medley, maiko, runtime, preservation]
-timestamp: 2026-12-13T06:28:00Z
+timestamp: 2026-12-13T08:40:00Z
 ---
 
 # Booting and probing Medley in private Xvfb
@@ -119,7 +119,7 @@ on a named `SESSION`. Every subcommand prints JSON to stdout:
 | Command | Purpose and verified constraints |
 | --- | --- |
 | `doctor` | Checks x86-64 Linux, `ldd` and harness tools on `PATH`, and pinned digests of the release archive, Maiko `ldex`, all three packaged sysouts (`full`, `apps`, `lisp`), and both greet files offline. Starts no processes and tests no display, sandbox, or boot. |
-| `start SESSION [--sysout full\|apps\|lisp] [--timeout SECONDS]` | Launches private Xvfb and the Bubblewrap launcher in a fresh generation with the chosen packaged profile (default `full`; `apps` uses `APPS-INIT.LCOM`, while `full` and `lisp` use `MEDLEYDIR-INIT.LCOM`; no `--resume`). `--timeout` sets the window-wait limit in `(0, 180]` seconds (default `35`). Fails closed if `SESSION` already has live processes or the launcher's pre-exec `launch_plan` does not match the selected profile. |
+| `start SESSION [--sysout full\|apps\|lisp] [--memory-mib 256] [--timeout SECONDS]` | Launches private Xvfb and the Bubblewrap launcher in a fresh generation with the chosen packaged profile (default `full`; `apps` uses `APPS-INIT.LCOM`, while `full` and `lisp` use `MEDLEYDIR-INIT.LCOM`; no `--resume`). Optional `--memory-mib 256` accepts only literal `256` on a fresh `full` sysout (rejected for `apps`, `lisp`, other values, or switching memory profiles under an existing `SESSION` name—use a new session name), appends `-m 256` to Maiko's `argv`, verifies `"memory_mib": 256` in `launch_plan`, and records `memory_mib: 256` + `memory_evidence: "verified-launch-plan"` (omitting it leaves `argv` and records unchanged). `--timeout` sets the window-wait limit in `(0, 180]` seconds (default `35`). Fails closed if `SESSION` already has live processes or the launcher's pre-exec `launch_plan` does not match the selected profile. |
 | `status SESSION` | Reports the current generation's `run.json` plus live process checks (`supervisor`, `xvfb`, `launcher`) and completion fields. Derives normalized `sysout` and `sysout_evidence` for older records without rewriting `run.json` on disk. |
 | `screenshot SESSION LABEL` | Captures only the originally selected `Medley` top-level window (never falling back to the root window) into `captures/NNNN-<label>.png` with a paired `.json` sidecar (including `sysout` and `sysout_evidence`). `LABEL` uses the same 1–48 character slug rule as `SESSION`. |
 | `mouse SESSION X Y [--button 1..5] [--phase click\|down\|up]` | Moves the pointer to `(X, Y)` inside the selected `Medley` window (`0 <= X < width`, `0 <= Y < height`). Without `--button`, moves without clicking. `--button` defaults to `--phase click`; `--phase down` and `--phase up` require `--button` and can bracket held-button gestures (for example `--button 3 --phase down` and `--button 3 --phase up`), with captures allowed in between. |
@@ -503,6 +503,119 @@ passed all 32 tests without modifying older recorded session journals:
   does not claim a live Xvfb signal-interruption run on `b9b04201...` (signal
   deferral during `--post-release-hold` rests on the 32-test offline suite).
 
+### Optional 256 MiB fresh full opt-in
+
+On `2026-12-13` UTC, optional `--memory-mib 256` support was added strictly for
+a fresh `full` sysout in
+[`containers/medley/run.py`](../../containers/medley/run.py) (SHA-256
+`e6c85f17d5fe1b3d2304f6322c8b36d2e87c988685968003ad45e42aaee99494`) and
+[`scripts/medley-computer-use.py`](../../scripts/medley-computer-use.py)
+(SHA-256 `713eebb0b837766c5049257a1fcaed07a86fd37fb771113737c12d5f7181b64a`);
+[`containers/medley/desktop.py`](../../containers/medley/desktop.py) is
+unchanged and does not expose `--memory-mib`. This addition keeps all earlier
+historical witness runs and default-profile records distinct and unmodified:
+
+- **Contract and backward compatibility (`48/48` offline tests passed):**
+  [`tests/test_medley_launcher.py`](../../tests/test_medley_launcher.py) (13
+  tests, SHA-256
+  `915f8c67846c4d0dad31d13ef9c18bb9b03244b6eb6283d09e48b81589603184`) and
+  [`tests/test_medley_computer_use.py`](../../tests/test_medley_computer_use.py)
+  (35 tests, SHA-256
+  `957d4996bdbc2fb44b3bb50935d40d19d9d1065de4807226b241fa606e690a11`) verify:
+  - Literal `256` is the only accepted `--memory-mib` value and requires a fresh
+    `full.sysout` (`apps` and `lisp` are rejected; `run.py` rejects simultaneous
+    `--memory-mib 256` and `--resume` before touching X or `--state-dir`, while
+    pre-existing `--resume` without a memory override stays a separate mode).
+  - Omitting `--memory-mib` preserves Maiko's `argv` (no `-m` flag) and the
+    exact top-level key sets of `launch_plan`, `run.json`, and capture
+    sidecars. Normalizing only per-generation display, X socket, writable state
+    path, and inherited Xauthority FD against historical default `full` run
+    `bind-fbcopy-2e1d42974124` / `000001-de90ab6843a7` confirmed identical
+    default launch commands and top-level record keys, while `--memory-mib 256`
+    appends only trailing `["-m", "256"]` plus `memory_mib=256` and
+    `memory_evidence="verified-launch-plan"`.
+  - A named harness session is bound to its prior memory profile: switching
+    between default and `256` in either direction under the same `SESSION` name
+    (including an older default/legacy session) fails without spawning or
+    updating `current`; same-profile restarts still allocate a fresh generation
+    on the read-only packaged `full.sysout`.
+  - `launch_plan` verification rejects wrong or unsolicited `-m` flags,
+    duplicates, wrong placement (including inside Bubblewrap options), or
+    mismatched `memory_mib` fields, and propagates `memory_mib` +
+    `memory_evidence` into capture sidecars only when requested.
+- **Matched live fresh `full.sysout` launch/evaluation witness (2026-12-13 UTC):**
+  Two sequential fresh `full.sysout` sessions ran on Linux x86-64 kernel `7.3.0`
+  (Python `3.14.8`, Xvfb `21.1.24`, Bubblewrap `0.12.0`, ImageMagick `7.1.2-34`,
+  `xdotool` `4.20260303.1`, `xdpyinfo` `1.4.0`) against the same pinned
+  `full.sysout`, `MEDLEYDIR-INIT.LCOM`, and `ldex`, inside private
+  authenticated Xvfb `1280×960×24` (`XTEST` true, `MIT-SHM` absent, no TCP
+  listener, cookieless connections rejected) with selected client `Medley`
+  (`XID 2097153`, `(0,0)`, `1222 × 822`, `sysout_evidence="verified-launch-plan"`).
+  Each focused **Exec (XCL)** via left down/up at `(325,420)` (intents `1/3`),
+  typed
+  `(let ((n (+ 19 23))) (with-open-file (s "{UNIX}/state/profiles-256-result.txt" :direction :output :if-exists :error) (format s "~D~%" n)) n)`
+  (intent `5`), captured `0001-public-exec-result.png` (through sequence `6`),
+  and typed `(il:logout)` (intent `7`; all outcomes `2,4,6,8` `dispatched`).
+  Both arms visibly returned `42`, wrote identical 3-byte
+  `profiles-256-result.txt` (`42\n`, SHA-256
+  `084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0`, re-verified
+  after logout), and ended naturally (`status="stopped"`,
+  `termination_reason="launcher_exited"`, `guest_exit.kind="natural_wrapper_exit"`,
+  `direct_status_observed=false`, outer launcher/Xvfb `0/0`,
+  `forced_stop=false`, `wrapper_kill_escalated=false`,
+  `state_may_be_incomplete=false`, unchanged base `full.sysout`, unresumed
+  private `lisp.virtualmem` `11,548,672` B each, `guest_save_verified=null`,
+  `guest_persistence_verified=false`). Raw captures remain unpublished in ignored
+  `build/medley-computer-use/` without a capture-specific rights review.
+
+| Witness field (2026-12-13 UTC) | Default control (`--sysout full`) | Explicit 256 (`--sysout full --memory-mib 256`) |
+| --- | --- | --- |
+| Session / generation | `profiles-256-default-a68983fba21d` / `000001-9d70bb39d191` | `profiles-256-explicit-a68983fba21d` / `000001-eb16123782cf` |
+| UTC start–stop | `08:37:25.079–08:37:30.587` | `08:37:30.829–08:37:36.205` |
+| Memory record fields | Omitted (none) | `memory_mib=256`, `memory_evidence="verified-launch-plan"` |
+| `0001-public-exec-result.png` SHA-256 | `b2aeeac97ed8dac0b616fd108d40dd98ce5dcd69673d28ddde7184aad2edd3da` | `8d44b2df779e52281de2c9216c7a2d9c7d7302488c81ed43166e8442e68dc7d6` |
+| Capture RGB8 pixel SHA-256 | `b5498104d1b006f8acd9a30c567d0e26c1bf96419b38fcd2d5bfa1d3276f25e7` | `5be590965f3e6166a28f3ad99d4183d6d2914774198da0a22b5b3785cc8f63b0` |
+| Capture sidecar JSON SHA-256 | `c40877b7db5d42a705abe96d4158603dafdf2374f50b14a418430c33ceaba924` | `63d36bb74b9ab2573b6ebbe673c88c26e9bed6161900cf972a443b941d755d09` |
+| Final `run.json` SHA-256 | `bfa8ffbea93bbfd1d26b578e2d2e9fa2b60f0a63a967c8d6ea1120314c55d1a8` | `cd05acac9be2d5d75bc9cfd437632fc0d0eb5ad09111aff16946cee3da6acdb4` |
+| Final `actions.jsonl` SHA-256 | `947a1882edb857bc533ba8a42daa4da49be96bb6118389beadcfcc133eb45f8d` | `16cfe66f030119e4dc86a859351fb15077ced12e19b2d5f08248558c5226835e` |
+| Private `lisp.virtualmem` (`11,548,672` B) | `1ea44ba244baae9ace9b9d71aea56506f9a87658ce8b55e23df1e0710cdae96d` | `cd7c73ded182bda14cdea94bb555e756ad94a3a8aecc96f39ddebe0b51074c22` |
+
+- **Tracked opt-in live oracle (`tests/test_medley_memory_profile.py`):**
+  [`tests/test_medley_memory_profile.py`](../../tests/test_medley_memory_profile.py)
+  (SHA-256
+  `dd386b60cf1ed269f5249446486f455bf5c6051a2053106270bed0c59aeefacf`) packages
+  this paired fresh `full.sysout` check as one opt-in unittest (`1 skipped` by
+  default so the host-only suite stays `48/48`). Opt in offline with the cached
+  pinned release and harness tools on `PATH`:
+
+```sh
+RUN_MEDLEY_MEMORY_PROFILE=1 python3 -m unittest discover -v -s tests -p test_medley_memory_profile.py
+```
+
+  In its post-promotion rerun (session suffix `9e5514d3a899`), the two fresh arms
+  passed in `11.421 s`, guarding the printed `42` RGB8 crop, exact 3-byte
+  private marker, exact Maiko `argv`, persisted launch evidence, and natural
+  cleanup.
+- **Evidentiary boundaries and upstream CLI pins:** The explicit arm's
+  `memory_mib=256` and `memory_evidence="verified-launch-plan"` attest to the
+  verified pre-exec `-m 256` Maiko argument and a responding GUI—**not**
+  measured VM capacity, memory layout, host allocation, SaveVM/resume behavior,
+  long workloads, `apps`/`lisp` 256 MiB operation, or historical editions. In
+  the passive Who-Line (unclicked), the control showed `VMem 17%` and the
+  explicit arm showed `VMem 4%`; those are usage percentages only, not a
+  capacity measurement or stable screenshot identity. Pinned upstream CLI
+  references: Maiko
+  [`src/xrdopt.c` lines 56–72](https://github.com/Interlisp/maiko/blob/9259716e9a797fefcdb59b6418b00f434c48dc40/src/xrdopt.c#L56-L72)
+  and
+  [`src/main.c` lines 429–445](https://github.com/Interlisp/maiko/blob/9259716e9a797fefcdb59b6418b00f434c48dc40/src/main.c#L429-L445),
+  plus Medley's conditional `-m` handling in
+  [`scripts/medley/medley_run.sh` lines 213–220](https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/scripts/medley/medley_run.sh#L213-L220)
+  and
+  [lines 367–374](https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/scripts/medley/medley_run.sh#L367-L374).
+  Do not import wrapper-manual numeric defaults into the museum's omitted-option
+  contract; historical default-sizing analysis remains separate in
+  [historical release profiles](historical-release-profiles.md).
+
 ## Recorded provenance and tool identities
 
 The pinned runtime inputs verified for the witness runs are:
@@ -534,8 +647,14 @@ Host toolchain recorded for `medley-logout`:
   `b9b04201c9119221b3dba050ac6e46c6277423ba9fa356fd1ca08bd4ed9bf273`
 - **Offline harness test suite SHA-256 (`test_medley_computer_use.py`, 32 tests):**
   `e3bc887d3d5bcebe6e9c742595a71a0025349e67bbdff0713bcd14be6fd307b1`
-- **Launcher SHA-256 (`run.py`):**
+- **Launcher SHA-256 (`run.py`, earlier default-memory runs):**
   `7eab70c83903f25719ade9c0c83c31d26887880a7a846c25d553a22194b999ac`
+- **Launcher / harness / offline suites SHA-256 (optional `--memory-mib 256` revision, 13 launcher + 35 harness tests, opt-in live oracle & `profiles-256-*` witness):**
+  `run.py` `e6c85f17d5fe1b3d2304f6322c8b36d2e87c988685968003ad45e42aaee99494`,
+  `medley-computer-use.py` `713eebb0b837766c5049257a1fcaed07a86fd37fb771113737c12d5f7181b64a`,
+  `test_medley_launcher.py` `915f8c67846c4d0dad31d13ef9c18bb9b03244b6eb6283d09e48b81589603184`,
+  `test_medley_computer_use.py` `957d4996bdbc2fb44b3bb50935d40d19d9d1065de4807226b241fa606e690a11`,
+  `test_medley_memory_profile.py` `dd386b60cf1ed269f5249446486f455bf5c6051a2053106270bed0c59aeefacf`
 - **Fetch module SHA-256 (`fetch.py`, three-profile and gesture runs):**
   `2ec9f5237d5dea21891c48e1f51ee8e5c1f7d53615457791f7ae2b268d385358`
 
@@ -607,6 +726,15 @@ values:
 | `legacy-launcher-preflight` | Derived read-only from a schema 1 `launcher_preflight.source_kind` collected in a separate invocation; do not treat it as actual-launch provenance. |
 | `legacy-default-inferred` | Neither `launch_plan` nor `launcher_preflight` carried `source_kind` and no `sysout` field existed; defaults to `"full"` because earlier harness revisions launched only `full.sysout`. Treat as explicit inference, not launch proof. |
 
+When `start` is called with `--memory-mib 256` on a fresh `full` sysout,
+`run.json` initially records `memory_mib: 256` and `memory_evidence: "requested"`,
+promotes `memory_evidence` to `"verified-launch-plan"` once the pre-exec
+`launch_plan` passes strict verification (matching integer `memory_mib: 256` and
+exact trailing `["-m", "256"]`), and propagates both fields into capture
+sidecars. Runs started without `--memory-mib` and all historical records omit
+both fields; the harness never retroactively infers or writes memory metadata
+onto default or legacy records.
+
 ## Sources and related pages
 
 Last verified: 2026-12-13.
@@ -621,14 +749,18 @@ Last verified: 2026-12-13.
   [`sources/APUTDQ`](https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/sources/APUTDQ),
   verified 2026-12-13.
 - Interlisp Project, pinned Maiko source (`9259716e`):
-  [`src/main.c`](https://github.com/Interlisp/maiko/blob/9259716e9a797fefcdb59b6418b00f434c48dc40/src/main.c),
+  [`src/main.c`](https://github.com/Interlisp/maiko/blob/9259716e9a797fefcdb59b6418b00f434c48dc40/src/main.c)
+  and
+  [`src/xrdopt.c`](https://github.com/Interlisp/maiko/blob/9259716e9a797fefcdb59b6418b00f434c48dc40/src/xrdopt.c),
   verified 2026-12-13.
 - Repository launch and harness files:
   [Medley launcher guide](../../containers/medley/README.md),
   [`containers/medley/fetch.py`](../../containers/medley/fetch.py),
   [`containers/medley/run.py`](../../containers/medley/run.py),
-  [`scripts/medley-computer-use.py`](../../scripts/medley-computer-use.py), and
-  [`tests/test_medley_computer_use.py`](../../tests/test_medley_computer_use.py).
+  [`scripts/medley-computer-use.py`](../../scripts/medley-computer-use.py),
+  [`tests/test_medley_computer_use.py`](../../tests/test_medley_computer_use.py),
+  and
+  [`tests/test_medley_memory_profile.py`](../../tests/test_medley_memory_profile.py).
 - Museum documentation and policy:
   [Medley collection index](index.md),
   [Medley coverage and evidence register](coverage.md), and

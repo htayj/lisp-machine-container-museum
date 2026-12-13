@@ -3,7 +3,7 @@ type: Coverage Index
 title: Reimplementation specification coverage
 description: The finite D01-D60 worklist for release-bounded, implementation-ready specifications of the CADR, LM-3, and Genera software areas documented by this museum.
 tags: [lisp-machine, mit-cadr, lm-3, genera, reimplementation, specification, coverage]
-timestamp: 2026-12-13T03:30:00-05:00
+timestamp: 2026-12-13T03:45:00-05:00
 ---
 
 # Reimplementation specification coverage
@@ -45,17 +45,23 @@ all-opt-in acceptance run across the 25 Medley test modules on source bytes
 verified blob-equivalent to `d5a5192`, `2026-12-13T06:27:48Z–06:42:25Z`,
 `unittest` `874.638 s`, 31 owned generations stopped as 24 natural `0/0`
 wrapper exits and 7 deliberate Full host `-15/0` cleanup stops—with static-site
-checks run separately, current verified 38-module clean-environment offline
-discovery (`Ran 166 tests, OK (skipped=60)`: 107 offline passing test methods,
-59 explicit opt-in method skips, plus 1 class-level `setUpClass` skip on
+checks run separately, current verified 40-module clean-environment offline
+discovery (`Ran 180 tests, OK (skipped=62)`: 119 offline passing test methods,
+61 explicit opt-in method skips, plus 1 class-level `setUpClass` skip on
 `test_medley_module_index.PinnedIndexTests` covering 5 release-pinned checks),
 the five separate Phase 1 application-dossier opt-in modules across 7 clean
 stopped generations, the five separate owner-tested Phase 3 specification-closure
-opt-in modules across 6 clean stopped generations per single pass, and the
+opt-in modules across 6 clean stopped generations per single pass, the
 Phase 4 static fallback-index tests plus two separate M39 LispUsers opt-in
-modules across 2 clean stopped `full` generations per single pass tracked
-separately outside that `d5a5192` baseline, no combined all-opt-in acceptance
-run since `d5a5192`, and no hosted GitHub Actions claim)
+modules across 2 clean stopped `full` generations per single pass, and the
+Phase 5 host-only launcher/harness checks (`48/48` offline on revised
+`run.py` `e6c85f17…` / `medley-computer-use.py` `713eebb0…`, kept separate from
+historical `7eab70c8…` / `b9b04201…` evidence), fresh-`full` default-vs.-256 MiB
+opt-in smoke (`tests/test_medley_memory_profile.py`, 2 clean stopped `full`
+generations), and inert two-input browser preflight
+(`tests/test_medley_browser_inputs.py`, `7` offline + `1` pinned-archive opt-in
+= `8/8`) tracked separately outside that `d5a5192` baseline, no combined
+all-opt-in acceptance run since `d5a5192`, and no hosted GitHub Actions claim)
 is distinct from behavioral completeness. Its **fourteen bounded
 contracts** are governed by
 their own profile levels and named open obligations on the Medley register
@@ -231,11 +237,9 @@ executed since `d5a5192`):**
   incorporating four of the Phase 1 tests into their owning specifications above
   while preserving every named residual `TODO-*`/`O-*` obligation.
 - **Phase 4 fallback-index and M39 LispUsers wave (no new specification or spec
-  closure; current verified clean-environment 38-module offline discovery
-  reports `Ran 166 tests, OK (skipped=60)`: 107 offline passing test methods,
-  59 explicit opt-in method skips, plus 1 class-level `setUpClass` skip on
-  `test_medley_module_index.PinnedIndexTests` covering 5 release-pinned
-  checks):** static 388-path [Medley fallback module index](medley/module-index.md)
+  closure; dated witness when offline 38-module discovery reported
+  `Ran 166 tests, OK (skipped=60)`):** static 388-path
+  [Medley fallback module index](medley/module-index.md)
   ([`tests/test_medley_module_index.py`](../tests/test_medley_module_index.py),
   11/11 passing against the pinned local release alongside 7/7 original census
   tests, no guest runs; static lookup only, not a runtime audit of all 388
@@ -246,6 +250,30 @@ executed since `d5a5192`):**
   [MakeGraph](medley/makegraph.md)
   ([`tests/test_medley_makegraph.py`](../tests/test_medley_makegraph.py), 1/1
   across 1 clean stopped `full` generation).
+- **Phase 5 optional 256 MiB fresh-Full launch smoke and inert browser-input
+  preflight (no new specification or spec closure; current verified
+  clean-environment 40-module offline discovery reports
+  `Ran 180 tests, OK (skipped=62)`: 119 offline passing test methods, 61
+  explicit opt-in method skips, plus 1 class-level `setUpClass` skip on
+  `test_medley_module_index.PinnedIndexTests` covering 5 release-pinned
+  checks):** revised launcher/harness (`containers/medley/run.py` `e6c85f17…`
+  and `scripts/medley-computer-use.py` `713eebb0…`, tracked separately from
+  historical `7eab70c8…` / `b9b04201…` evidence; `48/48` host-only offline
+  checks across `test_medley_launcher.py` [13] and `test_medley_computer_use.py`
+  [35]) plus opt-in live
+  [`tests/test_medley_memory_profile.py`](../tests/test_medley_memory_profile.py)
+  (`dd386b60…`, 1/1 across 2 clean stopped fresh-`full` arms in `11.421 s`;
+  [optional 256 MiB fresh-Full opt-in](medley/runtime.md#optional-256-mib-fresh-full-opt-in),
+  verifying `-m 256` launch plan and responding GUI without measuring VM
+  capacity, SaveVM/resume, or `apps`/`lisp` 256 MiB), and inert metadata-only
+  [`scripts/medley-browser-inputs.py`](../scripts/medley-browser-inputs.py) /
+  [`tests/test_medley_browser_inputs.py`](../tests/test_medley_browser_inputs.py)
+  (`56faa472…` / `1a8106c7…`, 7 default offline + 1 pinned-archive opt-in =
+  8/8 in `1.126 s`, no guest runs;
+  [inert Full-profile input-identity preflight](medley/browser-feasibility.md#inert-full-profile-input-identity-preflight),
+  verifying `input_identity="verified"` for the two `full`-profile archive
+  members only—zero extraction, boot-dependency closure, browser/SDL execution,
+  or redistribution claims).
 
 None of these fourteen contracts claims full Medley compatibility or exhaustive
 effective binding parity across unexercised command bodies, physical key

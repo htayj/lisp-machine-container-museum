@@ -132,13 +132,19 @@ Key operational options and boundaries:
   connection, and does not create a sandbox or boot Medley (it works with `DISPLAY` and
   `XAUTHORITY` unset). Display creation, Bubblewrap namespaces, shared-library resolution
   against `ldex`, and Lisp boot are proved only by running a session.
-- **Packaged boot profiles (`start SESSION [--sysout full|apps|lisp] [--timeout SECONDS]`):**
+- **Packaged boot profiles (`start SESSION [--sysout full|apps|lisp] [--memory-mib 256] [--timeout SECONDS]`):**
   Defaults to `full` (`apps` pairs with `APPS-INIT.LCOM`; `full` and `lisp` pair with
   `MEDLEYDIR-INIT.LCOM`). Every `start` boots fresh in a new generation with no
   `--resume` option, requires the launcher's pre-exec `launch_plan` to match the
   selected profile (`sysout_evidence: "verified-launch-plan"`), and allows concurrent
-  runs under distinct session names. `start` waits for a unique, visible, stable
-  `Medley` X window—not proof that Lisp initialization or the Exec prompt has finished.
+  runs under distinct session names. Optional `--memory-mib 256` is accepted **only**
+  for a fresh `full` sysout (rejected for `apps`, `lisp`, other values, or switching
+  memory profiles under an existing `SESSION` name—use a new session name), appends
+  `-m 256` to Maiko's `argv`, and records `memory_mib: 256` +
+  `memory_evidence: "verified-launch-plan"` in `run.json` and capture sidecars
+  (omitting it leaves `argv` and record keys unchanged; `desktop.py` does not expose
+  `--memory-mib`). `start` waits for a unique, visible, stable `Medley` X window—not
+  proof that Lisp initialization or the Exec prompt has finished.
 - **Passive exit wait (`wait SESSION [--timeout SECONDS]`):** Waits up to `SECONDS`
   (default `20`, range `(0, 180]`) for the current generation to record a final
   `stopped` or `failed` state with no live tracked processes, without sending any
@@ -197,6 +203,12 @@ Requirements enforced by `run.py`:
   `MIT-SHM`. Those checks do not prove the server is private: supplying a dedicated X
   server is the caller's responsibility, because a shared X server is not a security
   boundary between its clients.
+- Optional `--memory-mib 256` accepts only literal `256` on a fresh `--sysout full`
+  launch (rejected with `--resume`, `--sysout apps`, `--sysout lisp`, or other values
+  before touching X or `--state-dir`). When given, `run.py` appends `-m 256` to Maiko's
+  `argv` and adds `"memory_mib": 256` to `--print-plan` / `--plan-fd` JSON; omitting it
+  leaves `argv` and the launch plan unchanged. (`desktop.py` does not expose
+  `--memory-mib`.)
 
 `run.py` re-verifies the pinned SHA-256 digests of Maiko, the selected base sysout, and
 the greet file on every launch, then stays in the foreground and `exec`s `bwrap`. When
@@ -284,12 +296,20 @@ Run the unit tests from the repository root:
 python3 -m unittest discover -s tests -p 'test_medley_launcher.py' -v
 python3 -m unittest discover -s tests -p 'test_medley_computer_use.py' -v
 python3 -m unittest discover -s tests -p 'test_medley_tour.py' -v
+python3 -m unittest discover -s tests -p 'test_medley_browser_inputs.py' -v
 ```
 
-These tests use synthetic inputs and do not require the release archive or an X server
-(in `test_medley_tour.py`, the 6 offline tests run by default and 1 opt-in live replay
-test is skipped unless `MEDLEY_TOUR_LIVE_SESSION` is set to an unused `med-tour-*`
-name).
+These tests use synthetic inputs by default and do not require the release archive or an
+X server: `test_medley_launcher.py` (`13` tests) and `test_medley_computer_use.py`
+(`35` tests) cover launcher and harness contracts including the optional fresh-`full`
+`--memory-mib 256` opt-in; in `test_medley_tour.py`, `6` offline tests run by default
+and `1` opt-in live replay test skips unless `MEDLEY_TOUR_LIVE_SESSION` is set to an
+unused `med-tour-*` name; and in `test_medley_browser_inputs.py`, `7` synthetic offline
+tests run by default and `1` opt-in real-archive metadata test skips unless
+`MEDLEY_BROWSER_INPUTS_ARCHIVE` points to the local pinned tarball (an inert
+input-identity preflight only—see
+[Medley in the browser](../../docs/medley/browser-feasibility.md#inert-full-profile-input-identity-preflight),
+distinct from native container execution).
 
 Live runs of the pinned release were also exercised on NixOS with Bubblewrap 0.12.0 and
 private `Xvfb`:
@@ -302,3 +322,11 @@ private `Xvfb`:
   a new expression using a Lisp value set in the first run. Proof of that second
   evaluation is separate from seeing the saved file on disk or reading the old Exec
   transcript.
+- In a separate matched fresh `full.sysout` pair (default vs. `--memory-mib 256`), both
+  arms verified their launch plans (`memory_mib=256` and `-m 256` only in the explicit
+  arm), evaluated the same `Exec (XCL)` form to `42` with matching private marker bytes,
+  and exited cleanly after `(IL:LOGOUT)`—establishing the configured launch argument and
+  responding GUI without measuring VM capacity or exercising `--resume` (reproducible
+  opt-in via `RUN_MEDLEY_MEMORY_PROFILE=1 python3 -m unittest discover -v -s tests -p
+  test_medley_memory_profile.py`, `1` test skipped by default; see
+  [optional 256 MiB fresh full opt-in](../../docs/medley/runtime.md#optional-256-mib-fresh-full-opt-in)).

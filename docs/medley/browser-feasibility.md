@@ -1,9 +1,9 @@
 ---
 type: Architecture Note
 title: "Medley in the browser: upstream evidence, feasibility, and qualification boundary"
-description: Offline feasibility assessment separating upstream Medley Online and WebAssembly reports from pinned Emscripten build sources, absent local browser payloads, strict nonclaims, and minimum qualification jobs—without implementing browser support.
+description: Offline feasibility assessment separating upstream Medley Online and WebAssembly reports from pinned Emscripten build sources, an inert Full-profile input-identity preflight, absent local browser payloads, strict nonclaims, and minimum qualification jobs—without implementing browser support.
 tags: [medley, maiko, webassembly, emscripten, browser, feasibility, preservation]
-timestamp: 2026-12-13T06:48:00Z
+timestamp: 2026-12-13T08:38:00Z
 ---
 
 # Medley in the browser: upstream evidence, feasibility, and qualification boundary
@@ -135,6 +135,80 @@ browser payload is present locally**:
   release-assets manifest was read, no live check of `wasm.interlisp.org` was
   performed, and no localhost browser run was attempted.
 
+### Inert Full-profile input-identity preflight
+
+To verify the narrow `full`-profile archive-input identity boundary offline without
+extracting any payload, compiling Emscripten, or launching a browser or guest, the
+museum includes a read-only metadata preflight
+([`scripts/medley-browser-inputs.py`](../../scripts/medley-browser-inputs.py), SHA-256
+`56faa47262a94ca97035fb7fcf37d77a88e1067fdd1116a819615667be915f61`) and its offline
+unit suite
+([`tests/test_medley_browser_inputs.py`](../../tests/test_medley_browser_inputs.py),
+SHA-256 `1a8106c7a16b68cfdc6769abe8c42752bc77a375a07bfb645061395a379b82dc`).
+
+The verifier opens the pinned Linux x86-64 release archive on a single regular file
+descriptor (`O_RDONLY | O_NOFOLLOW | O_NONBLOCK`, where `O_NOFOLLOW` applies to the
+final host archive component), verifies the archive's exact byte size, SHA-256, and
+`fstat` fingerprint across the pass, streams the tar without extracting files or
+resolving tar links, fails the whole check on archive aliases, unsafe paths, or
+case-folded duplicates, and rejects any selected member that is not a regular nonsparse
+file (while counting unselected directories and symlinks as excluded without
+dereferencing them), checking only the two pinned `full`-profile inputs against the
+relative virtual-path spellings in pinned
+[`installers/wasm/em_build.sh`, lines 274–278][em-build-full] (specifically lines
+277–278, Git blob `069a68153de1fd32752ff9fe573c18ebe24b9a14`; no upstream recipe is
+executed):
+
+| Canonical source in pinned archive | Intended upstream virtual path | Bytes | SHA-256 |
+| --- | --- | ---: | --- |
+| `medley/greetfiles/MEDLEYDIR-INIT.LCOM` | `usr/local/lde/site-init.lisp` | 2,489 | `73cc4e57a3bab08803bea4a6dc5efcf3bbb9b826f4705447035a1874b9499034` |
+| `medley/loadups/full.sysout` | `medley/loadups/full.sysout` | 11,510,272 | `895cf07709bed03c6f8c299ea465571ce1025d95ec193deda85aea57e22d2c1b` |
+
+- **Verified offline result (`A`, 2026-12-13 UTC, Python 3.14.8):** Across all `3,047`
+  logical tar members (stored with a `./` tar prefix; both member SHA-256 digests were
+  independently cross-checked via `tar -xOzf` piped to `sha256sum`), the verifier
+  accepts only those two regular nonsparse files (emitting zero stdout on any failure),
+  counts `2,957` other regular files, `81` directories, and `7` symlinks as excluded
+  without dereferencing links, and reports empty `browser_wasm` and `native_sdl`
+  **filename-marker lists in this archive** (a scoped archive-name inventory, not a host
+  scan or proof of provenance/operability for any filename marker). Consecutive CLI runs
+  produce a byte-identical metadata-only JSON report (`1,567` bytes, SHA-256
+  `f84608482ad0905ab38f8bb36e598fe3a25d5eee612276607006e45e47392011`) containing no
+  extracted payload or host-specific paths, with explicit `qualification` fields:
+  `input_identity="verified"`, `boot_dependency_closure="not-evaluated"`,
+  `native_sdl_execution="not-run"`, `browser_execution="not-run"`, and
+  `redistribution_review="not-performed"`.
+- **Bounded local availability check (`A`):** Alongside the 18-asset native release
+  manifest and full Linux tarball, scoped inspection of local cached materials found no
+  built browser or SDL2 executable: cached `maiko.tar.gz` (SHA-256
+  `99e8982fbd38042afd61f611bedb5a9afcecaeea9662fc972425b0b43a950bfa`) is a source archive
+  with recipes only; two realized same-version local Maiko Nix packages both ship native
+  X11 `ldex` (`DT_NEEDED` on `libX11.so.6`, not `ldesdl`, with binary digests differing
+  from one another and from the pinned archive's `ldex`); and checked local source trees
+  contain no `emscripten.wasm_nl` output or generated browser release directory. This is
+  a local availability observation only, not an audit of other hosts or upstream
+  releases.
+- **Reproduce offline:**
+
+```sh
+python3 -m unittest discover -v -s tests -p test_medley_browser_inputs.py
+MEDLEY_BROWSER_INPUTS_ARCHIVE=build/research/medley-dist/medley-full-linux-x86_64-261130-635f9f8f_260319-9259716e.tgz \
+  python3 -m unittest discover -v -s tests -p test_medley_browser_inputs.py
+python3 scripts/medley-browser-inputs.py \
+  --archive build/research/medley-dist/medley-full-linux-x86_64-261130-635f9f8f_260319-9259716e.tgz
+```
+
+Default discovery runs `7` synthetic offline tests and skips `1` real-archive opt-in
+test; setting `MEDLEY_BROWSER_INPUTS_ARCHIVE` to the local pinned tarball runs all `8/8`
+tests (`1.031 s`–`1.126 s`).
+
+- **Strict scope boundary:** Verifying these two input identities is **not** a boot
+  dependency closure or allowlist—upstream `medley.html` also requests
+  `medleyfs_lcoms.js` and `medleyfs_docs.js` unconditionally and passes loopback
+  `-nh-host`—and does **not** establish browser packaging, WebAssembly or SDL2
+  compilation/execution, offline network safety, persistence, profile parity, or
+  redistribution permission.
+
 ## Minimum offline qualification jobs (proposed future gate, not performed)
 
 If this museum ever authorizes a future browser-feasibility spike—separate from the
@@ -200,6 +274,9 @@ Last verified: 2026-12-13 (UTC).
   [*The Medley Interlisp Project: Reviving a Historical Software System*][ccece2025],
   IEEE CCECE 2025, p. 3 and refs. [9]/[10]; Interlisp Project,
   [Medley Online][medley-online] and [Project overview][il-project].
+- Museum offline input-identity verifier (`A`, inert metadata preflight only):
+  [`scripts/medley-browser-inputs.py`](../../scripts/medley-browser-inputs.py) and
+  [`tests/test_medley_browser_inputs.py`](../../tests/test_medley_browser_inputs.py).
 - Museum companions:
   [Historical Interlisp-D and maintained Medley VM profiles](historical-release-profiles.md),
   [Release inventory](release-inventory.md),
@@ -214,6 +291,7 @@ Last verified: 2026-12-13 (UTC).
 [maiko-repo]: https://github.com/Interlisp/maiko/tree/9259716e9a797fefcdb59b6418b00f434c48dc40
 [medley-html]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/installers/wasm/medley.html#L10-L50
 [em-build]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/installers/wasm/em_build.sh
+[em-build-full]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/installers/wasm/em_build.sh#L274-L278
 [wasm-import]: https://github.com/Interlisp/medley/commit/be5db0f84771a743e021a920e14db281bdadf880
 [release-tars]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/scripts/release-make-tars.sh#L60-L75
 [makeright]: https://github.com/Interlisp/maiko/blob/9259716e9a797fefcdb59b6418b00f434c48dc40/bin/makeright#L54-L87

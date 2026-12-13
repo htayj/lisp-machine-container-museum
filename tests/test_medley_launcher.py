@@ -171,7 +171,7 @@ class LauncherTests(unittest.TestCase):
         state.mkdir(mode=0o700)
         resume = state / "lisp.virtualmem"
         args = argparse.Namespace(display=":91", xauthority=self.auth, state_dir=state,
-                                  geometry="1200x800", sysout="full", resume=False)
+                                  geometry="1200x800", sysout="full", resume=False, memory_mib=None)
         components = {str(item.relative_to(base)): fetch.sha256(item) for item in (maiko, base_sysout, greet)}
         so = {run.LOADER: self.root / run.LOADER}
         so[run.LOADER].write_bytes(b"fixture library")
@@ -204,8 +204,23 @@ class LauncherTests(unittest.TestCase):
             self.assertEqual(info["fetch_sha256"], fetch.sha256(LAUNCHER / "fetch.py"))
             self.assertEqual(info["libraries"][run.LOADER]["sha256"], digest(b"fixture library"))
             self.assertEqual(info["source_kind"], "full")
+            self.assertNotIn("memory_mib", info)
+            self.assertNotIn("-m", command)
+
+            # The opt-in may change exactly one metadata field and one Maiko argv tail.
+            args.memory_mib = "256"
+            expanded, expanded_source, _, _ = run.plan(args)
+            self.assertEqual(expanded_source, base_sysout)
+            self.assertEqual(expanded, [*command, "-m", "256"])
+            self.assertEqual(run.launch_record(args, expanded, expanded_source, so),
+                             {**info, "memory_mib": 256, "command": expanded})
+            args.memory_mib = None
 
             resume.write_bytes(b"private save")
+            args.memory_mib = "256"
+            with self.assertRaisesRegex(ValueError, "already contains lisp.virtualmem"):
+                run.plan(args)
+            args.memory_mib = None
             with self.assertRaisesRegex(ValueError, "already contains lisp.virtualmem"):
                 run.plan(args)
             self.assertEqual(resume.read_bytes(), b"private save")
@@ -227,6 +242,27 @@ class LauncherTests(unittest.TestCase):
             maiko.write_bytes(b"modified")
             with self.assertRaisesRegex(ValueError, "SHA-256"):
                 run.plan(args)
+
+    def test_expanded_profile_rejects_resume_and_other_sysouts_before_planning(self):
+        for sysout, resume in (("full", True), ("lisp", False), ("apps", False)):
+            with self.subTest(sysout=sysout, resume=resume), \
+                 patch.object(run.platform, "machine", return_value="x86_64"), \
+                 patch.object(run.sys, "platform", "linux"), \
+                 patch.object(run, "private_auth", side_effect=AssertionError("contacted a display")):
+                args = argparse.Namespace(sysout=sysout, resume=resume, memory_mib="256")
+                with self.assertRaisesRegex(ValueError, "fresh full sysout"):
+                    run.plan(args)
+
+    def test_memory_cli_accepts_only_literal_256(self):
+        argv = [str(LAUNCHER / "run.py"), "--display", ":91", "--xauthority", str(self.auth),
+                "--state-dir", str(self.root / "state")]
+        for value in ("64", "257", "0256", "+256", "256.0"):
+            with self.subTest(value=value), patch.object(sys, "argv", [*argv, "--memory-mib", value]), \
+                 patch.object(sys, "stderr", io.StringIO()), \
+                 patch.object(run, "plan", side_effect=AssertionError("accepted invalid memory")):
+                with self.assertRaises(SystemExit) as stopped:
+                    run.main()
+                self.assertEqual(stopped.exception.code, 2)
 
     def test_exec_plan_is_written_and_host_fd_closed(self):
         path = self.root / "plan.json"

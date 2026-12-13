@@ -412,7 +412,12 @@ def read_launch_plan(fd):
     return plan
 
 
-def launch_command_sections(run, display, base, members, libs):
+def validate_memory_profile(sysout, memory_mib):
+    if memory_mib is not None and (type(memory_mib) is not int or memory_mib != 256 or sysout != "full"):
+        raise HarnessError("--memory-mib 256 requires a fresh full sysout")
+
+
+def launch_command_sections(run, display, base, members, libs, *, memory_mib=None):
     """The exact sandbox and Maiko grammar accepted by this harness."""
     socket = f"/tmp/.X11-unix/X{display[1:]}"
     before_fd = ["--unshare-user", "--unshare-pid", "--unshare-ipc", "--unshare-net", "--unshare-uts",
@@ -434,13 +439,20 @@ def launch_command_sections(run, display, base, members, libs):
     maiko = [f"/runtime/{LOADER}", "--inhibit-cache", "--library-path", "/runtime",
              str(GUEST_RELEASE / members["maiko_ldex"]), source,
              "-NF", "-id", "museum", "-title", "Medley", "-g", GEOMETRY, "-sc", GEOMETRY]
+    if memory_mib is not None:
+        maiko.extend(("-m", str(memory_mib)))
     return before_fd, after_fd, maiko
 
 
-def verify_launch_plan(plan, provenance_record, run, display):
+def verify_launch_plan(plan, provenance_record, run, display, *, memory_mib=None):
     artifacts = provenance_record["artifacts"]
     tools = provenance_record["tools"]
     sysout = provenance_record["sysout"]
+    validate_memory_profile(sysout, memory_mib)
+    if (memory_mib is None and "memory_mib" in plan
+            or memory_mib is not None and (type(plan.get("memory_mib")) is not int
+                                          or plan["memory_mib"] != memory_mib)):
+        raise HarnessError("launcher execution plan does not match requested memory_mib")
     members = profile_members(sysout)
     base = release.DIST / RELEASE
     pinned_values = {"release": RELEASE, "archive": release.ARCHIVE,
@@ -472,7 +484,8 @@ def verify_launch_plan(plan, provenance_record, run, display):
         raise HarnessError("launcher execution plan must identify one Maiko command")
     boundary = argv.index("--")
     options, command = argv[1:boundary], argv[boundary + 1:]
-    before_fd, after_fd, maiko = launch_command_sections(run, display, base, members, libs)
+    before_fd, after_fd, maiko = launch_command_sections(run, display, base, members, libs,
+                                                         memory_mib=memory_mib)
     cookie_fd = len(before_fd)
     if (options[:cookie_fd] != before_fd or len(options) <= cookie_fd
             or not re.fullmatch(r"[0-9]{1,10}", options[cookie_fd]) or int(options[cookie_fd]) < 3
@@ -520,6 +533,8 @@ def supervise(run):
     phase = "provenance"
     try:
         sysout = state["sysout"]
+        memory_mib = state.get("memory_mib")
+        validate_memory_profile(sysout, memory_mib)
         write_json(state_path, state)
         state["provenance"] = provenance(sysout)
         if stop:
@@ -536,6 +551,8 @@ def supervise(run):
         argv = [tool(state, "python"), str(LAUNCHER), "--display", state["display"],
                 "--xauthority", str(run / "Xauthority"), "--state-dir", str(guest),
                 "--sysout", sysout, "--geometry", GEOMETRY, "--plan-fd", str(plan_fd)]
+        if memory_mib is not None:
+            argv.extend(("--memory-mib", str(memory_mib)))
         state["launcher_argv"] = argv
         if stop:
             raise StopRequested
@@ -560,7 +577,10 @@ def supervise(run):
             raise StopRequested
         phase = "launch_plan"
         state["launch_plan"] = read_launch_plan(plan_fd)
-        verify_launch_plan(state["launch_plan"], state["provenance"], run, state["display"])
+        verify_launch_plan(state["launch_plan"], state["provenance"], run, state["display"],
+                           memory_mib=memory_mib)
+        if memory_mib is not None:
+            state["memory_evidence"] = "verified-launch-plan"
         state.update(status="running", window=window, window_detected_at=now(),
                      sysout_evidence="verified-launch-plan")
         write_json(state_path, state)
@@ -628,7 +648,8 @@ def status(run):
     return {**state, "live_processes": live}
 
 
-def start(session, timeout, sysout):
+def start(session, timeout, sysout, *, memory_mib=None):
+    validate_memory_profile(sysout, memory_mib)
     current = session / "current"
     counter = 1
     if current.exists():
@@ -636,11 +657,18 @@ def start(session, timeout, sysout):
         old = status(previous)
         if any(old["live_processes"].values()):
             raise HarnessError("session already has live processes; stop it first")
+        previous_memory_mib = old.get("memory_mib")
+        validate_memory_profile(old["sysout"], previous_memory_mib)
+        if previous_memory_mib != memory_mib:
+            raise HarnessError("session has a different memory profile; use a new session name")
         counter = int(previous.name.split("-", 1)[0]) + 1
     run = private_dir(session / f"{counter:06d}-{secrets.token_hex(6)}", create=True)
-    write_json(run / "run.json", {"schema": SCHEMA, "session": session.name, "generation": run.name,
-                                 "created_at": now(), "status": "starting", "sysout": sysout,
-                                 "sysout_evidence": "requested", "window_timeout_seconds": timeout})
+    initial = {"schema": SCHEMA, "session": session.name, "generation": run.name,
+               "created_at": now(), "status": "starting", "sysout": sysout,
+               "sysout_evidence": "requested", "window_timeout_seconds": timeout}
+    if memory_mib is not None:
+        initial.update(memory_mib=memory_mib, memory_evidence="requested")
+    write_json(run / "run.json", initial)
     write_atomic(current, (run.name + "\n").encode())
     with (run / "supervisor.log").open("ab", buffering=0) as out:
         supervisor = subprocess.Popen([sys.executable, str(Path(__file__).resolve()), "_supervise", str(run)],
@@ -864,6 +892,8 @@ def capture(run, state, window, label):
                 "sysout": state["sysout"], "sysout_evidence": state["sysout_evidence"],
                 "capture_harness": identity(Path(__file__).resolve()), "launch_plan": state.get("launch_plan"),
                 "termination_evidence": "Join run.json in this generation after shutdown."}
+    if "memory_mib" in state:
+        evidence.update(memory_mib=state["memory_mib"], memory_evidence=state["memory_evidence"])
     if state.get("launcher_preflight") is not None:
         evidence["launcher_preflight"] = state["launcher_preflight"]
     # Each artifact is installed atomically. Preserve either artifact if an
@@ -918,6 +948,7 @@ def parser():
         if name == "start":
             sub.add_argument("--sysout", choices=release.SYSOUTS, default=DEFAULT_SYSOUT,
                              help="fresh packaged boot profile (default: %(default)s)")
+            sub.add_argument("--memory-mib", choices=("256",), help="request 256 MiB for a fresh full sysout only")
             sub.add_argument("--timeout", type=seconds, default=35, help="seconds to wait for window after launch")
         elif name == "wait":
             sub.add_argument("--timeout", type=seconds, default=20, help="seconds to wait for final state without signaling")
@@ -969,9 +1000,12 @@ def main(argv=None):
             result = wait_run(run, args.timeout)
             print(json.dumps(result, indent=2, sort_keys=True))
             return int(result["status"] == "failed")
+        if args.cmd == "start":
+            memory_mib = int(args.memory_mib) if args.memory_mib is not None else None
+            validate_memory_profile(args.sysout, memory_mib)
         with session_lock(args.session, create=args.cmd == "start") as session:
             if args.cmd == "start":
-                result = start(session, args.timeout, args.sysout)
+                result = start(session, args.timeout, args.sysout, memory_mib=memory_mib)
             else:
                 run = current_run(session)
                 if args.cmd == "status":
