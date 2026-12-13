@@ -36,6 +36,7 @@ DRIVER = r"""
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/stat.h>
 #include <unistd.h>
 
 _Alignas(4) static DLword arena[8192];
@@ -44,17 +45,41 @@ jmp_buf jmpbuf;
 unsigned int TIMEOUT_TIME = 0;  /* The process has an external timeout instead. */
 int error(const char *s) { fputs(s, stderr); abort(); }
 
-/* Optional fault at the native open boundary, after version maintenance. */
-static int deny_open;
+/* Faults are enabled only by explicit commands, on disposable fixtures. */
+static int deny_open, deny_link, stop_at_link, deny_fstat, freeze_mtime;
+static int native_fd = -1, link_already_exists;
 int __real_open(const char *, int, ...);
+int __real_link(const char *, const char *);
+int __real_fstat(int, struct stat *);
+int __real_stat(const char *, struct stat *);
 int __wrap_open(const char *path, int flags, ...) {
   if (deny_open) { errno = EACCES; return -1; }
-  if (!(flags & O_CREAT)) return __real_open(path, flags);
+  if (!(flags & O_CREAT)) return native_fd = __real_open(path, flags);
   va_list args;
   va_start(args, flags);
   int mode = va_arg(args, int);
   va_end(args);
-  return __real_open(path, flags, mode);
+  return native_fd = __real_open(path, flags, mode);
+}
+int __wrap_link(const char *from, const char *to) {
+  /* Never trigger on pre-repair (the source has an uninitialized fd there). */
+  if (native_fd >= 0 && stop_at_link) _exit(77);
+  if (native_fd >= 0 && deny_link) { errno = EACCES; return -1; }
+  int result = __real_link(from, to);
+  if (result == -1 && errno == EEXIST) link_already_exists = 1;
+  return result;
+}
+int __wrap_fstat(int fd, struct stat *st) {
+  if (deny_fstat && fd == native_fd) { errno = EIO; return -1; }
+  return __real_fstat(fd, st);
+}
+int __wrap_stat(const char *path, struct stat *st) {
+  int result = __real_stat(path, st);
+  if (!result && freeze_mtime && S_ISDIR(st->st_mode)) {
+    const char *leaf = strrchr(path, '/');
+    if (leaf && !strcmp(leaf, "/MixedDir")) st->st_mtim = (struct timespec){123, 456};
+  }
+  return result;
 }
 
 enum { INPUT = 16, OUTPUT = 32, SRC = 256, DST = 4096,
@@ -68,6 +93,17 @@ static void string_at(LispPTR cell, LispPTR base, const char *text) {
   a->fillpointer = strlen(text);
   char *out = (char *)NativeAligned2FromLAddr(base);
   for (; *text; ++text, ++out) *BYTEPTR(out) = *text;
+}
+
+static void recognize(const char *device, const char *name, int mode) {
+  string_at(INPUT, SRC, name);
+  string_at(OUTPUT, DST, "");
+  LispPTR a[] = {INPUT, S_POSITIVE | mode, OUTPUT, ERR};
+  LispPTR result = !strcmp(device, "dsk") ? DSK_getfilename(a) : UFS_getfilename(a);
+  if (!result) { puts("NIL"); return; }
+  char *out = (char *)NativeAligned2FromLAddr(DST);
+  for (unsigned len = result & 0xffff; len; --len, ++out) putchar(*BYTEPTR(out));
+  puts("");
 }
 
 int main(int argc, char **argv) {
@@ -93,23 +129,38 @@ int main(int argc, char **argv) {
   int mode = atoi(argv[4]);
   if (mode < 0 || mode > 5 || mode == 4) return 2;
   if (!strcmp(argv[1], "recognize")) {
-    string_at(INPUT, SRC, argv[3]);
-    string_at(OUTPUT, DST, "");
-    LispPTR a[] = {INPUT, S_POSITIVE | mode, OUTPUT, ERR};
-    LispPTR result = !strcmp(argv[2], "dsk") ? DSK_getfilename(a) : UFS_getfilename(a);
-    if (!result) { puts("NIL"); return 0; }
-    char *out = (char *)NativeAligned2FromLAddr(DST);
-    for (unsigned len = result & 0xffff; len; --len, ++out) putchar(*BYTEPTR(out));
-    puts("");
-  } else if (!strcmp(argv[1], "put") || !strcmp(argv[1], "put-denied") ||
-             !strcmp(argv[1], "get")) {
+    recognize(argv[2], argv[3], mode);
+  } else if (!strcmp(argv[1], "recognize-create")) {
+    /* One process, same directory and stem: add a numbered entry between calls. */
+    int keep_mtime = !strcmp(argv[2], "frozen");
+    if (argc != 6) return 2;
+    const struct timespec first[2] = {{1700000000, 10}, {1700000000, 10}};
+    const struct timespec second[2] = {{1700000000, 20}, {1700000000, 20}};
+    if (utimensat(AT_FDCWD, "MixedDir", first, 0)) return 3;
+    recognize("dsk", argv[3], mode);
+    int fd = __real_open(argv[5], O_CREAT | O_EXCL | O_WRONLY, 0600);
+    if (fd < 0 || close(fd) ||
+        utimensat(AT_FDCWD, "MixedDir", keep_mtime ? first : second, 0)) return 3;
+    recognize("dsk", argv[3], mode);
+  } else if (!strncmp(argv[1], "put", 3) || !strcmp(argv[1], "get")) {
     deny_open = !strcmp(argv[1], "put-denied");
-    int output = deny_open || !strcmp(argv[1], "put");
+    deny_link = !strcmp(argv[1], "put-link-denied");
+    stop_at_link = !strcmp(argv[1], "put-link-stop");
+    deny_fstat = !strcmp(argv[1], "put-fstat-denied");
+    freeze_mtime = !strcmp(argv[1], "put-frozen");
+    int output = strcmp(argv[1], "get") != 0;
     string_at(INPUT, SRC, argv[3]);
     LispPTR a[] = {INPUT, S_POSITIVE | mode, output ? ACCESS_OUTPUT : ACCESS_INPUT,
                    DATE, SIZE, ERR};
     LispPTR result = COM_openfile(a);
-    if (!result) { puts("NIL"); return 0; }
+    if (!result) {
+      if (deny_link || deny_fstat || freeze_mtime) {
+        int saved = *(int *)NativeAligned4FromLAddr(ERR);
+        int closed = native_fd >= 0 && fcntl(native_fd, F_GETFD) == -1 && errno == EBADF;
+        printf("NIL errno=%d fd-closed=%d link-existed=%d\n", saved, closed, link_already_exists);
+      } else puts("NIL");
+      return 0;
+    }
     int fd = result & 0xffff;
     if (output) {
       const char *payload = argc == 6 ? argv[5] : "new\n";
@@ -164,7 +215,8 @@ class MedleyHostFilesTest(unittest.TestCase):
         bsd_lib = ["-lbsd"] if use_bsd else []
         subprocess.run([*cc, "-std=gnu11", "-O0", "-DRELEASE=351", "-Iinc",
                         "-ffunction-sections", "-fdata-sections", *bsd_include,
-                        "driver.c", "src/dsk.c", "src/ufs.c", "-Wl,--gc-sections,--wrap=open",
+                        "driver.c", "src/dsk.c", "src/ufs.c",
+                        "-Wl,--gc-sections,--wrap=open,--wrap=link,--wrap=fstat,--wrap=stat",
                         *bsd_lib, "-o", str(cls.oracle)], cwd=work, check=True, timeout=60)
 
     def setUp(self):
@@ -300,6 +352,91 @@ class MedleyHostFilesTest(unittest.TestCase):
         self.assertEqual(self.recognize("missing>newfile", 0), "NIL")
         self.assertEqual(self.recognize("missing>newfile", 5), "NIL")
         self.assertEqual(self.recognize("missing>newfile", 2), "missing>newfile.;1")
+
+    def test_dsk_recognition_matrix(self):
+        for stem in ("Number", "Alias", "External"):
+            self.host_file(stem + ".~2~", b"two")
+            self.host_file(stem + ".~10~", b"ten")
+        self.host_file("Bare", b"bare")
+        self.host_file("External", b"external")
+        os.link(self.directory / "Alias.~2~", self.directory / "Alias")
+        for name, expected in [
+            ("missing", (None, None, "missing;1", "missing;1", "missing")),
+            ("missing;1", (None, None, "missing;1", "missing;1", "missing")),
+            ("missing;7", (None, None, "missing;7", "missing;7", "missing")),
+            ("bare", ("Bare;1", "Bare;1", "Bare;2", "Bare;1", "bare")),
+            ("bare;1", ("bare;1", "bare;1", "bare;1", "bare;1", "bare")),
+            ("bare;2", (None, None, "bare;2", "bare;2", "bare")),
+            ("number", ("Number;10", "Number;2", "Number;11", "Number;10", "number")),
+            ("number;2", ("Number;2", "Number;2", "Number;2", "Number;2", "number")),
+            ("number;7", (None, None, "Number;7", "Number;7", "number")),
+            ("alias", ("Alias;10", "Alias;2", "Alias;11", "Alias;10", "alias")),
+            ("alias;2", ("Alias;2", "Alias;2", "Alias;2", "Alias;2", "alias")),
+            ("alias;7", (None, None, "Alias;7", "Alias;7", "alias")),
+            ("external", ("External;11", "External;2", "External;12", "External;11", "external")),
+            ("external;11", ("External;11", "External;11", "External;11", "External;11", "external")),
+            ("external;7", (None, None, "External;7", "External;7", "external")),
+            ("absent>leaf", (None, None, "absent>leaf;1", "absent>leaf;1", None)),
+        ]:
+            for mode, want in zip((0, 1, 2, 3, 5), expected, strict=True):
+                with self.subTest(name=name, mode=mode):
+                    # The expected table omits the marker for an empty extension.
+                    leaf, sep, version = (want or "").partition(";")
+                    rendered = leaf + "." + sep + version if want else "NIL"
+                    self.assertEqual(self.recognize(name, mode), rendered)
+        self.assert_link("Alias", "Alias.~2~")
+        self.assertFalse((self.directory / "External.~11~").exists())
+
+    def test_dsk_failed_relink_after_successful_open(self):
+        for stem, op in [("Denied", "put-link-denied"), ("Stopped", "put-link-stop")]:
+            with self.subTest(op=op):
+                self.host_file(stem + ".~2~", b"two")
+                self.host_file(stem + ".~4~", b"four")
+                os.link(self.directory / (stem + ".~2~"), self.directory / stem)
+                # Existing version 2 skips pre-repair. Post-repair unlinks bare,
+                # then attempts to link 4. It must not undo the earlier truncate.
+                name = "{DSK}" + self.lisp_dir + stem + ";2"
+                if op == "put-link-stop":
+                    with self.assertRaises(subprocess.CalledProcessError) as stopped:
+                        self.run_oracle(op, "dsk", name, 2)
+                    self.assertEqual(stopped.exception.returncode, 77)
+                else:
+                    self.assertEqual(self.run_oracle(op, "dsk", name, 2),
+                                     b"NIL errno=0 fd-closed=1 link-existed=0\n")
+                self.assertFalse((self.directory / stem).exists())
+                self.assertEqual((self.directory / (stem + ".~2~")).read_bytes(), b"")
+                self.assertEqual((self.directory / (stem + ".~4~")).read_bytes(), b"four")
+
+    def test_dsk_final_fstat_failure_after_mkdir_open_repair(self):
+        name = "{DSK}" + self.lisp_dir + "Created>Child>Fresh;2"
+        self.assertEqual(self.run_oracle("put-fstat-denied", "dsk", name, 2),
+                         b"NIL errno=0 fd-closed=1 link-existed=0\n")
+        child = self.directory / "Created" / "Child"
+        bare, numbered = child / "Fresh", child / "Fresh.~2~"
+        self.assertEqual(bare.read_bytes(), b"")
+        self.assertTrue(bare.samefile(numbered))
+
+    def test_dsk_version_cache_between_calls(self):
+        for stem, time_mode, expected_second in [("Advance", "advance", 4), ("Hold", "frozen", 2)]:
+            with self.subTest(time_mode=time_mode):
+                self.host_file(stem + ".~2~", b"two")
+                result = self.run_oracle("recognize-create", time_mode, self.lisp_dir + stem, 0,
+                                         "MixedDir/" + stem + ".~4~").decode().splitlines()
+                self.assertEqual(result, [self.resolved + f"{stem}.;2",
+                                          self.resolved + f"{stem}.;{expected_second}"])
+                self.assertTrue((self.directory / (stem + ".~4~")).exists())
+                self.assertEqual(self.recognize(stem, 0), stem + ".;4")
+
+    def test_dsk_version_cache_within_create(self):
+        self.host_file("Frozen.~2~", b"two")
+        self.host_file("Frozen.~4~", b"four")
+        self.assertEqual(self.run_oracle("put-frozen", "dsk", "{DSK}" + self.lisp_dir + "Frozen;5", 2),
+                         b"NIL errno=0 fd-closed=1 link-existed=1\n")
+        # Pre-repair installed bare -> 4; the cached family still says there is
+        # no bare member, so post-repair tries the same link and gets EEXIST.
+        self.assert_link("Frozen", "Frozen.~4~")
+        self.assertEqual((self.directory / "Frozen.~5~").read_bytes(), b"")
+        self.assertEqual(self.recognize("Frozen", 0), "Frozen.;5")
 
     def test_dsk_pre_repair_remains_if_native_open_fails(self):
         for stem, bare in [("Missing", False), ("Stale", True)]:
