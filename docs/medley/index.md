@@ -101,6 +101,12 @@ options, and headless Xvfb automation.
   for a release-bounded comparison of window substrates, program selection,
   Exec and Listener histories, SEdit/TEdit versus EINE/ZWEI/Zmacs, saved memory
   images, and host file boundaries.
+- **Evaluate browser and WebAssembly feasibility:** Read
+  [Medley in the browser: upstream evidence, feasibility, and qualification boundary](browser-feasibility.md)
+  for an offline evidence-boundary note separating upstream Medley Online (VNC)
+  and `wasm.interlisp.org` reports from pinned Emscripten build sources, absent
+  local WASM release payloads, concrete source hazards, and proposed minimum
+  qualification jobs—without implementing browser support.
 - **See what software ships where:** Use the
   [software guide](software.md) to separate what boots in `lisp.sysout`
   (SEdit), `full.sysout` (TEdit, FileBrowser, Grapher, MasterScope, HelpSys),
@@ -201,6 +207,17 @@ options, and headless Xvfb automation.
   descriptors, readtable preview/dismissal, close, and restore), `SPY` stack
   sampling (`SPY.TREE`), and `BREAKDOWN`'s reproduced `BREAK0`/`BRKDWN2`
   failure—without mutating guest processes or claiming full binding coverage.
+- [Medley hardcopy to a PostScript file](hardcopy.md) separates Medley's
+  `VIEWER`/`PDF` printer default from stock PostScript bitmap export's
+  missing-metrics truncation (`%%EndSetup`) and verifies a completed one-page
+  16 × 8 PostScript bitmap export in private scratch using one hash-pinned
+  upstream Courier metrics file via scoped `FONTDEVICEPROP`—without invoking a
+  printer, PDF converter, or network service.
+- [From date-format menu to Lisp value in Medley](lispusers-workflow.md) walks
+  through loading on-disk `DATEFORMAT-EDITOR.LCOM` (M39 LispUsers) in
+  `full.sysout`, configuring a native `FREEMENU` date format with live preview,
+  returning a first-class `DATEFORMAT` list to `Exec (XCL)` for `IL:GDATE`, and
+  verifying reopen plus `Abort` cancellation.
 
 ## Study the release artifacts
 
@@ -284,6 +301,18 @@ its own compatibility profile, exclusions, and remaining test obligations:
   and safe conformance oracles for PSW (`WHO?`, `BT`, dynamic stale/rebuild
   refresh) and Who-Line (stock descriptors, `Select readtable` preview/cancel,
   Close/reinstall) without executing administrative or mutating leaves.
+- [Offscreen monochrome bitmap reimplementation specification](bitmap-reimplementation-specification.md)
+  defines the `Full-Bitmap/1` Level 1/Level 2 behavioral contract for private
+  one-bit Interlisp bitmaps, `BITMAPBIT`, clipped/overlapping `BITBLT` and
+  shading, and attached offscreen display-stream thin drawing—bounded to
+  logical pixels without claiming color, font, window, or backing-store ABI
+  parity.
+- [Full FileBrowser operations reimplementation specification](filebrowser-operations-reimplementation-specification.md)
+  defines `FULL-DSK/operations` `L1`/`L2` contracts for stock local `{DSK}`
+  FileBrowser row selection, **Copy**, **Rename**, **Recompute**, stale-row
+  handling, and the packaged plain-text **See** font failure—incorporating the
+  native menu tree without claiming `apps`/`lisp`, remote-device, or
+  repaired-font parity.
 
 ## Outside this release
 

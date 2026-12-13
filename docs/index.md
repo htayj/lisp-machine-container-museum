@@ -81,6 +81,16 @@ machine-readable metadata layer while retaining ordinary Markdown as the source.
   recompute, and byte-preserving read-only cold verification across three
   independent `apps.sysout` processes—without claiming whole-UI parity, crash
   recovery, or proof that the 2021 Browser-card report is fixed.
+- [Medley hardcopy to a PostScript file](medley/hardcopy.md) separates Medley's
+  `VIEWER`/`PDF` default from stock PostScript missing-metrics truncation and
+  verifies a completed one-page 16 × 8 PostScript bitmap export in private
+  scratch using a hash-pinned upstream Courier metrics file via scoped
+  `FONTDEVICEPROP`.
+- [From date-format menu to Lisp value in Medley](medley/lispusers-workflow.md)
+  walks through loading on-disk `DATEFORMAT-EDITOR.LCOM` (M39 LispUsers),
+  editing a date format through native `FREEMENU`, applying the returned
+  `DATEFORMAT` list with `IL:GDATE` in `Exec (XCL)`, and verifying reopen plus
+  `Abort` cancellation.
 - [Medley startup XCL Exec input reimplementation specification](medley/exec-input-reimplementation-specification.md)
   enumerates startup `full.sysout` guest keyaction/interrupt data, terminal and
   XCL syntax classes, resident TTYIN edit/plain selector lookups, and the typed
@@ -124,6 +134,16 @@ machine-readable metadata layer while retaining ordinary Markdown as the source.
   and safe conformance oracles for PSW (`WHO?`, `BT`, dynamic stale/rebuild
   refresh) and Who-Line (stock descriptors, `Select readtable` preview/cancel,
   Close/reinstall) without executing administrative or mutating leaves.
+- [Medley offscreen monochrome bitmap reimplementation specification](medley/bitmap-reimplementation-specification.md)
+  defines `Full-Bitmap/1` Level 1/Level 2 logical-pixel contracts for private
+  one-bit Interlisp bitmaps, `BITMAPBIT`, clipped/overlapping `BITBLT` and
+  shading, and attached offscreen display-stream thin drawing—without claiming
+  color, font, window, or backing-store ABI parity.
+- [Medley Full FileBrowser operations reimplementation specification](medley/filebrowser-operations-reimplementation-specification.md)
+  defines `FULL-DSK/operations` `L1`/`L2` contracts for stock local `{DSK}`
+  FileBrowser row selection, **Copy**, **Rename**, **Recompute**, stale-row
+  handling, and the packaged plain-text **See** font failure—incorporating the
+  native menu tree.
 - [CADR and Genera interface style guide](cadr-and-genera-interface-style-guide.md)
   turns source, preserved-font, and reviewed runtime evidence into separate,
   release-profiled visual, typographic, layout, and interaction guidance for
@@ -227,6 +247,11 @@ machine-readable metadata layer while retaining ordinary Markdown as the source.
   gates a local licensed-world implementation through Ivory engine validation,
   communication and coprocessor closure, paging, Cold Load, a bounded X11 server,
   persistence, and explicit useful partial releases.
+- [Medley in the browser: upstream evidence, feasibility, and qualification boundary](medley/browser-feasibility.md)
+  separates upstream Medley Online (VNC) and `wasm.interlisp.org` reports from
+  pinned Emscripten build sources, absent local WASM release payloads, concrete
+  source hazards, and minimum offline qualification jobs—without implementing
+  browser support.
 - [Lisp Listeners and editable input reimplementation specification](lisp-listeners-reimplementation-specification.md)
   defines the System 46, System 303, and Genera 8.5 Listener state, histories,
   input editing, ZDT/ZTOP embodiments, command dispatch, recovery, visible regions,

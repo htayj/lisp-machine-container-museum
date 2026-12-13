@@ -3,7 +3,7 @@ type: Application Dossier
 title: Optional Medley software — Sketch, Lafite, and LOOPS
 description: Bounded activation checks for the bundled Sketch and Lafite libraries and the externally distributed LOOPS class browser on the pinned Medley full image.
 tags: [medley, sketch, lafite, loops, interlisp]
-timestamp: 2026-12-13T05:45:00Z
+timestamp: 2026-12-13T06:11:00Z
 ---
 
 # Optional Medley software: Sketch, Lafite, and LOOPS
@@ -58,6 +58,13 @@ No local message fixture, account, credentials, recipient, or mail-service confi
 ![Lafite front panel displaying No Mail Handler Loaded above the Lafite title bar and the Browse, Send Mail, and Quit buttons.](../assets/medley-screenshots/lafite-no-mail-handler.png)
 
 *Runtime observation, pinned `full.sysout` (2026-12-13 UTC): the Lafite front panel reports “No Mail Handler Loaded” above `Browse`, `Send Mail`, and `Quit`. The crop verifies the displayed transport status only—not Browse, Send Mail, or mail delivery. Medley interface credited to Interlisp.org, Xerox, Venue, John Sybalsky, and other historical contributors and respective rights holders. Reproduced for scholarship under U.S. fair use per the [capture-specific rights review](../screenshot-publication-rights-review.md#medley-lafite-unconfigured-mail-handler); see [screenshot provenance and credit](../assets/medley-screenshots/index.md#lafite-no-mail-handler). No affiliation or endorsement is implied, and this PNG is excluded from repository-wide software and content licenses.*
+
+### Why shipped communications support differs from activation
+
+Read-only inspection of the pinned source separates four states across Medley's communications areas ([M24 Chat and terminal clients](software-areas-and-applications.md#m24-chat-and-terminal-clients) and [M25 Lafite](software-areas-and-applications.md#m25-lafite)): **shipped module on disk**, **loaded code**, **visible UI**, and **usable transport or service**. Neither area was given a local mail fixture, host shell environment, or network peer in the museum's isolated runs, and this section records source boundaries only—not operational network or service configuration.
+
+- **Lafite (`M25`): UI/folder load vs. separate mail handlers.** Core [`LAFITE`'s file-load list][lafite-load] loads UI, folder, browse, send, and message modules rather than mail transports. That is why activating Lafite in `full.sysout` displays **No Mail Handler Loaded** ([`LAFITE-MAIL`][lafite-status])—a missing-handler state distinct from **Mode Not Set**, mailbox contents, authentication failure, or an unreachable host—and why the empty local `{DSK}<state>` folder does not imply that any remote mailbox was polled. Separate transport modules do ship in `library/lafite/`: [`LAFITE-NSMAIL`][lafite-ns] and [`LAFITE-NEWNSMAIL`][lafite-newns] for Xerox NS mail, and [`LAFITE-UNIXMAIL`][lafite-unix-decl], which declares historical Unix-side process or TCP sending alongside mailer or local-spool receiving. Unix mail support therefore involves distinct local-spool, external-helper, and network dependencies rather than a single remote-server path; none of those handlers was loaded, configured, or tested here.
+- **Chat and terminal clients (`M24`): menu registration vs. two offline boundaries.** Unlike Lafite, [`LOADUP-FULL`][loadup-full-chat] directly loads `CHAT`, `TEDIT-CHAT`, `UNIXCOMM`, and `UNIXCHAT` (with `full.dribble` also logging `DMCHAT` and `CHATTERMINAL`), and [`CHAT`][chat-menu] registers **Chat** in the native background menu (`WINDOWPROP`/`MENU` in [`CHAT` window hooks][chat-hooks], not CLIM) independently of any peer. That background-menu entry in [input and windows](input-and-windows.md#runtime-observations-and-reproduction) is the museum's only `M24` runtime witness; neither a Chat terminal window nor any error dialog was opened. In pinned source, two distinct boundaries separate registration from use: [`UNIXCHAT`][unixchat] registers `SHELL` as a **local** Maiko shell stream over `UNIXCOMM` (unavailable inside the private Bubblewrap sandbox because no ordinary host shell utilities are mounted, not because of network isolation), while remote handlers ship separately on disk—[`NSCHAT`][nschat] for Xerox NS/Courier services and historically named [`UNIXTELNET`][unixtelnet], whose pinned Maiko path wraps a shell-backed SSH client rather than a demonstrated native Telnet path. Shipping those files on disk does not establish runtime registration, connected terminal UI, or present-day service compatibility.
 
 ## LOOPS
 
@@ -116,8 +123,17 @@ All three sessions ended through the harness’s host stop: `SIGTERM` (`-15`) to
 [lafite-browse]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/library/lafite/LAFITE-BROWSE
 [lafite-tedit]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/library/lafite/LAFITE-TEDIT
 [lafite-status]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/library/lafite/LAFITE-MAIL#L732-L744
+[lafite-load]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/library/lafite/LAFITE#L849-L857
 [lafite-ns]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/library/lafite/LAFITE-NSMAIL
+[lafite-newns]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/library/lafite/LAFITE-NEWNSMAIL#L805-L815
 [lafite-unix]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/library/lafite/LAFITE-UNIXMAIL
+[lafite-unix-decl]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/library/lafite/LAFITE-UNIXMAIL#L23-L29
+[loadup-full-chat]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/internal/loadups/LOADUP-FULL#L84-L88
+[chat-menu]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/library/CHAT#L765-L809
+[chat-hooks]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/library/CHAT#L623-L632
+[unixchat]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/library/UNIXCHAT#L64-L96
+[nschat]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/library/NSCHAT#L338-L381
+[unixtelnet]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/library/UNIXTELNET#L27-L52
 [loops-repo]: https://github.com/Interlisp/loops/tree/8508dd0d9af4b237c4f18c05d6655fefc621dfa3
 [loops-loader]: https://github.com/Interlisp/loops/blob/8508dd0d9af4b237c4f18c05d6655fefc621dfa3/system/LOADLOOPS
 [loops-manual]: https://github.com/Interlisp/loops/blob/8508dd0d9af4b237c4f18c05d6655fefc621dfa3/doc/refman/10A-BROWSER.TEDIT
