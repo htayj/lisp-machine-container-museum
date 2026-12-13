@@ -93,9 +93,12 @@ options, and headless Xvfb automation.
 - **Separate historical and maintained profiles:** Read
   [Historical Interlisp-D and maintained Medley VM profiles](historical-release-profiles.md)
   for selectable Koto, Lyric, Medley 1.x, and Medley 2.0/2.01 historical
-  profiles (manual and source evidence) alongside the maintained Maiko
-  `RELEASE=351` sysout and host-backend profiles, dated feature deltas, and
-  compatibility boundaries.
+  profiles (manual, source, and documentary period-media identification keys)
+  alongside the maintained Maiko `RELEASE=351` sysout and host-backend
+  profiles, dated feature deltas, and compatibility boundaries, and see
+  [Four February 2021 Medley Git loadups: inert metadata and comparison](archival-loadups.md)
+  for offline blob-identity and inert header inspection of four February 2021
+  Git sysouts (not booted and not commercial-period 1985–1992 images).
 - **Compare Medley with CADR and Genera:** Read
   [Comparing Lisp workstations: Medley, MIT CADR/LM-3, and Symbolics Genera](comparing-lisp-workstations.md)
   for a release-bounded comparison of window substrates, program selection,
@@ -269,11 +272,12 @@ options, and headless Xvfb automation.
   dribbles and selected source declarations without inferring startup activation.
 - [Medley fallback module index](module-index.md) provides a deterministic
   static per-path lookup index for all 388 directory-fallback modules (`M34`:
-  142, `M38`: 19, `M39`: 204, `M40`: 23)—mapping 386 pinned Git-readable source
-  candidates (including boundedly decoded `IL-SIM.gz`), 1 release-only
-  candidate (`RDSYS`), 1 path with no readable source (`DIR-TREE`), 132 joined
-  dribble matches (75 exact compiled paths), and 71 selected literal load
-  declarations—without claiming compiler-input identity, image residency, UI
+  142, `M38`: 19, `M39`: 204, `M40`: 23)—covering 386 paths with a pinned Git
+  source candidate (including boundedly decoded `IL-SIM.gz`), 1 path with a
+  release-only source candidate (`RDSYS`), 1 path with no readable candidate
+  (`DIR-TREE`), 132 paths with at least one joined dribble record (75 with an
+  exact compiled path), and 71 paths with at least one selected literal load
+  declaration—without claiming compiler-input identity, image residency, UI
   substrate, or a runtime audit of all 388 modules.
 - [Display fonts](display-fonts.md) inspects the 310 shipped display-font
   containers (306 version 2 and four version 1) and their direct, indirect, and
@@ -281,6 +285,13 @@ options, and headless Xvfb automation.
 - [Online help](online-help.md) explains how HelpSys links the Interlisp-D
   Reference Manual hash index (`IRM.HASHFILE`), `IRM.DINFOGRAPH`, and TEdit
   files, with a bounded offline inspection of the index buckets.
+- [Four February 2021 Medley Git loadups: inert metadata and comparison](archival-loadups.md)
+  authenticates four `Interlisp/medley` (`4e5f0be`, February 14, 2021) binary
+  `.sysout` blobs (`lisp.sysout`, `full.sysout`, `xlisp.sysout`,
+  `xfull35.sysout`) against their pinned Git blob SHA-1 OIDs and inspects their
+  `maiko-release-351` `IFPAGE`/`FPTOVP` headers inertly alongside Venue and
+  maintained 2026 images—without booting, extracting Lisp heaps, redistributing
+  payloads, or establishing commercial-period 1985–1992 system-image identity.
 
 ## Reimplement a layer
 

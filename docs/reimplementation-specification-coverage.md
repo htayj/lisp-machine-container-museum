@@ -3,7 +3,7 @@ type: Coverage Index
 title: Reimplementation specification coverage
 description: The finite D01-D60 worklist for release-bounded, implementation-ready specifications of the CADR, LM-3, and Genera software areas documented by this museum.
 tags: [lisp-machine, mit-cadr, lm-3, genera, reimplementation, specification, coverage]
-timestamp: 2026-12-13T03:45:00-05:00
+timestamp: 2026-12-13T03:50:00-05:00
 ---
 
 # Reimplementation specification coverage
@@ -45,22 +45,25 @@ all-opt-in acceptance run across the 25 Medley test modules on source bytes
 verified blob-equivalent to `d5a5192`, `2026-12-13T06:27:48Z–06:42:25Z`,
 `unittest` `874.638 s`, 31 owned generations stopped as 24 natural `0/0`
 wrapper exits and 7 deliberate Full host `-15/0` cleanup stops—with static-site
-checks run separately, current verified 40-module clean-environment offline
-discovery (`Ran 180 tests, OK (skipped=62)`: 119 offline passing test methods,
-61 explicit opt-in method skips, plus 1 class-level `setUpClass` skip on
+checks run separately, current verified 41-module clean-environment offline
+discovery (`Ran 181 tests, OK (skipped=63)`: 119 offline passing test methods,
+62 explicit opt-in method skips, plus 1 class-level `setUpClass` skip on
 `test_medley_module_index.PinnedIndexTests` covering 5 release-pinned checks),
 the five separate Phase 1 application-dossier opt-in modules across 7 clean
 stopped generations, the five separate owner-tested Phase 3 specification-closure
 opt-in modules across 6 clean stopped generations per single pass, the
 Phase 4 static fallback-index tests plus two separate M39 LispUsers opt-in
-modules across 2 clean stopped `full` generations per single pass, and the
+modules across 2 clean stopped `full` generations per single pass, the
 Phase 5 host-only launcher/harness checks (`48/48` offline on revised
 `run.py` `e6c85f17…` / `medley-computer-use.py` `713eebb0…`, kept separate from
 historical `7eab70c8…` / `b9b04201…` evidence), fresh-`full` default-vs.-256 MiB
 opt-in smoke (`tests/test_medley_memory_profile.py`, 2 clean stopped `full`
-generations), and inert two-input browser preflight
+generations, independently replayed alongside Calendar default smoke across 3
+clean `0/0` stops), and inert two-input browser preflight
 (`tests/test_medley_browser_inputs.py`, `7` offline + `1` pinned-archive opt-in
-= `8/8`) tracked separately outside that `d5a5192` baseline, no combined
+= `8/8`), and the Phase 6 inert four-file February 2021 archival-loadup metadata
+check (`tests/test_medley_archival_loadups.py`, opt-in offline, no guest runs)
+tracked separately outside that `d5a5192` baseline, no combined
 all-opt-in acceptance run since `d5a5192`, and no hosted GitHub Actions claim)
 is distinct from behavioral completeness. Its **fourteen bounded
 contracts** are governed by
@@ -251,18 +254,18 @@ executed since `d5a5192`):**
   ([`tests/test_medley_makegraph.py`](../tests/test_medley_makegraph.py), 1/1
   across 1 clean stopped `full` generation).
 - **Phase 5 optional 256 MiB fresh-Full launch smoke and inert browser-input
-  preflight (no new specification or spec closure; current verified
-  clean-environment 40-module offline discovery reports
-  `Ran 180 tests, OK (skipped=62)`: 119 offline passing test methods, 61
-  explicit opt-in method skips, plus 1 class-level `setUpClass` skip on
-  `test_medley_module_index.PinnedIndexTests` covering 5 release-pinned
-  checks):** revised launcher/harness (`containers/medley/run.py` `e6c85f17…`
-  and `scripts/medley-computer-use.py` `713eebb0…`, tracked separately from
+  preflight (no new specification or spec closure; dated witness when offline
+  40-module discovery reported `Ran 180 tests, OK (skipped=62)`):** revised
+  launcher/harness (`containers/medley/run.py` `e6c85f17…` and
+  `scripts/medley-computer-use.py` `713eebb0…`, tracked separately from
   historical `7eab70c8…` / `b9b04201…` evidence; `48/48` host-only offline
   checks across `test_medley_launcher.py` [13] and `test_medley_computer_use.py`
   [35]) plus opt-in live
   [`tests/test_medley_memory_profile.py`](../tests/test_medley_memory_profile.py)
-  (`dd386b60…`, 1/1 across 2 clean stopped fresh-`full` arms in `11.421 s`;
+  (`dd386b60…`, 1/1 across 2 clean stopped fresh-`full` arms in `11.421 s`,
+  independently replayed in serial alongside default-profile
+  `test_medley_calendar.py` [`11.243 s` + `19.296 s`, 3 clean `0/0` stops, zero
+  code changes];
   [optional 256 MiB fresh-Full opt-in](medley/runtime.md#optional-256-mib-fresh-full-opt-in),
   verifying `-m 256` launch plan and responding GUI without measuring VM
   capacity, SaveVM/resume, or `apps`/`lisp` 256 MiB), and inert metadata-only
@@ -274,6 +277,20 @@ executed since `d5a5192`):**
   verifying `input_identity="verified"` for the two `full`-profile archive
   members only—zero extraction, boot-dependency closure, browser/SDL execution,
   or redistribution claims).
+- **Phase 6 archival loadup metadata and period-media keys (no new specification
+  or spec closure; current verified clean-environment 41-module offline
+  discovery reports `Ran 181 tests, OK (skipped=63)`: 119 offline passing test
+  methods, 62 explicit opt-in method skips, plus 1 class-level `setUpClass` skip
+  on `test_medley_module_index.PinnedIndexTests` covering 5 release-pinned
+  checks):** inert authentication and `IFPAGE`/`FPTOVP` metadata comparison of
+  [four February 2021 Medley Git loadups](medley/archival-loadups.md)
+  ([`tests/test_medley_archival_loadups.py`](../tests/test_medley_archival_loadups.py),
+  `07e1e444…`, opt-in offline via `MEDLEY_ARCHIVAL_LOADUPS_ROOT`, no guest
+  execution or payload redistribution) alongside documentary period-media
+  identification keys in
+  [historical release profiles](medley/historical-release-profiles.md)—preserving
+  explicit negative commercial-period archive scope (February 2021 Git blobs are
+  neither booted nor authenticated as 1985–1992 commercial releases).
 
 None of these fourteen contracts claims full Medley compatibility or exhaustive
 effective binding parity across unexercised command bodies, physical key

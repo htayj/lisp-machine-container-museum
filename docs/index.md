@@ -41,9 +41,16 @@ machine-readable metadata layer while retaining ordinary Markdown as the source.
   editing models, saved memory images, and host file boundaries.
 - [Historical Interlisp-D and maintained Medley VM profiles](medley/historical-release-profiles.md)
   separates historical Xerox, Envos, and Venue profiles (Koto, Lyric, Medley
-  1.x, Medley 2.0/2.01) from the maintained Linux x86-64 Medley distribution
-  and Maiko `RELEASE=351` sysout and backend profiles, with dated feature
-  deltas and compatibility boundaries.
+  1.x, Medley 2.0/2.01, plus documentary period-media identification keys) from
+  the maintained Linux x86-64 Medley distribution and Maiko `RELEASE=351`
+  sysout and backend profiles, with dated feature deltas and compatibility
+  boundaries.
+- [Four February 2021 Medley Git loadups: inert metadata and comparison](medley/archival-loadups.md)
+  authenticates four February 14, 2021 `Interlisp/medley` (`4e5f0be`) sysout
+  blobs (`lisp`, `full`, `xlisp`, `xfull35`) against their Git blob SHA-1 OIDs
+  and inspects their `maiko-release-351` `IFPAGE`/`FPTOVP` headers inertly
+  against Venue and maintained 2026 images—without booting, redistributing
+  payloads, or authenticating any commercial-period 1985–1992 release image.
 - [What Medley's lisp, full, and apps images can do at boot](medley/application-profiles.md)
   distinguishes exported names, resident code, desktop activation, and exercised
   capabilities across the three packaged sysouts (`EDITBM`, CLOS and
