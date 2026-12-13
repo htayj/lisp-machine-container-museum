@@ -25,35 +25,40 @@ a saved `lisp.virtualmem` requires a separate boot via `desktop.py --resume` or
 
 ## Choose how to read
 
-1. [**Start the linear guided session**](guided-session.md) if this is your first visit.
-   Read it from top to bottom for exact forms, mouse gestures, recovery habits, safe
-   saving, and the continuous `scripts/medley-tour.py` replay record.
-2. Keep [**Finding your way around Medley Interlisp**](orientation.md) open as a compact
+1. [**Start the linear `full.sysout` guided session**](guided-session.md) if this is your
+   first visit. Read it from top to bottom for exact forms, mouse gestures, recovery
+   habits, safe saving, and the continuous `scripts/medley-tour.py` replay record.
+2. Continue into **`apps.sysout`** with
+   [**Exploring CLOS, Rooms, and NoteCards in Medley's `apps.sysout`**](apps-session.md):
+   a hands-on guided tour across **three separate, independent sessions** covering CLOS
+   and `CLOS-browser`, Rooms activation and settled **Go to Room** versus **Make Door**
+   switching, NoteCards activation and NoteFile creation, Text and one-node Browser
+   cards, cold-process read-only reopening, safe exits, and verified failure traps.
+3. Keep [**Finding your way around Medley Interlisp**](orientation.md) open as a compact
    reference for the booted desktop, three mouse buttons, guest TTY ownership, X11 key
    mapping, `{DSK}` versus `{UNIX}` files, and lifelines.
-3. Use the [**Medley Interlisp application atlas**](applications.md) after the story for
-   the finite map of preloaded, activated, on-disk, and out-of-profile Medley
+4. Use the [**Medley Interlisp application atlas**](applications.md) after the stories
+   for the finite map of preloaded, activated, on-disk, and out-of-profile Medley
    facilities—separating required, loaded, activated, and invoked status—alongside the
    **Animated gesture guide**.
-4. Take the hands-on route into **`apps.sysout`** with
-   [**Reopening a saved Medley NoteFile in a fresh process**](../../medley/notecards-reopen.md),
-   which creates and checkpoints a synthetic NoteFile, Text card, and one-node Browser
-   card and reopens a byte-identical copy read-only in a second cold `apps.sysout`
-   process.
 5. Consult [**Interlisp and Medley**](../../medley/index.md) for the underlying evidence
    dossiers, including [editor workflows](../../medley/editor-workflows.md),
    [browsing and inspection](../../medley/browsing-and-inspection.md),
    [FileBrowser `See` analysis and scoped `IL::TEDIT-SEE` workaround](../../medley/filebrowser-see.md),
    [online-manual lookup](../../medley/help-workflow.md),
+   [application profiles (`lisp`, `full`, `apps`)](../../medley/application-profiles.md),
+   [`apps.sysout` desktop activation and input dispatch](../../medley/apps-desktop-reimplementation-specification.md),
+   [fresh-process NoteFile reopening](../../medley/notecards-reopen.md),
    [input and windows](../../medley/input-and-windows.md), and
    [runtime evidence](../../medley/runtime.md).
 
-The atlas is intentionally separate from the story. It accounts for `apps.sysout`
-activation layers (`Rooms`, `NoteCards`, `CLOS`), unexercised tools, sandbox-blocked
-network and printing paths, and out-of-profile historical systems that cannot honestly be
-folded into a `full.sysout` beginner session.
+The atlas is intentionally separate from the guided stories. It accounts for unexercised
+tools, sandbox-blocked network and printing paths, and out-of-profile historical systems
+that cannot honestly be folded into beginner sessions.
 
-## The story's route
+## The stories' routes
+
+**Primary `full.sysout` session** ([guided-session.md](guided-session.md)):
 
 ```text
 Exec (XCL) live evaluation and result reuse
@@ -66,8 +71,19 @@ Exec (XCL) live evaluation and result reuse
   → Safe (IL:LOGOUT) / --resume versus host stop
 ```
 
-The guided tour embeds only its reviewed native-scale Exec transcript still and a short
-five-frame action-boundary gesture loop for the Background menu; reviewed application
-stills remain beside their full provenance in the linked evidence dossiers.
+**Dedicated `apps.sysout` sessions** ([apps-session.md](apps-session.md), kept in
+separate fresh boots rather than chaining mixed activations):
 
-[Begin: A first session in Medley Interlisp →](guided-session.md)
+```text
+Session A (composite of separate fresh witnesses): CLOS + CLOS-browser (active at boot) → Activate Rooms → Go to Room vs. Make Door → (IL:LOGOUT)
+Session B: Empty /state/notefiles/ → Activate NoteCards → Create/Open NoteFile → Text + Browser cards → Checkpoint, Close & (IL:LOGOUT)
+Session C: Cold apps.sysout + copied NoteFile only → Open read-only → Reopen Text (Revert) → Reopen Browser → Close & (IL:LOGOUT)
+```
+
+The `full.sysout` guided tour embeds only its reviewed native-scale Exec transcript still
+and a short five-frame action-boundary gesture loop for the Background menu; reviewed
+application stills (including the three `apps.sysout` stills linked from
+[apps-session.md](apps-session.md)) remain embedded beside their full provenance in the
+linked evidence dossiers per the museum's capture-specific publication reviews.
+
+[Begin: A first session in Medley Interlisp (`full.sysout`) →](guided-session.md) · [Next: Exploring CLOS, Rooms, and NoteCards (`apps.sysout`) →](apps-session.md)

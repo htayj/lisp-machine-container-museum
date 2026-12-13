@@ -1,0 +1,41 @@
+name: Medley offline tests
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "containers/medley/**"
+      - "scripts/*medley*.py"
+      - "tests/test_medley*.py"
+      - ".github/workflows/medley.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "containers/medley/**"
+      - "scripts/*medley*.py"
+      - "tests/test_medley*.py"
+      - ".github/workflows/medley.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.14"
+
+      - name: Run offline Medley unittests (including private opt-in skip reports)
+        run: |
+          # Leave private oracle opt-ins unset; verbose discovery prints each skip reason.
+          env -i PATH="$PATH" HOME="$RUNNER_TEMP" \
+            python -m unittest discover -v -s tests -p 'test_medley*.py'
