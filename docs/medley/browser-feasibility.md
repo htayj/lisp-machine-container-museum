@@ -3,7 +3,7 @@ type: Architecture Note
 title: "Medley in the browser: upstream evidence, feasibility, and qualification boundary"
 description: Offline feasibility assessment separating upstream Medley Online and WebAssembly reports from pinned Emscripten build sources, absent local browser payloads, strict nonclaims, and minimum qualification jobs—without implementing browser support.
 tags: [medley, maiko, webassembly, emscripten, browser, feasibility, preservation]
-timestamp: 2026-12-13T06:13:00Z
+timestamp: 2026-12-13T06:48:00Z
 ---
 
 # Medley in the browser: upstream evidence, feasibility, and qualification boundary
@@ -37,7 +37,7 @@ restricted strictly to the museum's native Linux X11 `ldex` baseline), and `O`
 | **Upstream Medley Online (hosted VNC)** | `P` only | Young et al. (IEEE CCECE 2025, p. 3, ref. [9]) and [Medley Online][medley-online] report a containerized VNC server with accounts for saved files. | Not checked or run here; proves nothing about current availability, security, deployed commit identity, persistence, or museum reproducibility. |
 | **Upstream experimental WebAssembly report (`wasm.interlisp.org`)** | `P` only (`O` locally) | Young et al. (2025, p. 3, ref. [10], accessed by authors `2025-03-16`) and the [Interlisp project page][il-project] link to `wasm.interlisp.org/medley.html` as an experimental browser service. | **Independently untested deployment:** no live site check performed; proves nothing about current availability, deployed commits, build flags, or behavior. |
 | **Pinned Emscripten frontend & build recipe (`635f9f8f` + `9259716e`)** | `S` only; `A` negative locally | Pinned Medley (`installers/wasm/medley.html`, `em_build.sh`) and Maiko (`bin/makeright`, `bin/makefile-emscripten.wasm_nl-wasm_nl`, `.github/workflows/buildRelease.yml`) contain readable no-load WebAssembly build and frontend sources. | Zero WASM/Emscripten assets in the pinned Medley release manifest or native tarball; no local Maiko Emscripten archive inspected; no local compilation or localhost browser run performed. |
-| **Museum isolated Linux X11 harness (`ldex`)** | `A` + `R` (see [runtime evidence](runtime.md)) | Reproducible, rootless Bubblewrap + private Xvfb execution of pinned `lisp.sysout`, `full.sysout`, and `apps.sysout` on classic X11 `ldex`. | Native X11 `ldex` does **not** stand in for SDL2 or Emscripten/WebAssembly execution. In `apps.sysout`, the **Documentation** strip's `MANUAL` button has an **inert dispatch witness only** ([HelpSys and DInfo specification](help-reimplementation-specification.md)); remaining external URL routes (`PRIMER`, `DOCS`, `NOTECARDS`, `ROOMS`) are not executed externally and exercise no browser runtime. |
+| **Museum isolated Linux X11 harness (`ldex`)** | `A` + `R` (see [runtime evidence](runtime.md)) | Reproducible, rootless Bubblewrap + private Xvfb execution of pinned `lisp.sysout`, `full.sysout`, and `apps.sysout` on classic X11 `ldex`. | Native X11 `ldex` does **not** stand in for SDL2 or Emscripten/WebAssembly execution. In `apps.sysout`, the **Documentation** strip's `MANUAL` button is specified from source in the [HelpSys and DInfo specification](help-reimplementation-specification.md) without a runtime click and reserved under `TODO-RUNTIME-EXTERNAL`; none of the external URL routes (`PRIMER`, `DOCS`, `MANUAL`, `NOTECARDS`, `ROOMS`) is executed externally or exercises a browser runtime. |
 
 ## What pinned upstream WebAssembly sources actually specify (`S`, reviewed offline)
 

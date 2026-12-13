@@ -3,7 +3,7 @@ type: Coverage Index
 title: Reimplementation specification coverage
 description: The finite D01-D60 worklist for release-bounded, implementation-ready specifications of the CADR, LM-3, and Genera software areas documented by this museum.
 tags: [lisp-machine, mit-cadr, lm-3, genera, reimplementation, specification, coverage]
-timestamp: 2026-12-13T00:32:00-05:00
+timestamp: 2026-12-13T01:45:00-05:00
 ---
 
 # Reimplementation specification coverage
@@ -26,29 +26,62 @@ those claims explicitly and gives unresolved work a concrete `TODO-RUNTIME` or
 ## Separate Medley coverage
 
 [Interlisp and Medley](medley/index.md) is tracked on its own
-[coverage register](medley/coverage.md) for the pinned modern Linux x86-64
-classic X11 release (`medley-261130-635f9f8f_260319-9259716e`, Maiko
-`RELEASE=351`, `LDEKBDTYPE=X`), rather than folded into the CADR/Genera D01–D60
-worklist below. Its **nine bounded contracts** separate four non-interactive
-subsystem layers from five interactive input, menu, development-tool, and
-`apps.sysout` desktop layers (targeting `full.sysout` + `MEDLEYDIR-INIT.LCOM`
-unless noted):
+[coverage register](medley/coverage.md) and finite `M01–M40`
+[software areas and applications catalog](medley/software-areas-and-applications.md)
+(paired with the [Medley native interface style guide](medley/interface-style-guide.md)
+and locally verified offline CI workflow definition
+[`.github/workflows/medley.yml`](../.github/workflows/medley.yml))
+for the pinned modern Linux x86-64 classic X11 release
+(`medley-261130-635f9f8f_260319-9259716e`, Maiko `RELEASE=351`, `LDEKBDTYPE=X`),
+rather than folded into the CADR/Genera D01–D60 worklist below. Reaching
+practical museum visitor and operator parity (runnable launchers, quickstart,
+offline CI workflow definition, M01–M40 census, native monochrome style guide,
+dual tours, 24 reviewed fair-use visuals, 14 live dossiers, and 14 bounded
+specifications backed by a local 148/148 serial all-opt-in acceptance run across
+all 25 Medley test modules on source bytes verified blob-equivalent to
+`d5a5192`, `2026-12-13T06:27:48Z–06:42:25Z`, `unittest` `874.638 s`, 31 owned generations
+stopped as 24 natural `0/0` wrapper exits and 7 deliberate Full host `-15/0`
+cleanup stops—with static-site checks run separately and no hosted GitHub
+Actions claim) is distinct from behavioral completeness. Its **fourteen bounded
+contracts** are governed by
+their own profile levels and named open obligations on the Medley register
+rather than by the CADR/Genera D01–D60 `Specified`/`Partial` completion rule
+below; they separate six non-interactive subsystem/API layers from eight
+interactive input, menu, FileBrowser-operations, development-tool,
+HelpSys/DInfo, process-tools (`PSW`/`Who-Line`), and `apps.sysout` desktop
+layers (targeting `full.sysout` + `MEDLEYDIR-INIT.LCOM` unless noted):
 
 - the [sysout image format and Maiko loader subset](medley/sysout-reimplementation-specification.md)
   (all three packaged sysouts; header/FPTOVP inspection plus headless native
-  Maiko overlay and `-m 256` capacity-handoff oracle; boot, guest execution,
-  and save remain reserved);
+  Maiko overlay and `-m 256` capacity-handoff oracle; `TODO-SOURCE-CLOSURE`,
+  boot, guest execution, and save remain reserved);
 - [guest-to-host file naming and version mapping](medley/host-files-reimplementation-specification.md)
   (11-group Maiko C oracle plus shipped guest recognition, case-switch, and
   binary/text stream probes; `TODO-RUNTIME-GUEST-FAILURE` remains open);
 - a [70-opcode Maiko virtual machine slice](medley/virtual-machine-reimplementation-specification.md)
   (single-instruction C source oracle plus public Exec arithmetic smoke check;
-  released-binary opcode, UFN, backward `JUMPXX`, and allocator/interrupt probes
-  remain open);
+  `TODO-RUNTIME-RELEASE-OPCODE`, `TODO-RUNTIME-UFN`,
+  `TODO-RUNTIME-JUMPXX-BACK`, and `TODO-RUNTIME-BOX-AND-IRQ` remain open);
 - [XCL top-level form evaluation and history](medley/xcl-evaluation-reimplementation-specification.md)
   (already-read ordinary-form contract with multi-Exec, retention,
   disabled-logging, sink-failure, and debugger-abort witnesses; arbitrary
   interleavings and resuming restarts remain open);
+- [File Package scratch source and selective load](medley/file-package-reimplementation-specification.md)
+  (`FP-S`/`FP-C` non-interactive API slice, inheriting only new-root `ASKUSER`:
+  explicit `FUNCTIONS` `ADDTOFILE`/`WHEREIS`, initial `MAKEFILE` and `REMAKE`,
+  cold mixed hit/miss `LOADFNS` without `WHEREIS` registration until full
+  `IL:LOAD`, and separate `CL:COMPILE-FILE` + DFASL-only cold load via opt-in
+  [`tests/test_medley_file_package.py`](../tests/test_medley_file_package.py);
+  `TODO-RUNTIME-FP-REMAKE`, `TODO-RUNTIME-FP-SELECT`, `TODO-RUNTIME-FP-INDEX`,
+  and `TODO-RUNTIME-FP-COMPILER` remain open);
+- [offscreen monochrome bitmap](medley/bitmap-reimplementation-specification.md)
+  (`Full-Bitmap/1` Level 1/2 non-interactive offscreen 1-bit API slice—no
+  application-owned UI bindings or CLIM: bitmap allocation, `BITMAPBIT`,
+  clipped/overlapping `BITBLT`, textured replacement `BLTSHADE`, and
+  display-stream thin `DRAWLINE`/`DRAWPOINT` with offsets and errors via
+  [`tests/test_medley_bitmap.py`](../tests/test_medley_bitmap.py);
+  `TODO-RUNTIME-LINE`, `TODO-RUNTIME-TILE`, `TODO-RUNTIME-ERROR`, and
+  `TODO-RUNTIME-STREAM` remain open);
 - [startup XCL Exec input](medley/exec-input-reimplementation-specification.md)
   (resident startup keyaction, readtable, TTYIN edit/plain selector, and typed
   command-name lookup oracle plus 11-case logical sequence, Help/interrupt,
@@ -57,35 +90,75 @@ unless noted):
   `TODO-RUNTIME-NUMERIC-EDGE`, `TODO-RUNTIME-LAYER-TRACE`,
   `TODO-RUNTIME-POINTER-EDGES`, and `TODO-RUNTIME-HELP-BACKEND` remain open);
 - [SEdit and TEdit input](medley/editor-input-reimplementation-specification.md)
-  (live 65,536-code scratch-editor lookup, controlled neutralized 65,536-code
-  loop replay, `TEDIT.GETINPUT` prompt/dirty-finish, SEdit dirty `Abort`, and
-  positional menu-tree / `Bold` `578/610` witnesses via
+  (live 65,536-code scratch-editor lookup, neutralized 65,536-code loop replay,
+  `TEDIT.GETINPUT` prompt/dirty-finish, SEdit dirty `Abort`, positional menu
+  trees / strict one-shot physical `--hold 0.20 --post-release-hold 0.25`
+  Shift-left `Bold` `578/610` with no retries or keyboard fallback, plus stock
+  `Control-C` compiler-debugger abort/retry and stock TEdit
+  formatting/Put/fault witnesses—passing two consecutive 12/12 focused serial
+  runs plus the local 148/148 serial all-opt-in acceptance sweep across all 25
+  Medley test modules on the frozen harness and editor files—via
   [`scripts/medley-editor-bindings.py`](../scripts/medley-editor-bindings.py);
-  `TODO-RUNTIME-DISPATCH`, `TODO-RUNTIME-MENU`, `TODO-RUNTIME-PROMPT`, and
-  `TODO-RUNTIME-COMMIT` remain open);
+  narrowed `TODO-RUNTIME-DISPATCH`, `TODO-RUNTIME-MENU`, `TODO-RUNTIME-PROMPT`,
+  and `TODO-RUNTIME-COMMIT` remain open);
 - [native window menu dispatch](medley/window-menu-reimplementation-specification.md)
   (`Full-menu` ordered popup and attached-menu routing across background,
   `CREATEW`, idle FileBrowser, ALIST Inspector, and editable Grapher plus
-  supplemental modifier, secondary-constructor, `ERROR!`, and `PASSTOMAINCOMS`
-  witnesses via [`scripts/medley-window-menus.py`](../scripts/medley-window-menus.py);
-  `TODO-RUNTIME-MODIFIER`, `TODO-RUNTIME-SECONDARY`, and `TODO-RUNTIME-ERROR`
-  remain open);
+  bounded `R-LIVE` modifier, secondary-constructor, `ERROR!`, and
+  `PASSTOMAINCOMS` witnesses via
+  [`scripts/medley-window-menus.py`](../scripts/medley-window-menus.py);
+  narrowed `TODO-RUNTIME-CHORD-MATRIX`, `TODO-RUNTIME-OTHER-PROMPTS`, and
+  `TODO-RUNTIME-INTERRUPT-RESET` remain open);
+- [Full FileBrowser operations](medley/filebrowser-operations-reimplementation-specification.md)
+  (`FULL-DSK/operations` on `full.sysout`, `L1`/`L2`: local ASCII DSK row
+  selection, `Copy` cancel/success, `Rename` selection transfer, packaged `See`
+  `Illegal font family` retention, stale-source `Copy` `File not found`, and
+  `Recompute` refresh via opt-in
+  [`tests/test_medley_filebrowser_operations.py`](../tests/test_medley_filebrowser_operations.py);
+  `TODO-RUNTIME-MODAL`, `TODO-RUNTIME-COPY-ALTERNATIVES`, `TODO-RUNTIME-ABORT`,
+  and `TODO-RUNTIME-SEE-REPAIR` remain open);
 - [development tools](medley/development-tools-reimplementation-specification.md)
   (bounded scratch Common Lisp workflows for MasterScope, Breakpoint Debugger,
   `TRACE`, before-`ADVISE`, and `STEP` via opt-in
   [`tests/test_medley_development_tools.py`](../tests/test_medley_development_tools.py);
-  `TODO-RUNTIME-MS-GRAMMAR`, `TODO-RUNTIME-MS-INDEX`,
-  `TODO-RUNTIME-DEBUG-LEAVES`, `TODO-RUNTIME-RESTART`,
-  `TODO-RUNTIME-STEP-DEVICE`, and `TODO-RUNTIME-WRAPPERS` remain open); and
+  narrowed `TODO-RUNTIME-MS-EXTENSIONS`, `TODO-RUNTIME-MS-INVALIDATION`,
+  `TODO-RUNTIME-DEBUG-OTHER-INPUT`, `TODO-RUNTIME-RESTART-OTHER-INPUT`,
+  `TODO-RUNTIME-STEP-MATRIX`, and `TODO-RUNTIME-WRAPPER-COMPOSITION` remain
+  open);
+- [HelpSys and DInfo](medley/help-reimplementation-specification.md)
+  (`Help-Full` on `full.sysout` and `Help-Apps` on `apps.sysout`, `H0`/`H1`:
+  HelpSys index lookup, DInfo rendering/navigation, `Find!` displayed-range
+  search, and Exec `man` dispatch with inert external hooks exercised in both
+  profiles via opt-in
+  [`tests/test_medley_help_dispatch.py`](../tests/test_medley_help_dispatch.py),
+  separately specifying the source-derived `Help-Apps` **MANUAL** external-PDF
+  strip without a runtime click;
+  `TODO-RUNTIME-HELP-BACKEND`, `TODO-RUNTIME-PROMPT`, `TODO-RUNTIME-BINDINGS`,
+  `TODO-RUNTIME-REFERENCE`, `TODO-RUNTIME-WILDCARD-FIND`,
+  `TODO-RUNTIME-FAILURE`, and `TODO-RUNTIME-EXTERNAL` remain open);
+- [Process Status Window and Who-Line](medley/process-tools-reimplementation-specification.md)
+  (`PT-FULL` on `full.sysout` + `MEDLEYDIR-INIT.LCOM`, `PT0`/`PT1`: stock native
+  `WINDOW`/`MENU` PSW and `Who-Line` inventory plus safe runtime witnesses for
+  PSW placement/selection/`WHO?`/`BT`/independent `Close`, synthetic process
+  exit + stale rebuilds, and `Who-Line` readtable preview/dismiss +
+  `Close`/reinstall via
+  [`tests/test_medley_process_tools.py`](../tests/test_medley_process_tools.py);
+  `TODO-RUNTIME-PSW` and `TODO-RUNTIME-WHO` remain open); and
 - [apps.sysout desktop activation and input dispatch](medley/apps-desktop-reimplementation-specification.md)
   (cold `apps.sysout` + `APPS-INIT.LCOM` `A0`/`A1` activation, Rooms and
-  NoteCards menu/gesture trees, `Go to Room` vs. `Make Door`, NoteFile
-  create/open, and Text/one-root Browser cold reopen via opt-in
-  [`tests/test_medley_apps_desktop.py`](../tests/test_medley_apps_desktop.py);
-  `O-ACT`, `O-ROOM-ORDER`, `O-ROOM-CHORDS`, `O-NC-DYNAMIC`, `O-CARD-POINTER`,
-  and `O-FAIL` remain open).
+  NoteCards menu/gesture trees, `Go to Room` vs. `Make Door`, held
+  middle/left/Shift+left callbacks, NoteFile create/open, Text/one-root Browser
+  cold reopen, and instrumented local Make/Edit fault cleanup via opt-in
+  [`tests/test_medley_apps_desktop.py`](../tests/test_medley_apps_desktop.py)—after
+  prior serial failures on `test_stock_desktop_dispatch` retained as history,
+  the revised test passed 3/3 + independent 1/1 stock-only in focused reruns on
+  the preceding harness and passed 3/3 again in the local 148/148 serial
+  all-opt-in acceptance sweep across all 25 Medley test modules under the
+  current harness;
+  narrowed `O-ACT-ENV`, `O-ROOM-CHORDS`, `O-NC-DYNAMIC-RO`, and
+  `O-CARD-POINTER` remain open).
 
-None of these nine contracts claims full Medley compatibility or exhaustive
+None of these fourteen contracts claims full Medley compatibility or exhaustive
 effective binding parity across unexercised command bodies, physical key
 chords, dynamic submenus, fault paths, or alternate host backends and historical
 releases. They do not add rows to, or change the completion status of, the
