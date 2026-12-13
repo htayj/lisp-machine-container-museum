@@ -3,7 +3,7 @@ type: Rights Review
 title: Publishing runtime screenshots for museum documentation
 description: Capture-specific U.S. copyright review and publication policy for Lisp-machine and Medley runtime screenshots used as historical evidence.
 tags: [screenshots, copyright, fair-use, preservation, cadr, genera, medley]
-timestamp: 2026-12-13T05:49:00Z
+timestamp: 2026-12-13T08:00:00Z
 ---
 
 # Publishing runtime screenshots for museum documentation
@@ -822,6 +822,196 @@ contributors and respective rights holders. No affiliation, endorsement, or subl
 is implied; the GIF is excluded from repository-wide software and content licenses.
 Reassess for any additional placement or new contract evidence. See
 [capture and encoding provenance](assets/medley-screenshots/index.md#grapher-border-action-boundaries).
+
+### Medley EDITBM seeded and stroke-and-erase grids
+
+The native-scale [EDITBM seeded baseline](assets/medley-screenshots/editbm-seeded.png) and
+[EDITBM stroke-and-erase](assets/medley-screenshots/editbm-stroke-and-erase.png) excerpts
+are approved solely for one comparative placement in
+[Transactional edit, commit, reopen, and abort](medley/bitmap-editor.md#transactional-edit-commit-reopen-and-abort)
+under U.S. fair use (17 U.S.C. § 107) (no duplicate embedding in tours or other pages):
+
+1. **Purpose and character.** The pair serves nonprofit technical scholarship beside the
+   source analysis and bit-level guest oracle: the seeded baseline makes erasure (not merely
+   pixel addition) directly checkable, while the edited still shows the resulting four-cell
+   L and missing `(1,2)` seed alongside the unchanged `(13,6)` reference bit and
+   synchronized 1:1 preview; the ordered action journal identifies the held left-button
+   stroke and middle-button erase. The stills show only pre-**OK** endpoints; they do not by
+   themselves establish pointer motion, **OK** commit, `EQ` return-object identity, or
+   **Abort** rollback.
+2. **Nature.** Both excerpts display chiefly functional interface elements—the `Bitmap Editor`
+   title bar, magnified 16 × 8 working grid, gray margin, and 16 × 8 actual-size preview
+   of a museum-authored monochrome bitmap—with historical bitmap typography and window
+   framing incidental and no installed source, Help, manual prose, or third-party artwork.
+3. **Amount and substantiality.** Two identically bounded, unscaled 266 × 162 native-scale
+   crops (`266x162+705+239`) retain solely the compact editor window so the 1:1 preview,
+   magnified grid, and unchanged `(13,6)` reference cell remain in register. Both omit the
+   `EDITBMMENU` popup, desktop, Exec transcript, Medley logo, startup notices, and Help;
+   no third frame or **Abort** pass image is approved here.
+4. **Market effect.** Two static native-scale details of a 16 × 8 synthetic bitmap cannot
+   provide an interactive pixel editor, simulate pointer semantics, supply reusable font
+   assets, or substitute for Medley or its manuals.
+
+**Licenses, attribution, and limits.** Checked against the pinned
+[Medley license](https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/LICENSE)
+(MIT), the pinned
+[Maiko license](https://github.com/Interlisp/maiko/blob/9259716e9a797fefcdb59b6418b00f434c48dc40/LICENSE)
+and [Maiko `NOTICE`](https://github.com/Interlisp/maiko/blob/9259716e9a797fefcdb59b6418b00f434c48dc40/NOTICE)
+(separate permissive terms), and the local release inventory; no contrary image-specific
+contractual restriction was identified. Neither software notice is treated as blanket
+clearance for every rendered pixel or bundled asset. Credit Interlisp.org, Xerox, Venue,
+John Sybalsky, and other historical contributors and respective rights holders. No
+affiliation or endorsement is implied; both PNGs are excluded from repository-wide
+software and content licenses and grant no sublicense. Any changed use or new contract
+evidence requires reassessment. See
+[capture and crop provenance](assets/medley-screenshots/index.md#editbm-stroke-and-erase).
+
+### Medley Rooms Amber Back Door retargeting
+
+The native-scale [Rooms Amber Back Door before Blue](assets/medley-screenshots/rooms-amber-back-door-original.png)
+and [Rooms Amber Back Door after returning from Blue](assets/medley-screenshots/rooms-amber-back-door-blue.png)
+label-strip excerpts are approved solely for one comparative placement in
+[What the guest demonstrated](medley/rooms-workflow.md#what-the-guest-demonstrated) under
+U.S. fair use (17 U.S.C. § 107) (do not duplicate the earlier
+[Rooms operations submenu](#medley-rooms-operations-menu) here or reuse these stills in
+other pages without separate review; earlier larger door-pictogram candidates are not
+approved):
+
+1. **Purpose and character.** The pair supports comparative historical and behavioral
+   analysis of Rooms's one-step Back Door retargeting: keeping `Amber`'s light fixed
+   `Blue` door label visible at left as a simultaneous negative control beside the dark
+   inverted Back Door label at right explains how two controls come to display the same
+   destination name (`Blue`) after returning from `Blue`. The stills show only those
+   rendered labels (`Blue` unchanged at left; inverted `Original` → `Blue` at right in
+   `Amber`); the lower fixed `Original` door, route callback, traversal destination,
+   materialized label query, shared window placement, and room membership rest on the
+   ordered action journal, source, and guest TSV exports.
+2. **Nature.** The strips consist chiefly of functional navigation labels (`Blue`,
+   `Original`) and inverse-video state signaling on synthetic room names, with incidental
+   bitmap lettering and desktop stipple; no door-panel pictogram, knob art, installed
+   source, or manual prose is retained.
+3. **Amount and substantiality.** Two identically bounded, unscaled 268 × 14 native-scale
+   horizontal label strips (`268x14+720+296`, 3,752 pixels each) preserve the genuine
+   horizontal separation and opposite contrast between the fixed `Blue` button and the
+   retargeting Back Door without compositing (the central stipple is the real workspace
+   gap). Both omit the lower fixed `Original` door, all door-panel and knob graphics, the
+   `Amber` room banner, sentinel windows, Exec, Medley logo, prompt window, other rooms,
+   Help, and manual prose; no third frame or shared-placement/room-local capture is
+   approved here.
+4. **Market effect.** Two narrow static 268 × 14 text strips cannot switch workspaces,
+   operate Rooms, supply reusable door graphics or fonts, or substitute for Medley or the
+   historical *ROOMS* manual.
+
+**Licenses, attribution, and limits.** Checked against the pinned
+[Medley license](https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/LICENSE)
+(MIT), the pinned
+[Maiko license](https://github.com/Interlisp/maiko/blob/9259716e9a797fefcdb59b6418b00f434c48dc40/LICENSE)
+and [Maiko `NOTICE`](https://github.com/Interlisp/maiko/blob/9259716e9a797fefcdb59b6418b00f434c48dc40/NOTICE),
+the pinned [`ROOMS-BUTTONS`](https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/rooms/ROOMS-BUTTONS)
+and [`ROOMS-INTERACTIVE`](https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/rooms/ROOMS-INTERACTIVE)
+`All rights reserved` notices crediting Venue & Xerox Corporation, and the local release
+inventory. Copyright reservation is neither a license grant nor an identified contractual
+bar for this narrow evidentiary placement, and this review does not treat software notices
+as blanket clearance over rendered pixels or claim redistribution permission for the
+historical *ROOMS* manual. Credit Venue & Xerox Corporation for the Rooms notices,
+together with Interlisp.org, Xerox, Venue, John Sybalsky, and other historical
+contributors and respective rights holders. No affiliation or endorsement is implied; both
+PNGs are excluded from repository-wide software and content licenses and grant no
+sublicense. Any changed use or new contract evidence requires reassessment. See
+[capture and crop provenance](assets/medley-screenshots/index.md#rooms-amber-back-door).
+
+### Medley MasterScope Browser stale and redrawn call paths
+
+The native-scale [MasterScope Browser stale stippled graph](assets/medley-screenshots/masterscope-browser-stale.png)
+and [MasterScope Browser redrawn graph](assets/medley-screenshots/masterscope-browser-redrawn.png)
+excerpts are approved solely for one comparative placement in
+[Graphical path browser: invalidation and click-to-redraw](medley/program-analysis.md#graphical-path-browser-invalidation-and-click-to-redraw)
+under U.S. fair use (17 U.S.C. § 107) (distinct from the textual Exec transcript in
+[Medley MasterScope refreshed callers](#medley-masterscope-refreshed-callers)):
+
+1. **Purpose and character.** The pair documents Browser's visible invalidation and
+   click-to-redraw contrast on the pinned `full.sysout` + `BROWSER.LCOM` build: redefining
+   synthetic `DD-MID` overlays dense stipple across the stale `DD-ROOT`—`DD-MID`—`DD-OLD`
+   graph (captured pre-hover), and a held left click in the blank interior clears the
+   stipple and redraws `DD-ROOT`—`DD-MID`—`DD-NEW`. The stills depict those two visible
+   endpoints only; hover non-refresh, same-window and replacement-graph identity, outgoing
+   adjacency, button callbacks, timing, and omission of a second `SHOW PATHS` or `ANALYZE`
+   rest on the ordered action journal and guest exports. Because `DD-OLD` has low contrast
+   beneath the native stipple, the prose names the label without altering or enhancing the
+   image.
+2. **Nature.** Both crops show predominantly functional synthetic call-graph labels
+   (`DD-ROOT`, `DD-MID`, `DD-OLD`, `DD-NEW`), plain connecting lines without arrowheads,
+   and a short window title (`PATHS FROM DD-ROOT`), with historical bitmap typography,
+   framing, and stipple incidental and no vendor source, Help, or manual prose.
+3. **Amount and substantiality.** Two identically bounded, unscaled 197 × 82 native-scale
+   crops (`197x82+680+380`) retain only the single Browser window, keeping the title bar
+   and blank interior so the unchanged window frame and stipple-to-clear transition remain
+   legible. Both omit Exec, the synthetic definitions, the transient `TTY window for MOUSE`,
+   the Medley logo, startup notices, Help, and surrounding desktop; placement, initial
+   unstippled, and hover frames are not approved here.
+4. **Market effect.** Two tiny static views of a three-node synthetic call path cannot
+   analyze Lisp code, operate Browser or Grapher, supply reusable fonts, or substitute for
+   Medley, its manuals, or its source.
+
+**Licenses, attribution, and limits.** Checked against the pinned
+[Medley license](https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/LICENSE)
+(MIT), the pinned
+[Maiko license](https://github.com/Interlisp/maiko/blob/9259716e9a797fefcdb59b6418b00f434c48dc40/LICENSE)
+and [Maiko `NOTICE`](https://github.com/Interlisp/maiko/blob/9259716e9a797fefcdb59b6418b00f434c48dc40/NOTICE),
+and the local release inventory; no contrary image-specific contractual restriction was
+identified, without treating software notices as blanket clearance for rendered pixels.
+Credit Interlisp.org, Xerox, Venue, John Sybalsky, and other historical contributors and
+respective rights holders. No affiliation or endorsement is implied; both PNGs are excluded
+from repository-wide software and content licenses and grant no sublicense. Any changed
+use or new contract evidence requires reassessment. See
+[capture and crop provenance](assets/medley-screenshots/index.md#masterscope-browser-redraw).
+
+### Medley FileBrowser See read-only viewer after metrics restoration
+
+The native-scale [FileBrowser See read-only viewer excerpt](assets/medley-screenshots/filebrowser-see-readonly-after-restore.png)
+is approved solely for one embedded placement in
+[Paired native See test with one private Courier metrics file](medley/filebrowser-see.md#paired-native-see-test-with-one-private-courier-metrics-file)
+under U.S. fair use (17 U.S.C. § 107) (complementing, without duplicating, the earlier
+stock failure diagnostic in
+[Medley FileBrowser See font error](#medley-filebrowser-see-font-error)):
+
+1. **Purpose and character.** The excerpt provides bounded positive runtime evidence for
+   the private-Courier treatment arm: the unpatched native **See** button opened a real
+   native read-only TEdit viewer (`See {DSK}<state>see-input>witness.txt;1`) displaying
+   both synthetic lines, and after restoring `FONTDIRECTORIES`, pressing `x` inside the
+   already-open viewer printed `Text is read only--aborted` in its attached prompt. The
+   temporary private-Courier override and subsequent `FONTDIRECTORIES` restoration rest on
+   the recorded action journal and guest exports rather than these pixels alone; the still
+   does not establish that a fresh post-restore **See** click succeeds, that font caches
+   were cleared, or that the stock archive or configuration is repaired.
+2. **Nature.** The visible content consists of a one-line functional read-only diagnostic,
+   a guest-local synthetic pathname in the title bar (`{DSK}<state>see-input>witness.txt;1`,
+   containing no host path or private data), and two short museum-authored ASCII lines
+   (`MUSEUM: read-only witness` / `Second ASCII line.`), with bitmap typography incidental
+   and no font file, metric payload, installed source, or manual text distributed.
+3. **Amount and substantiality.** One unscaled 256 × 72 contiguous native-scale crop
+   (`256x72+406+608`) retains only the attached prompt diagnostic, full title string, and
+   both synthetic text lines, omitting the blank right half of the 514-pixel-wide viewer
+   (including its right border), FileBrowser, the placement prompt, Exec, Medley logo,
+   desktop, and Help. The matched stock control capture (`0002-stock-error.png`), placement
+   frame, and pre-restore viewer frame are not approved here.
+4. **Market effect.** A small static viewer excerpt of two synthetic lines cannot perform
+   FileBrowser **See**, display or edit arbitrary files, supply Courier font metrics or
+   reusable fonts, or substitute for Medley or its manuals.
+
+**Licenses, attribution, and limits.** Checked against the pinned
+[Medley license](https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/LICENSE)
+(MIT), the pinned
+[Maiko license](https://github.com/Interlisp/maiko/blob/9259716e9a797fefcdb59b6418b00f434c48dc40/LICENSE)
+and [Maiko `NOTICE`](https://github.com/Interlisp/maiko/blob/9259716e9a797fefcdb59b6418b00f434c48dc40/NOTICE),
+and the local release inventory; no contrary image-specific contractual restriction was
+identified. Neither software notice is treated as blanket clearance for rendered pixels or
+redistribution permission for the upstream Courier metrics file (which is not distributed
+here). Credit Interlisp.org, Xerox, Venue, John Sybalsky, and other historical contributors
+and respective rights holders. No affiliation or endorsement is implied; the PNG is
+excluded from repository-wide software and content licenses and grants no sublicense. Any
+changed use or new contract evidence requires reassessment. See
+[capture and crop provenance](assets/medley-screenshots/index.md#filebrowser-see-readonly-after-restore).
 
 ### CADR and Genera captures
 

@@ -1,8 +1,8 @@
 # Curated Medley runtime screenshots
 
-This catalog records 23 active reviewed, native-scale Medley runtime visuals (21 stills
+This catalog records 30 active reviewed, native-scale Medley runtime visuals (28 stills
 and 2 teaching animations) plus 1 retained superseded historical still
-(`grapher-boxed-root.png`, 24 cataloged files total) published in the museum: an Exec
+(`grapher-boxed-root.png`, 31 cataloged files total) published in the museum: an Exec
 transcript for
 [A first session in Medley Interlisp](../../tour/medley/guided-session.md) and
 [Finding your way around Medley Interlisp](../../tour/medley/orientation.md), two editor
@@ -11,17 +11,20 @@ and [application atlas](../../tour/medley/applications.md), two staged action-bo
 teaching animations (the background-menu gesture for the guided tour and atlas, and the
 Grapher `Border` modal edit for
 [Stop 7 of the guided session](../../tour/medley/guided-session.md#7-draw-and-box-a-node-in-grapher)),
-fourteen active `full.sysout` workflow and follow-up stills (plus the retained
-superseded Grapher boxed-root still) for [editor workflows](../../medley/editor-workflows.md),
+nineteen active `full.sysout` workflow, follow-up, and deep-dossier stills (plus the
+retained superseded Grapher boxed-root still) for
+[editor workflows](../../medley/editor-workflows.md),
 [browsing and inspection](../../medley/browsing-and-inspection.md),
+[EDITBM bitmap editing](../../medley/bitmap-editor.md),
 [FileBrowser See](../../medley/filebrowser-see.md),
 [File Package](../../medley/file-package.md),
 [system observation](../../medley/system-observation.md),
 [DInfo online help](../../medley/help-workflow.md),
 [program analysis](../../medley/program-analysis.md),
 [optional software](../../medley/optional-software.md), and
-[debugging and tracing](../../medley/debugging-and-tracing.md), and four `apps.sysout`
-stills for [Medley application profiles](../../medley/application-profiles.md) and
+[debugging and tracing](../../medley/debugging-and-tracing.md), and six `apps.sysout`
+stills for [Medley application profiles](../../medley/application-profiles.md),
+[Rooms multi-room routes](../../medley/rooms-workflow.md), and
 [NoteFile cold reopen](../../medley/notecards-reopen.md).
 
 | Curated asset | Size | Embedded in | What it establishes |
@@ -50,12 +53,19 @@ stills for [Medley application profiles](../../medley/application-profiles.md) a
 | [`loops-icon-browse-class.png`](loops-icon-browse-class.png) | 192 × 29 | [Optional software](../../medley/optional-software.md#loops) | Highlighted `Loops Icon` (above `DInfo`) cascading into `Browse Class` (above `Browse File`) |
 | [`inspector-property-menu.png`](inspector-property-menu.png) | 146 × 57 | [Browsing and inspection](../../medley/browsing-and-inspection.md#inspector-property-menu-routing) (linked from [window-menu spec](../../medley/window-menu-reimplementation-specification.md#inspector-alist-with-list-valued-cells)) | Selected `:ALPHA` key with the two-item `Set`/`Inspect` property popup |
 | [`grapher-border-action-boundaries.gif`](grapher-border-action-boundaries.gif) | 182 × 89 (3 frames, 2.90 s loop) | [Guided session, Stop 7](../../tour/medley/guided-session.md#7-draw-and-box-a-node-in-grapher) (linked from [Browsing and inspection](../../medley/browsing-and-inspection.md#grapher-make-one-node-stand-out)) | Lower Grapher edit menu, unboxed `ROOT` after `Border` is armed, and boxed `ROOT` after a separate node click |
+| [`editbm-seeded.png`](editbm-seeded.png) | 266 × 162 | [EDITBM bitmap editor](../../medley/bitmap-editor.md#transactional-edit-commit-reopen-and-abort) | Seeded `Bitmap Editor` grid and 1:1 preview showing initial pixels `(1,2)` and `(13,6)` before editing |
+| [`editbm-stroke-and-erase.png`](editbm-stroke-and-erase.png) | 266 × 162 | [EDITBM bitmap editor](../../medley/bitmap-editor.md#transactional-edit-commit-reopen-and-abort) | Same `Bitmap Editor` window after held left-button L stroke and middle-button erase of `(1,2)` before **OK** |
+| [`rooms-amber-back-door-original.png`](rooms-amber-back-door-original.png) | 268 × 14 | [Rooms workflow](../../medley/rooms-workflow.md#what-the-guest-demonstrated) | `Amber` label strip before visiting `Blue`: fixed `Blue` label at left beside dark inverted `Original` Back Door label at right |
+| [`rooms-amber-back-door-blue.png`](rooms-amber-back-door-blue.png) | 268 × 14 | [Rooms workflow](../../medley/rooms-workflow.md#what-the-guest-demonstrated) | `Amber` label strip after returning from `Blue`: unchanged fixed `Blue` label at left beside dark inverted Back Door label now reading `Blue` |
+| [`masterscope-browser-stale.png`](masterscope-browser-stale.png) | 197 × 82 | [Program analysis](../../medley/program-analysis.md#graphical-path-browser-invalidation-and-click-to-redraw) | `PATHS FROM DD-ROOT` Browser window stippled over stale `DD-ROOT`—`DD-MID`—`DD-OLD` after redefining `DD-MID` (pre-hover) |
+| [`masterscope-browser-redrawn.png`](masterscope-browser-redrawn.png) | 197 × 82 | [Program analysis](../../medley/program-analysis.md#graphical-path-browser-invalidation-and-click-to-redraw) | Same `PATHS FROM DD-ROOT` window cleared and redrawn as `DD-ROOT`—`DD-MID`—`DD-NEW` after blank-interior left click |
+| [`filebrowser-see-readonly-after-restore.png`](filebrowser-see-readonly-after-restore.png) | 256 × 72 | [FileBrowser See](../../medley/filebrowser-see.md#paired-native-see-test-with-one-private-courier-metrics-file) | Attached prompt `Text is read only--aborted` above `See {DSK}<state>see-input>witness.txt;1` and two synthetic lines after restoring `FONTDIRECTORIES` |
 
 **Rights and exclusion.** Each image and animation relies on
 [capture-specific U.S. fair use](../../screenshot-publication-rights-review.md#capture-specific-conclusion).
 Credit Interlisp.org, Xerox, Venue, John Sybalsky, and other historical contributors
-and respective rights holders (see the individual reviews for NoteCards and external
-LOOPS component credits). No affiliation or endorsement is implied, and
+and respective rights holders (see the individual reviews for NoteCards, Rooms, and
+external LOOPS component credits). No affiliation or endorsement is implied, and
 publication grants no sublicense in the underlying interface or software. All curated
 PNG and GIF assets in this directory are excluded from any repository-wide software or
 content license; raw captures, logs, sidecars, cookies, and guest state remain
@@ -1265,3 +1275,253 @@ frames match raw crop RGB8 pixels (row-major, without alpha) bit-for-bit.
 `guest_exit.kind=not_observed`, `guest_save_verified=null`,
 `guest_persistence_verified=false`, and `private_sysout.status=absent`; base
 `full.sysout` matched its launch digest.
+
+## Deep-dossier studies: shared capture conditions
+
+All four deep-dossier witness sessions below are schema-2 records (`sysout_evidence=verified-launch-plan`)
+from the [Medley Xvfb computer-use harness](../../../scripts/medley-computer-use.py) at
+1222 × 822 in `Medley` (XID `2097153`, screen 0, origin `(0,0)`). Each ran on Linux
+x86-64 kernel `7.3.0` inside a private authenticated Xvfb `1280 × 960 × 24` display with
+XTEST advertised, MIT-SHM absent, cookieless connections rejected, and TCP listening not
+requested. Bubblewrap `0.12.0` launch plans (pre-exec provenance, not independent kernel
+traces) specify unshared user, mount, PID, IPC, network, and UTS namespaces, read-only
+release and X resources, and writable generation-private `/state`. Every run booted the
+pinned [Medley release `medley-261130-635f9f8f_260319-9259716e`](https://github.com/Interlisp/medley/releases/tag/medley-261130-635f9f8f_260319-9259716e)
+(Medley `635f9f8fa16766529d24b1d09987369b2bdfcc57`, Maiko
+`9259716e9a797fefcdb59b6418b00f434c48dc40`) with the release archive, `full.sysout` /
+`MEDLEYDIR-INIT.LCOM` (EDITBM, MasterScope, FileBrowser See), `apps.sysout` /
+`APPS-INIT.LCOM` (Rooms), and `ldex` matching the exact byte sizes and SHA-256 digests in
+[Follow-up studies: shared capture conditions](#follow-up-studies-shared-capture-conditions).
+Every base sysout matched its launch digest after shutdown, and every session ended via
+`(il:logout)` with launcher/Xvfb return codes `0/0`, `termination_reason=launcher_exited`,
+`forced_stop=false`, `wrapper_kill_escalated=false`, `state_may_be_incomplete=false`,
+`guest_exit.kind=natural_wrapper_exit` (`direct_status_observed=false`),
+`guest_save_verified=null`, and `guest_persistence_verified=false` (no private
+`lisp.virtualmem` was reopened).
+
+| Tool | Version / build | Bytes | SHA-256 | Sessions |
+| --- | --- | ---: | --- | --- |
+| `medley-computer-use.py` | deep-dossier build | 47135 | `b9b04201c9119221b3dba050ac6e46c6277423ba9fa356fd1ca08bd4ed9bf273` | All four sessions |
+| `run.py` / `fetch.py` | session build | 13832 / 4075 | `7eab70c83903f25719ade9c0c83c31d26887880a7a846c25d553a22194b999ac` / `2ec9f5237d5dea21891c48e1f51ee8e5c1f7d53615457791f7ae2b268d385358` | All four sessions |
+| `Xvfb` / `bwrap` / `python3.14` / `xdpyinfo` | `21.1.24` / `0.12.0` / `3.14.8` / `1.4.0` | same as above | Same digests as [Follow-up studies](#follow-up-studies-shared-capture-conditions) | All four sessions |
+| `magick` (capture & offline crop) | `7.1.2-35` | 21624 | `e9c890e762be480f62bbfd330fd55b20e5927f84c93baf7e72dd8332ccde384d` | EDITBM & Rooms capture; all offline crops |
+| `xdotool` | `4.20260303.1` | 100048 | `2576da9b9e3ec315ef6e7670cfad9f8d303d974d70a9187282fb0cd78c23a20a` | EDITBM & Rooms |
+| `magick` (capture) | `7.1.2-34` | 21624 | `90ff65b0488b82000cf05dc6aedadfae89b53af095edb91a101a05298919c0f7` | MasterScope & FileBrowser See |
+| `xdotool` | `4.20260303.1` | 100048 | `279f4fad9a9a868577062059a0cf93f63d4216114e0b6799fd98e1a9ef54450c` | MasterScope & FileBrowser See |
+
+Every crop below is one contiguous native-scale rectangle with no resampling, annotation,
+or compositing, cut offline with ImageMagick `7.1.2-35` (`e9c890e762be480f62bbfd330fd55b20e5927f84c93baf7e72dd8332ccde384d`):
+`magick png:- -alpha off -crop GEOMETRY +repage -depth 8 -strip -define png:exclude-chunk=all PNG24:-`
+(zero-based top-left origin). Pixel SHA-256 digests hash decoded row-major RGB8 bytes
+without alpha and match the corresponding source rectangle bit-for-bit. Listed input
+intents have matching `dispatched` XTEST outcomes at consecutive even sequences (proving
+XTEST delivery only, not guest acceptance). Raw PNGs, sidecars, journals, and private
+`lisp.virtualmem` files remain unpublished. Credit Interlisp.org, Xerox, Venue, John
+Sybalsky, and other historical contributors and respective rights holders (with
+Rooms-specific Venue & Xerox Corporation notices noted in its review). No affiliation,
+endorsement, or sublicense is implied, and these PNGs are excluded from repository-wide
+software and content licenses.
+
+## EDITBM stroke and erase
+
+[`editbm-seeded.png`](editbm-seeded.png) and [`editbm-stroke-and-erase.png`](editbm-stroke-and-erase.png)
+support [Transactional edit, commit, reopen, and abort](../../medley/bitmap-editor.md#transactional-edit-commit-reopen-and-abort);
+see the [image-specific review](../../screenshot-publication-rights-review.md#medley-editbm-seeded-and-stroke-and-erase-grids).
+They show only the pre-**OK** baseline and edited endpoints (not pointer motion, **OK**
+commit, `EQ` return-object identity, or **Abort** rollback).
+
+**Capture:** `deep-graphics-t16s-regression-b` / `000001-f2867e415ca2`, `full.sysout`,
+captured `2026-12-13` UTC: `0002-ok-before.png` at `07:42:39.842–07:42:39.988 UTC`
+(through sequence `18`), `0003-ok-edited.png` at `07:42:42.548–07:42:42.700 UTC` (through
+sequence `34`). Identical crop geometry `266x162+705+239` (43,092 pixels).
+
+**Inputs (client-relative):** Intents `1–7` focus Exec `(156,300)`, park at `(970,410)`,
+and load `editbm-fixture.lisp` (1,204 B, SHA-256
+`dbc2363edf570160fe3025be95ed76b9468c74c02d677b466910d9ed0fef14fa`); `9` invokes
+`(museum-editbm-run "ok")`; `11–17` place the editor at `(705,400)` and park at
+`(970,410)` before `0002-ok-before.png`. Intents `19–27` hold left button 1 at `(750,340)`,
+drag through `(766,340)`, `(782,340)`, and `(782,324)`, and release; `29/31` press and
+release middle button 2 at `(734,356)` to erase `(1,2)`; `33` parks at `(970,410)` before
+`0003-ok-edited.png`. Native `EDITBMMENU` (`OK`), the separate **Abort** pass, and
+`(il:logout)` follow at intents `35–77`. Exact RGB comparison between the two frames
+shows 645 changed pixels bounded by `(710,262)..(789,363)` inclusive; decoding the 1:1
+preview `16x8+709+259` yields `[(1,2),(13,6)]` before and
+`[(2,3),(3,3),(4,3),(4,4),(13,6)]` after.
+
+| PNG | Dimensions | Bytes | PNG SHA-256 | Pixel SHA-256 |
+| --- | --- | ---: | --- | --- |
+| `0002-ok-before.png` (unpublished source) | 1222 × 822 | 5713 | `f62697df242493918b59dac838c03f70e437c3c667bfb32bf1e99a6d14963952` | `51ddf0dd8e76b96ab041a662a8a07b7cf9e5d78bfd3b767f17898c3532875905` |
+| [`editbm-seeded.png`](editbm-seeded.png) | 266 × 162 | 926 | `7ed42259de658e6115ce6020d3260322334585c8cd611e11dfb10187708cd2e2` | `0e53f4f178f71accd49b8e6729dcfadebcada6d5b704bedf6854fc7aa863dcc5` |
+| `0003-ok-edited.png` (unpublished source) | 1222 × 822 | 5736 | `8635cfafd0efbed7f305ff9c249d0e0413d1a1b59a09bdabd6bf29e039b44d4d` | `cd415c53fef67e6dcd79df851db76d645a5495b85183cd22e6d9fb4fb819e004` |
+| [`editbm-stroke-and-erase.png`](editbm-stroke-and-erase.png) | 266 × 162 | 1009 | `103b158942117af433d8dfefcc8b957df6077e7ff36379ac81bf5af39187448e` | `804e45eb5e6610f6812bd3b6844a3e5076af44e32e03dcf86f8c9fd5eb891fd6` |
+
+**Local join digests (SHA-256):** final `run.json` (13,553 B)
+`2af3ae9ef93e3234987b22bdd1f3c0530a4761d48d89f46f658156e8be64df7c`; full `actions.jsonl`
+(21,887 B, 78 rows / 39 pairs)
+`a5c838911ade8a48fade868407ebdb8f2afab12f6734409709ab1d3a0d46b98e`; capture sidecars
+`7b7502a7f5d837077ef6102cf004d27e7c7eef14651109f2b88c7448373f5a75` (`0002`, prefix digest
+`3c02fbc098a3d7cf3d8dda97c25d3755f9244e7f50ac63b0fa5f5418eaf03bf0`) and
+`7cb8c85ea1d7dbd2e0b5ecd41944ed9b4254fbba47d374a611d079e4252295e6` (`0003`, prefix digest
+`4a1e3ac19afaea590889f0f547446f7399b7c817f90f174456bec533f17cbe0f`).
+
+**Termination (`07:42:51.914 UTC`):** Joined from `run.json`: clean natural wrapper exit
+after `(il:logout)` as summarized in
+[Deep-dossier studies](#deep-dossier-studies-shared-capture-conditions). Unreused private
+`lisp.virtualmem`: 11,561,984 bytes, SHA-256
+`053ac4e2bb551d5427da464f59d3c5410b2d443b2867560c00a69f519fa458a2`.
+
+## Rooms Amber Back Door
+
+[`rooms-amber-back-door-original.png`](rooms-amber-back-door-original.png) and
+[`rooms-amber-back-door-blue.png`](rooms-amber-back-door-blue.png) support
+[What the guest demonstrated](../../medley/rooms-workflow.md#what-the-guest-demonstrated);
+see the [image-specific review](../../screenshot-publication-rights-review.md#medley-rooms-amber-back-door-retargeting).
+The two horizontal label strips show only the fixed `Blue` label at left (unchanged) and
+the dark inverted Back Door label at right (`Original` → `Blue`) in `Amber`, omitting the
+lower fixed `Original` door and all door-panel/knob artwork; route callbacks, traversal
+destinations, label materialization, shared window geometry, and room membership come from
+the action journal and checkpoint TSVs.
+
+**Capture:** `deep-rooms-c93a98065c2a` / `000001-562ba019b310`, `apps.sysout`, captured
+`2026-12-13` UTC: `0003-amber-moved.png` at `07:42:59.005–07:42:59.161 UTC` (through
+sequence `24`), `0005-amber-back-from-blue.png` at `07:43:02.179–07:43:02.329 UTC`
+(through sequence `36`). Identical crop geometry `268x14+720+296` (3,752 pixels).
+
+**Inputs (client-relative):** Intents `1–13` activate Rooms at `(1120,640)`, focus Exec
+at `(132,445)`, load `drr-probe.lisp` (3,181 B, SHA-256
+`20d95f1466a346b84ec574958fb894cc172d9a53aaaf2ae4b679041e1f7536ca`), run `(drr-setup)`,
+and observe `original-start`; `15/17` left-click `Original`'s fixed `Amber` door at
+`(749,332)`; `19–23` observe `amber-first`, move `Shared sentinel`, and observe
+`amber-moved` before `0003-amber-moved.png`. Intents `25/27` left-click `Amber`'s fixed
+`Blue` door at `(749,332)`; `29` observes `blue-first`; `31/33` left-click `Blue`'s
+inverted `Amber` Back Door at `(959,332)`; `35` observes `amber-back-from-blue` before
+`0005-amber-back-from-blue.png`. Subsequent clicks on the retargeted Back Door (`37–47`),
+fixed `Original` return (`49–53`), and `(il:logout)` (`55`) follow afterward. Exact RGB
+comparison between the two strips shows 152 changed pixels bounded by `(937,297)..(979,308)`
+inclusive—strictly inside the inverted Back Door label—with the fixed `Blue` band
+byte-identical.
+
+| PNG | Dimensions | Bytes | PNG SHA-256 | Pixel SHA-256 |
+| --- | --- | ---: | --- | --- |
+| `0003-amber-moved.png` (unpublished source) | 1222 × 822 | 6144 | `f6b1e099bae4b8e9de5794c98784833a12517cab16ec2c6d727f9306f2a21636` | `cce53077a039e6e119c8d24f674dfb256f1026a6cbb7c4b5cbbddc56a9a8feac` |
+| [`rooms-amber-back-door-original.png`](rooms-amber-back-door-original.png) | 268 × 14 | 350 | `2d495a388b38d027b279e0f5c2d5a0ade44f0e9475b9d978feb65bbef8f8886f` | `394a8d42b18e6145dda4de310bb873f6dd97cab00517335c28eb5d1b437d456b` |
+| `0005-amber-back-from-blue.png` (unpublished source) | 1222 × 822 | 6071 | `ee2f0ead0aba4026fa6d2c0053e868f16dcbc79a869a0dacffde8eb2e83c464b` | `11ec7337c7c155273bf66e5ec8579434cc2c56073aa7099cce2d15ce2f96ea35` |
+| [`rooms-amber-back-door-blue.png`](rooms-amber-back-door-blue.png) | 268 × 14 | 314 | `78ca9c60481be36e9fd582a649d5c2ce70f219339f1840bb0b086d2f7db09084` | `ba2af580a0be638ce881fd4fa2606b0d915d397dec822f0da7923929236d3d1c` |
+
+**Local join digests (SHA-256):** final `run.json` (13,507 B)
+`1a69aa977f1c5061fa57036198193234359f2c764b12038303ece562db0fdaba`; full `actions.jsonl`
+(15,906 B, 56 rows / 28 pairs)
+`b3a2a00ac7bc37e4c78b540d5eee5d436f9f148056b1c04071fd235d78f90c4c`; capture sidecars
+`accc724932ad39a7af1564e52b261b285f0b7230e3cd4167d6ebd7fa7a0d86c6` (`0003`, prefix digest
+`58028c7026398677050713cc6d3bfbb6ac2f98285f6b45c30397462f0475d273`) and
+`37e9f48e368b48a089fa6f862a10960d5a3a6a3f8a70a0d70af568a42f8a601d` (`0005`, prefix digest
+`32b51cc5e0f0af8f7e55521e44b73dd10083f235b8149c7d8f15d47d95bdd269`).
+
+**Termination (`07:43:07.298 UTC`):** Joined from `run.json`: clean natural wrapper exit
+after `(il:logout)` as summarized in
+[Deep-dossier studies](#deep-dossier-studies-shared-capture-conditions). Unreused private
+`lisp.virtualmem`: 13,883,904 bytes, SHA-256
+`c633f2973a4e69f83f5dcb8d7888e0a4888ad7a4f3143b8faa1bda3859d41c37`.
+
+## MasterScope Browser redraw
+
+[`masterscope-browser-stale.png`](masterscope-browser-stale.png) and
+[`masterscope-browser-redrawn.png`](masterscope-browser-redrawn.png) support
+[Graphical path browser: invalidation and click-to-redraw](../../medley/program-analysis.md#graphical-path-browser-invalidation-and-click-to-redraw);
+see the [image-specific review](../../screenshot-publication-rights-review.md#medley-masterscope-browser-stale-and-redrawn-call-paths).
+They show the pre-hover stippled invalidated graph (`DD-OLD`, low contrast under native
+stipple) and the click-refreshed graph (`DD-NEW`); hover non-refresh, same guest window
+and replacement graph identity, outgoing adjacency, button callbacks, timing, and omission
+of repeated `SHOW PATHS`/`ANALYZE` rest on the action journal and guest exports.
+
+**Capture:** `deep-devtools-01f516ec90c9` / `000001-1c73c2de1602`, `full.sysout` with
+`{MEDLEY}/library/BROWSER.LCOM` loaded, captured `2026-12-13` UTC: `0003-invalidated.png`
+at `07:43:07.871–07:43:08.036 UTC` (through sequence `62`), `0004-redrawn.png` at
+`07:43:21.380–07:43:21.538 UTC` (through sequence `96`). Identical crop geometry
+`197x82+680+380` (16,154 pixels).
+
+**Inputs (client-relative):** Intents `1–21` focus Exec `(156,300)`, load
+`{MEDLEY}/library/BROWSER.LCOM`, define `DD-ROOT`, `DD-MID`, `DD-OLD`, and `DD-NEW` via
+`IL:DEFINEQ`, run `. ANALYZE` and `. SHOW PATHS FROM DD-ROOT`, and place the window with
+a held left click at `(680,460)`; `23–49` export `initial.out` and record
+`*dd-old-graph*`; `51` redefines `DD-MID` to call `DD-NEW` via `IL:DEFINEQ`; `53–61`
+export `invalidated.out` before `0003-invalidated.png` (which precedes the hover check).
+Intents `63–73` hover `(735,410)` without clicking and export `after-hover.out`; `75/77`
+perform a held left click at `(735,410)`; `79–95` return to Exec and export `redrawn.out`
+before `0004-redrawn.png`. `(il:logout)` follows at intent `97`. Exact RGB comparison
+shows 2,761 changed pixels within `(684,397)..(870,456)` inclusive inside the graph
+interior.
+
+| PNG | Dimensions | Bytes | PNG SHA-256 | Pixel SHA-256 |
+| --- | --- | ---: | --- | --- |
+| `0003-invalidated.png` (unpublished source) | 1222 × 822 | 8815 | `f948c50b369d3935ae8941c5be4961956dfd7c24edfda4a647d7958e587b05bc` | `61ed2eac932241e4ee9e9a1c0cac166dcd2e165d29b2308a43cbb245d8b442ab` |
+| [`masterscope-browser-stale.png`](masterscope-browser-stale.png) | 197 × 82 | 796 | `22be97a7770c4cef889d464199dcca3f42922c10cb4ad4231e4fc74020447da3` | `ada8ffd12de2a75ec088c0da1bf0c3d9a5f0364661abaab04648452d14bee051` |
+| `0004-redrawn.png` (unpublished source) | 1222 × 822 | 8488 | `e63aad9d89bd5ef4a5d030a5217263596c96fb0f00548e90da339c2f4905145e` | `9e414d4df1c7575592826549d6807633a46c731e18e7dc29341fcde250ee23f9` |
+| [`masterscope-browser-redrawn.png`](masterscope-browser-redrawn.png) | 197 × 82 | 744 | `8212f11611aff8615ca68a8c0c7c786c668284276143c0b5e3c69d59c490f6e9` | `18c536819f339aa0a4344b634d1b1aadf7a78d5780c96b52f6edc600d32a2e68` |
+
+**Local join digests (SHA-256):** final `run.json` (13,533 B)
+`b0829aac8e224745b2f9acb5044e390e467e3d21a64a23dd3289fee6c145c2b3`; full `actions.jsonl`
+(28,550 B, 98 rows / 49 pairs)
+`2ddd505dbc5ef5e94f90b7ad9f6be5d5b58b885789a87b7c72ba74c52e31e1b8`; capture sidecars
+`bc1e1164ffce1d0232234d3bd133b27c03290c9a3a7dc99adc9ed2a6542d6c55` (`0003`, prefix digest
+`a56debe56fa6d43ed7007550a803e02bf278e3315abb3354803046e98396c857`) and
+`9668342ab0037e26a6a2d751cd518951bdc56050c7b65d82825c3fa0231412bb` (`0004`, prefix digest
+`a8a6953f8225d0d50824de687d1333efc02d88d344b840019eeca5f93af4b7a9`).
+
+**Termination (`07:43:21.926 UTC`):** Joined from `run.json`: clean natural wrapper exit
+after `(il:logout)` as summarized in
+[Deep-dossier studies](#deep-dossier-studies-shared-capture-conditions). Unreused private
+`lisp.virtualmem`: 11,564,032 bytes, SHA-256
+`0a525ea511ad15559766f80f70d1bc7f10d6717eb2429efac7a1e20edd96c81e`.
+
+## FileBrowser See readonly after restore
+
+[`filebrowser-see-readonly-after-restore.png`](filebrowser-see-readonly-after-restore.png)
+supports
+[Paired native See test with one private Courier metrics file](../../medley/filebrowser-see.md#paired-native-see-test-with-one-private-courier-metrics-file);
+see the [image-specific review](../../screenshot-publication-rights-review.md#medley-filebrowser-see-read-only-viewer-after-metrics-restoration).
+It documents the already-open read-only TEdit viewer and its `Text is read only--aborted`
+diagnostic after restoring `FONTDIRECTORIES` and pressing `x`; the temporary override,
+restoration, unchanged fixture bytes, matched failing stock control
+(`deep-filing-control-9b9570ba35a1` / `000001-a6cb5561f71b`, unpublished), and repair
+boundary come from the paired guest exports and action journals.
+
+**Capture:** `deep-filing-metrics-9b9570ba35a1` / `000001-3dae6c96fdfe`, `full.sysout`
+with generation-private `COURIER00-MRR.MEDLEYPOSTSCRIPTFONT` (6,675 B, SHA-256
+`0b2c12f07d946383c972b6fe2cc76f52ec3b270b50daccfe285665a1944091d1`, not distributed here),
+captured `2026-12-13` at `07:42:58.232–07:42:58.389 UTC` (through sequence `54`). Crop
+geometry `256x72+406+608` (18,432 pixels).
+
+**Inputs (client-relative):** Intents `1–15` focus Exec `(325,420)`, load `see-probe.lisp`
+(2,302 B, SHA-256 `fbffbe785e19415c1b4863778ef17244cfa46064592bee868ee0d8067ed2efbe`) on
+synthetic `witness.txt` (45 B, SHA-256
+`1056326df34d19c5f157ab3dc4936861f862a43a8974ef479aa63109e7448d85`), select the row at
+`(580,312)`, and record baseline state; `17–23` redirect PostScript `FONTDIRECTORIES` to
+`{UNIX}/state/see-metrics/` and record scoped state; `25/27` left-click unpatched **See**
+at `(994,340)`; `29–33` move to `(920,679)` and place the viewer; `35–39` record
+`see-after.tsv`; `41–47` restore the original `FONTDIRECTORIES` value and record
+`see-restored.tsv`; `49/51` click the open viewer at `(491,654)`; `53` presses `x` before
+`0004-readonly.png`. `see-readonly.tsv` (`55–59`) and `(il:logout)` (`61`) follow
+afterward.
+
+| PNG | Dimensions | Bytes | PNG SHA-256 | Pixel SHA-256 |
+| --- | --- | ---: | --- | --- |
+| `0004-readonly.png` (unpublished source) | 1222 × 822 | 8487 | `3104c419293a9f4259c18977502715d67173b74108169e50ed354f06ee806ba1` | `4a7c132ef8edd0c75b92989589740b2af06f451ccff26139b3e9a5e9a7e15335` |
+| [`filebrowser-see-readonly-after-restore.png`](filebrowser-see-readonly-after-restore.png) | 256 × 72 | 1414 | `421c747f2dba02497f2a811e945f50fe261d0f99564f20cbd95cd3d1303f0e7c` | `a185837cf512643a03b723cc211e9ef46aef37139d8fc32fcc7d4ff1d9f1e105` |
+
+**Local join digests (SHA-256):** final `run.json` (13,557 B)
+`65f41e1626c313a5618ce5f6d9f5273946d3c76d042656f90b1ee5f5738a13e1`; full `actions.jsonl`
+(17,521 B, 62 rows / 31 pairs)
+`dd68518af958b686046570fdc01d11224f1b7fc098236724d21b4bded8c7d0f6`; capture sidecar
+`495a3d6f4e716a147e65e898b770ababa21a0c44aa79ea477697e3cbd92a13aa` (prefix digest
+`866f5c1da97d53301228dd7708f7584956b090ae81dcf2a62c48d46f317a0f1f`). Matched stock
+control (`deep-filing-control-9b9570ba35a1` / `000001-a6cb5561f71b`, unpublished
+`0002-stock-error.png` through sequence `20`): `run.json`
+`33f4ae2e99e959a7bbd1db092fb3abae000c53788e37aef625c0ecb657b09acb`, `actions.jsonl`
+`f2b1371752b67b3a6c17f5ec7282cda683228eb8684b4958f56cf00a071eb46d`.
+
+**Termination (`07:42:59.933 UTC`):** Joined from `run.json`: clean natural wrapper exit
+after `(il:logout)` as summarized in
+[Deep-dossier studies](#deep-dossier-studies-shared-capture-conditions). Unreused private
+`lisp.virtualmem`: 11,616,768 bytes, SHA-256
+`aa03ca1a16242fa9f4fcbd153cfcafedaf322cbf3c31198a0613f2c8eacd5964`.

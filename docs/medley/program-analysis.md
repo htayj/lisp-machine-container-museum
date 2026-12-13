@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: MasterScope program analysis in Medley
 description: Cross-reference live Lisp definitions in Exec, observe automatic query refresh and Browser/Grapher SHOW PATHS invalidation and click-to-redraw, and distinguish MasterScope from SEdit and on-disk DEdit.
 tags: [medley, interlisp, masterscope, program-analysis, browser, grapher, dedit, sedit]
-timestamp: 2026-12-13T07:52:00Z
+timestamp: 2026-12-13T08:00:00Z
 ---
 
 # MasterScope program analysis in Medley
@@ -211,6 +211,11 @@ incremental invalidation and click-triggered redraw in place.
    redraw capture also displays a `TTY window for MOUSE` showing a progress
    dot; that transient window is observed visually and not asserted or
    generalized.)
+
+![PATHS FROM DD-ROOT window with the old graph still drawn under dense stipple.](../assets/medley-screenshots/masterscope-browser-stale.png)
+![PATHS FROM DD-ROOT window after redraw, no stipple, with DD-ROOT linked to DD-MID linked to DD-NEW.](../assets/medley-screenshots/masterscope-browser-redrawn.png)
+
+*Runtime observation, pinned `full.sysout` with `{MEDLEY}/library/BROWSER.LCOM` (2026-12-13 UTC): native-scale crops of the `PATHS FROM DD-ROOT` window after redefining `DD-MID` and before the hover check (first, dense stipple over the stale `DD-ROOT`—`DD-MID`—`DD-OLD` path; `DD-OLD` has low contrast at native scale beneath the stipple and is named here without altering the image) and after a held left click in the blank interior (second, stipple cleared and redrawn as `DD-ROOT`—`DD-MID`—`DD-NEW`). The ordered action journal and guest exports—not these stills alone—establish hover non-refresh, same guest window and replacement graph identity, outgoing adjacency, button callbacks, timing, and omission of a second `SHOW PATHS` or `ANALYZE`; plain links without arrowheads do not depict call direction visually. Medley interface credited to Interlisp.org, Xerox, Venue, John Sybalsky, and other historical contributors and respective rights holders; no affiliation or endorsement is implied. Reproduced for scholarship under [documented U.S. fair use](../screenshot-publication-rights-review.md#medley-masterscope-browser-stale-and-redrawn-call-paths), with full provenance in the [curated Medley screenshot catalog](../assets/medley-screenshots/index.md#masterscope-browser-redraw), and excluded from repository-wide software and content licenses.*
 
 **Mechanism, manual contrast, and compiled files (`S`, `M`).** This is
 incremental invalidation plus targeted MasterScope reanalysis followed by
@@ -496,10 +501,13 @@ MEDLEY_MASTERSCOPE_UPDATE_LIVE=1 python3 -m unittest discover -v -s tests -p tes
 | `0003-invalidated.png` | `07:43:08.036` | 62 | 8,815 | `f948c50b369d3935ae8941c5be4961956dfd7c24edfda4a647d7958e587b05bc` | `61ed2eac932241e4ee9e9a1c0cac166dcd2e165d29b2308a43cbb245d8b442ab` |
 | `0004-redrawn.png` | `07:43:21.538` | 96 | 8,488 | `e63aad9d89bd5ef4a5d030a5217263596c96fb0f00548e90da339c2f4905145e` | `9e414d4df1c7575592826549d6807633a46c731e18e7dc29341fcde250ee23f9` |
 
-No reviewed screenshot is published for these Browser states yet (**Screenshot
-TODO:** complete a separate capture-specific four-factor fair-use review and
-native-scale crop around the synthetic path/stipple region near
-`x=680..875, y=380..460` in frames 2–4 before publishing any Browser visual).
+Two native-scale `197 × 82` Browser crops (`masterscope-browser-stale.png` from
+`0003-invalidated.png` and `masterscope-browser-redrawn.png` from
+`0004-redrawn.png`) have passed capture-specific review under
+[documented U.S. fair use](../screenshot-publication-rights-review.md#medley-masterscope-browser-stale-and-redrawn-call-paths)
+and are embedded above; all four full `1222 × 822` raw Browser captures
+(including `0001-placement.png` and `0002-before.png`) remain unpublished in the
+ignored session tree.
 
 **Open points.** This article is not a complete MasterScope command-language
 specification, an exhaustive binding inventory, or a DEdit specification (for

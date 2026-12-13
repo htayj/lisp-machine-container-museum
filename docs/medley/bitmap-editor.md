@@ -3,7 +3,7 @@ type: Application Dossier
 title: Editing monochrome bitmaps interactively with Medley's EDITBM
 description: Reproducible full.sysout workflow for native IL:EDITBM demonstrating held-pointer strokes, middle-button erase, 1:1 preview parity, in-place OK commit, and Abort error-exit rollback, plus the lisp.sysout MODERNWINDOW contrast.
 tags: [medley, interlisp, editbm, graphics, bitmap, preservation]
-timestamp: 2026-12-13T07:50:00Z
+timestamp: 2026-12-13T08:00:00Z
 ---
 
 # Editing monochrome bitmaps interactively with Medley's EDITBM
@@ -37,6 +37,11 @@ Step by step on the canonical `1222 × 822` layout (coordinates are Maiko window
 2. **Stroke and erase.** Hold button 1 at cell `(2,3)` (`(750,340)`), drag across `(3,3)` (`(766,340)`), `(4,3)` (`(782,340)`), and `(4,4)` (`(782,324)`), and release—painting an L across four 16-pixel grid cells. Press and release button 2 at `(1,2)` (`(734,356)`) to erase the seeded lower-left pixel. Both the magnified grid and the 1:1 preview update immediately.
 3. **Commit with `OK`.** Hold button 2 on the gray field outside both the preview and grid (`(854,260)`) to open the native `EDITBMMENU` popup, move to **OK** (`(913,240)`), and release. The editor window closes, restoring the underlying desktop pixels; guest readback confirms `outcome=same-object` (`EQ` to `*museum-editbm-input*`) and all 128 committed bits.
 4. **Reopen, alter, and discard with `Abort`.** Evaluate `(museum-editbm-run "abort")` and place the window at `(705,400)`. The 1:1 preview shows the committed five-pixel pattern. Hold button 1 across `(5,5)` (`(798,308)`) and `(6,5)` (`(814,308)`), then press button 2 at `(13,6)` (`(926,292)`) to erase the upper-right pixel. Hold button 2 on the gray field (`(854,260)`), observe the popup item labeled **Abort** (not **Stop**), move to **Abort** (`(913,253)`), and release. The editor closes and restores the desktop pixels; guest readback confirms `outcome=error-exit` (`result=not-a-bitmap`) and all 128 bits of `*museum-editbm-input*` remain at the **OK**-committed state.
+
+![Bitmap Editor before editing: two shaded grid cells, one near the lower left and one near the upper right.](../assets/medley-screenshots/editbm-seeded.png)
+![The same grid after editing: an L of four shaded cells, the lower-left seed gone, the upper-right seed retained.](../assets/medley-screenshots/editbm-stroke-and-erase.png)
+
+*Runtime observation, pinned `full.sysout` (2026-12-13 UTC): native-scale crops of the `Bitmap Editor` window before editing (first, seeded baseline) and after the recorded held left-button L stroke and middle-button erase of `(1,2)` prior to **OK** (second). The magnified grid and top-left 1:1 preview agree, while `(13,6)` remains unchanged. These two stills document pre-**OK** endpoints only—not pointer motion, **OK** commit, `EQ` return-object identity, or **Abort** rollback, which come from the ordered action journal and guest bit readback. Medley interface credited to Interlisp.org, Xerox, Venue, John Sybalsky, and other historical contributors and respective rights holders; no affiliation or endorsement is implied. Reproduced for scholarship under [documented U.S. fair use](../screenshot-publication-rights-review.md#medley-editbm-seeded-and-stroke-and-erase-grids), with full provenance in the [curated Medley screenshot catalog](../assets/medley-screenshots/index.md#editbm-stroke-and-erase), and excluded from repository-wide software and content licenses.*
 
 ## Architecture, source, manual, and UI substrate
 
@@ -91,7 +96,7 @@ Without `MEDLEY_EDITBM_LIVE=1`, the test skips (`1 skipped`). With opt-in enable
 
 **Shutdown and secondary runs.** After `(il:logout)`, the canonical generation ended cleanly (`status=stopped`, `termination_reason=launcher_exited`, outer launcher and Xvfb return codes `0/0`, `guest_exit.kind=natural_wrapper_exit`, `direct_status_observed=false`, `forced_stop=false`, `wrapper_kill_escalated=false`, `state_may_be_incomplete=false`, no live tracked processes, base `full.sysout` hash unchanged, `guest_save_verified=null`, `guest_persistence_verified=false`). The private `lisp.virtualmem` was not reopened and does not attest to saved bitmap persistence. Earlier runs (`deep-graphics-t16s-probe` / `000001-6a1478fd5f50` and `deep-graphics-t16s-regression-a` / `000001-4aef53ba436a`) also exited cleanly (`0/0`) and produced byte-identical `editbm-ok.txt` and `editbm-abort.txt` transcripts.
 
-**Screenshot status (TODO):** No raw captures from these sessions have passed capture-specific rights review or been published; all PNGs and JSON sidecars remain local in the ignored session tree. If selected for future four-factor fair-use review under [screenshot publication rights](../screenshot-publication-rights-review.md), tight native-scale crops of `0007-abort-edited.png` (showing the discarded preview/grid edit) and `0008-abort-menu.png` (showing the native **Abort** menu label) are the strongest visual candidates.
+**Published excerpts vs. remaining local captures (TODO):** Two native-scale pre-**OK** crops (`editbm-seeded.png` from `0002-ok-before.png` and `editbm-stroke-and-erase.png` from `0003-ok-edited.png`, each `266 × 162`) have passed capture-specific review and are embedded above; all full `1222 × 822` raw PNGs and JSON sidecars remain unpublished in the ignored session tree. The **Abort** pass UI (`0007-abort-edited.png` and `0008-abort-menu.png` showing the native **Abort** menu label) has not been submitted for publication and remains a local-only TODO pending any future separate review under [screenshot publication rights](../screenshot-publication-rights-review.md).
 
 ## Limits and open questions
 
