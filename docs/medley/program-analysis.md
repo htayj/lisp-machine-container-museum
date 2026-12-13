@@ -3,7 +3,7 @@ type: Artifact Analysis
 title: MasterScope program analysis in Medley
 description: Cross-reference a pair of live Lisp definitions, observe automatic update after redefinition, and distinguish MasterScope from Exec and the display editors it can call.
 tags: [medley, interlisp, masterscope, program-analysis, dedit, sedit]
-timestamp: 2026-12-13T04:58:00Z
+timestamp: 2026-12-13T05:55:00Z
 ---
 
 # MasterScope program analysis in Medley
@@ -139,9 +139,22 @@ single analysis pass answers queries in both directions—and why redefining
    the single progress dot emitted just before `NIL` at prompt `8>`.
 
 Keep the evidence classes distinct: the source explains the hook and
-table-update path that makes automatic refresh possible, whereas the runtime
-screenshot witnesses the visible before-and-after answers in `Exec (XCL)`—not a
-direct inspection of MasterScope's internal hash tables.
+table-update path that makes automatic refresh possible, whereas the
+`t13q-mscope` screenshot above witnesses only the visible before-and-after
+answers in `Exec (XCL)`. A separate follow-up conformance witness (`MS-INDEX` in
+the [Medley development tools specification](development-tools-reimplementation-specification.md#masterscope-parse-refresh-answer-or-hand-off))
+subsequently probed MasterScope's internal tables directly around `DEFUN`,
+confirming three distinct states without invoking the function body:
+
+- **Stale raw tables with pending flag after `DEFUN`:** At the sampled boundary
+  after `DEFUN` replaced the caller, raw relation lookup still returned the
+  **old** edges alongside a non-null pending-reanalysis flag (confirming
+  reanalysis had not run eagerly at that point, without claiming that only a
+  later command can ever trigger refresh).
+- **Explicit `. REANALYZE <name>`:** Updates both forward and inverse edges
+  immediately and clears the pending flag.
+- **Explicit `. FORGET <name>`:** Removes the function's indexed forward and
+  inverse edges without undefining the live Lisp function.
 
 ## Exec input and the editor handoff
 
@@ -159,19 +172,38 @@ CLIM application frame.
 
 - **Inherited Exec input:** left-click inside `Exec (XCL)` to direct the guest
   TTY, plain text entry, and `Return` to submit command lines.
-- **Observed MasterScope command words after `.`:** `ANALYZE` (with a function
-  set), `WHO CALLS` (with a callee), `WHO DOES … CALL` (with a caller), and
-  `EDIT` (with an item to edit).
+- **Observed MasterScope command words after `.`:** In `t13q-mscope`, `ANALYZE`
+  (with a function set), `WHO CALLS` (with a single callee),
+  `WHO DOES … CALL` (with a caller), and `EDIT` (with an item to edit). A
+  separate follow-up conformance run (`MS-GRAMMAR` in the
+  [Medley development tools specification](development-tools-reimplementation-specification.md#masterscope-parse-refresh-answer-or-hand-off))
+  additionally verified:
+  - **Bare `.`** prints usage advice and remains at `Exec (XCL)` rather than
+    entering a persistent subshell.
+  - **`. REANALYZE <name>`** and **`. FORGET <name>`** manage index entries
+    explicitly without calling or undefining the function.
+  - **`. WHO CALLS <name> OUTPUT <filename>`** writes both the echoed query
+    line and the resulting caller list to the named scratch file.
+  - **Direct `IL::MASTERSCOPE` query variants (not typed Exec `.` lines):**
+    `(WHO CALLS (<callee>))` with a **singleton** target list returned both
+    callers (not a multi-target list test), and `WHO DO <name> CALL` and
+    passive `WHO IS CALLED BY <name>` matched the forward query via direct
+    `IL::MASTERSCOPE` evaluation.
+  - **Direct `MSPARSE` extra-tail rejection:** An extra trailing nonsense word
+    was rejected in a trapped direct `MSPARSE` call (distinct from
+    `t13q-mscope`'s Exec line-reader missing-relation check).
 - **Inherited Exec help and parse recovery:** typing `? .` queried Exec command
   documentation and printed `Masterscope query (COMMANDS)`. Submitting a
   malformed sentence, `. WHO MUSEUM-LEAF`, printed
   `Sorry, couldn't parse that!` and returned cleanly to the next Exec prompt.
 - **Scope boundary:** on the inspected read/analyze/query path, MasterScope
-  creates no window, keymap, mouse menu, or menu accelerators of its own. This
-  article is not an exhaustive inventory of every MasterScope grammar branch,
-  inherited Exec gesture, or optional graphical presentation path. For example,
-  the [1992 introduction][intro] (p. 18-2) describes `SHOW PATHS` and
-  graph-node interaction via Grapher, which this run did not exercise.
+  creates no window, keymap, mouse menu, or menu accelerators of its own. The
+  subset grammar, test summaries, and replay/provenance records live in the
+  [Medley development tools specification](development-tools-reimplementation-specification.md#follow-up-cases-run-c),
+  while raw guest exports and captures stay local in ignored session trees,
+  rather than being duplicated here. The [1992 introduction][intro] (p. 18-2)
+  describes `SHOW PATHS` and graph-node interaction via Grapher, which neither
+  study exercised.
 
 **Editor handoff (`. EDIT` → SEdit).** MasterScope's [`EDIT` branch][interpret]
 calls [`MSEDITF`][msedit] for a bare analyzed name, which delegates through
@@ -301,11 +333,17 @@ cross-reference refresh does not require publishing an interaction sequence.
 | `0011-edit-hold.png` | 5,942 | `fa974af466a3905f9e96ad0f7c91fc6ac7c8532f068459a87e72b92f30e961b7` | `5a0ea5db824fe32c4820ed8ed151aca7fd8ab84274410dc1150a9f460cd14f38` |
 
 **Open points.** This article is not a complete MasterScope command-language
-specification or a DEdit specification. File-based analysis sets, compiled-only
-definitions, indirect or higher-order calls, deletions and undo, database save
-and resume, Grapher `SHOW PATHS` output, and selecting DEdit after explicitly
-loading `DEDIT.LCOM` were not exercised. The session witnesses automatic update
-following Common Lisp `DEFUN`, not every way a program definition can change.
+specification or a DEdit specification (for the normative subset contract,
+follow-up `MS-GRAMMAR`/`MS-INDEX` result summaries, and summarized session
+provenance and digests, see the
+[Medley development tools specification](development-tools-reimplementation-specification.md#known-unknowns-and-closure-probes);
+raw guest exports and captures remain local).
+File-based analysis sets, compiled-only definitions, indirect or higher-order
+calls, deletions and undo, custom synonyms/type aliases, database save and
+resume, Grapher `SHOW PATHS` output, and selecting DEdit after explicitly
+loading `DEDIT.LCOM` remain unexercised. The runtime witnesses cover automatic
+and explicit refresh following Common Lisp `DEFUN`, not every way a program
+definition can change.
 Last verified: 2026-12-13.
 
 [release]: https://github.com/Interlisp/medley/releases/tag/medley-261130-635f9f8f_260319-9259716e

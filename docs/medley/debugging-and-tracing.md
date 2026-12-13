@@ -3,7 +3,7 @@ type: Runtime Evidence
 title: Debugging, tracing, stepping, and advising in Medley
 description: A reproducible full.sysout scratch exercise witnessing breakpoints, tracing, single-key stepping, and before-advice on one interpreted Common Lisp function in Medley.
 tags: [medley, interlisp, debugger, trace, step, advise, runtime-evidence]
-timestamp: 2026-12-13T04:59:00Z
+timestamp: 2026-12-13T05:55:00Z
 ---
 
 # Debugging, tracing, stepping, and advising in Medley
@@ -42,6 +42,14 @@ From here, exercise three distinct exits in order:
 
 *Runtime observation, pinned `full.sysout` (2026-12-13): while the middle mouse button is held on the **BREAKPOINT** title bar, **OK** is highlighted in the command menu and the adjacent backtrace pane lists `APPLY`, `XCL::NOHOOK`, and `(MUSEUM-DOUBLE 7.)`. The crop captures the held selection before release and does not show the subsequent `14` return value. Medley interface credited to Interlisp.org, Xerox, Venue, John Sybalsky, and other historical contributors and respective rights holders. Reproduced as fair-use scholarly evidence under the [capture-specific rights review](../screenshot-publication-rights-review.md#medley-debugger-breakpoint-ok-menu); see the [curated Medley screenshot catalog](../assets/medley-screenshots/index.md#debugger-breakpoint-ok-menu) for crop provenance. No affiliation or endorsement is implied, and this PNG is excluded from repository-wide software and content licenses.*
 
+**Follow-up debugger tasks beyond `debug-t13x` (`DEBUG-LEAVES`, `RESTART`):** The baseline `debug-t13x` run exercised only Middle-menu `OK`, `RETURN 99`, `^`, and post-abort `xcl:unbreak-function`. Separate conformance runs in the [Medley development tools specification](development-tools-reimplementation-specification.md#breakpoint-and-debugger) establish additional interactive commands you can rely on inside a break:
+
+- **Inspecting frame arguments (`@`, `?=`):** `@` selects the broken frame and `?=` prints its `N = 7` argument—this witnesses frame/argument display only and does **not** test whether `N` is lexically accessible to arbitrary evaluated forms.
+- **Cached vs. scratch `EVAL` and `VALUE`:** Before the suspended body runs, `VALUE` reports it uncached, and explicit `EVAL` of a scratch expression left the cache empty and body counter zero (witnessing that scratch expression, not arbitrary side-effecting forms). **Bare `EVAL`** evaluates the pending body once and caches all returned values (printed by `VALUE`); a subsequent **`OK`** consumes those cached values instead of running the body a second time.
+- **Filtered vs. unfiltered backtrace panes (`DBT` vs. `DBT!`):** Typed `DBT!` refreshes the attached display backtrace pane with internal wrapper frames (such as `(:BROKEN DVT-BREAK)`) that filtered `DBT` hides. (Keep typed `BT`, which prints text, distinct from Middle-menu `BT`/`BT!`, which attaches the stack pane.)
+- **Unbreaking inside a break (`UB`) and `STOP`:** Typing `UB <fn>` removes the breakpoint wrapper *without* exiting the current suspension—`OK` still consumes the cached value, and the *next* call runs directly. `STOP` aborts the waiting call like `^` without binding a result.
+- **Restarts (`PR`, `PR!`, `PROCEED`) and non-breakpoint `OK`:** At a `CL:BREAK` with active restarts, `PR` hides shadowed outer duplicate restart names while `PR!` exposes them; `N` + `Return` declines without leaving the debugger, and unknown names or out-of-range positive ordinals diagnose while staying suspended. Named `PR <name>` selects the inner restart, numeric `PR!` reaches a shadowed outer restart, `PROCEED <n>` selects directly (verified through multi-digit `PROCEED 10`), and non-breakpoint `OK` invokes `CONTINUE` to return to the caller ([effective debugger bindings](development-tools-reimplementation-specification.md#effective-debugger-command-and-pointer-bindings)).
+
 ## Watch a call without stopping it
 
 **Runtime observation.** Back in **Exec (XCL)**, install a trace, call the function, remove the trace, and call the function again:
@@ -55,6 +63,8 @@ From here, exercise three distinct exits in order:
 
 Unlike `xcl:break-function`, Common Lisp's `TRACE` and `UNTRACE` take an unquoted function name; each returned `(MUSEUM-DOUBLE)`. Calling `(museum-double 7)` returned `14` straight to **Exec (XCL)** without pausing, while opening a separate **`*Trace-Output*`** window containing the entry (`1 - Enter MUSEUM-DOUBLE:` with `N = 7`) and exit (`1 - Exit MUSEUM-DOUBLE =>` with `14`). After `(untrace museum-double)`, `(museum-double 8)` returned `16` and added nothing to **`*Trace-Output*`**. The trace window stayed visible on screen with its earlier transcript; an open trace pane does not mean tracing is still active.
 
+**Call-site `:IN` tracing and `THROW` unwind (`WRAPPERS`):** Whereas `debug-t13x` traced every call to `museum-double` on normal return, a separate conformance run in the [development tools specification](development-tools-reimplementation-specification.md#trace-advice-and-step) verified tracing a single `:IN` call site: direct calls remain silent while calls through the named caller log entry and multiple returned values, a `THROW` unwinding through the traced call logs **entry without an exit line** (exit records follow normal return, not unwind cleanup), and `XCL:UNBREAK-FUNCTION` removes the call-site trace cleanly.
+
 ## Step through the argument before entering the body
 
 **Runtime observation.** Evaluate `(step (museum-double (+ 1 2)))` in **Exec (XCL)**. Rather than opening another window, the stepper prints `(MUSEUM-DOUBLE (+ 1 2)) :` inline in the same Exec and waits for single-character commands. Press these three keys one at a time, **without pressing Return**:
@@ -63,7 +73,11 @@ Unlike `xcl:break-function`, Common Lisp's `TRACE` and `UNTRACE` take an unquote
 - **n** echoes `next`, evaluates `(+ 1 2)` without stepping inside `+`, prints `= 3`, and pauses at the function body's `(+ N N) :`.
 - **f** echoes `finish`, turns stepping off for the remainder of the evaluation, prints `= 6`, and returns `6` to the Exec prompt.
 
-This witnesses stepping through an interpreted function body, not stepping compiled instructions. In the pinned [`CMLSTEP`][step-source] source, **d** enters the debugger and `^` aborts, but neither key was exercised from the stepper in this run.
+This witnesses stepping through an interpreted function body, not stepping compiled instructions. While `debug-t13x` exercised only `Space`, `n`, and `f`, follow-up conformance runs in the [development tools specification](development-tools-reimplementation-specification.md#trace-advice-and-step) (`RUN-T`, `STEP-DEVICE`) verified all five resident `CMLSTEP` leaves (`Space`, `n`/`N`, `f`/`F`, `d`/`D`, `^`) plus inherited `ASKUSER` handling (`?` prints help and stays at the same prompt; `Return`, `Escape`, and unmatched keys such as `z` do not advance):
+
+- **`D` → debugger `OK` reprompts and can evaluate the form twice:** Dropping into the debugger from Step and choosing `OK` evaluates the stepped form inside the debugger and then returns to the same Step prompt—so pressing `n` afterward runs that form a **second** time rather than reusing the debugger's normal result.
+- **`d` → debugger `RETURN <value>` bypasses the reprompt:** Returning a substitute value (`RETURN 99`) exits nonlocally straight to the surrounding call without reprompting or evaluating the selected form.
+- **`^` aborts immediately:** Pressing `^` unwinds the stepped evaluation cleanly with no result binding.
 
 ## Add behavior around a scratch function
 
@@ -81,6 +95,8 @@ This witnesses stepping through an interpreted function body, not stepping compi
 `(xcl:advise-function ...)` returned `(MUSEUM-DOUBLE)`. Calling `(museum-double 7)` printed `Before: (7)` in **Exec (XCL)** and then returned `14`. After `(xcl:unadvise-function 'museum-double)` (returning `(MUSEUM-DOUBLE)`), `(museum-double 8)` returned `16` with no `Before:` line.
 
 `XCL:ARGLIST` is the argument list passed into advice on a Common Lisp function, not a lexical reference to the target function's parameter `N`. Although this example only prints a message, advice runs arbitrary Lisp code you supply and can alter behavior rather than merely observing it. Do not experiment with advice on system functions.
+
+**Single `:BEFORE` / `:AROUND` / `:AFTER` chain order and unwind (`WRAPPERS`):** Whereas `debug-t13x` tested only a single `:BEFORE` form on normal return, a separate conformance run in the [development tools specification](development-tools-reimplementation-specification.md#trace-advice-and-step) confirmed the ordinary execution order for one installed before/around/after chain—**before → around entry → body → around return → after**—while preserving multiple body values, and verified that **`:AFTER` advice and the `:AROUND` suffix are not unconditional cleanup**: a nonlocal `THROW` out of the body leaves before and around-entry effects intact while skipping both the around suffix and after advice. Removing the advice restores a direct uninstrumented call.
 
 ## What the manuals and implementation establish
 
@@ -119,7 +135,7 @@ Only the held **BREAKPOINT** menu (`0004-debugger-ok-menu.png`, cropped to [`deb
 
 **Shutdown.** After `(il:logout)`, `wait` observed natural wrapper exit (`termination_reason=launcher_exited`, launcher return code `0`, `guest_exit.kind=natural_wrapper_exit`, `direct_status_observed=false`; the harness did not directly observe a separate Maiko exit status). Xvfb returned `0` after teardown `SIGTERM`, no tracked processes remained, and a subsequent `stop` was idempotent. Recorded flags: `forced_stop=false`, `wrapper_kill_escalated=false`, `state_may_be_incomplete=false`, `guest_save_verified=null`, and `guest_persistence_verified=false`. Private `lisp.virtualmem` (`11586560` bytes, SHA-256 `31fa426dfa34b4fd8d1043c17eefde81f6bafd97948d75e25b79d33d3ca1eaab`) was present afterward, not resumed or independently verified for guest persistence.
 
-**Scope and open questions.** No blocker prevented any of the four basic workflows. Untested here: debugger stack-frame selection, restartable errors, nested breaks, conditional or call-site-specific (`:IN`) instrumentation, concurrent traces, compiled-function stepping, advice composition and ordering (`:AROUND`, `:AFTER`, priorities), and historical Interlisp-D or Medley images. This page is a runnable guided stop and runtime-evidence dossier, not a complete input-binding inventory or a compatibility specification.
+**Scope and open questions.** No blocker prevented any of the four basic workflows in `debug-t13x`. Follow-up conformance witnesses in the [Medley development tools specification](development-tools-reimplementation-specification.md#follow-up-cases-run-c) (which retains result summaries, session IDs, and hashes, while raw guest exports and captures stay local in ignored session trees) separately closed `@`/`?=`, cached `EVAL`/`VALUE`/`OK`, `DBT` vs. `DBT!`, `UB`, `STOP`, `PR`/`PR!`/`PROCEED` restart selection, `:IN` call-site trace and `THROW`, `:BEFORE`/`:AROUND`/`:AFTER` advice ordering and unwind, and all five Step leaves (`Space`, `n`/`N`, `f`/`F`, `d`/`D`, `^`). Still open across both studies ([known unknowns](development-tools-reimplementation-specification.md#known-unknowns-and-closure-probes)): debugger `REVERT` and `EDIT`, interactive graphical restart selection/cancel and shared-prefix multi-digit `ASKUSER` input, nested or conditional breaks, compiled-function stepping, advice priorities and mixed wrapper composition, and historical Interlisp-D or Medley images. This page is a runnable guided stop and runtime-evidence dossier, not a standalone compatibility specification.
 
 Last verified: 2026-12-13.
 
