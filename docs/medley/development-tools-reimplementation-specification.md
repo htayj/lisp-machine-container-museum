@@ -1,9 +1,9 @@
 ---
 type: Reimplementation Specification
 title: Medley development tools reimplementation specification
-description: Behavioral contract for the witnessed MasterScope, breakpoint debugger, Trace, Step, and Advice workflows in the pinned full.sysout.
+description: Behavioral contract for MasterScope queries, synonym registration and Browser redraw, and for the witnessed debugger, Trace, Step, and Advice workflows in the pinned full.sysout.
 tags: [medley, reimplementation, masterscope, debugger, trace, step, advise]
-timestamp: 2026-12-13T05:49:35Z
+timestamp: 2026-12-13T08:09:05Z
 ---
 
 # Medley development tools reimplementation specification
@@ -11,7 +11,8 @@ timestamp: 2026-12-13T05:49:35Z
 ## Reconstruction claim
 
 Reproduce the scratch Common Lisp workflows in [MasterScope program analysis](program-analysis.md)
-and [Debugging, tracing, stepping, and advising](debugging-and-tracing.md), on the
+and [Debugging, tracing, stepping, and advising](debugging-and-tracing.md), plus the
+Interlisp `FNS` case for MasterScope's optional native Browser, on the
 clean Linux x86-64 [Medley release `medley-261130-635f9f8f_260319-9259716e`][release],
 `full.sysout`, startup `Exec (XCL)` in `XCL-USER` with the `XCL` readtable. The
 contract is semantic and behavioral for the declared fixtures. It does not
@@ -23,7 +24,10 @@ sysouts, non-XCL profiles, different break conditions, or historical images.
 
 - **L0 (semantic):** static direct-call index plus deferred refresh, suspended
   call and continuation channels, non-pausing Trace, before/around/after advice, and a
-  hook-driven interpreted Step. Exact implementation storage is not required.
+  hook-driven interpreted Step. For the selected MasterScope cases, maintain a
+  mutable parser synonym dictionary distinct from the relation index, and keep
+  the Browser's stale drawing, cached graph and pending relation work distinct.
+  Exact implementation storage is not required.
 - **L1 (bounded interaction):** L0 plus the routes, scope and order below, and
   the witness tests. Debugger command and menu registration and Step's five
   application-owned leaves are enumerated; registering a leaf is not evidence
@@ -33,8 +37,9 @@ sysouts, non-XCL profiles, different break conditions, or historical images.
 
 `MUST` denotes behavior required within this boundary. `RUN-M` and `RUN-D` are
 original runtime observations in the linked dossiers; `RUN-T` denotes the baseline
-fixture and `RUN-C` the bounded follow-up harness cases on this page. `IMG` means guest table or resident bytecode
-inspection (not proof that its source was used to build the image). `SRC` means
+fixture and `RUN-C` the bounded follow-up harness cases on this page. `RUN-B`
+is the native Browser redraw witness; `RUN-X` is the public synonym lifecycle
+witness. `IMG` means guest table or resident bytecode inspection (not proof that its source was used to build the image). `SRC` means
 pinned readable source; rules derived solely from that source are marked as
 such. `MAN` is historical documentation; it does not override the exercised
 profile (e.g., the Primer opens a backtrace on demand; this image auto-attaches
@@ -45,7 +50,8 @@ one). `TODO` names an unclosed oracle, not an alternate compliant result.
 | Layer | Witness and ownership |
 | --- | --- |
 | Exec line reader, Lisp reader, history, keyboard modifiers and interrupts | [`CMLEXEC`][exec]; incorporate the startup [Exec input specification](exec-input-reimplementation-specification.md) for inherited input. It is not an oracle for debugger-local TTY deltas. |
-| MasterScope | [`MSPARSE`][msparse], [`MASTERSCOPE`][msrun], `MSANALYZE`, [`MSCOMMON`][mscommon]; grammar, static relations and edit handoff. `RUN-M`, `RUN-T`. |
+| MasterScope | [`MSPARSE`][msparse], [`MASTERSCOPE`][msrun], `MSANALYZE`, [`MSCOMMON`][mscommon]; grammar, static relations and edit handoff. Public `SETSYNONYM` changes the parser, not the Exec command table. `RUN-M`, `RUN-T`, `RUN-C`, `RUN-X`. |
+| Optional MasterScope Browser | Explicit load of [`BROWSER.LCOM`][browser-load] adds the Browser path dispatcher and Interlisp `FNS` change callback. Browser owns the cached graph and saved query; [native Grapher][grapher-show] hosts it in an Interlisp window, not CLIM. `RUN-B`. |
 | Break wrapper, inferior debugger Exec and attached stack | [`BREAK-AND-TRACE`][break], [`DEBUGGER`][dbg-entry], [`DEBUGEDIT`][dbg-edit]; stop context and continuations. `RUN-D`, `RUN-T`, `IMG`. |
 | Trace and Advice | [`BREAK-AND-TRACE`][trace] ([registration][trace-install]), [`ADVISE`][advise]; instrumentation, not command/gesture layers. `RUN-D`, `RUN-T`. |
 | Step | [`CMLSTEP`][step] owns the choice table; [`ASKUSER`][ask] owns matching/help. `RUN-D`, `RUN-T`, `IMG`. |
@@ -80,6 +86,9 @@ Exec line
   . WHO DOES <name> CALL            -> forward direct-call query
   . WHO DO <name> CALL              -> same forward query (RUN-C direct call)
   . WHO IS CALLED BY <name>         -> same forward query (RUN-C direct call)
+  . SHOW PATHS FROM <name>          -> path query; native graph with Browser loaded
+  . MSX-SCAN <operand>              -> scratch synonym, only while registered (RUN-X)
+  . MSX-SCAN FROM <name>            -> distinct scratch synonym, only while registered (RUN-X)
   . EDIT <name>                     -> inherited editor handoff
   . WHO <name>                       -> witnessed parse rejection (no relation)
   ? .                                -> inherited Exec help for the line command
@@ -101,6 +110,47 @@ of Exec commands. Failed initial parsing can retry with a correction before
 printing `Sorry, couldn't parse that!` and aborting the command. This failure
 precedes analysis and returns to Exec in `RUN-M`; do not create an entry just
 because a failed sentence named it.
+
+### Public parser extension: synonym lifecycle
+
+`MAN` ([Interlisp Reference Manual §19.7][irm]) documents `SETSYNONYM` for
+rewriting a word or phrase into another word or phrase, and `MASTERSCOPE` for
+submitting command objects. In this profile, treat the scratch synonym as a
+parser rule activated by a Lisp call, not an Exec command, key prefix, UI mode,
+or new relation. The leading `.` and Return remain the same. The documented
+`MASTERSCOPE` callable route was used as `IL::MASTERSCOPE` with a nonempty
+command list and its tested second argument `T`; do not infer an exact historical
+API for its other arguments or an interactive subloop for `NIL`.
+
+For `RUN-X`, index `MSX-LEFT → MSX-A` and `MSX-RIGHT → MSX-B` first. A call
+`(il::setsynonym '(msx-scan il::&) '(who calls 1))` MUST activate the
+inbound query on the next submission, passing the captured Lisp object as
+operand 1, not reparsing it as raw text. Independently register
+`(il::setsynonym '(msx-scan from il::&) '(who does 1 call))`. At `FROM`,
+the exact continuation MUST win over the wildcard: `MSX-SCAN FROM MSX-LEFT`
+answers `(MSX-A)`, while `MSX-SCAN MSX-A` answers `(MSX-LEFT)`. For the
+callable route `MSX-SCAN (MSX-A MSX-B)` answers the same caller set as the
+literal `WHO CALLS (MSX-A MSX-B)` (`MSX-LEFT` and `MSX-RIGHT`, sorted only
+for comparison). `OUTPUT` after the short typed route MUST still apply to the
+expanded command and write the **original** typed query echo and the answer.
+
+Overwrite the short leaf with `(who does 1 call)`; the next short query with
+`MSX-LEFT` MUST now answer `(MSX-A)` without another `ANALYZE` command.
+Supplying `NIL` as the meaning disables that leaf; it MUST NOT disable the exact `FROM` sibling or
+change the canonical `WHO CALLS MSX-A` answer. `RUN-X` observed parse rejection
+for the unregistered and cleared short spellings; the trapping wrapper's bare
+`NIL` is distinct from `(NIL)` for a valid empty-answer query. This establishes
+selected semantic rewrite outcomes, not structural parse-tree equality,
+internal flag layout, or an exhaustive correction/fallthrough test.
+
+`SRC`: [`SETSYNONYM`][ms-syn-register] stores the meaning on the matching phrase
+leaf (a `NIL` meaning clears that value, not the entire phrase subtree);
+[`CHECKSYNONYM`][ms-syn-match] tries an exact continuation before the leaf
+meaning and that before `&`, and substitutes the numbered capture in the
+selected meaning before the parser consumes the expansion. More general
+rewrites, correction, `*` and multiple captures are source leads only here.
+
+### Static index and query order
 
 **State and order.** Keep current function definitions, analyzed-definition
 identities, forward outgoing edges, inverse edges, and pending reanalysis
@@ -133,6 +183,43 @@ separate. Indexed coverage is not whole-world coverage. In this fixture:
    In `RUN-M` the region selector then opens the active SEdit definition, and
    SEdit's Done returns to Exec without edits. Do not hard-code DEdit or
    treat initiation of region selection as an already open editor.
+
+### Native Browser: invalidate the cache, then redraw on input
+
+`RUN-B` enables this route explicitly by loading `{MEDLEY}/library/BROWSER.LCOM`;
+this is not a required startup Browser. Issue `. SHOW PATHS FROM DD-ROOT` with
+a graph built from Interlisp `DEFINEQ` definitions for `DD-ROOT → DD-MID → DD-OLD`
+and separate `DD-NEW`. `SRC`: the [`PATHS` branch][ms-paths] checks updates and
+dispatches to [`MSPATHS.DISPATCH`][browser-load] after the Browser load;
+`NUMSPATHS` is selected when defined, in `WINDOWWORLD`, with `OUTPUT` equal to
+`T`. The `OLDMSPATHS` fallback (including redirected output) is source-visible
+but not part of this exercised Browser result.
+
+| State or gesture | Required transition in the selected fixture (`RUN-B`) |
+| --- | --- |
+| First `. SHOW PATHS FROM DD-ROOT` on the native route | Enter native placement; held button 1 places the graph with title `PATHS FROM DD-ROOT`. Install the normal node-event handler (`APPLYTOSELECTEDNODE`). Outgoing adjacency is `DD-ROOT → DD-MID → DD-OLD`; the visible links have no arrowheads. `SRC`: Browser record and graph window refer to the active graph. |
+| Replace displayed `DD-MID` with `DEFINEQ` calling `DD-NEW` | Mark `DD-MID` pending in the relation index, clear the Browser cached graph slot and put `REDRAWBROWSEGRAPH` in `BUTTONEVENTFN`. Preserve the old graph in the actual window property and draw the stipple over it. Do not confuse a stale Browser record with a nonexistent window or an already updated graph. |
+| Enter and leave blank graph interior, no button | Preserve the stale window graph and redraw handler. |
+| Held button 1 in blank graph interior | Use the saved path arguments to refresh the affected callable path and construct a new graph. Reuse the same single window, replace its graph property and the cached Browser graph with the new graph, clear the stipple, restore normal node routing and leave `DD-MID` no longer pending. Adjacency is now `DD-ROOT → DD-MID → DD-NEW`, with no `DD-OLD` node. No second Exec command or explicit reanalysis is needed. |
+
+`SRC`: [`BROWSER.WHENFNSCHANGED`][browser-load] handles changed matching
+`FNS` nodes; [`BRPATHS1`][browser-edges] records outgoing node IDs;
+[`REDRAWBROWSEGRAPH`/`STBROWSER`][browser-redraw] replay saved arguments,
+reuse a window by matching the `FROM`/`TO` discriminant, then route to the
+ordinary node handler. [`SHOWGRAPH`][grapher-show] owns placement and graph
+window properties. This is replacement of the graph after targeted index work,
+not a claim of in-place edge mutation or atomic paint on error. Placement cancel,
+redraw failure, node-menu dispatch, and other input paths are reserved below.
+
+The [Browser library manual][browser-manual] says to reissue `SHOW PATHS`
+after changing a function. The old drawing was indeed not updated on its own;
+reissuing the command was **not** needed in this profile once the stale graph
+received the witnessed click. See the [reviewed runtime crops and full visual
+provenance](program-analysis.md#graphical-path-browser-invalidation-and-click-to-redraw)
+for the stale/redrawn states. The crops alone do not establish cache or window
+identity, handler replacement or pending state: those come from guest exports.
+Do not infer the same change hook for Common Lisp `DEFUN` (`FUNCTIONS`) from
+this Interlisp `FNS` result.
 
 ## Breakpoint and debugger
 
@@ -379,6 +466,21 @@ not screen assertions.
 | `STEP-DEVICE` | `test_step_device` plus baseline: complete compiled result-key list; Return, Escape, unmatched key and Help before a valid Space → Next → Finish sequence; opposite-case examples for Next, Finish and Debugger; uppercase `D`/`OK` reprompts, lowercase `d`/`RETURN` escapes and does not evaluate the form. |
 | `WRAPPERS` | `test_wrapper_order_and_unwind`: trace only the selected call site, reporting both values on return and no exit record after `THROW`; advice before/around/after ordering and suppression of post-body work on unwind; calls after removal are uninstrumented. |
 
+### MasterScope extension and Browser cases (`RUN-X`, `RUN-B`)
+
+Both are opt-in preserved-system oracles on fresh private `full` boots. Run
+with the [Medley harness tools](runtime.md) on `PATH`:
+
+```sh
+MEDLEY_MS_EXTENSIONS_LIVE=1 python -m unittest discover -v -s tests -p test_medley_ms_extensions.py
+MEDLEY_MASTERSCOPE_UPDATE_LIVE=1 python -m unittest discover -v -s tests -p test_medley_masterscope_update.py
+```
+
+| Case | Discriminating oracle |
+| --- | --- |
+| `MS-EXTENSIONS-SYNONYM` | [Public synonym lifecycle](../../tests/test_medley_ms_extensions.py): canonical nonempty/empty results versus trapped parse failure; literal child wins over wildcard; two-target list passes intact; typed `OUTPUT` echoes and answers; overwrite changes the next result; clearing one leaf does not disable its sibling or alter the canonical answer. |
+| `MS-BROWSER-INVALIDATION` | [Native Browser update](../../tests/test_medley_masterscope_update.py): place graph, verify old edges and normal handler, redefine midpoint and inspect the divergent window and cached graph states, test pointer motion without refresh, then held blank-area left-button redraw. Assert same window, different graph object, revised adjacency, restored handler and cleared dirty entry. |
+
 ## Known unknowns and closure probes
 
 The inventory is not certified as an exhaustive effective binding test. The
@@ -387,7 +489,8 @@ not predict equivalent behavior in these regimes:
 
 | Reserved probe | Setup, action and evidence needed |
 | --- | --- |
-| `TODO-RUNTIME-MS-EXTENSIONS` | Install a disposable type alias/synonym and compare parse trees, correction and compound sets. Run `SHOW PATHS`, Grapher and the legacy subloop on a small callable graph and enumerate their effective menus, cancellation and exit behavior. |
+| `TODO-RUNTIME-MS-EXTENSIONS` | Synonym lifecycle with a single captured object is covered by `MS-EXTENSIONS-SYNONYM`. Still install a disposable type alias, probe spelling-correction retries and conflict/fallthrough, and test multiple captures, optional tokens, composed Boolean sets and the legacy subloop. Compare public results, correction and abort boundaries, not assumed parser trees. |
+| `TODO-RUNTIME-MS-BROWSER-INPUT` | With a synthetic graph, exercise `TO`/inversion, filters and textual output fallback; enumerate node-menu leaves, alternate buttons, modifiers, chords, cancellation on placement/menu and window close. Check visible state, selected node/action and cleanup after each gesture. Blank-interior redraw does not certify those branches or redraw failure behavior. |
 | `TODO-RUNTIME-MS-INVALIDATION` | Use undefined, compiled-only and higher-order targets, then deletion, failed multi-target operations and undo; read both directions and the pending table after each. File sets and database persistence require separate fixtures. |
 | `TODO-RUNTIME-DEBUG-OTHER-INPUT` | Test `REVERT`, `EDIT`, invalid frame and operand shapes, verify output differences of all textual backtraces, and enumerate real debugger Help/edit/interrupt settings. Replay remaining menu leaves, cancel, frame/inspector selection, right-button and chords, and generic close; compare selected-frame identity, callback effects and cleanup. |
 | `TODO-RUNTIME-RESTART-OTHER-INPUT` | Repeat the wide and nested fixtures with physical shared-prefix digits (an exploratory `1` → `0` → Return remained at the prompt), anonymous restarts, targeted evaluation-abort recovery and graphical cancel/selection; compare displayed order and returned values. |
@@ -408,6 +511,8 @@ capture provenance; no new raw image is published by this specification.
 | `full.sysout` | 11510272 | `895cf07709bed03c6f8c299ea465571ce1025d95ec193deda85aea57e22d2c1b` |
 | `MEDLEYDIR-INIT.LCOM` | 2489 | `73cc4e57a3bab08803bea4a6dc5efcf3bbb9b826f4705447035a1874b9499034` |
 | Maiko Linux `ldex` | 1285520 | `f7e13d228bd77558d57543b5129ce9700cc92599dd3380bf70b287a7b73802dc` |
+| `medley/library/BROWSER.LCOM` (`RUN-B` explicit load) | 11692 | `ca6f91cae8e63c4f9c17c0404737d0603af35bb87cac05576de5558298f1b6e2` |
+| `medley/library/GRAPHER.LCOM` (distribution file; resident load origin not independently identified) | 64990 | `55d707e56a63b3b215660f14128c9c458c602d81567e18394589610596159f37` |
 
 ### Harness session and provenance
 
@@ -539,6 +644,56 @@ capture-specific crop and publication review; the raw media remains local.
 | Restart `0003-restart-all.png` | 36 | 8450 | `0c80cb8e87f1933a3d9463fd180d1be941e9adc45d870ce4f5e80bc5dd45972f` | `d058b63156057776513d026cbeb9fe192ed38467262a964a71de3e5c5de5b692` |
 | Step `0001-step-unmatched-help.png` | 22 | 5865 | `c6f9c96d8af6e494e1e25932fbd953cd864ce266600fce3bd1328384fa5e7c60` | `ee07b3ed64db9a8e75b3cf09d660d4626355b83360cf2ba836d9f4486354b196` |
 
+### Browser and synonym runtime provenance (`RUN-B`, `RUN-X`)
+
+Both used the four pinned release artifact identities above (`full`, schema 2,
+`verified-launch-plan`), Linux x86-64 7.3.0, Python 3.14.8, private Xvfb 21.1.24
+(`1280 × 960 × 24`, MIT-SHM absent, XTEST advertised, cookie required, no TCP),
+Bubblewrap 0.12.0 isolated user/mount/PID/IPC/network/UTS namespaces, xdotool
+4.20260303.1, xdpyinfo 1.4.0 and ImageMagick 7.1.2-34. Selected X client
+`Medley` `2097153`, 1222 × 822 at `(0,0)`, screen 0. Launcher and fetch helper
+hashes as in `RUN-T`; updated harness (47135 bytes) SHA-256
+`b9b04201c9119221b3dba050ac6e46c6277423ba9fa356fd1ca08bd4ed9bf273`.
+Both took the natural wrapper exit after `(il:logout)`; wrapper return code 0,
+Xvfb return code 0 after teardown TERM, no launcher TERM or KILL, base sysout
+hash unchanged. `forced_stop=false`, `state_may_be_incomplete=false`,
+`wrapper_kill_escalated=false`. No direct guest exit status, verified guest save,
+or persistence result. UTC on 2026-12-13:
+
+| Witness | Session / generation | UTC interval | Action journal rows | Journal SHA-256 | Final `run.json` SHA-256 |
+| --- | --- | --- | ---: | --- | --- |
+| `RUN-B` | `deep-devtools-01f516ec90c9` / `000001-1c73c2de1602` | 07:42:40–07:43:21 | 98 | `2ddd505dbc5ef5e94f90b7ad9f6be5d5b58b885789a87b7c72ba74c52e31e1b8` | `b0829aac8e224745b2f9acb5044e390e467e3d21a64a23dd3289fee6c145c2b3` |
+| `RUN-X` | `bind-ms-extensions-c5320d329df0` / `000001-00262fd065f2` | 08:08:31–08:09:05 | 84 | `80488b3046d7d8aa318999c1fa822faa8b239c0682e55c7f783a351021069545` | `a054f659244759d511d13f05db4b25a0cb7f21e7da76264d26bb624dee7ded26` |
+
+The ordered gestures, state exports and capture provenance for `RUN-B` are in the
+[companion dossier](program-analysis.md#graphical-path-browser-invalidation-and-click-to-redraw)
+and [asset catalog](../assets/medley-screenshots/index.md#masterscope-browser-redraw).
+For `RUN-X`, records 1–32 focus Exec, define and analyze the scratch functions,
+check valid and rejected queries, and install both synonym leaves. Records 33–54
+exercise the two typed commands and callable equivalents; records 55–82 replace
+and clear the short leaf and check their effects. Records 83–84 deliver logout.
+Each intent has a corresponding `dispatched` outcome. The private
+`lisp.virtualmem` hashes were `0a525ea511ad15559766f80f70d1bc7f10d6717eb2429efac7a1e20edd96c81e`
+(11564032 bytes, `RUN-B`) and `4532e53532c7733c95447b1fe50da09f9a299652e4a14a175d00afc6445867ac`
+(11549696 bytes, `RUN-X`). Selected scratch exports for `RUN-X`:
+
+| Artifact | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `before.out` | 25 | `d8ce3d831e581a8b0f3388cb498dd2d23a2a153b42753edbb6754b070a342a67` |
+| `line.out` | 57 | `c21a8772423957043bb2f5e49cf271df17faa7b55149b6adc5fa9bce608701f0` |
+| `installed.out` | 63 | `e757f48d675093be6aff207bed030e65a774b71b191e26ae0a446b9debbfd902` |
+| `replaced.out` | 29 | `af52f9f1c439b7ff230b6ed54a34d2b7792a453e2a061d89b5182a011c99f09b` |
+| `removed.out` | 25 | `ee59b402c71cc7bf1b62f01e91605ccddfa34ee4fc1fd3c541c5f1b0dd12238b` |
+
+Screenshot TODO (`RUN-X`): `0001-synonym-forward.png` visually verifies the
+ordinary Exec line route and `(MSX-A)` result after record 54, at 08:08:54.428
+UTC. The full console image includes unrelated windows and researcher probe forms;
+it stays local pending a minimized crop and a use-specific rights review. Raw PNG
+(7622 bytes, 1222 × 822) SHA-256
+`c511528ca4f2bd748e58d792b313900500b4d329bb3ac877a0cd490079499e21`, RGB8
+row-major pixel SHA-256
+`6eafd66603bb5e24131b8b7b54503ac8a01ba34ef629ef0333a811f5fac20ad7`.
+
 ## Primary sources
 
 Last verified: 2026-12-13 UTC. Primary historical references: Xerox's
@@ -553,6 +708,14 @@ manuals are separate witnesses, not selectable runtime profiles of this contract
 [exec]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/sources/CMLEXEC#L448-L552
 [msparse]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/library/MSPARSE#L684-L764
 [msengine]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/library/MSPARSE#L258-L376
+[ms-syn-register]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/library/MSPARSE#L1215-L1246
+[ms-syn-match]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/library/MSPARSE#L1046-L1156
+[ms-paths]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/library/MASTERSCOPE#L3392-L3454
+[browser-load]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/library/BROWSER#L14-L153
+[browser-edges]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/library/BROWSER#L155-L201
+[browser-redraw]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/library/BROWSER#L419-L501
+[browser-manual]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/library/BROWSER.TEDIT
+[grapher-show]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/library/GRAPHER#L1854-L1923
 [msentry]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/library/MASTERSCOPE#L2578-L2644
 [msrun]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/library/MASTERSCOPE#L3220-L3395
 [mscommon]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/library/MSCOMMON#L45-L130

@@ -3,7 +3,7 @@ type: Coverage Index
 title: Reimplementation specification coverage
 description: The finite D01-D60 worklist for release-bounded, implementation-ready specifications of the CADR, LM-3, and Genera software areas documented by this museum.
 tags: [lisp-machine, mit-cadr, lm-3, genera, reimplementation, specification, coverage]
-timestamp: 2026-12-13T03:00:00-05:00
+timestamp: 2026-12-13T03:15:00-05:00
 ---
 
 # Reimplementation specification coverage
@@ -43,10 +43,13 @@ all-opt-in acceptance run across the 25 Medley test modules on source bytes
 verified blob-equivalent to `d5a5192`, `2026-12-13T06:27:48Z–06:42:25Z`,
 `unittest` `874.638 s`, 31 owned generations stopped as 24 natural `0/0`
 wrapper exits and 7 deliberate Full host `-15/0` cleanup stops—with static-site
-checks run separately, current 30-module offline discovery (153 tests: 101
-offline passing, 52 explicit opt-in skips) and the 5/5 separate fresh Phase 1
-application-dossier opt-in tests across 7 clean stopped generations tracked
-separately outside that `d5a5192` baseline, and no hosted GitHub Actions claim)
+checks run separately, current actual 35-module offline discovery baseline (158
+tests: 101 offline passing, 57 explicit opt-in skips), the five separate Phase 1
+application-dossier opt-in modules across 7 clean stopped generations, and the
+five separate owner-tested Phase 3 specification-closure opt-in modules across
+6 clean stopped generations per single pass tracked separately outside that
+`d5a5192` baseline, no combined all-opt-in acceptance run since `d5a5192`, and
+no hosted GitHub Actions claim)
 is distinct from behavioral completeness. Its **fourteen bounded
 contracts** are governed by
 their own profile levels and named open obligations on the Medley register
@@ -119,17 +122,31 @@ layers (targeting `full.sysout` + `MEDLEYDIR-INIT.LCOM` unless noted):
   selection, `Copy` cancel/success, `Rename` selection transfer, packaged `See`
   `Illegal font family` retention, stale-source `Copy` `File not found`, and
   `Recompute` refresh via opt-in
-  [`tests/test_medley_filebrowser_operations.py`](../tests/test_medley_filebrowser_operations.py);
-  `TODO-RUNTIME-MODAL`, `TODO-RUNTIME-COPY-ALTERNATIVES`, `TODO-RUNTIME-ABORT`,
-  and `TODO-RUNTIME-SEE-REPAIR` remain open);
+  [`tests/test_medley_filebrowser_operations.py`](../tests/test_medley_filebrowser_operations.py),
+  extended in Phase 3 by guarded four-way `TEXT`/`BINARY` byte preservation,
+  same-directory batch/version allocation, cancelled/failed prompt defaults, and
+  ordered stale-middle continuation via
+  [`tests/test_medley_copy_modes.py`](../tests/test_medley_copy_modes.py)
+  (closing `TODO-RUNTIME-COPY-ALTERNATIVES` for that bounded scope) plus
+  `FB-SEE-COURIER` via
+  [`tests/test_medley_see_metrics.py`](../tests/test_medley_see_metrics.py)
+  (closing `TODO-RUNTIME-SEE-REPAIR` only for the explicit private-Courier
+  intervention, not a shipping-archive fix);
+  `TODO-RUNTIME-MODAL`, `TODO-RUNTIME-COPY-OTHER-DESTINATIONS`,
+  `TODO-RUNTIME-ABORT`, and `TODO-RUNTIME-SEE-FOLLOWUP` remain open);
 - [development tools](medley/development-tools-reimplementation-specification.md)
   (bounded scratch Common Lisp workflows for MasterScope, Breakpoint Debugger,
   `TRACE`, before-`ADVISE`, and `STEP` via opt-in
-  [`tests/test_medley_development_tools.py`](../tests/test_medley_development_tools.py);
-  narrowed `TODO-RUNTIME-MS-EXTENSIONS`, `TODO-RUNTIME-MS-INVALIDATION`,
-  `TODO-RUNTIME-DEBUG-OTHER-INPUT`, `TODO-RUNTIME-RESTART-OTHER-INPUT`,
-  `TODO-RUNTIME-STEP-MATRIX`, and `TODO-RUNTIME-WRAPPER-COMPOSITION` remain
-  open);
+  [`tests/test_medley_development_tools.py`](../tests/test_medley_development_tools.py),
+  extended in Phase 3 by `RUN-B` native `BROWSER.LCOM` `. SHOW PATHS` `FNS`
+  invalidation, hover non-refresh, and blank-interior click-to-redraw via
+  [`tests/test_medley_masterscope_update.py`](../tests/test_medley_masterscope_update.py)
+  and `RUN-X` `MS-EXTENSIONS-SYNONYM` public `SETSYNONYM` lifecycle via
+  [`tests/test_medley_ms_extensions.py`](../tests/test_medley_ms_extensions.py);
+  narrowed `TODO-RUNTIME-MS-EXTENSIONS`, `TODO-RUNTIME-MS-BROWSER-INPUT`,
+  `TODO-RUNTIME-MS-INVALIDATION`, `TODO-RUNTIME-DEBUG-OTHER-INPUT`,
+  `TODO-RUNTIME-RESTART-OTHER-INPUT`, `TODO-RUNTIME-STEP-MATRIX`, and
+  `TODO-RUNTIME-WRAPPER-COMPOSITION` remain open);
 - [HelpSys and DInfo](medley/help-reimplementation-specification.md)
   (`Help-Full` on `full.sysout` and `Help-Apps` on `apps.sysout`, `H0`/`H1`:
   HelpSys index lookup, DInfo rendering/navigation, `Find!` displayed-range
@@ -137,9 +154,13 @@ layers (targeting `full.sysout` + `MEDLEYDIR-INIT.LCOM` unless noted):
   profiles via opt-in
   [`tests/test_medley_help_dispatch.py`](../tests/test_medley_help_dispatch.py),
   separately specifying the source-derived `Help-Apps` **MANUAL** external-PDF
-  strip without a runtime click;
+  strip without a runtime click, and extended in Phase 3 by Full-only `R2`
+  `FIND-WILDCARD` via
+  [`tests/test_medley_help_find.py`](../tests/test_medley_help_find.py)
+  closing `TODO-RUNTIME-WILDCARD-FIND` with narrowed residual
+  `TODO-RUNTIME-FIND-RANGES`;
   `TODO-RUNTIME-HELP-BACKEND`, `TODO-RUNTIME-PROMPT`, `TODO-RUNTIME-BINDINGS`,
-  `TODO-RUNTIME-REFERENCE`, `TODO-RUNTIME-WILDCARD-FIND`,
+  `TODO-RUNTIME-REFERENCE`, `TODO-RUNTIME-FIND-RANGES`,
   `TODO-RUNTIME-FAILURE`, and `TODO-RUNTIME-EXTERNAL` remain open);
 - [Process Status Window and Who-Line](medley/process-tools-reimplementation-specification.md)
   (`PT-FULL` on `full.sysout` + `MEDLEYDIR-INIT.LCOM`, `PT0`/`PT1`: stock native
@@ -147,8 +168,12 @@ layers (targeting `full.sysout` + `MEDLEYDIR-INIT.LCOM` unless noted):
   PSW placement/selection/`WHO?`/`BT`/independent `Close`, synthetic process
   exit + stale rebuilds, and `Who-Line` readtable preview/dismiss +
   `Close`/reinstall via
-  [`tests/test_medley_process_tools.py`](../tests/test_medley_process_tools.py);
-  `TODO-RUNTIME-PSW` and `TODO-RUNTIME-WHO` remain open); and
+  [`tests/test_medley_process_tools.py`](../tests/test_medley_process_tools.py),
+  extended in Phase 3 by `R-WHO` (`PT-WHO-PREVIEW` stock `Ctrl+Left` Add/Remove
+  second-stage labels, outside cancel, plain-Left readtable contrast, and
+  `PT-WHO-CLOCK` passive minute advance) via
+  [`tests/test_medley_wholine.py`](../tests/test_medley_wholine.py);
+  `TODO-RUNTIME-PSW` and `TODO-RUNTIME-WHO` (remaining) remain open); and
 - [apps.sysout desktop activation and input dispatch](medley/apps-desktop-reimplementation-specification.md)
   (cold `apps.sysout` + `APPS-INIT.LCOM` `A0`/`A1` activation, Rooms and
   NoteCards menu/gesture trees, `Go to Room` vs. `Make Door`, held
@@ -157,29 +182,49 @@ layers (targeting `full.sysout` + `MEDLEYDIR-INIT.LCOM` unless noted):
   [`tests/test_medley_apps_desktop.py`](../tests/test_medley_apps_desktop.py)—after
   prior serial failures on `test_stock_desktop_dispatch` retained as history,
   the revised test passed 3/3 + independent 1/1 stock-only in focused reruns on
-  the preceding harness and passed 3/3 again in the local 148/148 serial
-  all-opt-in acceptance sweep across all 25 Medley test modules under the
-  current harness;
-  narrowed `O-ACT-ENV`, `O-ROOM-CHORDS`, `O-NC-DYNAMIC-RO`, and
-  `O-CARD-POINTER` remain open).
+  the preceding harness and passed 3/3 again in the earlier `d5a5192` 148/148
+  serial all-opt-in acceptance sweep across 25 Medley test modules under the
+  current harness—extended in Phase 3 by `ROOM-3`
+  ([`tests/test_medley_rooms_routes.py`](../tests/test_medley_rooms_routes.py)),
+  `CARD-4`
+  ([`tests/test_medley_notecards_nested.py`](../tests/test_medley_notecards_nested.py)),
+  and `NC-3`
+  ([`tests/test_medley_cards_menu.py`](../tests/test_medley_cards_menu.py),
+  closing former `O-NC-DYNAMIC-RO` for native FileBrowser `Open`→`Read-only Open`,
+  `New Cards` refusal, middle `Special Cards`→`Orphans` protected editor after
+  explicit `Revert`, and `+ Created`/`−Author` pending cache retention until
+  `Recompute` rebuilds the exact `Sort` tree without executing a `Sort` leaf);
+  narrowed `O-ACT-ENV`, `O-ROOM-CHORDS`, `O-NC-RO-RESIDUAL`, `O-CARD-POINTER`,
+  and `O-FILEBOX-BINDINGS` remain open).
 
-**Bounded Phase 1 application-dossier addenda (no specification closure in this
-wave):** Five post-`d5a5192` live workflow studies—[Rooms multi-room routes and
-shared window placements](medley/rooms-workflow.md)
-([`tests/test_medley_rooms_routes.py`](../tests/test_medley_rooms_routes.py)),
-[Linked NoteCards nested FileBoxes and inline-icon traversal](medley/notecards-linked.md)
-([`tests/test_medley_notecards_nested.py`](../tests/test_medley_notecards_nested.py)),
-[FileBrowser See private-metrics paired control](medley/filebrowser-see.md)
-([`tests/test_medley_see_metrics.py`](../tests/test_medley_see_metrics.py)),
-[EDITBM transactional monochrome bitmap editing](medley/bitmap-editor.md)
-([`tests/test_medley_editbm.py`](../tests/test_medley_editbm.py)), and
-[MasterScope Browser `SHOW PATHS` invalidation and redraw](medley/program-analysis.md)
-([`tests/test_medley_masterscope_update.py`](../tests/test_medley_masterscope_update.py))—passed
-5/5 in separate fresh runs across 7 clean stopped generations (offline 30-module
-discovery: 153 tests = 101 offline passing + 52 explicit opt-in skips), adding
-application evidence outside the earlier 25-module / 148-test `d5a5192`
-baseline without closing any `TODO-*` or `O-*` specification obligations or
-adding new reimplementation specifications.
+**Post-`d5a5192` opt-in regression waves (kept distinct from the dated earlier
+25-module / 148-test baseline; no combined all-opt-in acceptance run or
+35-module serial sweep has been executed since `d5a5192`):**
+- **Phase 1 application-dossier wave (five separate opt-in modules, 5/5 in fresh
+  runs across 7 clean stopped generations; offline 30-module discovery then was
+  153 = 101 passing + 52 skips):** [Rooms multi-room routes and shared window placements](medley/rooms-workflow.md)
+  ([`tests/test_medley_rooms_routes.py`](../tests/test_medley_rooms_routes.py)),
+  [Linked NoteCards nested FileBoxes and inline-icon traversal](medley/notecards-linked.md)
+  ([`tests/test_medley_notecards_nested.py`](../tests/test_medley_notecards_nested.py)),
+  [FileBrowser See private-metrics paired control](medley/filebrowser-see.md)
+  ([`tests/test_medley_see_metrics.py`](../tests/test_medley_see_metrics.py)),
+  [EDITBM transactional monochrome bitmap editing](medley/bitmap-editor.md)
+  ([`tests/test_medley_editbm.py`](../tests/test_medley_editbm.py); standalone
+  M22 workflow dossier, no new specification), and
+  [MasterScope Browser `SHOW PATHS` invalidation and redraw](medley/program-analysis.md)
+  ([`tests/test_medley_masterscope_update.py`](../tests/test_medley_masterscope_update.py)).
+- **Phase 3 specification-closure wave (five separate owner-tested opt-in
+  modules, 5/5 individually across 6 clean stopped generations per single pass,
+  plus repeat passes on Who-Line and NoteCards read-only menus; current actual
+  offline 35-module discovery baseline: 158 tests = 101 passing + 57 explicit
+  opt-in skips):**
+  [`tests/test_medley_copy_modes.py`](../tests/test_medley_copy_modes.py),
+  [`tests/test_medley_ms_extensions.py`](../tests/test_medley_ms_extensions.py),
+  [`tests/test_medley_help_find.py`](../tests/test_medley_help_find.py),
+  [`tests/test_medley_wholine.py`](../tests/test_medley_wholine.py), and
+  [`tests/test_medley_cards_menu.py`](../tests/test_medley_cards_menu.py),
+  incorporating four of the Phase 1 tests into their owning specifications above
+  while preserving every named residual `TODO-*`/`O-*` obligation.
 
 None of these fourteen contracts claims full Medley compatibility or exhaustive
 effective binding parity across unexercised command bodies, physical key

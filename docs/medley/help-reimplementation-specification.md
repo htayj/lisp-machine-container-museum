@@ -3,7 +3,7 @@ type: Reimplementation Specification
 title: Medley HelpSys and DInfo reimplementation specification
 description: Release-bounded contract for native Medley manual lookup, Exec help routing, DInfo navigation and text search, and the separate Apps documentation strip.
 tags: [medley, interlisp, documentation, helpsys, dinfo, specification]
-timestamp: 2026-12-13T05:52:00Z
+timestamp: 2026-12-13T08:08:00Z
 ---
 
 # Medley HelpSys and DInfo reimplementation specification
@@ -45,6 +45,7 @@ artifact path when it disagrees with source or a manual; retain both witnesses.
 | `A` | Shipped sysouts, `.LCOM` files, [`IRM.DINFOGRAPH`][graph-data], `IRM.HASHFILE`, TEdit documents | [Offline artifact study](online-help.md) establishes file/format metadata, not program semantics. |
 | `R0` | [Earlier full.sysout dossier](help-workflow.md) | Cold registration, unconfigured guard, exact hit/miss, compact miss/recovery, expanded Lookup. |
 | `R1` | [This live release oracle](../../tests/test_medley_help_dispatch.py) | Guest snapshots and bounded semantic outputs. External branches of `man` are replaced with recording returns; no network/browser execution. |
+| `R2` | [Synthetic DInfo Find! oracle](../../tests/test_medley_help_find.py), Help-Full only | Expanded native control, selection and caret from TEdit accessors, and independent matcher-span controls on the same node. No HelpSys lookup, alternate backend, or external service. |
 | `M` | Xerox's [1986 Friendly Primer, ch. 15][primer] | Historical setup and UI intent, not current preload or exhaustive keys. No paper is used to establish an input rule. |
 
 ## Architecture, ownership and state
@@ -266,13 +267,23 @@ then, if non-NIL, search the **current** TEdit stream forwards with wildcard mod
 The default start is the current insertion point, the default end is the stream text
 length, and `AGAIN` is not supplied. No index lookup, graph transition, or automatic
 wrap. On success print success feedback, install a right-point selection at the hit
-using the **pattern character count** (not necessarily the returned match span), show
-selection and normalize caret. On failure print not-found feedback and set the caret
-to the beginning of the current stream. This is different from Lookup's silent miss
-and different from TEdit's separate Find Again key action. The same Middle repeat
-after a hit can pass that hit because the insertion point is on its right; after a
-miss the reset means the next search starts over. `M` describes the search domain;
-these finer state transitions are from source and the bounded `R1` controls.
+using the **raw submitted pattern character count** (not the parsed pattern count
+or the returned match span), show selection and normalize caret. For a nonempty
+stream and valid hit start `p`, `DCH = min(pattern length, text length - p + 1)`
+and the insertion point is `p + DCH`; `p` is one-based. `S-D/S-I` passes the raw
+length to TEdit, whose [selection setter][find-selection] clips it to the actual
+text limit. `R2` demonstrates shorter, longer, and clipped highlighting. In these
+ASCII cases, literal matching is case-sensitive, apostrophe quotes the following
+`*`, and leading/trailing `*` do not extend the match span but do count toward
+selection length ([matcher][find-matcher], [parser][find-parser]). Do not apply
+HelpSys smart lookup's `%*` escape to this TEdit route.
+
+On failure print not-found feedback and set the caret to the beginning of the
+current stream. This differs from Lookup's silent miss and from TEdit's separate
+Find Again key action. Middle repeat starts from the current insertion point, not
+from the end of the reported match. After a miss, the next repeat starts over;
+the invocation that misses does not itself wrap (`R1/R2`). `M` describes the search
+domain, not the selection arithmetic.
 
 ## Module boundaries and conformance tests
 
@@ -289,6 +300,7 @@ these finer state transitions are from source and the bounded `R1` controls.
 | `MAN` | Full, Apps | Real Exec `man "bitblt"`, native IRM handler + three offline recording handlers. Distinguishes all-source string dispatch from first-hit short circuit and command help; verify compact viewer at node `27-5`, `CH#=165`, zero-length selection, and `NIL` Exec return. An absent Interlisp symbol leaves the existing viewer unchanged and reaches repo/docs stubs, not CLHS. |
 | `TREE` | Full, Apps | Enumerate materialized compact and expanded controls, compare ordered labels and selected handlers, then exercise compact → expanded through held-title selection. |
 | `FIND` | Full, Apps | Actual expanded **Find!** hit, middle repeat, miss and recovery; compare node ID, stored pattern and TEdit selection plus local screenshots rather than relying on visual selection alone. |
+| `FIND-WILDCARD` | Full (`R2`) | Open a data-only DInfo graph with a private ASCII node. Replay the expanded **Find!** control, checking `(CH#, DCH, insertion point)` at every step; compare matcher start and width with selection width, and verify literal case, quoted star, edge stars, clipping, miss and following repeat. |
 | `LOOKUP` | Full (`R0`), Full/Apps (`R1`) | A bad query preserves prior document; next known lookup recovers, and Find and Lookup maintain independent defaults. |
 | `HELP` | Full, Apps | Compare bare `? man` and string-key `? "man"`; verify the case-sensitive doc key, no backend calls and no IRM state change. Screenshots distinguish these from a successful `man` display. Contextual function help and arglist/reader behavior are separate and do not prove historical `HELP` device behavior. |
 | `BINDINGS-REPLAY` | both, open | Enumerate every effective pane/context tree and safely drive every path, modifier and unbound class. Descriptors + selected runtime gestures do not prove effective-body parity. |
@@ -329,6 +341,65 @@ identity, ordered actions, guest probes, screenshots and final stop status local
 Request `(il:logout)`, passively wait for the wrapper, then stop the harness. An
 unchanged base sysout is required; do not infer guest persistence from logout.
 
+### Synthetic wildcard Find! trace (`R2`, Help-Full only)
+
+The regression loads one data-only DInfo graph with one read-only text node:
+`a__b / ab / A__B / a*b / ab` (27 ASCII characters, no trailing newline). It opens
+expanded directly and samples only the application's TEdit selection and insertion
+point. No stock IRM index, command help, or lookup backend is invoked. The matcher
+pairs below are observed via separate `TEDIT.FIND` controls with explicit start
+positions **after** the UI trace, so those calls cannot influence the replay.
+
+| Expanded Find! input in order | Search start | Matcher `(start, width)` | Installed `(CH#, DCH, point)` |
+| --- | ---: | --- | --- |
+| Left, `a*b`, Return | 1 | `(1, 4)` | `(1, 3, 4)` |
+| Middle repeat | 4 | `(8, 2)` | `(8, 3, 11)` |
+| Middle repeat; skips uppercase `A__B` | 11 | `(20, 3)` | `(20, 3, 23)` |
+| Middle repeat; match ends at EOF | 23 | `(26, 2)` | `(26, 2, 28)` |
+| Middle repeat; no wrap | 28 | `NIL` | `(1, 0, 1)` |
+| Middle repeat after reset | 1 | `(1, 4)` | `(1, 3, 4)` |
+| Left, `A*B`, Return | 4 | `(13, 4)` | `(13, 3, 16)` |
+| Left, `a'*b`, Return | 16 | `(20, 3)`; also `(20, 3)` with explicit start `1` | `(20, 4, 24)` |
+| Left, `zz-nohit`, Return | 24 | — (UI miss control) | `(1, 0, 1)` |
+| Left, `*a*b*`, Return | 1 | `(1, 4)` | `(1, 5, 6)` |
+
+```sh
+MEDLEY_HELP_FIND_LIVE=1 python3 -m unittest discover -s tests -p test_medley_help_find.py -v
+```
+
+The accepted run, `bind-help-t16s-regression-b` / `000001-ef4193c1acdf`
+(2026-12-13 UTC), used the pinned Full plan (`verified-launch-plan`), harness
+SHA-256 `b9b04201c9119221b3dba050ac6e46c6277423ba9fa356fd1ca08bd4ed9bf273`
+(newer than `R1`'s `6cd73ad9...` below), launcher `7eab70c83903f25719ade9c0c83c31d26887880a7a846c25d553a22194b999ac`,
+test `test_medley_help_find.py` SHA-256
+`0c94c7ab66581564f39c3b157cd7efd735d4241b21ba251e647d34af21a5cea6`, and a private
+1222×822 `Medley` window. Expanded **Find!** was at `(639,245)`; measurement
+input returned to `(210,305)` without clicking the text. The node's SHA-256 is
+`79fd1dd04b2b0b517f038efa631096f5b0c7ba104478789e919cfe2e75117e28` (unchanged);
+the matcher transcript's SHA-256 is
+`5f1de9c0b96a791d81dc2109724887a7923650c88b330707db6e5266f6c57109`.
+Guest `(il:logout)` ended with a natural wrapper exit (`wrapper/Xvfb` codes
+`0/0`, direct Maiko exit status not observed), unchanged base sysout, and
+no forced stop, kill escalation, or incomplete-state flag. Private
+`lisp.virtualmem` (`11,623,936` bytes, SHA-256
+`1245568afa5f92e2f434d1e3fffe29284034a61dce5d29ad00767314b1af4cff`) was neither
+resumed nor verified as a guest save (`guest_save_verified=null`,
+`guest_persistence_verified=false`). The schema-2 `run.json` SHA-256 is
+`129b24d180f229be948387ef35b2a03270e307861cc4ae77d914f894b3cd261c`;
+`actions.jsonl` (136 records) is
+`531619e8fe45f5234a80d7c2636cf882389af1ff975bef6940c335bff9b4bcf9`.
+The local EOF frame `0004-eof.png` (1222×822, through action sequence 50) has
+PNG SHA-256 `ca2117196f888e0e66e1673356e14791a71721d5fae68edb27136c8c30cdcf6b`
+and row-major RGB8 pixel SHA-256
+`07ab9175bc4ba17bf8e862def2c63f02bc5ab86502d1083be244dd1609922899`.
+The frame sidecar joins to `run.json` for termination.
+
+**Screenshot TODO:** the synthetic-node frames are captured but held locally;
+no image-specific rights review or native-scale crop has been made for this trace.
+In particular, the reviewed compact [Lookup crop](help-workflow.md#browse-from-the-background-menu)
+referenced below is not evidence of the long, short, or clipped selections in
+this expanded viewer.
+
 ## Known unknowns and closure probes
 
 | Obligation | Discriminating setup/action |
@@ -337,7 +408,7 @@ unchanged base sysout is required; do not infer guest persistence from logout.
 | `TODO-RUNTIME-PROMPT` | Run Return, Escape, Ctrl+X, empty/default, interruption and outside click at both word prompts with cold flag and exact-character override; compare returned word, prompt focus, lock release, and next request. |
 | `TODO-RUNTIME-BINDINGS` | Exhaustively enumerate native inheritance overlays for the read-only body/title and each menu/pane (including scrollbars, detached panes and object events), then replay safe leaf/blank/stale selections, modifier and chord variants, Help exposure, cancel and repeat. Compare dynamic child/history lists to stored graph/node selections. |
 | `TODO-RUNTIME-REFERENCE` | Disposable graph/index with typed duplicate refs, missing title position, stale cache, unescaped and escaped stars and ambiguous spelling; compare exact branch, both chooser stages, cancellation, no-view case and recovery. |
-| `TODO-RUNTIME-WILDCARD-FIND` | Search a tiny synthetic TEdit node containing `a__b` for `a*b`; compare selected width with pattern width versus matched span, then test boundary, case and literal escape variants. This is not an IRM wildcard lookup. |
+| `TODO-RUNTIME-FIND-RANGES` | Extend the `R2` synthetic fixture to a byte-delimited subrange of a multi-node TEdit document and check for cross-boundary matches. Separately exercise `#`, all-star and trailing-apostrophe patterns, non-ASCII text and the Apps path. `R2` covers EOF, not a node boundary inside a larger physical text file; IRM wildcard lookup remains the separate reference obligation above. |
 | `TODO-RUNTIME-FAILURE` | With disposable graph/views, test competing monitor acquisition, missing text, errors during stream replacement, toggles under failure, and close/reopen; distinguish retained partial state from cleanup or rollback. |
 | `TODO-RUNTIME-EXTERNAL` | Do not invoke real host/browser/network here. Use inert synthetic backends/hooks for return aggregation, errors and Apps button URL dispatch; separately authorize any external service investigation. |
 
@@ -431,6 +502,9 @@ Last verified: 2026-12-13.
 [word]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/sources/TTYIN#L5631-L5687
 [title]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/library/tedit/TEDIT-WINDOW#L1716-L1746
 [search]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/library/tedit/TEDIT-FIND#L377-L426
+[find-matcher]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/library/tedit/TEDIT-FIND#L461-L552
+[find-parser]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/library/tedit/TEDIT-FIND#L640-L685
+[find-selection]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/library/tedit/TEDIT-SELECTION#L2512-L2537
 [free]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/sources/FREEMENU#L2163-L2276
 [full-load]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/internal/loadups/LOADUP-FULL#L82-L94
 [apps-load]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/internal/loadups/LOADUP-APPS#L22-L84

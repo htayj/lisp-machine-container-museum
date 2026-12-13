@@ -3,7 +3,7 @@ type: Reimplementation Specification
 title: Medley Process Status Window and Who-Line reimplementation specification
 description: Release-bounded lifecycle, input dispatch and safe conformance oracles for the native Process Status Window and Who-Line in pinned Medley full.sysout.
 tags: [medley, interlisp, process-status, who-line, input, reimplementation]
-timestamp: 2026-12-13T06:12:00Z
+timestamp: 2026-12-13T08:10:51Z
 ---
 
 # Medley Process Status Window and Who-Line reimplementation specification
@@ -25,7 +25,7 @@ identity. Administrator leaves are inventoried but not executed in the oracle.
 | Level | Contract |
 | --- | --- |
 | PT0 | Recreate the stock data model, ordered rows/fields, dispatch tree and invalidation/repaint boundaries. Historical source semantics identify unexecuted leaves; do not certify those leaves as runtime-equivalent. |
-| PT1 | PT0 plus the safely exercised behavior: PSW placement/selection/WHO?/BT, independent Close, both process-list invalidations, and Who-Line readtable preview/cancel/Close/reinstall. |
+| PT1 | PT0 plus the safely exercised behavior: PSW placement/selection/WHO?/BT, independent Close, both process-list invalidations, and Who-Line readtable preview/cancel/Close/reinstall, Ctrl Add/Remove previews and cancellation, and a visible clock update without input. |
 
 ## Normative language and evidence ledger
 
@@ -33,8 +33,10 @@ identity. Administrator leaves are inventoried but not executed in the oracle.
 `S-P` is pinned [`PROC`][psw]; `S-W` is pinned [Who-Line][who-install]; `S-I` is the
 [inherited native input/menu contract](window-menu-reimplementation-specification.md#architecture-state-and-precedence).
 `A` is the pinned shipped artifact and runtime inventory read without evaluating
-callbacks from records. `R` is this page's isolated test witness; `R0` is the earlier
+callbacks from records. `R` is the isolated PSW and readtable test; `R0` is the earlier
 [PSW/Who-Line witness](system-observation.md#ui-substrate-runtime-provenance-and-limits).
+`R-WHO` is the separate isolated stock modifier-preview and clock test, using only
+public pointer interactions and final Exec logout.
 `M` is [*Interactive Programming Tools*][manual], §6.1.6, and the [Who-Line manual][who-manual];
 manuals explain supported operation, not actual dispatch in the pinned image.
 `TODO-RUNTIME` names excluded confirmation, not a claim that a path fails.
@@ -43,8 +45,8 @@ manuals explain supported operation, not actual dispatch in the pinned image.
 | --- | --- |
 | Native UI and effective stock menu/field order | `S-P`, `S-W`, `S-I`, `A`: menus and descriptors match inspected boot records; records do not prove their compiled bodies. |
 | PSW lifetime and stale refresh; independent inspection | `S-P`, `R`, `R0`; manual «refresh» does not require retaining the old window object. Rebuild on changed ordered names is source-visible. |
-| Who-Line update, field hit rules, optional fields and modifying choices | `S-W`, `A`, `M`; `R`/`R0` cover stock readtable preview/cancel and display lifetime only; not modifying choices. |
-| Timing, process administration, custom extension callbacks | `S-P`/`S-W` where cited; no live execution or pixel/timing guarantee. |
+| Who-Line update, field hit rules, optional fields and modifying choices | `S-W`, `A`, `M`; `R`/`R0` cover stock readtable preview/cancel and display lifetime. `R-WHO` shows Ctrl routing to both chooser previews, their visible labels/order, and cancellation without a setting choice. Optional fields and modifying choices remain source-only. |
+| Who-Line clock and timing; process administration and custom callbacks | `R-WHO` shows a displayed minute change with no input; `S-W` explains periodic update and time caching. Exact timing, administration and custom callbacks have no live confirmation. |
 
 ## Data model, ownership, and lifecycle
 
@@ -112,7 +114,10 @@ manuals explain supported operation, not actual dispatch in the pinned image.
   previous value, so destructive reuse of a returned buffer does not hide a value
   change. Reset the update timer after the periodic attempt; this is not a hard
   refresh deadline. Time is independently cached until the next minute; VMem is
-  guest page utilization with a consistency mark, never host RSS.
+  guest page utilization with a consistency mark, never host RSS. In `R-WHO`,
+  an open stock bar displayed `08:05` and then `08:06` with no guest input in
+  either capture's journal prefix. That is a display observation, not a
+  measurement of the timer tick, repaint latency, or monitor contention.
 - Default values derive from the current TTY process and guest state, not pointer
   focus. Package uses nickname or name with a colon; readtable has a name or
   `Unknown`; Tty is the process name; Dir caches/displays its guest connection and
@@ -181,7 +186,13 @@ release unhighlights, then invokes the last qualifying callback and evaluates it
 reset form on normal return (even if the chooser was canceled). A gap or a field
 without callback invokes nothing. Shift is sampled by certain callbacks, not a
 second bar-wide command. Inherited Copy/window-entry precedence remains in the native
-router. No extra per-field button binding is installed. Exact `Edit` host-key mapping
+router. No extra per-field button binding is installed. `R-WHO` distinguishes
+ordinary Left on `Rdtbl` (readtable preview on release) from host `Control_L`
+held through Left down and dragging (entry chooser route at the same origin).
+Releasing on the first or second parent row opens its own second-stage menu;
+click outside that menu to dismiss without choosing an entry. An unmodified
+held drag from the same origin to the first row's coordinates leaves no chooser
+visible. These results are for the pinned X map; `Edit`, alternate host modifiers,
 and multi-button combinations are not asserted by the live oracle.
 
 | Field or prefix | Stock nested leaves and completion (`S-W`) |
@@ -243,13 +254,15 @@ established by `S-P` and the selected-row result by `R`.
 | `PT-GRID` | Exact twelve command symbols and native row-major ordering. Crop preflight rejects shifted/replaced grid before safe clicks. Select BACKGROUND, then WHO? changes PSW selection to EXEC; BT attaches a titled pane; Close pane leaves parent and Close parent removes PSW. |
 | `PT-DYNAMIC` | Standalone synthetic process insertion marks PSW stale without changing its saved rows; safe interior click rebuilds with new first row and keeps surviving selection. Let synthetic process return normally, then click to rebuild without its row. |
 | `PT-WHO` | Match six stock field handlers, full stock descriptor registry, seven sorted readtable leaves and XCL current value. Open the preview with a known readtable cell, assert chooser crop, dismiss outside, check original cell and same table/TTY by readback. Close and reinstall restore the view and descriptor order. |
+| `PT-WHO-PREVIEW` | [`test_medley_wholine.py`](../../tests/test_medley_wholine.py): ordinary drag out of `Rdtbl` leaves no chooser. Ctrl+Left at the same origin reaches each second-stage chooser in turn; compare the title and all six ordered labels using a guarded crop. Outside cancellation restores the original visible context without a choice. A subsequent plain Left opens the ordinary readtable chooser, not the modifier menu; cancel it too. First-stage labels are source-backed, not captured during the held stroke. |
+| `PT-WHO-CLOCK` | On a fresh stock bar, two screenshots with empty input journal prefixes show a change in the time digits and matching context crops. Do not operate `Time` or introduce synthetic clock changes. The test's bounded wait is a sampling limit, not a product deadline. |
 
 ## Known unknowns and nonclaims
 
 | Obligation | Discriminating observation still needed |
 | --- | --- |
 | `TODO-RUNTIME-PSW` | No same-list refresh callback replay, zero-TTY/scheduler-off case, detailed trace rendering or generic window error exits claimed. A separate all-synthetic non-system fixture could compare BT family outputs and make an intentionally harmless INFO hook return a fixture marker; system-process administration remains out of test. |
-| `TODO-RUNTIME-WHO` | Preview modifier entry menu via the harness without applying choices, verify Add/Remove leaf labels and cancellation, optional display-only hit fallthrough, and measure periodic output change without altering TTY state (e.g. wait across a minute). Host key conversion, exact lock timing, mutating choices and save/time/login semantics are not closed. |
+| `TODO-RUNTIME-WHO` (remaining) | `R-WHO` closes stock Ctrl Add/Remove preview, visible child labels, outside cancellation and passive clock change. Optional display-only hit behavior requires a separately authorized fixture with the optional fields already visible: click each body and check no chooser, against a neighboring clickable field. `Edit` mapping, other host keys/chords, exact lock/refresh timing, and all setting-changing, save/time/login choices remain untested or outside this safe oracle. |
 
 ## Preserved-system comparison and artifact identities
 
@@ -329,6 +342,94 @@ flags were false, and the base digest matched. Private `lisp.virtualmem` was pre
 and not independently verified or resumed. The rerun did not execute additional
 command leaves.
 
+### Who-Line modifier preview and idle clock (`R-WHO`)
+
+```sh
+RUN_MEDLEY_WHOLINE=1 python3 -m unittest discover -v -s tests -p test_medley_wholine.py
+```
+
+On a separate fresh `full.sysout`, sample the status bar before any input.
+For the positive menu paths hold `Control_L` + Left at `(399,8)` for 0.6 s;
+move to `(430,21)` for `Add item` or `(430,34)` for `Remove item` and release
+Left, then release Control 0.25 s later. Both operations only open choosers;
+**never select a second-stage entry**. On each preview the narrow crop contains
+its title and all six expected labels in order. Press and release Left outside
+at `(610,195)`, then check the chooser area and package/readtable/TTY/directory
+pixels against boot. This is visible equivalence, not readback of hidden state.
+The same drag without Control left no chooser, and a subsequent unmodified Left
+click at `(399,8)` opened `Select readtable`. Cancel that chooser at `(610,195)`.
+One precursor stroke left no visible chooser despite both releases dispatching.
+The test allows up to four strokes per route **only** after the chooser area and
+stock context match the preflight; a changed context or an unexpected popup
+fails without further guest input. This is a harness guard, not a repeat binding
+or a guarantee that the guest samples every held movement before release.
+No administrative or setting-changing leaf was selected. Inspection of
+[`WHO-LINE.TEDIT`][who-manual] independently describes the Edit/Ctrl-to-enter route;
+it does not prove host keys or popup timing. See [source][who-select] and the
+[native menu tracker][who-menu-tracker] for placement and release mechanics.
+
+Session `bind-who-ac7a21b8ed63`, generation `000001-1b86fa6381d2`,
+2026-12-13 `08:05:41.910Z`–`08:06:25.215Z`; the initial positive replay passed
+1/1 in 43.579 s, before adding the guarded retry described above.
+The schema-2 `verified-launch-plan` recorded the same release, base, Maiko and greet
+artifacts as above, the same private Xvfb policy and window geometry,
+and `medley-computer-use.py` SHA-256
+`b9b04201c9119221b3dba050ac6e46c6277423ba9fa356fd1ca08bd4ed9bf273`.
+The same tool versions were used except ImageMagick `7.1.2-34`; precise digests
+and Bubblewrap arguments are in the named generation's record. `actions.jsonl`
+SHA-256 `1de9db3659d6f06da7d3559fa05cbb4326fa13ca7f4f2366aeadc5d98ff734e1`:
+16 intents and 16 dispatched outcomes, including verified Left and Control
+release dispatch. Final `run.json` SHA-256
+`ba215be947648548f24b98368dfe4c510ba189f9f161c80843149e7b701eb426`:
+`launcher_exited` after `IL:LOGOUT`, wrapper/Xvfb `0/0`, no direct guest exit
+status (`direct_status_observed=false`), `forced_stop=false`,
+`state_may_be_incomplete=false`, unchanged `full.sysout`. Private output
+`lisp.virtualmem` (11,560,960 B,
+`152d8bfd4563a7626788f93391fea7df9ef481bf1c7faf5e82e7ed727fe01f48`) was not
+resumed or verified as a guest save (`guest_save_verified=null`,
+`guest_persistence_verified=false`).
+
+The idle samples bracket the change between `08:06:05.950Z` (display still
+`08:05`) and `08:06:11.578Z` (display `08:06`); nothing was dispatched before
+those samples. The values are sample times, not exact repaint times. Raw
+`1222×822` capture files and sidecars remain local, unpublished.
+**Screenshot TODO:** complete a capture-specific crop and [rights review](../screenshot-publication-rights-review.md)
+before publishing any chooser or clock frame. Compare RGB8 pixels without alpha;
+final disposition comes from the joined run record.
+
+| Local frame | Input log through sequence | PNG SHA-256 | Pixel SHA-256 (RGB8) |
+| --- | ---: | --- | --- |
+| `0005-idle-clock-04` | 0 | `60c55a5a15f92acdde932afcd965c93dc44c670cbcfd8cc3e8bdfca3ec0a49ae` | `08fb0011dd010b2415d6ea6a362d0f0069b7bb3866023052d6b3f120f9f6fafd` |
+| `0006-idle-clock-05` | 0 | `d68ebd4346abe9eb72f9c4619c5d02ef9894bb9a7a6ee33931a3ccbde8e91d9f` | `7e8c14a15f862e2728c3adfba028ce74edbe80061a844973465a4d45044aa955` |
+| `0008-add-preview` | 8 | `027bace7db2b1b68bd000c2d0dfd86a808b35cc192f37cad7ee85567e24614de` | `e6e0960dbeb047de515c39c6249125e66c02a3705f12d19dbaa2c4107dfd8a46` |
+| `0010-remove-preview` | 14 | `492fcbe2402896b3a9af7968dba3010d8aa51a0cd7c6aff261521a14dab0716e` | `48deee11254b6479b395b27dec30b9f30e7f0693834ad8962323487e48cf6576` |
+| `0009-add-cancelled`, `0011-remove-cancelled`, and `0013-readtable-cancelled` | 12, 18, 26 | `d68ebd4346abe9eb72f9c4619c5d02ef9894bb9a7a6ee33931a3ccbde8e91d9f` | `7e8c14a15f862e2728c3adfba028ce74edbe80061a844973465a4d45044aa955` |
+
+**Final oracle reruns:** `bind-who-fce9c6794d5f` / `000001-ae691aaec696`
+(44.890 s) and `bind-who-da9cbfc6a8a0` / `000001-e0d10d53a48f` (44.296 s)
+both passed 1/1 on 2026-12-13 UTC at `test_medley_wholine.py` SHA-256
+`13f648fde5e921e0880a4703090f7c00775692fdc453f585b9fdaff7c819c68b`, without
+needing a retry. Each logged 16 intents and 16 dispatched outcomes and exited
+naturally `0/0` (`direct_status_observed=false`, forced-stop and
+incomplete-state flags false, base digest unchanged). Their `actions.jsonl`
+SHA-256 digests are `8854bd5b1e9dbfd775bdc19f618aa1f6b308ac6051599404abbc488d2b1c89d1`
+and `786d45b89b83924609e3c0bd86691db47325b76b1de7c70a97e43ebc0c6e6cfa`;
+final `run.json` digests are `6d438b5c3890d48f1b49f650fac525cfa383a598037965b6f3ba44d7b31d7d8b`
+and `d0e2e30573ace5f0576fc6fb522d3efc4f65c5f4584e01cc571b36b4cbed80ff`; unresumed
+private `lisp.virtualmem` outputs (11,561,984 B each; `guest_save_verified=null`,
+`guest_persistence_verified=false`) are
+`642cb5163cc6767808d86b065966d079f86a696b259a67b9784d575f6b40ee81` and
+`fe69b77d6e6eea9f9462144243e7014433d99ba4bc5dac239925eb0a04b43ea8`.
+In both runs the full `1222×822` captures `0005-add-preview-1` (PNG
+`3d6542c0c111f285d72784424050a56b93ad025159da5e9099062e39c17d8a64`, RGB8
+`0502bcc6036b2b2ebc4ea643b9363177028d6f6e5c45f904be65bf77232e2d90`) and
+`0007-remove-preview-1` (PNG
+`00a2c564f8f973f1b16b81a3a6771e59d10f8883b10ec8a998f84b1bf95a67e2`, RGB8
+`f32468e2d8155f231219385ce79cf2e9f47d61fa74511c3d9934d9dbb594753f`) matched
+identically; these are archived captures, not general full-screen match
+requirements. **Screenshot TODO:** all `R-WHO` raw frames remain local and
+unpublished pending a separate capture-specific rights and minimum-crop review.
+
 ## Sources
 
 Last verified 2026-12-13 UTC. The contemporary manual surfaces are [PSW][manual]
@@ -349,6 +450,7 @@ X11 client bitmap. See [Medley UI substrate](history-and-architecture.md#the-cli
 [who-package]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/lispusers/WHO-LINE#L649-L811
 [who-registry]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/lispusers/WHO-LINE#L1497-L1534
 [who-select]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/lispusers/WHO-LINE#L1697-L1816
+[who-menu-tracker]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/sources/MENU#L407-L465
 [who-update]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/lispusers/WHO-LINE#L1546-L1695
 [who-lock]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/lispusers/WHO-LINE#L1852-L1913
 [who-tty-dir]: https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/lispusers/WHO-LINE#L821-L957
