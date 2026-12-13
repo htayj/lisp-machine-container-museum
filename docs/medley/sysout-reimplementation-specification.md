@@ -3,7 +3,7 @@ type: Reimplementation Specification
 title: Medley 261130 sysout format and Maiko loader subset
 description: Bounded reconstruction of the shipped Medley sysout interface page, file-to-virtual page map, and Maiko 3.51 file-loading order.
 tags: [medley, interlisp, maiko, sysout, preservation]
-timestamp: 2026-12-12T23:27:58-05:00
+timestamp: 2026-12-12T23:43:30-05:00
 ---
 
 # Medley 261130 sysout format and Maiko loader subset
@@ -33,7 +33,7 @@ prints an empty Git-version field. This is not a bit-identical source build proo
 | Level | Compatibility claim | Status |
 | --- | --- | --- |
 | Inspect | Interpret the selected on-disk IFPAGE fields and ordered FPTOVP map, enforce bounded parsing rules, report identity and mapping statistics | Reference implementation and synthetic tests; all three shipped images inspected |
-| Materialize | From accepted files, reconstruct the image-page overlay in a logical 512-byte page address space, including repeated destinations and cell byte order | Specified from source; not implemented by the inspector; still needs byte-level oracle |
+| Materialize | From accepted files, reconstruct the image-page overlay in a logical 512-byte page address space, including repeated destinations and cell byte order | Specified from source; byte-level matches for sampled destinations against pinned native Maiko; not implemented by the inspector |
 | Boot and execute | Rebuild live machine state, resume Lisp bytecode correctly, or save/reload a running world | Reserved; no ABI, opcode, object-tag, host-interface, or Lisp application compatibility claimed |
 
 ## Normative language
@@ -51,6 +51,7 @@ application gestures are outside this contract.
 | SRC | Pinned Maiko [loader][loader], [IFPAGE][ifpage], [memory map][memmap], [VM constants][vmconstants], [FPTOVP macros][macros], [byte swap][swap], and [version profile][version] | Layout, guards, and source-visible order; not proof of an exact binary build |
 | ART | Hash-identified `lisp.sysout`, `full.sysout`, `apps.sysout`, and `ldex` from the public archive | Observed file format and release identities; not evidence of resident method bodies or live state |
 | RUN-INFO | Private authenticated, non-TCP Xvfb, supplied X11/BSD shared libraries, bounded invocation of packaged `ldex -info` with no sysout argument | Reported “Medley release 3.51,” Linux x86_64 64-bit, 256 MB support, no FFI; no announcement that version matching was disabled. Source takes the info exit before loader entry; no image was booted in this probe |
+| RUN-ORACLE | [Bounded native test](../../tests/test_medley_sysout_oracle.py), using a headless, instrumented build of the pinned loader and hash-identified private fixtures | Byte order, winning payloads, and IFPAGE capacity handoff on exercised paths; not a runtime test of packaged X11 `ldex`, display effects, or guest execution |
 | MAN | Pinned [Medley command manual][manual-profile] and [memory option][manual-memory] | Advertised roles of the basic, fuller, and apps images and CLI defaults; not byte layout or effective loader allocation |
 | INF | Inspector and bounded materializer policy described below | Explicit safety corrections and logical representation choices, not native Maiko side effects |
 
@@ -222,10 +223,11 @@ synthetic Inspect tests. Fixtures contain no upstream bytes.
 | Case | Discriminator and expected result |
 | --- | --- |
 | Header and table | Separate scratch header, one leading map cell not counted as an entry, signed count fields, big-endian decode, version thresholds distinct from equality |
-| Map | `0xffff1234` skips; `0x0000ffff` is a valid in-range VP; `0x00010000` must not truncate to page zero when outside capacity; later file page wins for a duplicate VP; empty map overlay allowed |
+| Map | `0xffff1234` skips; `0x0000ffff` is a valid in-range VP; `0x00010000` must not truncate to page zero when outside capacity; later file page wins across a map page boundary; empty map overlay allowed |
 | Capacity | Zero/auto, a saved nonzero size, an explicit override, the first out-of-range page, and both locked storage states; allow exact capacity reuse even in locked state |
 | Rejection | Short/unaligned/non-regular/oversized files, wrong key, mismatched or negative count, invalid or truncated table, invalid version/size; no partial stdout or changed input |
-| Materialize (pending) | Synthetic duplicate with *different* page contents and a page beginning `01 02 03 04 05 06 07 08`. The last payload wins, unassigned pages are absent from the overlay, and native x86 bytes begin `04 03 02 01 08 07 06 05`. Do not run malformed fixtures in historical Maiko |
+| Materialize (RUN-ORACLE) | Compare whole sampled pages at loader return. Two repeated VPs receive distinct first and last payloads; the last payload wins at both. Canonical `01 02 03 04 05 06 07 08` becomes native `04 03 02 01 08 07 06 05`; one unassigned native memory page remains zero, not a page supplied by the file. |
+| Capacity handoff (RUN-ORACLE, observation only) | Compare mapped capacity and last page before and after `init_ifpage` and at the dispatch boundary for `full.sysout`, with no `-m` and with `-m 256`. |
 
 For artifact comparison, verify the archive digest, unpack it in ignored scratch
 storage, and run the [inspector](../../scripts/inspect-medley-sysout.py) on each
@@ -237,26 +239,82 @@ payload pages that target the same VP showed byte equality for every successive
 pair in all three fixtures. That equality is **not** a loader condition and
 means these images alone cannot distinguish first-write from last-write wins.
 
-For a runtime comparison, use a disposable copy and isolated X11 environment;
-record executable, image, dependency and effective `-m` identities. Never use the
-bundle originals as a writable VM destination. Inspect's final-overlay metadata
-and a launch reaching a prompt would be different witnesses.
+### Native loader oracle (RUN-ORACLE)
+
+With the pinned Maiko Git repository and verified distribution unpacked in the
+local research tree, run:
+
+```sh
+MEDLEY_SYSOUT_ORACLE=1 python3 -m unittest discover -s tests -p test_medley_sysout_oracle.py -v
+```
+
+The test exports the exact Git commit into fresh ignored scratch storage, builds
+with `RELEASE=351` and version checks active, and disables X11, SDL and networking.
+It leaves `ldsout.c` and `initsout.c` unchanged. Instrumentation reads five fixed
+512-byte pages after `sysout_loader` returns and before `build_lisp_map`; it also
+records the mapped IFPAGE around `init_ifpage` and replaces `dispatch()` with a
+marker and host `_Exit`. An otherwise unresolved headless bitblit symbol ends the
+process with a nonzero status if called. The test invokes the binary directly
+with `-NF`, private home and working directories, and read-only fixture copies.
+Only the hash-verified `full.sysout` enters the C startup after replay; the
+synthetic fixture exits immediately after the loader returns. No malformed
+fixture, guest instruction, save, launcher, or UI path ran in this oracle.
+All four executions exited 0 at the programmed stop; copies and base image
+matched their input bytes, no output world appeared, and scratch copies were
+removed. This is a bounded host exit, not an orderly guest shutdown.
+
+**Page replay.** All five sampled pages per
+fixture matched an independent logical replay byte-for-byte after undoing
+four-byte cell reversal. For `full.sysout`, VP 583 has equal payloads at FP 1093
+and FP 9087, so the comparison alone does not prove order. In the 3,584-byte
+synthetic image, VP 768 receives FP 3 then FP 5 and VP 583 receives FP 4 then FP 6.
+The final pages came from FP 5 and FP 6, respectively; the first eight raw bytes
+at VP 768 were `04 03 02 01 08 07 06 05`. VP 0 remained zero, although the skipped
+synthetic FP 0 carried nonzero data. The synthetic SHA-256 is
+`d25de376e7826b2208ee9fd33306938cf155296542c12dd13da3b5dc986c6742`.
+
+| VP at loader return | `full.sysout` canonical SHA-256 | Synthetic canonical SHA-256 |
+| ---: | --- | --- |
+| 512 (FPTOVP) | `48e545eee77f84e5170d48af4e6ba05025ef310a89cdbe48bf9286f7c53ec105` | `69ab60e5f692565df75f0be9a4680556da51c3bcd763d4d4f111a3c071cb1271` |
+| 583 | `d5b5a0c7e4afbf8e719e22c281a49845f1745a2643022a2663b89070fad3318e` | `5aefbbd555ad2f6766b7b2292a3a20e9fa48f5a69d73a6f148c8cb298c1277b0` |
+| 768 | Zero page | `7631cf7b2f084cee2d7f60a938155e65cc8d128dca2e1c774f14afcc8135674b` |
+| 5120 (IFPAGE) | `3d119fb88401047a18b1090749508b870ee1add999aaca129489a08dc5bc258b` | `d94c613e83a7bc9ab1f102f09e9acac34aa512d9813ce75e83a0fff0882e3fad` |
+
+VP 0 in both runs and VP 768 in `full.sysout` were all zero; SHA-256 for each
+is `076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560`.
+That observation does not establish the contents of unassigned display or device
+memory in the packaged X11 process.
+
+**Capacity handoff.** The loader return is in MiB;
+subsequent pairs are the mapped IFPAGE's `(process_size, dllastvmempage)`:
+
+| Options (`full.sysout`) | Loader return | Before `init_ifpage` | After `init_ifpage` | Before dispatch |
+| --- | ---: | --- | --- | --- |
+| No `-m` | 64 | `(64, 131071)` | `(64, 131071)` | `(64, 131071)` |
+| `-m 256` | 256 | `(64, 131071)` | `(256, 524287)` | `(256, 524287)` |
+
+The expanded run separates the allocation decision from the mapped metadata
+update: loader return reports 256 MiB while the mapped page still describes the
+saved 64 MiB. Reaching the pre-dispatch marker does not establish that any guest
+instruction can run correctly.
+
+The observed build used Linux 7.3.0 x86_64, GCC 16.2.0, CMake 4.4.4, Ninja 1.13.2,
+and Python 3.14.8. The instrumented `sysout_oracle` SHA-256 in the recorded run was
+`1526659e04f287e9023aa835fbe75f78df7bddaed6c3b0dfb5b30df7186976b3` (the build
+embeds a date and debug paths; replays need not reproduce that executable hash).
+`ldd` resolved these dependencies:
+
+| Dependency | SHA-256 |
+| --- | --- |
+| `libm.so.6` | `cd4ba034b73283f66ca32fb537a1e0d1b575c2d5c3e52a626e4350055a8986f4` |
+| `libc.so.6` | `6ea4647d784b827b8a6b208210ae02cef3ce9143975844804caa6b5c40acf8c3` |
+| `ld-linux-x86-64.so.2` | `d2fbe26249c12dd8ac1cfb618c705fe37d625d5a4dd4035b27869766480c1244` |
 
 ## Known unknowns and nonclaims
 
-- **TODO-RUNTIME-OVERLAY:** Build an instrumented Maiko from the pinned source and
-  load the hash-verified public `full.sysout`, stopping at loader return before
-  `build_lisp_map`. Compare selected logical pages and hashes (IFPAGE, FPTOVP,
-  and one repeated destination) with Materialize; raw x86 bytes will differ by
-  cell reversal, but canonical bytes at these mapped destinations should match.
-  A second positive synthetic *pure replay* probe should distinguish winners
-  with differing contents, without asking native startup to execute the fixture.
-- **TODO-RUNTIME-HANDOFF:** With a known-good private public image, record phase
-  markers immediately before and after `init_ifpage` and before `dispatch` for
-  bare-default and explicit `-m 256`. Compare the reported capacity, mapped
-  `process_size`, and last virtual page to distinguish a 64-MiB inherited
-  capacity from 256-MiB launcher allocation and prove the handoff without
-  extrapolating from the info flag or a screenshot.
+- RUN-ORACLE covers the headless source build and only the listed samples and
+  phases. The packaged X11 executable's display hooks and behavior at and beyond
+  dispatch remain outside this oracle and the conformance claim.
 - **TODO-SOURCE-CLOSURE:** Object/tag layouts, stack-frame and bytecode restart
   contracts, image-building/loadup provenance, and Lisp-level VM save lifecycle
   need separate study before anything claims boot, save, or binary compatibility.

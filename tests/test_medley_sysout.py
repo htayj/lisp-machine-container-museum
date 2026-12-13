@@ -82,6 +82,20 @@ class SysoutTests(unittest.TestCase):
             "ifpage_virtual_page_source": 3, "fptovp_virtual_page_source": 2,
         })
 
+    def test_table_crosses_boundary_before_last_duplicate(self):
+        # 127 entries fit after the leading cell; index 127 is on the next page.
+        data = bytearray(fixture(nactive=130).ljust(130 * 512, b"\0"))
+        entries = [0xFFFF1234] * 130
+        entries[1], entries[2] = 0x1400, 0x200
+        entries[126], entries[127], entries[129] = 0x1400, 0x200, 0x1400
+        struct.pack_into(">130I", data, 1028, *entries)
+        got = self.report(bytes(data))["fptovp"]
+        self.assertEqual(got["entry_count"], 130)
+        self.assertEqual(got["mapped_entries"], 5)
+        self.assertEqual(got["duplicate_writes"], 3)
+        self.assertEqual(got["ifpage_virtual_page_source"], 129)
+        self.assertEqual(got["fptovp_virtual_page_source"], 127)
+
     def test_all_skips_do_not_claim_bootability(self):
         got = self.report(fixture(vps=(0xFFFFFFFF,) * 5))["fptovp"]
         self.assertEqual(got["unique_virtual_pages"], 0)

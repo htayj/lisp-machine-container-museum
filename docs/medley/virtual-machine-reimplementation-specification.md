@@ -3,7 +3,7 @@ type: Reimplementation Specification
 title: Maiko VM stack, small-integer and branch reimplementation specification
 description: A release-pinned contract for 70 Maiko bytecodes, traced to the upstream dispatch, arithmetic and pre-service failure paths.
 tags: [medley, interlisp, maiko, virtual-machine, preservation]
-timestamp: 2026-12-12T23:20:07-05:00
+timestamp: 2026-12-12T23:41:22-05:00
 ---
 
 # Maiko VM stack, small-integer and branch reimplementation specification
@@ -37,8 +37,10 @@ is a VM subsystem, not an interactive application with input bindings.
 Normative language: `MUST` denotes a constraint of this profile. Rules about legal
 fixtures and names for boundary outcomes are reconstruction choices (`R`), not
 Maiko's public API.
-Behavior is derived from pinned source (`S`) and spot-checked by executing portions
-of it (`X`). Compiled-artifact and image facts do not establish opcode behavior.
+Opcode behavior is derived from pinned source (`S`) and spot-checked by executing
+portions of it (`X`). The released system also supplies a public Exec result (`E`),
+not an opcode trace. Neither that result nor the artifact inventory establishes
+which instructions the released executable ran.
 
 | Evidence | Witness | What it establishes |
 | --- | --- | --- |
@@ -47,8 +49,9 @@ of it (`X`). Compiled-artifact and image facts do not establish opcode behavior.
 | `S-arith` | [`arithops.c`: binary addition/subtraction/comparison and immediate forms](https://github.com/Interlisp/maiko/blob/9259716e9a797fefcdb59b6418b00f434c48dc40/src/arithops.c#L59-L301); [`arith.h`: coercions and result selection](https://github.com/Interlisp/maiko/blob/9259716e9a797fefcdb59b6418b00f434c48dc40/inc/arith.h#L18-L128); [`inlineC.h`: adapters](https://github.com/Interlisp/maiko/blob/9259716e9a797fefcdb59b6418b00f434c48dc40/inc/inlineC.h#L909-L924) and [failure restoration](https://github.com/Interlisp/maiko/blob/9259716e9a797fefcdb59b6418b00f434c48dc40/inc/inlineC.h#L1023-L1087); [`lispemul.h`: error exit and atom identities](https://github.com/Interlisp/maiko/blob/9259716e9a797fefcdb59b6418b00f434c48dc40/inc/lispemul.h#L450-L476) | Arithmetic payloads, allocation boundary and fallback state. |
 | `D` | [Maiko README](https://github.com/Interlisp/maiko/blob/9259716e9a797fefcdb59b6418b00f434c48dc40/README.md), [build defaults](https://github.com/Interlisp/maiko/blob/9259716e9a797fefcdb59b6418b00f434c48dc40/CMakeLists.txt#L48-L58) and [profile flags](https://github.com/Interlisp/maiko/blob/9259716e9a797fefcdb59b6418b00f434c48dc40/inc/version.h#L136-L150) | Project architecture and selectable implementation profile; not a historical instruction manual. No manual or paper is used to infer instruction semantics. |
 | `A-bin` | Distribution `maiko/linux.x86_64/ldex` (identity below); `readelf -h`, `nm` | ELF64 little-endian x86-64 executable; exposes `dispatch` and the five selected `N_OP_` integer routine symbols. Neither symbols nor release labels establish equivalence of the compiled routine bodies. |
-| `A-image` | Distribution `medley/loadups/full.sysout` (identity below); `stat`, `sha256sum` | Identifies one saved guest image, not its active opcode vocabulary, contents of its UFN table, or behavior. No image bytes are used as test inputs. |
+| `A-image` | Distribution `medley/loadups/full.sysout` (identity below); `stat`, `sha256sum` | Identifies one saved guest image, not its active opcode vocabulary, contents of its UFN table, or behavior. The source-execution oracle (`X`) does not use image bytes as test inputs. |
 | `X` | [Local source-execution oracle](../../tests/test_medley_vm.py) | Observed step-boundary traces from freshly compiled upstream cases and helpers with synthetic fixture state. Not a boot of `ldex` or a run of the SYSOUT. |
+| `E` | [Public Exec smoke observation](#public-exec-smoke-observation) on the pinned `ldex` and `full.sysout` | Printed Common Lisp arithmetic, comparison and conditional results only. |
 
 The division is between guest code and data (a distribution can supply them in a
 SYSOUT), Maiko's instruction dispatcher and fast paths, and services called from
@@ -235,6 +238,52 @@ compiler is absent.
 exited successfully and no saved image was opened or changed. This establishes the
 exercised source paths, not compiler invariance or coverage of every input vector.
 
+### Public Exec smoke observation
+
+On the pinned release, Exec (XCL) printed `(65536 -65537 NIL 42 99)` for:
+
+```lisp
+(list (+ 65535 1) (- -65536 1) (> -1 0)
+      (if 0 (+ 19 23) 99) (if nil (+ 19 23) 99))
+```
+
+This confirms the public results for this form: arithmetic crossed the two
+immediate-range endpoints without visibly wrapping, `-1 > 0` was false, and zero
+and `NIL` selected opposite arms. It does **not** show that Exec ran `IPLUS2`,
+`IDIFFERENCE`, `IGREATERP` or any particular jump; no compiler emission or execution
+PC was observed. It cannot establish value tags, allocator calls, operand-stack
+states, UFN dispatch, or interrupt continuation. `E` does not close any of the
+internal obligations below.
+
+To repeat offline with the verified local release, start a fresh named session with
+the [Medley computer-use harness](../../scripts/medley-computer-use.py); use `mouse`
+to click `(210, 304)` in the default Exec, `type` to send the form on one line,
+then `key Return` and `screenshot`. Compare the printed result, not pixels.
+Afterward type `(IL:LOGOUT)`, send Return only if the form still awaits submission,
+and use `stop` to check the final process state. See [Medley runtime](runtime.md)
+for tool prerequisites and the sandbox boundary.
+
+The witness is session `vm-t135-proto`, generation `000001-673c318db645`, on Linux
+x86-64, recorded 2026-12-13 UTC. The harness started Xvfb 21.1.24 with MIT-SHM
+absent, TCP listening disabled and cookie-less access rejected; Bubblewrap 0.12.0
+ran the shipped `ldex` using the read-only release and private writable state in
+separate user, PID, IPC, network and UTS namespaces. The start harness SHA-256 was
+`f91aa4ab84a5357a51ca2bc2c2351298c373c0f52f00f853f8ae6431e696bb09`;
+the click, type, Return and capture used
+`480101f67aa9b77248f10eee61a4037116d575f8bd5d05ce629d2af99364fdb8`.
+Action intents 1, 3 and 5 and their outcomes precede capture
+`0002-public-arithmetic.png` (window `Medley`, `1222 × 822`, PNG SHA-256
+`42a264b59fb25ec0d38c850f6459d2b465eb2a5419272281efa47044b264e229`, RGB8 pixel
+SHA-256 `d9899957b65b5f668d0da773f0eaf45ad2146c016130ee5f0f6561bbde50ee2d`). The
+raw capture and its sidecar remain local; no image-specific publication review
+was performed. Action 7 typed `(IL:LOGOUT)`; the launcher exited with status 0
+before another key action could be dispatched. No process remained live and
+`forced_stop` and `state_may_be_incomplete` were both false. The base SYSOUT and
+`ldex` still matched the release hashes below. A private `lisp.virtualmem` was
+left behind (11,548,672 bytes, SHA-256
+`fe8a42140db421a9fe0500ba1b2a38f05782e86595053e74fd0de58611de2aeb`); neither direct
+guest exit status nor persistence after reload was verified.
+
 ### Runtime closure probes outside this profile
 
 | Obligation | Next discriminating probe | Claim it would close |
@@ -256,4 +305,4 @@ the [pinned Medley repository](https://github.com/Interlisp/medley/tree/635f9f8f
 and the public distribution named above. Record source revisions and artifact hashes
 independently: release pairing is not a proof of build reproducibility. Release
 files and upstream source remain local research inputs; the tracked deliverables
-contain original descriptions and synthetic fixtures. Last verified: 2026-12-12.
+contain original descriptions and synthetic fixtures. Last verified: 2026-12-13 UTC.
