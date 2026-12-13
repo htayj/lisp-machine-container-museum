@@ -3,7 +3,7 @@ type: Guided Tour
 title: A first session in Medley Interlisp
 description: A linear hands-on tour through Medley's Exec (XCL), background menu gesture, SEdit live editing, TEdit save and reopen, FileBrowser, Inspector, Grapher, and safe logout and resume.
 tags: [medley, interlisp, common-lisp, sedit, tedit, filebrowser, inspector, grapher, tour, animation, user-story]
-timestamp: 2026-12-13T04:56:00Z
+timestamp: 2026-12-13T05:25:00Z
 ---
 
 # A first session in Medley Interlisp
@@ -33,12 +33,17 @@ and verify the archive, then launch either:
 - **Headless private Xvfb (for reproducing individual recorded probes):**
   `python3 scripts/medley-computer-use.py start <session>` boots a fresh disposable
   generation in an isolated `1280 × 960 × 24` Xvfb server (`Medley` client `1222 × 822`).
+- **Automated continuous replay (Stops 1–7 plus `(IL:LOGOUT)` in one fresh generation):**
+  `python3 scripts/medley-tour.py [med-tour-<unused>]` replays this pinned `full.sysout`
+  walkthrough end to end through `scripts/medley-computer-use.py` using only private
+  harness input and synthetic fixtures, then waits passively for clean logout (it does
+  not exercise `--resume`).
 
 Keep [Finding your way around Medley Interlisp](orientation.md) open as a compact
 control reference and use the [Medley Interlisp application atlas](applications.md)
 afterward for tools outside this `full.sysout` walkthrough.
 
-## Before touching anything: one story, separate recorded probes
+## Before touching anything: one story, two kinds of recorded evidence
 
 Three habits will keep you oriented throughout this session:
 
@@ -50,19 +55,27 @@ Three habits will keep you oriented throughout this session:
    Medley's **Left** (*red*), **Middle** (*yellow*), and **Right** (*blue*) buttons.
    Popup menus are **press-and-hold**: hold a button down, slide onto an entry, and
    release to invoke it—or slide **outside** the menu grid before releasing to cancel.
-3. **One linear story, separate recorded sessions.** Every stop below is grounded in a
-   reproducible witness captured on a fresh cold-launched `full.sysout`, **not** one
-   continuous marathon harness recording. You can perform the steps in order inside one
-   interactive `desktop.py` session, or replay any stop independently in a fresh
-   `scripts/medley-computer-use.py` session. See
+3. **Separate per-stop witnesses plus one continuous replay.** The reviewed screenshots,
+   animation, and per-stop dossiers below were recorded on **separate fresh cold-launched
+   `full.sysout` generations**, including optional error probes (the TEdit focus trap and
+   FileBrowser's `See` failure). **Separately**, the deterministic replay driver
+   [`scripts/medley-tour.py`](../../../scripts/medley-tour.py) verified **Stops 1–7 and
+   the `(IL:LOGOUT)` save-and-exit half of Stop 8 consecutively inside one cold-launched
+   `full.sysout` generation** (`med-tour-t149-verify` / `000001-84e3a4d4dead`). Resuming
+   a saved `lisp.virtualmem` always requires a separate boot via `desktop.py --resume` or
+   `containers/medley/run.py --resume` because `scripts/medley-computer-use.py start` has
+   no `--resume` option. See
    [How the story maps to recorded sessions](#how-the-story-maps-to-recorded-sessions)
-   for the exact session, generation, and termination record of each stop.
+   and [Continuous single-generation replay (`scripts/medley-tour.py`)](#continuous-single-generation-replay-scriptsmedley-tourpy).
 
 If you replay any stop with scripted XTEST input (`scripts/medley-computer-use.py`),
 always move the pointer *before* changing button state and separate `--phase down` and
 `--phase up` with a brief pause (roughly `0.25–0.6 s`). Maiko's button events do not
 carry cursor coordinates into its event ring, and instantaneous synthetic clicks missed
 in several recorded witnesses ([input and windows](../../medley/input-and-windows.md#x-pointer-to-guest-window-and-menu)).
+Inside one continuous session, shared window and Grapher popups also remember the last
+selected item's vertical offset (`CHANGEOFFSETFLG`), so always follow menu labels
+visually rather than memorizing fixed screen coordinates.
 
 ## 1. Focus the Exec, define a label maker, and reuse its live result
 
@@ -215,11 +228,16 @@ Interlisp functions live in the `INTERLISP` (`IL`) package. Before SEdit opens,
 4. **Verify immediately in Exec:** Type `(museum-edit-witness 8)`—with no second
    `DEFUN`, no explicit re-evaluation of the body, and no file load. It prints **`123`**.
 
-**Title-bar contrast and closing:** While SEdit is open, try holding **Middle** on
-SEdit's title bar to view SEdit's own `Commands` menu (slide off and release to cancel),
-then hold **Right** on the *exact same title bar* to open Medley's generic Window menu
-(`Close`, `Snap`, `Paint`, `Clear`, `Bury`, `Redisplay`, `Hardcopy`, `Move`, `Shape`,
-`Shrink`). Slide to **`Close`** and release when you want to close the SEdit window
+**Title-bar contrast and closing:** To compare the two window layers on the *exact same
+title bar*, hold **Middle** on SEdit's title bar **before pressing `Ctrl+X`, while SEdit
+still owns the guest TTY**, to open SEdit's own `Commands` menu (slide off and release to
+cancel). In the continuous replay probes (`med-tour-t149-guard`), holding Middle *after*
+`Ctrl+X` had returned the TTY to Exec did not open `Commands`, even after clicking the
+title bar first; moving that optional hold before `73` and `Ctrl+X` succeeded in
+`med-tour-t149-verify`. Afterward—once `Ctrl+X` has committed and `(museum-edit-witness
+8)` prints `123`—hold **Right** on the same title bar to open Medley's generic Window
+menu (`Close`, `Snap`, `Paint`, `Clear`, `Bury`, `Redisplay`, `Hardcopy`, `Move`,
+`Shape`, `Shrink`), slide to **`Close`**, and release
 ([SEdit input ownership](../../medley/input-and-windows.md#sedit-which-layer-owns-a-binding)).
 
 **Blockers and recovery:** Sweeping too small a rectangle or combining rapid synthetic
@@ -271,10 +289,15 @@ The closing `)` submits the form and switches keyboard ownership to `Tty TEdit`.
      directory. Prefixing `{UNIX}` writes a literal POSIX filename with no Interlisp
      version numbers (unlike `{DSK}` in the next stop; see
      [host files](../../medley/host-files-reimplementation-specification.md)). The
-     resulting host file (`1,246` bytes, SHA-256
-     `13a78a0ec6e30d88cb8110bc16174567fba1565c4f1bb68c2e8cd189a7e8312e`) is a native
-     TEdit version-3 binary document ending in trailer `0x7aba`—not plain text, even
-     though its opening text bytes are ASCII-readable.
+     resulting host file (`1,246` bytes; SHA-256
+     `13a78a0ec6e30d88cb8110bc16174567fba1565c4f1bb68c2e8cd189a7e8312e` in standalone
+     `med-tedit-t131`, `c6ba3bee4ddfd85c7c7fbb4890ff9e822b3b04db5aa1c1439c8d7e1a7faa7276`
+     in continuous `med-tour-t149-verify`) is a native TEdit version-3 binary document
+     ending in trailer `0x7aba`—not plain text, even though its opening text bytes are
+     ASCII-readable. Its SHA-256 changes across runs because
+     [`\TEDIT.PUT.TRAILER`](https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/library/tedit/TEDIT-FILE#L2047-L2065)
+     embeds a per-run big-endian `IDATE` word immediately after `DATE:` at byte offset
+     `1229`.
 3. **Quit and open an empty second editor:** Hold **Middle** on the title bar, slide to
    **`Quit`**, and release. The original window closes immediately. Left-click inside
    **Exec (XCL)** and launch a fresh, blank editor under a new title:
@@ -284,7 +307,9 @@ The closing `)` submits the form and switches keyboard ownership to `Tty TEdit`.
 4. **Reopen with Get:** Hold **Middle** on the new window's title bar, slide to root
    **`Get`**, and release. At `GET from:`, type
    `{UNIX}<state>museum-tedit-witness.tedit` and press `Return`. Both lines reappear in
-   `TEdit#2` under the file-qualified title with no dirty `*`.
+   `TEdit#2` under the file-qualified title with no dirty `*`. If you are continuing
+   straight to Stop 5 in the same session, hold **Middle** on the title bar and choose
+   **`Quit`** again to clear `TEdit#2` cleanly (as `scripts/medley-tour.py` does).
 
 **Blocker and recovery (the guest TTY focus trap):** Moving the pointer back over
 **Exec (XCL)** without clicking does **not** return keyboard input to the Exec! In the
@@ -352,9 +377,17 @@ version-number semantics even though the host files carry no version suffix
 
 **Known blocker and safety boundary:** In the museum's `full.sysout` witness, clicking
 **`See`** on selected `beta.txt;1` failed with `Failed because Illegal font family` and
-a `DEFAULTFONT` diagnostic in the browser prompt. Use **`Recompute`**—not `See`—as the
-working step here, and avoid destructive items (`Delete`, `Expunge`) outside disposable
-fixtures.
+a `DEFAULTFONT` diagnostic in the browser prompt. The dedicated follow-up dossier
+([Why Medley FileBrowser See fails on plain text](../../medley/filebrowser-see.md),
+summarized in
+[browsing and inspection](../../medley/browsing-and-inspection.md#filebrowser-make-a-directory-listing-current))
+traced that failure to `TEDIT-SEE` requesting a `PDF` font component against PostScript
+metrics (`fonts/medleypostscriptfonts/`) omitted from the packaged release, and verified
+a scoped, session-local display-only `LET` around `IL::TEDIT-SEE` for reading a private
+plain-text file—without altering `DEFAULTFONT`, FileBrowser's **`See`** menu item, the
+release tree, or the launcher. Use **`Recompute`**—not **`See`**—as the working
+FileBrowser step here, and avoid destructive items (`Delete`, `Expunge`) outside
+disposable fixtures.
 
 **Evidence:** See the full witness, source comparison, and reviewed post-`Recompute`
 still (`filebrowser-recomputed.png`) in
@@ -501,8 +534,9 @@ in mind:
   itself; it is not a Linux process snapshot.
 - **File presence vs. verified persistence:** Seeing `lisp.virtualmem` on disk after
   `(IL:LOGOUT)` proves only that bytes were written (`guest_save_verified` stays `null`
-  in single-run harness records). Actual state survival across `--resume` was verified
-  separately in
+  and `guest_persistence_verified` stays `false` in single-run harness records,
+  including the continuous `scripts/medley-tour.py` replay). Actual state survival
+  across `--resume` was verified separately in
   [`containers/medley/README.md`](../../../containers/medley/README.md#verification-and-experimental-evidence)
   by booting a saved `lisp.virtualmem` on a new private `Xvfb` and evaluating a new
   expression against a Lisp value set in the first run.
@@ -551,12 +585,17 @@ save memory, and discards unsaved in-memory state without touching the read-only
   `HelpSys`, `PSW`, `Debugger`, `MasterScope`, `File Package`, and `apps.sysout`
   programs `Rooms`, `NoteCards`, and `CLOS`), plus the
   [Animated gesture guide](applications.md#animated-gesture-guide).
+- [**Reopening a saved Medley NoteFile in a fresh process**](../../medley/notecards-reopen.md)
+  — the museum's hands-on route into **`apps.sysout`**: creating and checkpointing a
+  synthetic NoteFile, Text card, and one-node Browser card, then reopening a byte-exact
+  copy read-only in a second cold `apps.sysout` process.
 - [**Looking up the Interlisp-D Reference Manual in Medley**](../../medley/help-workflow.md)
   — hands-on live probes of `DInfo` and `HelpSys` in the pinned `full.sysout`.
-- [**Committing a Lisp definition and reopening a TEdit document**](../../medley/editor-workflows.md)
-  and [**Browsing files, inspecting Lisp objects, and editing graphs**](../../medley/browsing-and-inspection.md)
-  — the underlying runtime dossiers, including the reviewed single-use application
-  stills and full action logs.
+- [**Committing a Lisp definition and reopening a TEdit document**](../../medley/editor-workflows.md),
+  [**Browsing files, inspecting Lisp objects, and editing graphs**](../../medley/browsing-and-inspection.md),
+  and [**Why Medley FileBrowser See fails on plain text**](../../medley/filebrowser-see.md)
+  — the underlying runtime dossiers, reviewed single-use application stills, full action
+  logs, and the scoped display-only `IL::TEDIT-SEE` workaround.
 - [**Interlisp and Medley**](../../medley/index.md) — the full Medley knowledge base.
 
 ## How the story maps to recorded sessions
@@ -571,8 +610,13 @@ x86-64: [Medley release `medley-261130-635f9f8f_260319-9259716e`](https://github
 every run), Maiko `ldex` (`1,285,520` bytes, SHA-256
 `f7e13d228bd77558d57543b5129ce9700cc92599dd3380bf70b287a7b73802dc`), and
 `MEDLEYDIR-INIT.LCOM` (`2,489` bytes, SHA-256
-`73cc4e57a3bab08803bea4a6dc5efcf3bbb9b826f4705447035a1874b9499034`). Each stop was
-witnessed in a separate fresh cold-launched session on `2026-12-13` UTC:
+`73cc4e57a3bab08803bea4a6dc5efcf3bbb9b826f4705447035a1874b9499034`).
+
+### Separately recorded per-stop witnesses
+
+The reviewed published screenshots, gesture animation, and per-application dossiers come
+from separate fresh cold-launched generations recorded on `2026-12-13` UTC (including
+optional blocker probes not repeated in the continuous replay):
 
 | Tour stop | Recorded session / generation | Exit and persistence record | Primary evidence |
 | --- | --- | --- | --- |
@@ -585,21 +629,146 @@ witnessed in a separate fresh cold-launched session on `2026-12-13` UTC:
 | 7. Grapher `Border` & `STOP` | `t13b-graph` / `000001-e5f88e331c80` | Host `stop` (`SIGTERM` `-15`), `forced_stop=true`, `state_may_be_incomplete=true`, no private sysout | [Browsing and inspection](../../medley/browsing-and-inspection.md#grapher-make-one-node-stand-out) |
 | 8. `(IL:LOGOUT)` / `--resume` vs. host `stop` | `medley-logout` / `000002-7cc7455a9a9f`; `medley-host-stop` / `000002-8e3648090bc4`; separate `--resume` private-Xvfb verification | `medley-logout`: launcher `0`, `lisp.virtualmem` (`11,548,672` B, SHA-256 `f2f5f6c0...`); `medley-host-stop`: launcher `-15`, no sysout; `--resume` evaluated a new form against prior Lisp state | [Runtime evidence](../../medley/runtime.md#what-the-two-witness-runs-prove), [`containers/medley/README.md`](../../../containers/medley/README.md#verification-and-experimental-evidence) |
 
+### Continuous single-generation replay (`scripts/medley-tour.py`)
+
+Distinct from the per-stop witnesses above, [`scripts/medley-tour.py`](../../../scripts/medley-tour.py)
+replays Stops 1–7 and the `(IL:LOGOUT)` save-and-exit half of Stop 8 consecutively in
+one cold-launched `full.sysout` generation on the exact same pinned Linux x86-64 release
+(`medley-261130-635f9f8f_260319-9259716e`, Medley `635f9f8f`, Maiko `9259716e` `ldex`,
+`MEDLEYDIR-INIT.LCOM`) inside private `1280 × 960 × 24` Xvfb (`-nolisten tcp -noreset
+-extension MIT-SHM`, XTEST enabled, MIT-SHM absent, unauthorized connections rejected)
+and rootless Bubblewrap (`user`, `mount`, `PID`, `IPC`, `network`, and `UTS` namespaces,
+dropped capabilities, read-only release mount, writable generation-private `/state`).
+
+**Usage and tests** (with the headless harness tools from
+[`containers/medley/README.md`](../../../containers/medley/README.md#host-requirements-and-limitations)
+on `PATH`):
+
+```sh
+python3 scripts/medley-tour.py [med-tour-<unused>]
+python3 -m unittest discover -s tests -p 'test_medley_tour.py' -v
+```
+
+- The driver accepts an optional unused `med-tour-*` session name (rejecting existing
+  sessions, including stopped ones), verifies the pinned `full.sysout` launch plan and
+  `1222 × 822` `Medley` client geometry before sending input, emits ordered JSON
+  provenance to stdout, and stops cleanly on any mismatch.
+- It uses **no undocumented gestures, no host desktop, no application instrumentation or
+  private APIs, and no pre-seeded state**: every interaction uses ordinary public XTEST
+  input through `scripts/medley-computer-use.py`, and the only external directory write
+  is the three synthetic files created under the generation's private
+  `/state/browser-demo/`.
+- Narrow RGB8 subregion hashes across `51` ordered captures act as a pinned-profile
+  visual oracle (excluding clock/calendar, object addresses, and blinking carets), not a
+  general screen reader or cross-release specification. XTEST dispatch alone never
+  proves guest acceptance; visual checkpoints, host fixture checks, and exit records do.
+- [`tests/test_medley_tour.py`](../../../tests/test_medley_tour.py) runs `6` offline
+  unit tests without an X server or release archive and skips `1` opt-in live replay
+  test unless `MEDLEY_TOUR_LIVE_SESSION` is set to an unused `med-tour-*` name.
+
+**Final verified driver witness:** `med-tour-t149-verify` / `000001-84e3a4d4dead`
+(`2026-12-13T05:20:32.708Z`–`05:22:29.464Z`), targeting `Medley` window ID `2097153` at
+`(0,0)`, screen `0`, `1222 × 822`. Recorded artifact and toolchain identities:
+`scripts/medley-tour.py` SHA-256
+`617405bb152d3a9699f8955175e22abd6faa1e403339335619f578560c276724`,
+`scripts/medley-computer-use.py` SHA-256
+`6cd73ad989abbc8af36f86b351a959c4cfd30d5aac63a2ae61976cb6979d439a`,
+`containers/medley/run.py` SHA-256
+`7eab70c83903f25719ade9c0c83c31d26887880a7a846c25d553a22194b999ac`; host Linux `7.3.0`
+x86-64, Python `3.14.8`, Bubblewrap `0.12.0`, Xvfb `21.1.24`, `xdotool` `4.20260303.1`,
+`xdpyinfo` `1.4.0`, ImageMagick `7.1.2-35`. Generation `run.json` SHA-256
+`7cc1c7a6c00ea887dea3246c6467cea4ddc212a17c1a83fbf7c4812f28ba0b5c`; `actions.jsonl`
+`76,975` B, SHA-256 `a0bc4956df6136ae1853217c8923292aff33780d626787d258af24b1529e5e3d`
+(`136` paired intents and outcomes; final `(IL:LOGOUT)` intent `271`). All `51` visual
+checkpoints matched on the first pass, and the opt-in live unit test passed (`116.970 s`),
+followed by `6` passed / `1` skipped offline.
+
+**Unchanged base, private save, and resume boundary:** Passive `wait --timeout 25`
+observed `termination_reason="launcher_exited"`, outer launcher exit `0` (guest Maiko
+exit status not directly observed), Xvfb exit `0` after teardown `SIGTERM`, no launcher
+escalation, no live tracked processes, `forced_stop=false`, and
+`state_may_be_incomplete=false`. Read-only base `full.sysout` kept its launch SHA-256
+(`895cf077...`). Medley wrote private `lisp.virtualmem` (`11,694,592` B, SHA-256
+`5b977c6d6a64df46a9034795b7fb0b2f2ca02fe1f0fa0b26d80ae1d5d27e4b41`), leaving
+`guest_save_verified=null`, `guest_persistence_verified=false`, and
+`resume_exercised=false`. Presence of `lisp.virtualmem` does not prove persistence across
+reboot: `scripts/medley-computer-use.py start` has no `--resume` option (reproducible
+via `python3 scripts/medley-computer-use.py start --help`), so resuming always requires
+a second boot via `desktop.py --resume` or `containers/medley/run.py --resume`.
+
+**Exact stop variations in the continuous replay (and diagnostic runs):**
+
+- **Stop 3 (SEdit `Commands` timing):** The optional Middle-title `Commands`
+  hold-and-cancel runs **before** typing `73` and pressing `Ctrl+X`, while SEdit owns
+  the guest TTY (`0009-03-sedit-middle-title.png`). In earlier continuous attempts
+  (`med-tour-t149-probe` and corrected guard `med-tour-t149-guard` /
+  `000001-7cb335532537`), holding Middle *after* `Ctrl+X` returned TTY to Exec did not
+  open `Commands`, even after clicking SEdit's title bar first. Right-title `Close`
+  runs afterward on the same title-bar anchor `(850, 258)` once `(museum-edit-witness 8)`
+  prints `123` without an extra focus click.
+- **Stop 4 (TEdit cleanup and per-run `IDATE`):** After reopening
+  `museum-tedit-witness.tedit` (`1,246` B, trailer `0x7aba`, SHA-256
+  `c6ba3bee4ddfd85c7c7fbb4890ff9e822b3b04db5aa1c1439c8d7e1a7faa7276` due to the per-run
+  `IDATE` word) in `TEdit#2`, the driver performs a second clean Middle-title `Quit` so
+  the desktop is clear before Stop 5. It does not trigger the deliberate guest-TTY focus
+  trap (witnessed separately in `med-tedit-t131`).
+- **Stops 5–7 (shared popup Y-offsets and omitted probes):** The driver omits
+  FileBrowser `See`, Inspector `ReFetch`/`Set`, and Grapher `Directed` (all covered by
+  the separate per-stop dossiers). Within one session, shared popup menus retain their
+  last-selected Y-offset: [`DOWINDOWCOM`](https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/sources/WINDOW#L688-L725)
+  reuses `WindowMenu` with `CHANGEOFFSETFLG='Y'`
+  ([`MENU`](https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/sources/MENU#L603-L618)),
+  so closing SEdit shifted `Close` near mouse-down Y in FileBrowser and Inspector;
+  [`GRAPHEDITCOMMANDFN`](https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/library/GRAPHER#L1041-L1065)
+  reuses `EDITGRAPHMENU` with `CHANGEOFFSETFLG=T`, so first-use `Border` opened at
+  `Y=412` and shifted `STOP` to `Y=384`. In exploratory probe `med-tour-t149-probe`
+  (`000001-e69d616e66fa`), reusing standalone per-stop coordinates canceled `Close` in
+  FileBrowser/Inspector and selected `Add Link` instead of `Border` in Grapher.
+- **Stop 8 (pre-logout prompt check):** The driver focuses Exec with a held Left click
+  and checks the visible `15>` prompt rather than the WhoLine TTY field. An intermediate
+  attempt (`med-tour-t149-final` / `000001-fc7ebac5cf46`) confirmed Stops 1–7 (including
+  pre-`Done` SEdit `Commands`) but aborted before sending `(IL:LOGOUT)` when the
+  top-left WhoLine field was blank despite `15>` and a visible caret, exiting cleanly via
+  host `stop` (launcher `-15`, Xvfb `0`, `forced_stop=true`,
+  `state_may_be_incomplete=true`, no private sysout).
+
+All `51` raw captures from `med-tour-t149-verify` remain local in the ignored session
+tree—no duplicate or unreviewed images are published here. Selected raw checkpoint
+digests (RGB8 pixels exclude alpha):
+
+| Local capture (`med-tour-t149-verify`) | Through sequence | PNG SHA-256 | RGB8 pixel SHA-256 |
+| --- | ---: | --- | --- |
+| `0002-01-exec-result.png` | 12 | `cac18e9a7a8a90ff5c0fa7c8509e1bf787468a2742bcc80a5e1fe292762fe5a1` | `4f9ad69667e99904aa2dcc53c742ba87e6653173349333c393f161adc4c5605b` |
+| `0004-02-background-exec-highlight.png` | 18 | `3c5e058785b8e2ba2049edf2112d170865aac74b542fcce3ec17c062f17cde19` | `1acb983f8ffd9fdb8f77e05b00fa5d1b25c5b257c682b0826ea0440e5d1da130` |
+| `0009-03-sedit-middle-title.png` | 46 | `30fbbe896fbe68f7252e8a90063653f7ba47b15bec4bec7491c1a524d09afd08` | `f74062dd4d2430334396aea8ae7b6631d4aa0f043184665160196d5cf7e2ba07` |
+| `0012-03-sedit-after.png` | 62 | `5c97902053a8546036d127f1ee7a71cccdb390a01bff1b81279efd802a2d91ae` | `332a84efba5d1acb122c91c14b1ae81d4c67ee8524ec044685d46c0a1c6bbef4` |
+| `0025-04-tedit-reopened.png` | 124 | `7e1166a307144df7dea110b1e1bce6bb8a722319c74f45e5e04723b7ee29cd21` | `34977d49efebffb5ee3198a5fd98d2555ca4d68e0d2697a679f59b3e16d701ff` |
+| `0032-05-browser-recomputed.png` | 164 | `8d50c33f0ba05f35b809a1c3b0ce817bdd1b90eabef03b83fc19afad52f1e4ad` | `a26a0ba2ec84d7ef16d73f9bd85d45b1e6ddb5bac7d65cd4379f3df7f60d3d46` |
+| `0042-06-inspector-tagged.png` | 226 | `81a362dbfb209dcba704a2073f908c239a99ae1abcfad1e828eed2fd36637133` | `fc3d204e7f98a59a689ba58ce01106a98164ce40a2845cd581955fdbeaa316f2` |
+| `0048-07-grapher-bordered.png` | 256 | `423a61038440bf7384c7e972800da41f34d9a7e40e8295b7b711e8a4c67f191f` | `26d8b5bc63e67bde8b76ceef25da5b560e9dddbcc68e5e6f1f21143b94887e96` |
+| `0051-08-exec-before-logout.png` | 270 | `28d16dcdf03a486eefd102f0d8c3119fc826489230091032576dc76a396f7ae5` | `20159b5cd5dd229fe2c184b343c580f0f6fd5c0bf3b0d574c8b04760fdb3d45d` |
+
 **Companion manuals and pinned sources:**
 
 - [*Medley Reference Manual*, chapter 13, “Medley Executives”](https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/docs/medley-irm/13-EXECUTIVE.TEDIT)
   and [`DO-EVENT` / line reader in `CMLEXEC`](https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/sources/CMLEXEC#L295-L321)
   ([lines 474–490](https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/sources/CMLEXEC#L474-L490)).
-- [`DOBACKGROUNDCOM` in `WINDOW`](https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/sources/WINDOW#L727-L750)
-  for background-menu dispatch, plus the per-application source and manual citations in
-  [editor workflows](../../medley/editor-workflows.md) and
-  [browsing and inspection](../../medley/browsing-and-inspection.md).
+- [`DOBACKGROUNDCOM` and `DOWINDOWCOM` in `WINDOW`](https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/sources/WINDOW#L688-L750),
+  [`MENU` offset persistence](https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/sources/MENU#L603-L618),
+  [`GRAPHEDITCOMMANDFN`](https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/library/GRAPHER#L1041-L1065),
+  and [`\TEDIT.PUT.TRAILER`](https://github.com/Interlisp/medley/blob/635f9f8fa16766529d24b1d09987369b2bdfcc57/library/tedit/TEDIT-FILE#L2047-L2065),
+  plus the per-application source and manual citations in
+  [editor workflows](../../medley/editor-workflows.md),
+  [browsing and inspection](../../medley/browsing-and-inspection.md), and
+  [FileBrowser `See` analysis](../../medley/filebrowser-see.md).
 
-**Open boundaries (TODO):** Not yet verified in this tour profile are executing Stops
-1–8 sequentially inside a single continuous harness session, reopening a TEdit `.tedit`
-document after a cold restart, SEdit File Package saving / `C-C` (`Done & Compile`) /
-`M-A` (`Abort`), the root cause of FileBrowser's `See` `Illegal font family` diagnostic,
-in-session `SaveVM`, and a separate `apps.sysout` walkthrough for `Rooms`, `NoteCards`,
-and `CLOS`.
+**Open boundaries (TODO):** Not yet verified in this tour profile are resuming the
+continuous replay's saved `lisp.virtualmem` in a second boot (`medley-computer-use.py
+start` has no `--resume`), reopening a TEdit `.tedit` document after a cold restart,
+SEdit File Package saving / `C-C` (`Done & Compile`) / `M-A` (`Abort`), whether
+restoring `fonts/medleypostscriptfonts/` alone resolves FileBrowser's **`See`** menu
+item, in-session `SaveVM`, multi-node or menu-driven NoteCards graphs beyond the
+fresh-process one-node [NoteFile reopen walkthrough](../../medley/notecards-reopen.md),
+and dedicated `apps.sysout` walkthroughs for `Rooms` and `CLOS`.
 
 Last verified: 2026-12-13.

@@ -154,6 +154,26 @@ See [Booting and probing Medley in private Xvfb](../../docs/medley/runtime.md) f
 full command reference (`status`, `mouse`, `type`, `key`), legacy `sysout_evidence`
 interpretation, and recorded multi-profile provenance.
 
+### Continuous guided-tour replay (`scripts/medley-tour.py`)
+
+To replay Stops 1–7 and the `(IL:LOGOUT)` save-and-exit half of Stop 8 from
+[A first session in Medley Interlisp](../../docs/tour/medley/guided-session.md#continuous-single-generation-replay-scriptsmedley-tourpy)
+in one fresh `full.sysout` generation using only private harness input and synthetic
+fixtures:
+
+```sh
+python3 scripts/medley-tour.py [med-tour-<unused>]
+```
+
+The driver rejects existing session names (including stopped ones), checks the pinned
+`full` launch plan and `1222×822` client geometry, verifies narrow RGB8 visual
+checkpoints, prints ordered JSON provenance to stdout, and stops cleanly on any
+mismatch. Because `scripts/medley-computer-use.py start` has no `--resume` option, the
+replay verifies an unchanged base `full.sysout` and a written private `lisp.virtualmem`
+without exercising `--resume` (which remains a separate `desktop.py --resume` or
+`run.py --resume` boot). For an `apps.sysout` follow-on walkthrough, see
+[Reopening a saved Medley NoteFile in a fresh process](../../docs/medley/notecards-reopen.md).
+
 ### Custom headless harness with `run.py`
 
 To drive `run.py` directly, start a dedicated, authenticated local `Xvfb` with
@@ -263,9 +283,13 @@ Run the unit tests from the repository root:
 ```sh
 python3 -m unittest discover -s tests -p 'test_medley_launcher.py' -v
 python3 -m unittest discover -s tests -p 'test_medley_computer_use.py' -v
+python3 -m unittest discover -s tests -p 'test_medley_tour.py' -v
 ```
 
-These tests use synthetic inputs and do not require the release archive or an X server.
+These tests use synthetic inputs and do not require the release archive or an X server
+(in `test_medley_tour.py`, the 6 offline tests run by default and 1 opt-in live replay
+test is skipped unless `MEDLEY_TOUR_LIVE_SESSION` is set to an unused `med-tour-*`
+name).
 
 Live runs of the pinned release were also exercised on NixOS with Bubblewrap 0.12.0 and
 private `Xvfb`:

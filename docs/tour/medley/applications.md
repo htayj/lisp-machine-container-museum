@@ -3,7 +3,7 @@ type: Guided Tour
 title: Medley Interlisp application atlas
 description: Finite, profile-pinned tour map of Medley's interactive applications, diagnostic facilities, infrastructure layers, and out-of-profile systems, separating required, loaded, activated, and invoked status.
 tags: [medley, interlisp, maiko, tour, manual, applications, catalog]
-timestamp: 2026-12-12T23:55:00-05:00
+timestamp: 2026-12-13T00:22:00-05:00
 ---
 
 # Medley Interlisp application atlas
